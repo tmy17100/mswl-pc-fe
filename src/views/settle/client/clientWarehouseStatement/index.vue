@@ -1,0 +1,458 @@
+<template>
+  <div class='mainContainer'>
+    <div class='nav'>
+      <el-form :model='searchForm' label-width='130px' :inline='true'>
+        <el-form-item label='对账单编号：'>
+          <el-input v-model='searchForm.settNo' size='mini' placeholder='请输入对账单编号' />
+        </el-form-item>
+        <el-form-item label='标题：'>
+          <el-input v-model='searchForm.title' size='mini' placeholder='请输入标题' />
+        </el-form-item>
+        <el-form-item label='委托商：'>
+          <el-input v-model='searchForm.companyName' size='mini' placeholder='请输入委托商' />
+        </el-form-item>
+        <el-form-item label='对账单生成时间：'>
+          <el-date-picker
+            v-model='settDate'
+            size='mini'
+            type='daterange'
+            align='right'
+            unlink-panels
+            value-format='yyyy-MM-dd'
+            range-separator='至'
+            start-placeholder='开始日期'
+            end-placeholder='结束日期'
+            :picker-options='pickerOptions'>
+          </el-date-picker>
+        </el-form-item>
+        <el-form-item label='结算方式：'>
+          <el-select v-model='searchForm.settType' size='mini' filterable placeholder='请选择结算方式'
+                     value-key='id'>
+            <el-option v-for='item in settTypeOptions' :key='item.value' :label='item.label'
+                       :value='item.value' />
+          </el-select>
+        </el-form-item>
+        <el-form-item label='状态：'>
+          <el-select v-model='searchForm.status' size='mini' filterable placeholder='请选择状态'
+                     value-key='id'>
+            <el-option v-for='item in statusOptions' :key='item.value' :label='item.label'
+                       :value='item.value' />
+          </el-select>
+        </el-form-item>
+        <el-form-item>
+          <el-button size='small' style='margin-left: 10px;' class='searchBtn' @click='searchBtn'>
+            查询
+          </el-button>
+          <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
+        </el-form-item>
+      </el-form>
+    </div>
+    <el-row>
+      <el-col :span='24' style='text-align: end;font-size: 14px!important;' class='exportButton'>
+        <span @click='exportData'>导出数据</span>
+      </el-col>
+    </el-row>
+    <div class='content'>
+      <el-table
+        ref='listTable'
+        row-key='id'
+        v-loading='tableLoading'
+        :data='tableData'
+        style='width: 100%'
+        max-height='600px'
+        border
+        :header-cell-style='headerCellStyle'
+        :cell-style="{'color':'#7F7F7F','font-size':'13px','height':'52px',}"
+        :reserve-selection='true'
+        @selection-change='selectionDataChange'>
+        <el-table-column type='selection' align='center' min-width='50' />
+        <el-table-column label='对账单编号' prop='settNo' align='center' />
+        <el-table-column label='标题' prop='title' align='center' />
+        <el-table-column label='委托商' align='center'>
+          <template slot-scope='scope'>
+            {{ scope.row.companyNameNew }}
+            <!-- 判断委托商是否 与原委托商相同  不同则展示         -->
+            <el-tooltip v-if='scope.row.companyNameNew !== scope.row.companyNameOld'
+                        :content='`原结算单位：${scope.row.companyNameOld}`' placement='bottom'
+                        effect='light'>
+              <img v-if='scope.row.companyNameOld' alt=''
+                   :src="require('@/assets/images/warnning.png')" />
+            </el-tooltip>
+          </template>
+        </el-table-column>
+        <el-table-column label='结算方式' prop='settType' align='center' :formatter='settTypeFormat' />
+        <el-table-column label='税率（%）' prop='taxRate' align='center' />
+        <el-table-column label='合计含税费用' prop='taxPrice' align='center' />
+        <el-table-column label='合计不含税费用' prop='noTaxPrice' align='center' />
+        <el-table-column label='状态' prop='status' align='center' :formatter='statusFormat' />
+        <el-table-column label='生成时间' prop='createTime' align='center' />
+        <el-table-column label='操作' width='490' align='center'>
+          <template slot-scope='scope'>
+            <el-tooltip placement='bottom' effect='light'>
+              <div slot='content'>
+                <span style='color: rgb(16, 16, 16);font-weight: 700;'>提示</span><br />
+                <span>
+                  预结算超出合同价，已记录到
+                  <span style='color: rgb(58, 98, 215);cursor: pointer;'
+                        @click="$router.push('/settle/exceedContract');">
+                    补结算管理
+                  </span>
+                  页面中，下次结算可以选择是否抵消当前超出费用！
+                </span>
+              </div>
+              <i class='el-icon-warning' style='color: red;font-size: 18px;margin-right: 5px;' />
+            </el-tooltip>
+            <el-button size='mini' class='searchBtn' type='primary'
+                       @click='btnClick("info", scope.row)'>详情
+            </el-button>
+            <el-button size='mini' type='primary' @click='btnClick("submitReview", scope.row)'>
+              提交审核
+            </el-button>
+            <el-button size='mini' type='danger' @click='btnClick("cancelReview", scope.row)'>
+              取消审核
+            </el-button>
+            <el-button v-if='scope.row.status === 0' size='mini' type='primary'
+                       @click='titleChange(scope.row.id)'>更改标题
+            </el-button>
+            <el-button size='mini' type='info' @click='btnClick("delete", scope.row)'>删除
+            </el-button>
+          </template>
+        </el-table-column>
+      </el-table>
+      <div class='paginationContainer'>
+        <el-pagination
+          background
+          :page-sizes='[10, 20, 30, 40]'
+          layout='total, sizes, prev, pager, next, jumper'
+          :total='total'
+          @size-change='contractSizeChange'
+          @current-change='contractCurrentChange'
+          :current-page.sync='searchForm.page'
+          :page-size='searchForm.rows'
+        />
+      </div>
+    </div>
+    <!-- 详情 -->
+    <client-warehouse-statement-info ref='clientWarehouseStatementInfoRef' />
+    <!-- 提交审核 -->
+    <submit-review ref='submitReviewRef' />
+  </div>
+</template>
+
+<script>
+  import ClientWarehouseStatementInfo from './components/info';
+  import SubmitReview from './components/submitReview';
+  import { accountDelete, accountList, cancelApplyFor, changeTitle } from '@/service/getData';
+  import { getSessionStore } from '@/config/mUtils';
+  import { baseUrl } from '@/config/env';
+
+  export default {
+    name: 'clientWarehouseStatement',
+    components: {
+      SubmitReview,
+      ClientWarehouseStatementInfo,
+    },
+    data() {
+      return {
+        pickerOptions: {
+          shortcuts: [{
+            text: '最近一周',
+            onClick(picker) {
+              const end = new Date();
+              const start = new Date();
+              start.setTime(start.getTime() - 3600 * 1000 * 24 * 7);
+              picker.$emit('pick', [start, end]);
+            },
+          }, {
+            text: '最近一个月',
+            onClick(picker) {
+              const end = new Date();
+              const start = new Date();
+              start.setTime(start.getTime() - 3600 * 1000 * 24 * 30);
+              picker.$emit('pick', [start, end]);
+            },
+          }, {
+            text: '最近三个月',
+            onClick(picker) {
+              const end = new Date();
+              const start = new Date();
+              start.setTime(start.getTime() - 3600 * 1000 * 24 * 90);
+              picker.$emit('pick', [start, end]);
+            },
+          }],
+        },
+        settDate: ['', ''],
+        searchForm: {
+          type: 13,
+          settNo: '',
+          title: '',
+          companyName: '',
+          settType: '',
+          status: '',
+          page: 1,
+          rows: 10,
+        },
+        defaultSearchForm: {},
+        tableLoading: false,
+        tableData: [],
+        headerCellStyle: {
+          'color': '#3B3B3B',
+          'font-size': '13px',
+          'height': '48px',
+          'background': '#E8E8E8',
+        },
+        total: 0,
+        settTypeOptions: [
+          {
+            value: '',
+            label: '全部',
+          },
+          {
+            value: 1,
+            label: '合同价',
+          },
+          {
+            value: 2,
+            label: '预结算价',
+          },
+        ],
+        statusOptions: [
+          {
+            value: '',
+            label: '全部',
+          },
+          {
+            value: 0,
+            label: '待提交审核',
+          },
+          {
+            value: 1,
+            label: '审核对账单中',
+          },
+          {
+            value: 2,
+            label: '系统开票中',
+          },
+          {
+            value: 3,
+            label: '填写快递单号',
+          },
+          {
+            value: 4,
+            label: '已收款',
+          },
+          {
+            value: -1,
+            label: '审核未通过',
+          },
+          {
+            value: -2,
+            label: '系统开票失败',
+          },
+          {
+            value: -10,
+            label: '已取消',
+          },
+        ],
+        settlement: '',
+        checkTableData: [], // 列表选中数据
+      };
+    },
+    mounted() {
+      this.defaultSearchForm = JSON.parse(JSON.stringify(this.searchForm));
+    //  this.searchBtn();
+    },
+    methods: {
+      async titleChange(id) {
+        this.$prompt('标题', '更改标题', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          closeOnClickModal: false,
+        })
+          .then(async ({ value }) => {
+            const {
+              status,
+              message,
+            } = await changeTitle({
+              id,
+              title: value,
+            });
+            if (status !== 0) return this.$message.warning(message);
+            this.$message.success(message);
+            await this.accountList();
+          })
+          .catch(() => {
+            this.$message({
+              type: 'info',
+              message: '取消修改',
+            });
+          });
+      },
+      // 导出数据
+      exportData() {
+        let token = getSessionStore('token');
+        const ids = this.checkTableData.map(item => item.id);
+        window.exportExcel(`${baseUrl}/platform/customer/accountPrice/export?access_token=${token}`, {
+          ...this.searchForm,
+          startTime: this.settDate[0] ? this.settDate[0] : '',
+          endTime: this.settDate[1] ? this.settDate[1] : '',
+          ids,
+        }, '委托商港口库房对账单');
+        this.clearCheckTableData();
+      },
+      selectionDataChange(selection) {
+        this.checkTableData = selection;
+      },
+      clearCheckTableData() {
+        this.$refs.listTable.clearSelection();
+        this.checkTableData = [];
+        this.getTableData();
+      },
+      statusFormat(r, c, cellValue) {
+        switch (cellValue) {
+          case 0:
+            return '待提交审核';
+          case 1:
+            return '审核对账单中';
+          case 2:
+            return '系统开票中';
+          case 3:
+            return '填写快递单号';
+          case 4:
+            return '已收款';
+          case -1:
+            return '审核未通过';
+          case -2:
+            return '系统开票失败';
+          case -10:
+            return '已取消';
+        }
+      },
+      settTypeFormat(r, c, cellValue) {
+        switch (cellValue) {
+          case 1:
+            return '合同价';
+          case 2:
+            return '预结算价';
+        }
+      },
+      // 查询
+      searchBtn() {
+        this.searchForm.page = 1;
+        this.getTableData();
+      },
+      // 重置
+      resetBtn() {
+        this.searchForm = JSON.parse(JSON.stringify(this.defaultSearchForm));
+        this.settDate = ['', ''];
+      },
+      // 获取表格数据
+      async getTableData() {
+        this.tableLoading = true;
+        const {
+          status,
+          message,
+          data,
+        } = await accountList({
+          ...this.searchForm,
+          startTime: this.settDate[0] ? this.settDate[0] : '',
+          endTime: this.settDate[1] ? this.settDate[1] : '',
+        });
+        this.tableLoading = false;
+        if (status !== 0) return this.$message.warning(message);
+        this.tableData = data.records;
+        this.total = data.total;
+      },
+      btnClick(str, row) {
+        switch (str) {
+          case 'info':
+            this.$refs.clientWarehouseStatementInfoRef.dialogOpen(row.id);
+            break;
+          case 'submitReview':
+            this.$refs.submitReviewRef.dialogOpen(row.id);
+            break;
+          case 'cancelReview':
+            this.cancelReview(row.id);
+            break;
+          case 'delete':
+            this.deleteData(row.id);
+            break;
+        }
+      },
+      cancelReview(id) {
+        this.$confirm('确认要取消审核申请吗？', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning',
+        })
+          .then(async () => {
+            const {
+              status,
+              message,
+            } = await cancelApplyFor(id);
+            if (status !== 0) return this.$message.warning(message);
+            this.$message.success(message);
+            await this.getTableData();
+          });
+      },
+      /**
+       * 删除
+       * @param id 当前选中数据 id
+       */
+      deleteData(id) {
+        this.$confirm('确认删除当前对账单吗？', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning',
+        })
+          .then(async () => {
+            const {
+              status,
+              message,
+            } = await accountDelete(id);
+            if (status !== 0) return this.$message.warning(message);
+            this.$message.success(message);
+            this.searchBtn();
+          });
+      },
+      contractSizeChange(row) {
+        this.searchForm.rows = row;
+        this.searchForm.page = 1;
+        this.getTableData();
+      },
+      contractCurrentChange(page) {
+        this.searchForm.page = page;
+        this.getTableData();
+      },
+    },
+  };
+</script>
+
+
+<style lang='scss' scoped>
+  .mainContainer {
+    width: 100%;
+    padding: 20px 15px 0 15px;
+    background-color: #fff;
+
+    .nav {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .content {
+      .paginationContainer {
+        margin-right: auto;
+        display: flex;
+        align-items: center;
+        margin-top: 10px;
+
+        span {
+          font-size: 13px;
+        }
+      }
+    }
+  }
+</style>

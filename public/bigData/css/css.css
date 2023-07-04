@@ -1,0 +1,694 @@
+@charset "utf-8";
+/* CSS Document */
+body {
+    font-size: 14px;
+    padding: 0;
+    margin: 0;
+    color: #ffffff;
+    width: 100%;
+    height: 100%;
+    overflow-y: hidden;
+    background: #060e2b url(../img/bg.jpg) center top no-repeat;
+    background-size: cover;
+}
+
+ul, li, div, ul li, p {
+    padding: 0;
+    margin: 0;
+}
+
+li {
+    list-style: none;
+}
+
+img {
+    margin: 0;
+    padding: 0;
+}
+
+.canvas {
+    position: absolute;
+    width: 100%;
+    left: 0;
+    top: 0;
+    height: 99%;
+    z-index: -1;
+}
+
+.top {
+    width: 100%;
+    height: 98px;
+    background: url(../img/top.png) top center no-repeat;
+    background-size: 100% auto;
+}
+
+.main {
+    padding: 0px 1%;
+}
+
+.main_left-1 {
+    width: 20%;
+    float: left;
+    margin-top: -40px;
+}
+
+.main_center-1 {
+    width: 60%;
+    float: left;
+    margin-top: -20px;
+}
+
+.main_right-1 {
+    width: 20%;
+    float: left;
+    margin-top: -40px;
+}
+
+.main_left {
+    width: 25%;
+    float: left;
+}
+
+.main_center {
+    width: 25%;
+    float: left;
+}
+
+.main_right {
+    width: 50%;
+    float: left;
+}
+
+.left_list {
+    width: 100%;
+    float: left;
+}
+
+.yxzb_list {
+    width: 100%;
+    position: relative;
+}
+
+.right_list {
+    width: 100%;
+    float: left;
+}
+
+.fljk_list {
+    width: 100%;
+    position: relative;
+}
+
+.bt_title {
+    width: 100%;
+    height: 47px;
+}
+
+.bt_title img {
+    float: right;
+    margin-right: 20px;
+    padding-top: 15px;
+}
+
+.title_gdw {
+    background: url(../img/gdw.png) left center no-repeat;
+}
+
+.title_ppdr {
+    background: url(../img/ppdr.png) left center no-repeat;
+}
+
+.title_yxzb {
+    background: url(../img/yxzb.png) left center no-repeat;
+}
+
+.title_zdspxj {
+    background: url(../img/zdspxj.png) left center no-repeat;
+}
+
+.title_zdjk {
+    cursor: pointer;
+    background: url(../img/zdjk.png) left center no-repeat;
+}
+
+.title_fljk {
+    background: url(../img/fljk.png) left center no-repeat;
+}
+
+.title_xjzb {
+    background: url(../img/xjzb.png) left center no-repeat;
+}
+
+.xjzb_block {
+    float: inherit;
+    width: 100%;
+}
+
+.table {
+    width: 100%;
+    overflow: hidden;
+    height: 37px;
+    line-height: 37px;
+    background: url(../img/listbg.png) bottom center;
+    cursor: default;
+}
+
+.table:hover {
+    background: url(../img/listbgh.png) center bottom no-repeat;
+}
+
+.table li {
+    float: left;
+    color: #00ccff;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.table td {
+    text-align: center;
+    line-height: 14px;
+}
+
+.table .company {
+    width: 15%;
+}
+
+.table .total {
+    width: 60%;
+}
+
+.table .online {
+    width: 25%;
+}
+
+.table .normal {
+    width: 22%;
+}
+
+.table .w-10 {
+    width: 10%;
+}
+
+.table .w-15 {
+    width: 15%;
+}
+
+.table .w-20 {
+    width: 20%;
+}
+
+.table .w-25 {
+    width: 25%;
+}
+
+.wz_color .company {
+    color: #ffffff;
+}
+
+.wz_color .total {
+    color: #ffeb7b;
+}
+
+.wz_color .online {
+    color: #00ccff;
+}
+
+.wz_color .normal {
+    color: #00ccff;
+}
+
+.yxzb_bg {
+    width: 100%;
+    background: url(../img/bg002.png) no-repeat center top;
+    position: relative;
+    background-size: 100% auto;
+}
+
+.yxzb_gdc {
+    float: left;
+    margin-top: 24%;
+    padding: 0px;
+    text-align: center;
+    background: url(../img/tpd.png) bottom center no-repeat;
+    width: 123px;
+    height: 66px;
+    position: absolute;
+    z-index: 5;
+}
+
+.yxzb_gdc img {
+    margin-right: 2px;
+}
+
+.gdc {
+    font-size: 14px;
+    color: #00c6ff;
+    line-height: 25px;
+}
+
+.yxzb_tpd {
+    font-size: 24px;
+    color: #ffeb7b;
+}
+
+.yxzb_tpd2 {
+    font-size: 18px;
+    color: #ffeb7b;
+}
+
+.yxzb_center {
+    position: absolute;
+    margin: 0;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    text-align: center;
+    margin-top: 18px;
+}
+
+.yzzb_zs {
+    position: absolute;
+    z-index: 5;
+    text-align: center;
+    left: 0;
+    right: 0;
+    margin-top: 10px;
+}
+
+.yzzb_zs p {
+    font-size: 24px;
+    color: #ffeb7b;
+}
+
+.yzzb_zs span {
+    font-size: 16px;
+}
+
+.yxzb_center img {
+    position: absolute;
+    margin: auto;
+    left: 0;
+    right: 0;
+    z-index: 3;
+}
+
+.yxzb_center img.bg004 {
+    margin-top: -17px;
+    animation: myfirst 3s linear infinite;
+    -webkit-animation: myfirst 3s linear infinite; /* Safari and Chrome */
+}
+
+.yxzb_center img.bg003 {
+    margin-top: -42px;
+}
+
+.map {
+    width: 100%;
+    height: 560px;
+    position: relative;
+    left: 0%;
+    top: 0%;
+    z-index: 5;
+    margin-top: 50px;
+}
+
+/*旋转动画*/
+@keyframes myfirst {
+    0% {
+        transform: rotate(0deg);
+        -ms-transform: rotate(0deg); /* IE 9 */
+        -webkit-transform: rotate(0deg); /* Safari and Chrome */
+    }
+    100% {
+        transform: rotate(355deg);
+        -ms-transform: rotate(355deg); /* IE 9 */
+        -webkit-transform: rotate(355deg); /* Safari and Chrome */
+    }
+}
+
+@-webkit-keyframes myfirst {
+    0% {
+        transform: rotate(0deg);
+        -ms-transform: rotate(0deg); /* IE 9 */
+        -webkit-transform: rotate(0deg); /* Safari and Chrome */
+    }
+    100% {
+        transform: rotate(355deg);
+        -ms-transform: rotate(355deg); /* IE 9 */
+        -webkit-transform: rotate(355deg); /* Safari and Chrome */
+    }
+}
+
+#gdw_height {
+    overflow-y: scroll;
+}
+
+/* 定义滚动条样式 */
+#gdw_height::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+    background-color: rgba(4, 27, 66, 1);
+}
+
+/*定义滚动条轨道 内阴影+圆角*/
+#gdw_height::-webkit-scrollbar-track {
+    box-shadow: inset 0 0 0px rgba(240, 240, 240, 1);
+    border-radius: 10px;
+    background-color: rgba(5, 22, 52, 1);
+}
+
+/*定义滑块 内阴影+圆角*/
+#gdw_height::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    box-shadow: inset 0 0 0px rgba(240, 240, 240, 1);
+    background-color: rgba(8, 36, 85, 1);
+}
+
+#gdw_height2 {
+    overflow-y: scroll;
+}
+
+/* 定义滚动条样式 */
+#gdw_height2::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+    background-color: rgba(4, 27, 66, 1);
+}
+
+/*定义滚动条轨道 内阴影+圆角*/
+#gdw_height2::-webkit-scrollbar-track {
+    box-shadow: inset 0 0 0px rgba(240, 240, 240, 1);
+    border-radius: 10px;
+    background-color: rgba(5, 22, 52, 1);
+}
+
+/*定义滑块 内阴影+圆角*/
+#gdw_height2::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    box-shadow: inset 0 0 0px rgba(240, 240, 240, 1);
+    background-color: rgba(8, 36, 85, 1);
+}
+
+#gdw_height3 {
+    overflow-y: scroll;
+}
+
+/* 定义滚动条样式 */
+#gdw_height3::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+    background-color: rgba(4, 27, 66, 1);
+}
+
+/*定义滚动条轨道 内阴影+圆角*/
+#gdw_height3::-webkit-scrollbar-track {
+    box-shadow: inset 0 0 0px rgba(240, 240, 240, 1);
+    border-radius: 10px;
+    background-color: rgba(5, 22, 52, 1);
+}
+
+/*定义滑块 内阴影+圆角*/
+#gdw_height3::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    box-shadow: inset 0 0 0px rgba(240, 240, 240, 1);
+    background-color: rgba(8, 36, 85, 1);
+}
+
+.spzxl_lx {
+    width: 170px;
+    position: absolute;
+    bottom: 30px;
+    float: left;
+    margin-left: 20px;
+}
+
+.spzxl_lx img {
+    float: left;
+    margin-right: 6px;
+}
+
+.spzxl_center {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 20px;
+    margin: auto;
+    width: 100%;
+    text-align: center;
+    z-index: -1;
+}
+
+.spzxl_bt div {
+    width: 80px;
+    height: 22px;
+    background: url(../img/bt1.png) top left no-repeat;
+    display: block;
+    float: left;
+    text-indent: 8px;
+}
+
+.spzxl_bt p {
+    font-size: 22px;
+    color: #ffeb7b;
+}
+
+.spzxl_bt span {
+    font-size: 12px;
+}
+
+.zdspxj_block {
+    width: 100%;
+    overflow: auto;
+}
+
+.zdjk_table {
+    margin-top: 0px;
+}
+
+.zdjk_table tr {
+    width: 100%;
+    background: url(../img/listbg.png) center bottom no-repeat;
+}
+
+.zdjk_table tr td {
+    vertical-align: middle;
+    cursor: default;
+    position: relative;
+    height: 50px;
+    box-sizing: content-box;
+}
+
+.zdjk_table tr:hover {
+    background: url(../img/listbgh.png) center bottom no-repeat;
+}
+
+.zdjk_table tr td:nth-child(1) {
+    width: 20%;
+    padding-left: 20px;
+}
+
+.zdjk_table tr td:nth-child(2) {
+    width: 10%;
+}
+
+.zdjk_table tr td:nth-child(3) {
+    width: 10%;
+}
+
+.zdjk_table tr td:nth-child(4) {
+    width: 10%;
+}
+
+.zdjk_table tr td:nth-child(5) {
+    width: 25%;
+}
+
+.zdjk_table tr td:nth-child(6) {
+    width: 25%;
+}
+
+.zdjk_tb img {
+    z-index: 2;
+    float: left;
+    margin-top: 10px;
+}
+
+.zdjk_tb span {
+    display: block;
+    width: 26px;
+    height: 28px;
+    position: absolute;
+    z-index: 1;
+    top: 8px;
+    left: 3px;
+    float: left;
+}
+
+.zdjk_tb span.zdjk_tbd {
+    display: block;
+    width: 33px;
+    height: 33px;
+    background: url(../img/bgt.png) center no-repeat;
+    margin-left: 15px;
+    animation: myfirst 3s linear infinite;
+    -webkit-animation: myfirst 3s linear infinite; /* Safari and Chrome */
+}
+
+.zdjk_tb span.btj {
+    background: url(../img/btj.png) no-repeat;
+    background-position: 0 0;
+    left: 20px;
+    top: 11px;
+}
+
+.zdjk_tb span.btj1 {
+    background-position: -135px 0px;
+}
+
+.zdjk_tb span.btj2 {
+    background-position: -81px 0px;
+}
+
+.zdjk_tb span.btj3 {
+    background-position: -110px 0px;
+}
+
+.zdjk_tb span.btj4 {
+    background-position: -53px 0px;
+}
+
+.zdjk_tb span.btj5 {
+    background-position: 1px 0px;
+}
+
+.zdjk_tb span.btj6 {
+    background-position: -28px 0px;
+}
+
+.zdjk_tb p {
+    float: left;
+    display: block;
+    width: 100%;
+    text-indent: -20px;
+}
+
+.zdjk_wz {
+    color: #009cff;
+    text-align: center;
+}
+
+.zdjk_wz span {
+    font-size: 16px;
+    color: #ffeb7b;
+    margin-left: 10px;
+}
+
+.xjzb_bg {
+    width: 100%;
+    background: url(../img/bgj2.jpg) center no-repeat;
+}
+
+.xjzb_bg ul {
+    width: 850px;
+    margin: auto;
+    padding-top: 50px;
+    cursor: default;
+    overflow: hidden;
+}
+
+.xjzb_bg li {
+    float: left;
+    background: url(../img/zdxj.png) center no-repeat;
+    width: 150px;
+    height: 120px;
+    text-align: center;
+    padding-top: 30px;
+    margin: 0 10px;
+}
+
+.xjzb_bg li.cur {
+    background: url(../img/zdxjh.png) center no-repeat;
+    animation: rotate 2s;
+    -webkit-animation: rotate 2s;
+    position: relative; /*规定 子元素 按照3d位置摆放*/
+    -webkit-transform-style: preserve-3d;
+}
+
+@-webkit-keyframes rotate {
+    from {
+        -webkit-transform: rotateY(360deg);
+    }
+    to {
+        -webkit-transform: rotateY(0deg);
+    }
+}
+
+@keyframes rotate {
+    from {
+        -webkit-transform: rotateY(360deg);
+    }
+    to {
+        -webkit-transform: rotateY(0deg);
+    }
+}
+
+.xjzb_bg li:nth-child(6) {
+    margin-left: 90px;
+}
+
+.xjzb_bg li span {
+    font-size: 24px;
+    color: #ffeb7b;
+}
+
+#chart-container {
+    position: relative;
+    padding-top: 8px;
+    height: 35vh;
+    overflow: hidden;
+    color: #ffffff;
+}
+
+#chart-container2 {
+    position: relative;
+    padding-top: 8px;
+    height: 48vh;
+    overflow: hidden;
+    color: #ffffff;
+}
+
+@media screen and (min-width: 1280px)  and (max-width: 1440px) {
+    /*pc*/
+    .xjzb_bg ul {
+        width: 680px;
+    }
+
+    .xjzb_bg li {
+        background-size: 100% 100%;
+        width: 115px;
+        height: 90px;
+        margin: 0 10px;
+    }
+
+    .xjzb_bg li.cur {
+        background-size: 100% 100%;
+    }
+
+    .xjzb_bg li img {
+        width: 25%;
+    }
+
+    .xjzb_bg li p {
+        font-size: 12px;
+    }
+
+    .xjzb_bg li span {
+        font-size: 20px;
+    }
+
+    .xjzb_bg li:nth-child(6) {
+        margin-left: 90px;
+    }
+
+}
+

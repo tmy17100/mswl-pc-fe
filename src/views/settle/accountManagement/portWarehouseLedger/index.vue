@@ -1,0 +1,314 @@
+<template>
+  <div class='mainContainer' v-loading='loading'>
+    <div class='nav'>
+      <el-form :model='searchForm' label-width='130px' :inline='true'>
+        <el-form-item label='委托商：'>
+          <el-input v-model='searchForm.consignorName' size='mini' placeholder='请输入委托商' />
+        </el-form-item>
+        <el-form-item label='供应商：'>
+          <el-input v-model='searchForm.supplierName' size='mini' placeholder='请输入供应商' />
+        </el-form-item>
+        <el-form-item label='结算类型：'>
+          <el-select v-model='searchForm.settlementType' filterable size='mini'
+                     placeholder='请选择结算类型'>
+            <el-option label='全部' value=''></el-option>
+            <el-option label='港口' :value='0'></el-option>
+            <el-option label='库房' :value='1'></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item label='港口/库房名称：'>
+          <el-input v-model='searchForm.name' size='mini' placeholder='请输入港口/库房名称' />
+        </el-form-item>
+        <el-form-item label='作业类型：'>
+          <el-select v-model='searchForm.workType' filterable size='mini' placeholder='请选择作业类型'>
+            <el-option label='全部' value=''></el-option>
+            <el-option v-for='item in taskTypeOptions' :key='item.id' :label='item.workType'
+                       :value='item.id' />
+          </el-select>
+        </el-form-item>
+        <el-form-item label='台账月：'>
+          <el-input v-model='searchForm.standingBookMonth' size='mini' placeholder='请输入台账月' />
+        </el-form-item>
+        <el-form-item label='品牌：'>
+          <el-input v-model='searchForm.brand' size='mini' placeholder='请输入品牌' />
+        </el-form-item>
+        <el-form-item label='是否生成台账：'>
+          <el-select v-model='searchForm.isAccount' filterable size='mini' placeholder='请选择是否生成台账'>
+            <el-option label='全部' value=''></el-option>
+            <el-option label='是' value='1'></el-option>
+            <el-option label='否' value='0'></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item label='是否提交调账：'>
+          <el-select v-model='searchForm.isAdjust' filterable size='mini' placeholder='请选择是否提交调账'>
+            <el-option label='全部' value=''></el-option>
+            <el-option label='是' value='1'></el-option>
+            <el-option label='否' value='0'></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item>
+          <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
+          <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
+          <el-button size='small' type='primary' @click='refreshAccount'>刷新台账</el-button>
+          <el-button size='small' type='primary' @click='generateAccount'>生成台账</el-button>
+          <el-button size='small' type='primary' @click='submitReconciliation'>提交调账</el-button>
+        </el-form-item>
+      </el-form>
+    </div>
+    <el-row>
+      <el-col :span='24'>
+        <span class='right font-size-14 pointer' style='color:#3388ff'
+              @click='exportData'>导出数据</span>
+      </el-col>
+    </el-row>
+    <div class='content'>
+      <div class='tableContainer'>
+        <el-table
+          ref='registerTable'
+          v-loading='tableLoading'
+          :data='tableData'
+          style='width: 100%'
+          border
+          :header-cell-style='headerCellStyle'
+        >
+          <el-table-column type='selection' align='center' min-width='80px' />
+          <el-table-column prop='consignorName' label='委托商' align='center' min-width='240px' />
+          <el-table-column prop='standingBookMonth' label='台账月' align='center' min-width='100px' />
+          <el-table-column prop='settlementType' label='结算类型' align='center' min-width='120px'
+                           :formatter='settlementTypeFormat' />
+          <el-table-column prop='name' label='港口/库房名称' align='center' min-width='200px' />
+          <el-table-column prop='brand' label='品牌' align='center' min-width='100px' />
+          <el-table-column prop='consignorTaxRate' label='税率(%)' align='center' min-width='100px' />
+          <el-table-column prop='consignorTaxPrice' label='含税费用' align='center' min-width='180px' />
+          <el-table-column prop='consignorSettlementPrice' label='实际结算费用' align='center'
+                           min-width='100px' />
+          <el-table-column prop='consignorPriceDifference' label='差价' align='center'
+                           min-width='100px' />
+          <el-table-column prop='supplierName' label='供应商' align='center' min-width='180px' />
+          <el-table-column prop='workType' label='作业类型' align='center' min-width='100px' />
+          <el-table-column prop='taskDate' label='作业时间' align='center' min-width='100px' />
+          <el-table-column prop='taskCount' label='作业数量' align='center' min-width='100px' />
+          <el-table-column prop='supplierTaxRate' label='税率(%)' align='center'
+                           min-width='100px' />
+          <el-table-column prop='supplierTaxPrice' label='含税费用' align='center'
+                           min-width='100px' />
+          <el-table-column prop='supplierSettlementPrice' label='实际结算含税费用' align='center'
+                           min-width='100px' />
+          <el-table-column prop='supplierPriceDifference' label='差价' align='center'
+                           min-width='100px' />
+          <el-table-column prop='isAccount' label='是否生成台账' align='center' min-width='100px'>
+            <template slot-scope='scope'>
+              {{ scope.row.isAccount ? '是' : '否' }}
+            </template>
+          </el-table-column>
+          <el-table-column prop='isAdjust' label='是否提交调账' align='center' min-width='100px'>
+            <template slot-scope='scope'>
+              {{ scope.row.isAdjust ? '是' : '否' }}
+            </template>
+          </el-table-column>
+        </el-table>
+      </div>
+      <div class='paginationContainer'>
+        <el-pagination
+          background
+          :page-sizes='[10, 20, 30, 40]'
+          layout='total, sizes, prev, pager, next, jumper'
+          :total='total'
+          @size-change='contractSizeChange'
+          @current-change='contractCurrentChange'
+          :current-page.sync='searchForm.page'
+          :page-size='searchForm.rows'
+        />
+      </div>
+    </div>
+
+    <account-and-reconciliation ref='accountAndReconciliation' @getTableData='getTableData' />
+  </div>
+</template>
+
+<script>
+  import AccountAndReconciliation
+    from '@/views/settle/accountManagement/accountDetails/components/accountAndReconciliation';
+  import { getAccountList, refreshAccountList } from '@/service/account';
+  import { getSessionStore } from '@/config/mUtils';
+  import { baseUrl } from '@/config/env';
+  import {
+    getTaskType,
+    portWarehouseLedgerList,
+    portWarehouseLedgerRefresh,
+  } from '@/service/warehouse';
+
+  export default {
+    name: 'accountDetails',
+    components: { AccountAndReconciliation },
+    data() {
+      return {
+        loading: false,
+        searchForm: {
+          waybillNo: '',
+          frameNumber: '',
+          consignorName: '',
+          supplierName: '',
+          standingBookMonth: '',
+          isAccount: '',
+          isAdjust: '',
+          brandName: '',
+          typeStr: [],
+          isContactPrice: '',
+          page: 1,
+          rows: 10,
+        },
+        taskTypeOptions: [],
+        defaultSearchForm: {},
+        tableLoading: false,
+        tableData: [],
+        headerCellStyle: {
+          'color': '#3B3B3B',
+          'font-size': '13px',
+          'height': '48px',
+          'background': '#E8E8E8',
+        },
+        total: 0,
+      };
+    },
+    mounted() {
+      this.defaultSearchForm = JSON.parse(JSON.stringify(this.searchForm));
+    //  this.searchBtn();
+    },
+    methods: {
+      async getTaskType() {
+        const {
+          status,
+          message,
+          data,
+        } = await getTaskType();
+        if (status !== 0) return this.$message.warning(message);
+        this.taskTypeOptions = [...data['warehouseWork'], ...data['portWork']];
+      },
+      settlementTypeFormat(r, c, cellValue) {
+        switch (cellValue) {
+          case 0:
+            return '港口';
+          case 1:
+            return '库房';
+        }
+      },
+      // 查询
+      searchBtn() {
+        this.searchForm.page = 1;
+        this.getTableData();
+      },
+      // 重置
+      resetBtn() {
+        this.searchForm = JSON.parse(JSON.stringify(this.defaultSearchForm));
+      },
+      // 刷新台账
+      async refreshAccount() {
+        this.loading = true;
+        const {
+          status,
+          message,
+        } = await portWarehouseLedgerRefresh();
+        this.loading = false;
+        if (status !== 0) return this.$message.warning(message);
+        this.$message.success(message);
+        await this.resetBtn();
+        await this.getTableData();
+      },
+      // 生成台账
+      generateAccount() {
+        if (this.$refs.registerTable.selection.length === 0) return this.$message.warning('请选择数据后生成台账');
+        const ids = [];
+        let flag = true;
+        this.$refs.registerTable.selection.forEach(item => {
+          if (item.isAccount === 1) {
+            flag = false;
+          }
+          ids.push(item.id);
+        });
+        if (flag) {
+          this.$refs.accountAndReconciliation.dialogOpen({
+            name: '生成台账',
+            ids,
+          });
+        } else {
+          return this.$message.warning('已选择生成台账数据，不可重复生成');
+        }
+      },
+      // 提交调账
+      submitReconciliation() {
+        if (this.$refs.registerTable.selection.length === 0) return this.$message.warning('请选择数据后提交调账');
+        const ids = [],
+          tipStrArr = [];
+        let tipFlag = true,
+          tipStr = '';
+        this.$refs.registerTable.selection.forEach((item, index) => {
+          if (item.taxPriceDiffer === null || item.zxPriceDiffer === null || item.taxPriceDiffer2 === null) {
+            tipFlag = false;
+            tipStrArr.push(item.frameNumber);
+          }
+          ids.push(item.id);
+        });
+        if (tipFlag) {
+          this.$refs.accountAndReconciliation.dialogOpen({
+            name: '提交调账',
+            ids: ids,
+          });
+        } else {
+          tipStrArr.forEach((item, index) => {
+            if (index + 1 === tipStrArr.length) {
+              tipStr += item;
+            } else {
+              (index + 1) % 2 === 0 ? tipStr += item + ',' : tipStr += item + ',\n';
+            }
+            console.log(tipStr, index, tipStrArr.length);
+          });
+          return this.$message.warning('供应商：' + tipStr + '差额为空无法提交调账');
+        }
+      },
+      // 获取表格数据
+      async getTableData() {
+        this.tableLoading = true;
+        const {
+          data,
+          status,
+          message,
+        } = await portWarehouseLedgerList(this.searchForm);
+        this.tableLoading = false;
+        if (status !== 0) return this.$message.warning(message);
+        this.tableData = data.records;
+        this.total = data.total;
+      },
+      contractSizeChange(row) {
+        this.searchForm.rows = row;
+        this.searchForm.page = 1;
+        this.getTableData();
+      },
+      contractCurrentChange(page) {
+        this.searchForm.page = page;
+        this.getTableData();
+      },
+      // 导出数据
+      exportData() {
+        let token = getSessionStore('token');
+        window.exportExcel(`${baseUrl}/platform/settlement/portAndWarehouse/export?access_token=${token}`, this.searchForm, '港口库房台账');
+      },
+    },
+  };
+</script>
+
+
+<style lang='scss' scoped>
+  .mainContainer {
+    width: 100%;
+    padding: 20px 15px 0 15px;
+    background-color: #fff;
+
+    .nav {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+  }
+</style>

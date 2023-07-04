@@ -1,0 +1,333 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>民生物流大数据服务平台</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="css/css.css" rel="stylesheet">
+  <script type="text/javascript" src="js/jquery.min.js"></script>
+  <script type="text/javascript" src="js/scroll.js"></script>
+</head>
+<style>
+    .myscroll {
+        width: 100%;
+        height: 204px;
+    }
+
+    /* loading 动画样式 */
+    .loading-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 9999;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: rgba(255, 255, 255, 0.7);
+    }
+
+    .loading {
+        border: 4px solid #e5e9f2;
+        border-top-color: #409EFF;
+        border-radius: 50%;
+        width: 2em;
+        height: 2em;
+        animation: loading 1s ease-in-out infinite;
+    }
+
+    @keyframes loading {
+        from {
+            transform: rotate(0);
+        }
+        to {
+            transform: rotate(360deg);
+        }
+    }
+</style>
+<body>
+
+<div class="top"></div>
+<div class="main">
+  <div class="main_left-1">
+    <div class="left_list" style="width:100%; overflow:hidden;">
+      <!--数据指标 -->
+      <div class="yxzb_list" style="height:200px;">
+        <div class="bt_title title_yxzb"><img src="img/d.gif"></div>
+        <div class="yxzb_bg">
+          <div class="yxzb_gdc">
+            <div class="gdc"><img src="img/tb02.png">当前运量</div>
+            <div class="yxzb_tpd2 transportFreightVolume">1500</div>
+          </div>
+          <div class="yxzb_center">
+            <div class="yzzb_zs">
+              <span>计划量</span>
+              <p class="planFreightVolume">3000</p>
+            </div>
+            <img src="img/bg004.png" class="bg004">
+            <img src="img/bg003.png" class="bg003">
+          </div>
+          <div class="yxzb_gdc" style=" right:0;">
+            <div class="gdc"><img src="img/tb01.png">已完成运量</div>
+            <div class="yxzb_tpd2 completeFreightVolume">1500</div>
+          </div>
+        </div><!--yxzb_bg -->
+
+      </div><!--yxzb_list -->
+      <div class="left_list">
+        <div class="bt_title title_gdw"><img src="img/d.gif"></div>
+        <ul class="table">
+          <li class="company">序号</li>
+          <li class="total">港口</li>
+          <li class="online">吞吐量</li>
+        </ul>
+        <div class="" id="gdw_height" style="height: 104px;"></div>
+      </div>
+
+    </div><!--left_list -->
+  </div>
+
+  <div class="main_center-1">
+    <div class="map" id="map_1"></div>
+  </div>
+  <div class="main_right-1">
+    <div class="left_list">
+      <div class="bt_title title_ppdr"><img src="img/d.gif"></div>
+      <ul class="table">
+        <li class="company">序号</li>
+        <li class="total">品牌</li>
+        <li class="online">运量</li>
+      </ul>
+      <div class="" id="gdw_height2" style="height: 164px;"></div>
+    </div>
+  </div>
+  <div style=" height:5px; clear: both"></div>
+  <div class="main_left">
+    <!--数据指标 -->
+    <div class="yxzb_list" id="yxzb_list">
+      <div class="bt_title title_zdspxj"><img src="img/d.gif"></div>
+      <div class="zdspxj_block" id="chart-container2" style="height:232px;"><!--数据展示 -->
+      </div>
+    </div>
+
+  </div><!--main_left -->
+  <div class="main_center">
+    <!--柱图 -->
+    <div class="fljk_list" style="height:202px;">
+      <div class="bt_title title_fljk"><img src="img/d.gif"></div>
+      <div class="zdspxj_block" id="chart-container" style="height:232px;"><!--柱图 -->
+      </div>
+    </div>
+  </div>
+  <div class="main_right">
+    <!--数据列表 -->
+    <div class="right_list">
+      <div class="bt_title title_zdjk" onclick="routeJump()"><img src="img/d.gif"></div>
+      <ul class="table">
+        <li class="w-20">船名</li>
+        <li class="w-10">航次</li>
+        <li class="w-10">起始港</li>
+        <li class="w-10">到达港</li>
+        <li class="w-25">预计出港时间</li>
+        <li class="w-25">预计到港时间</li>
+      </ul>
+      <div class="" id="gdw_height3" style="height: 204px;"></div>
+    </div>
+
+    <!--指标数据 -->
+
+  </div><!--main_right -->
+
+</div><!--main -->
+<div class="loading-container">
+  <div class="loading"></div>
+</div>
+<div class="canvas" style="opacity:.1">
+  <iframe frameborder="0" src="js/index.html" style="width: 100%; height: 100%"></iframe>
+</div>
+<script type="text/javascript" src="js/echarts.min.js"></script>
+<script type="text/javascript" src="js/Diagram.js"></script>
+<script type="text/javascript" src="js/codesand.js"></script>
+<script type="text/javascript" src="js/china.js"></script>
+<script type="text/javascript" src="js/area_echarts.js"></script>
+<script type="text/javascript">
+  /*获取页面高度*/
+  var czjkHeight = $(window).height();
+  var czjkHeight_list = czjkHeight - 660;
+  var czjkHeight_list2 = czjkHeight - 465;
+  var zdspxj_block = czjkHeight - 470;
+  $("#gdw_height").css("height", czjkHeight_list);
+  $("#gdw_height2").css("height", czjkHeight_list2);
+  $("#zdspxj_block").css("height", zdspxj_block);
+  $("#xjzb_bg").css("height", zdspxj_block);
+  $("#yxzb_list").css("height", zdspxj_block + 10);
+  var reportData, throughputIsRoll, freightVolumeIsRoll, voyageIsRoll;
+
+  /*指标数据效果*/
+  window.onload = function () {
+    var lbList = $("#list_lb li");
+    var size = lbList.length;
+    var cur_num = 0;
+    setInterval(function () {
+      lbList.removeClass("cur");
+      $(lbList[cur_num]).addClass("cur");
+      cur_num++;
+      if (cur_num == size) {
+        cur_num = 0;
+      }
+    }, 3000)
+    getData()
+    setInterval(function () {
+      getData()
+    }, 5 * 60 * 1000)
+  }
+
+  function getData() {
+    if (!reportData) $(".loading-container").css("display", "flex");
+    $.ajax({
+      url: "https://mslogistics.cn/platform/dataReportManage/queryDataReport",
+      type: "GET",
+      dataType: "json",
+      success: function (res) {
+        if (!reportData) $(".loading-container").css("display", "none");
+        // 处理成功响应的数据
+        reportData = res
+        console.log(reportData);
+        const {status, message, data} = reportData
+        if (status !== 0) return alert(message)
+        clearInterval(throughputIsRoll)
+        clearInterval(freightVolumeIsRoll)
+        clearInterval(voyageIsRoll)
+        setCapacity(data.transportFreightVolume, data.planFreightVolume, data.completeFreightVolume)
+        setPortOrBrandList(data.throughputList, data.throughputIsRoll, '#gdw_height')
+        setPortOrBrandList(data.freightVolumeList, data.freightVolumeIsRoll, '#gdw_height2')
+        setVoyage(data.shipVoyageNumberList, data.voyageIsRoll)
+        setBrandW(data.brandWList)
+        setBrandE(data.brandEList)
+        setMap(data.dropVOList, data.lineVOList)
+      },
+      error: function (xhr, status, error) {
+        // 处理失败响应的情况
+        console.log("AJAX请求失败：" + error);
+      }
+    });
+  }
+
+  function setCapacity(transportFreightVolume, planFreightVolume, completeFreightVolume) {
+    $('.transportFreightVolume').html(transportFreightVolume)
+    $('.planFreightVolume').html(planFreightVolume)
+    $('.completeFreightVolume').html(completeFreightVolume)
+  }
+
+  function setPortOrBrandList(data, flag, ele) {
+    let html = '';
+    html += `<table width="100%" border="0" cellspacing="0" cellpadding="0">
+               <tbody>`
+
+    data.forEach((item, index) => {
+      html += `<tr class="table wz_color">
+                 <td class="company">${index + 1}</td>
+                 <td class="total">${item.portName || item.brandBame}</td>
+                 <td class="online">${item.count}</td>
+               </tr>`
+    })
+    html += `  </tbody>
+             </table>`
+    $(ele).html(html)
+    if (flag === '是') {
+      $(ele).css("overflow-y", "hidden")
+      if (ele === '#gdw_height') {
+        throughputIsRoll = $(ele).myScroll({
+          speed: 40, //数值越大，速度越慢
+          rowHeight: 37 //li的高度
+        });
+      } else {
+        freightVolumeIsRoll = $(ele).myScroll({
+          speed: 40, //数值越大，速度越慢
+          rowHeight: 37 //li的高度
+        });
+      }
+    } else {
+      $(ele).css("overflow-y", "auto")
+      if (ele === '#gdw_height') {
+        clearInterval(throughputIsRoll)
+      } else {
+        clearInterval(freightVolumeIsRoll)
+      }
+    }
+  }
+
+  function setVoyage(data, flag) {
+    let html = '';
+    html += `<table width="100%" border="0" cellspacing="0" cellpadding="0" class="zdjk_table">
+              <tbody>`
+
+    data.forEach((item, index) => {
+      html += `<tr class="table wz_color">
+                <td class="zdjk_tb">
+                  <span class="zdjk_tbd"></span>
+                  <span class="btj btj1"></span>
+                  <p>${item.shipName}</p>
+                </td>
+                <td>
+                  <div class="zdjk_wz">${item.voyageNumber}</div>
+                </td>
+                <td>
+                  <div class="zdjk_wz">${item.startPortName}</div>
+                </td>
+                <td>
+                  <div class="zdjk_wz">${item.deliveryPortName}</div>
+                </td>
+                <td>
+                  <div class="zdjk_wz">${item.startTime}</div>
+                </td>
+                <td>
+                  <div class="zdjk_wz">${item.endTime}</div>
+                </td>
+              </tr>`
+    })
+    html += `  </tbody>
+             </table>`
+    $("#gdw_height3").html(html)
+    if (flag === '是') {
+      $("#gdw_height3").css("overflow-y", "hidden")
+      voyageIsRoll = $("#gdw_height3").myScroll({
+        speed: 40, //数值越大，速度越慢
+        rowHeight: 50 //li的高度
+      });
+    } else {
+      $("#gdw_height3").css("overflow-y", "auto")
+      clearInterval(voyageIsRoll)
+    }
+  }
+
+  function randomHexColor() {
+    // 生成随机的 R、G、B 分量的值
+    var r = Math.floor(Math.random() * 256).toString(16);
+    var g = Math.floor(Math.random() * 256).toString(16);
+    var b = Math.floor(Math.random() * 256).toString(16);
+
+    // 保证每个分量的值都有两位
+    if (r.length < 2) {
+      r = "0" + r;
+    }
+    if (g.length < 2) {
+      g = "0" + g;
+    }
+    if (b.length < 2) {
+      b = "0" + b;
+    }
+
+    // 拼接三个分量的值，并返回生成的随机颜色值
+    return "#" + r + g + b;
+  }
+
+  function routeJump() {
+    console.log(1);
+    location.href = 'table.html'
+  }
+</script>
+
+</body>
+</html>

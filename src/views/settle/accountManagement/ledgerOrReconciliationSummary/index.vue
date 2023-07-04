@@ -1,0 +1,485 @@
+<template>
+  <div class='massLoss-list'>
+    <div class='nav'>
+      <el-form :model='searchForm' label-width='110px' :inline='true'
+               class='demo-form-inline flex1' ref='searchForm'>
+        <!-- update-begin--author:ZhouShiPeng---date:2023/5/4-->
+        <el-form-item label='台账编号：'>
+<!--          <el-date-picker v-model='searchForm.actualSbm' size='mini' value-format='yyyyMM'-->
+<!--                          type='month' placeholder='请选择台账月' />-->
+          <el-input v-model='searchForm.ledgerNumber' size='mini' placeholder='请输入台账编号' />
+        </el-form-item>
+        <el-form-item>
+          <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
+          <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
+        </el-form-item>
+      </el-form>
+    </div>
+    <div class='content'>
+      <div class='tableContainer'>
+        <el-table
+          v-loading='tableLoading'
+          :data='tableData'
+          style='width: 100%'
+          border
+          :header-cell-style='headerCellStyle'
+        >
+          <el-table-column type='index' label='序号' align='center' />
+          <el-table-column prop='ledgerNumber' label='台账编号' align='center' />
+          <el-table-column label='操作' align='center'>
+            <template slot-scope='scope'>
+              <el-button size='mini' class='searchBtn' type='primary'
+                         @click='btnClick("info",scope.row)'>明细
+              </el-button>
+              <el-button size='mini' class='searchBtn' type='primary'
+                         @click='btnClick("edit",scope.row)'>编辑
+              </el-button>
+            </template>
+          </el-table-column>
+        </el-table>
+      </div>
+      <div class='paginationContainer'>
+        <el-pagination
+          background
+          :page-sizes='[10, 20, 30, 40]'
+          layout='total, sizes, prev, pager, next, jumper'
+          :total='total'
+          @size-change='contractSizeChange'
+          @current-change='contractCurrentChange'
+          :current-page.sync='searchForm.page'
+          :page-size='searchForm.rows'
+        />
+      </div>
+    </div>
+    <info ref='infoRef' />
+    <!-- update-begin--author:ZhouShiPeng---date:2023/5/4--for-- 编辑台账编码-->
+    <el-dialog :visible.sync='dialogVisible' :title='dialogTitle' :close-on-click-modal='false'
+               @close='dialogClose' width='800px'>
+    <!--      编辑台账编码-->
+      <div class='dialogContent'>
+        <el-form :model='from' label-width='110px' :inline='true' :rules='rules'
+                 class='demo-form-inline flex1' ref="form">
+          <el-form-item label='台账编号：' prop="ledgerNumber">
+            <el-input v-model='from.ledgerNumber' size='mini' placeholder='请输入台账编号' />
+          </el-form-item>
+        </el-form>
+      </div>
+      <div slot="footer" class="dialog-footer">
+        <el-button size='medium' class='resetBtn'  @click="dialogClose">取 消</el-button>
+        <el-button size='medium' class='searchBtn' :loading='buttonLoading' @click="dialogSubmit">确 定</el-button>
+      </div>
+    </el-dialog>
+  </div>
+</template>
+
+<script>
+import {editTheLedgerCode, pageSbmCountList} from '@/service/account';
+  import Info from './components/info';
+
+  export default {
+    name: 'ledgerOrReconciliationSummary',
+    components: { Info },
+    data() {
+      return {
+        searchForm: {
+          ledgerNumber: '',
+          submitType: 0,
+          page: 1,
+          rows: 10,
+        },
+        defaultSearchForm: {},
+        tableLoading: false,
+        tableData: [],
+        headerCellStyle: {
+          'color': '#3B3B3B',
+          'font-size': '13px',
+          'height': '48px',
+          'background': '#E8E8E8',
+        },
+        total: 0,
+        dialogVisible: false,
+        dialogTitle: '',
+        buttonLoading: false,
+        from: {
+          ledgerNumber: '',
+          id: '',
+        },
+        rules:{
+          ledgerNumber:[
+            { required: true, message: '请输入台账编号', trigger: 'blur' } ,
+            ]
+        }
+
+      };
+    },
+    watch: {
+      $route(to, from) {
+        this.searchForm.submitType = this.$route.meta.submitType;
+        this.defaultSearchForm = JSON.parse(JSON.stringify(this.searchForm));
+        this.searchBtn();
+      },
+    },
+    mounted() {
+      this.searchForm.submitType = this.$route.meta.submitType;
+      this.defaultSearchForm = JSON.parse(JSON.stringify(this.searchForm));
+      this.searchBtn();
+    },
+    methods: {
+      btnClick(str, row) {
+        switch (str) {
+          case 'info':
+            this.$refs.infoRef.dialogOpen(this.searchForm.submitType, row.id);
+            break;
+          case 'edit':
+            this.dialogVisible = true;
+            this.dialogTitle = '编辑台账号';
+            this.from = {
+              ledgerNumber: row.ledgerNumber,
+              id: row.id,
+            };
+            break;
+        }
+      },
+      // 查询
+      searchBtn() {
+        this.searchForm.page = 1;
+        this.getTableData();
+      },
+      // 重置
+      resetBtn() {
+        this.searchForm = JSON.parse(JSON.stringify(this.defaultSearchForm));
+      },
+      // 获取表格数据
+      async getTableData() {
+        this.tableLoading = true;
+        const {
+          status,
+          message,
+          data: {
+            records,
+            total,
+          },
+        } = await pageSbmCountList(this.searchForm);
+        if (status !== 0) return this.$message.warning(message);
+        this.tableLoading = false;
+        this.tableData = records;
+        this.total = total;
+      },
+      contractSizeChange(row) {
+        this.searchForm.rows = row;
+        this.searchForm.page = 1;
+        this.getTableData();
+      },
+      contractCurrentChange(page) {
+        this.searchForm.page = page;
+        this.getTableData();
+      },
+      dialogClose() {
+        this.dialogVisible = false;
+        this.from = this.$options.data().from;
+        this.$refs.form.clearValidate();
+      },
+      dialogSubmit() {
+        this.$refs.form.validate(async (valid) => {
+          if (valid) {
+            this.buttonLoading =true
+            // 调用接口
+            const {
+              status,
+              message,
+            } = await editTheLedgerCode(this.from);
+            if (status !== 0) return this.$message.warning(message);
+            this.$message.success(message);
+            this.buttonLoading = false;
+            this.dialogClose();
+            await this.getTableData();
+          } else {
+            return false;
+          }
+        });
+      },
+    },
+  };
+</script>
+
+<style lang='scss' scoped>
+  .massLoss-list {
+    /*width:100%;*/
+    padding: 20px 15px 0 25px;
+    height: 100%;
+    /*overflow: auto;*/
+    .nav {
+      /*width:100%;*/
+      display: flex;
+      /*align-items: center;*/
+      /*height:30px;*/
+      overflow: hidden;
+
+      .flex1 {
+        flex: 1;
+      }
+
+      .el-input {
+        width: 150px;
+      }
+
+      .el-select {
+        width: 150px;
+      }
+
+      ::v-deep {
+        label.el-form-item__label {
+          font-weight: 500;
+          color: #101010;
+        }
+      }
+    }
+
+    ::v-deep .detail {
+      .el-form-item {
+        margin-bottom: 2px;
+
+        .el-form-item__label {
+          /*color: #060606;*/
+          font-weight: 700;
+        }
+      }
+
+      .line {
+        width: 12px;
+        height: 32px;
+        background-color: rgba(51, 84, 131, 100);
+        margin-right: 10px;
+      }
+
+      .line + span {
+        font-size: 16px;
+        color: rgba(51, 84, 131, 100);
+        font-weight: 600;
+      }
+
+      width: 100%;
+      padding: 10px 0 20px 20px;
+
+      .baseInfo {
+        display: flex;
+        flex-direction: column;
+
+        &Title {
+          display: flex;
+          align-items: flex-end;
+
+          p {
+            font-weight: 700;
+            font-size: 14px;
+            color: rgba(249, 166, 6);
+            margin-left: 10px;
+          }
+        }
+
+        &Content {
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          padding: 20px 23px 0 23px;
+          font-size: 14px;
+
+          .center-f {
+            display: flex;
+          }
+
+
+        }
+      }
+
+      .operation {
+        display: flex;
+        flex-direction: column;
+
+        &Title {
+          display: flex;
+          align-items: flex-end;
+
+          p {
+            font-weight: 700;
+            font-size: 14px;
+            color: rgba(51, 136, 255, 1);
+            margin-left: 10px;
+          }
+        }
+
+        &Content {
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          padding: 20px 23px 0 23px;
+          font-size: 14px;
+
+        }
+
+        &Table {
+          width: 100%;
+          margin-top: 10px;
+          padding-right: 20px;
+        }
+      }
+    }
+
+
+    ::v-deep .add {
+      .el-form-item__label {
+        font-weight: 700;
+      }
+
+      width: 100%;
+
+      .baseInfo {
+        display: flex;
+        flex-direction: column;
+
+        &Content {
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          padding: 20px 23px 0 23px;
+          font-size: 14px;
+
+          .center-f {
+            display: flex;
+          }
+
+          .yang {
+            .el-form-item {
+              .el-form-item__error {
+                left: 40px;
+              }
+
+              margin-bottom: 5px;
+
+              .el-form-item__label {
+                // width: 150px !important;
+                /*color: #060606;*/
+              }
+
+            }
+
+          }
+
+          .repair {
+            .el-input {
+              width: 80%;
+            }
+
+            .el-form-item {
+              .el-form-item__error {
+                /*left: 41px;*/
+                padding-top: 0px;
+              }
+
+              margin-bottom: 7px;
+
+              .el-form-item__label {
+                /*width: 155px  !important;*/
+                /*color: #060606;*/
+              }
+            }
+
+            .el-upload-list__item {
+              width: 100px;
+              height: 100px;
+            }
+
+            .el-upload--picture-card {
+              width: 100px;
+              height: 100px;
+              line-height: 100px;
+            }
+
+            /*display: none;*/
+            .imgUp {
+              display: flex;
+              flex-direction: column;
+
+              .imgLength {
+                display: flex;
+                align-items: center;
+                width: 100%;
+
+                span {
+                  margin-left: auto;
+                  color: rgb(183, 183, 183);
+                  font-size: 16px;
+                }
+              }
+            }
+          }
+
+        }
+      }
+
+      .btnContainer {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 13px;
+        margin-top: 20px;
+
+        button {
+          margin: 0 15px;
+        }
+      }
+    }
+
+    ::v-deep {
+
+      .el-dialog__header {
+        padding: 9px 20px 9px;
+        background: #335483;
+      }
+
+      .el-dialog__title {
+        line-height: 24px;
+        font-size: 14px;
+        color: #FFFFFF;
+      }
+
+      .el-dialog__headerbtn {
+        top: 9px;
+      }
+
+      .el-dialog__headerbtn .el-dialog__close {
+        color: #fff;
+        font-size: 25px;
+      }
+
+      .el-dialog__body {
+        padding: 0;
+        overflow: auto;
+        max-height: 75vh;
+        color: #606266;
+      }
+
+      .el-form--inline .el-form-item {
+        margin-bottom: 5px;
+      }
+
+    }
+
+  }
+
+  .tableContainer {
+    margin: 10px 0 30px 0;
+  }
+
+  .exportButton {
+    span {
+      color: rgba(51, 136, 255, 1);
+      font-size: 14px;
+
+      &:hover {
+        cursor: pointer;
+      }
+    }
+  }
+</style>

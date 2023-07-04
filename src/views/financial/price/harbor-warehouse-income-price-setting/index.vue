@@ -1,0 +1,373 @@
+<template>
+  <div class='mainContainer'>
+    <div class='nav'>
+      <el-form :model='searchForm' label-width='120px' :inline='true'>
+        <el-form-item label='委托商：'>
+          <el-input v-model='searchForm.customerName' size='mini' placeholder='请输入委托商' />
+        </el-form-item>
+        <el-form-item label='结算类型：'>
+          <el-select v-model='searchForm.settlementType' size='mini' filterable style='width:100%'
+                     placeholder='请选择结算类型' value-key='id'>
+            <el-option v-for='item in settlementTypeOptions' :key='item.value' :label='item.label'
+                       :value='item.value' />
+          </el-select>
+        </el-form-item>
+        <el-form-item label='港口/库房名称：'>
+          <el-input v-model='searchForm.name' size='mini' placeholder='请输入港口/库房名称' />
+        </el-form-item>
+        <el-form-item>
+          <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
+          <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
+          <el-button size='small' class='searchBtn' @click='btnClick("add")'>新增</el-button>
+          <el-button size='small' class='searchBtn' @click='btnClick("batchEnable")'>启用</el-button>
+        </el-form-item>
+      </el-form>
+    </div>
+    <el-row>
+      <el-col :span='24' style='text-align: end;' class='exportButton'>
+        <div style='display: flex;justify-content: flex-end;'>
+          <span @click='download'>模板下载</span>
+          <batch-import :uploadUrl='uploadUrl' @importSuccess='searchBtn' />
+          <span class='mr0' @click='exportData'>导出数据</span>
+        </div>
+      </el-col>
+    </el-row>
+    <div class='content'>
+      <el-table
+        ref='registerTable'
+        row-key='id'
+        v-loading='tableLoading'
+        :data='tableData'
+        style='width: 100%'
+        border
+        :header-cell-style='headerCellStyle'
+        @selection-change='selectionChange'>
+        <el-table-column type='selection' align='center' min-width='50' />
+        <el-table-column label='合同编号' prop='contractCode' align='center' width='180' />
+        <el-table-column label='合同名称' prop='contractName' align='center' width='220' />
+        <el-table-column label='委托商' prop='customerName' align='center' width='240' />
+        <el-table-column label='结算类型' prop='settlementType' align='center'
+                         :formatter='settlementTypeFormat' />
+        <el-table-column label='港口/库房名称' prop='name' align='center' width='160' />
+        <el-table-column label='品牌' prop='brands' align='center' width='180'
+                         show-overflow-tooltip />
+        <el-table-column label='作业类型' prop='taskType' align='center' width='160' />
+        <el-table-column label='税率%' prop='taxRate' align='center' />
+        <el-table-column label='合同单价' prop='contractPrice' align='center' />
+        <el-table-column label='预结算单价' prop='preparePrice' align='center' width='140' />
+        <el-table-column label='预估单价' prop='estimatePrice' align='center' />
+        <el-table-column label='状态' prop='status' align='center' :formatter='statusFormat' />
+        <el-table-column label='操作' width='450' align='center' fixed='right'>
+          <template slot-scope='scope'>
+            <el-button size='mini' class='searchBtn' @click='btnClick("info", scope.row)'>详情
+            </el-button>
+            <el-button size='mini' v-if='scope.row.status === 0' class='yellow-bg'
+                       @click='btnClick("edit", scope.row)'>修改
+            </el-button>
+            <el-button
+              v-if="scope.row.status==1&&(scope.row.isPerfectPrice!=1||!scope.row.estimatePrice||scope.row.estimatePrice=='')"
+              size='mini' class='yellow-bg' @click='btnClick("perfectPrice", scope.row)'>
+              完善价格
+            </el-button>
+            <el-button size='mini' v-if='scope.row.status !== 1' class='resetBtn'
+                       @click='btnClick("delete", scope.row)'>删除
+            </el-button>
+            <el-button size='mini' v-if='scope.row.status === 0' class='searchBtn'
+                       @click='btnClick("enable", scope.row)'>启用
+            </el-button>
+            <el-button size='mini' v-if='scope.row.status === 1' type='danger'
+                       @click='btnClick("disabled", scope.row)'>停用
+            </el-button>
+          </template>
+        </el-table-column>
+      </el-table>
+      <div class='paginationContainer'>
+        <el-pagination
+          background
+          :page-sizes='[10, 20, 30, 40]'
+          layout='total, sizes, prev, pager, next, jumper'
+          :total='total'
+          @size-change='contractSizeChange'
+          @current-change='contractCurrentChange'
+          :current-page.sync='searchForm.page'
+          :page-size='searchForm.rows'
+        />
+      </div>
+    </div>
+
+    <!-- 新增/编辑 -->
+    <harbor-warehouse-income-price-setting-form ref='harborWarehouseIncomePriceSettingFormRef'
+                                                @searchBtn='searchBtn' />
+    <!-- 详情 -->
+    <harbor-warehouse-income-price-setting-info ref='harborWarehouseIncomePriceSettingInfoRef' />
+    <!-- 完善价格 -->
+    <perfect-price ref='perfectPriceRef' @searchBtn='searchBtn' />
+  </div>
+</template>
+
+<script>
+  import HarborWarehouseIncomePriceSettingForm
+    from '@/views/financial/price/harbor-warehouse-income-price-setting/components/form';
+  import HarborWarehouseIncomePriceSettingInfo from './components/info';
+  import PerfectPrice
+    from '@/views/financial/price/harbor-warehouse-income-price-setting/components/perfect-price';
+  import BatchImport from '@/components/batchImport';
+  import { getSessionStore } from '@/config/mUtils';
+  import { baseUrl } from '@/config/env';
+  import {
+    portWarehouseConsignorPriceSettingDelete,
+    portWarehouseConsignorPriceSettingEnableOrDisabled,
+    portWarehouseConsignorPriceSettingList,
+  } from '@/service/warehouse';
+
+  export default {
+    name: 'harborWarehouseIncomePriceSetting',
+    components: {
+      HarborWarehouseIncomePriceSettingForm,
+      HarborWarehouseIncomePriceSettingInfo,
+      PerfectPrice,
+      BatchImport,
+    },
+    data() {
+      return {
+        pickerOptions: {
+          shortcuts: [{
+            text: '最近一周',
+            onClick(picker) {
+              const end = new Date();
+              const start = new Date();
+              start.setTime(start.getTime() - 3600 * 1000 * 24 * 7);
+              picker.$emit('pick', [start, end]);
+            },
+          }, {
+            text: '最近一个月',
+            onClick(picker) {
+              const end = new Date();
+              const start = new Date();
+              start.setTime(start.getTime() - 3600 * 1000 * 24 * 30);
+              picker.$emit('pick', [start, end]);
+            },
+          }, {
+            text: '最近三个月',
+            onClick(picker) {
+              const end = new Date();
+              const start = new Date();
+              start.setTime(start.getTime() - 3600 * 1000 * 24 * 90);
+              picker.$emit('pick', [start, end]);
+            },
+          }],
+        },
+        searchForm: {
+          page: 1,
+          rows: 10,
+        },
+        defaultSearchForm: {},
+        tableLoading: false,
+        tableData: [],
+        headerCellStyle: {
+          'color': '#3B3B3B',
+          'font-size': '13px',
+          'height': '48px',
+          'background': '#E8E8E8',
+        },
+        total: 0,
+        settlementTypeOptions: [
+          {
+            value: 1,
+            label: '港口',
+          }, {
+            value: 0,
+            label: '库房',
+          },
+        ],
+        selectedData: [],
+        uploadUrl: '/platform/price/consignor/portAndWarehouse/batchLinePrice',
+      };
+    },
+    mounted() {
+      this.defaultSearchForm = JSON.parse(JSON.stringify(this.searchForm));
+     // this.searchBtn();
+    },
+    methods: {
+      // 结算类型
+      settlementTypeFormat(row, column, cellValue) {
+        switch (cellValue) {
+          case 0:
+            return '库房';
+          case 1:
+            return '港口';
+        }
+      },
+      // 状态格式化
+      statusFormat(row, column, cellValue) {
+        switch (cellValue) {
+          case 0:
+            return '待生效';
+          case 1:
+            return '生效中';
+          case 2:
+            return '已失效';
+        }
+      },
+      // 查询
+      searchBtn() {
+        this.searchForm.page = 1;
+        this.getTableData();
+      },
+      // 重置
+      resetBtn() {
+        this.searchForm = JSON.parse(JSON.stringify(this.defaultSearchForm));
+      },
+      // 获取表格数据
+      async getTableData() {
+        this.tableLoading = true;
+        const {
+          status,
+          message,
+          data,
+        } = await portWarehouseConsignorPriceSettingList(this.searchForm);
+        this.tableLoading = false;
+        if (status !== 0) return this.$message.warning(message);
+        this.tableData = data.records;
+        this.total = data.total;
+      },
+      /**
+       * 按钮点击
+       * @param str 当前按钮标识
+       * @param row 当前选中数据
+       */
+      btnClick(str, row) {
+        switch (str) {
+          case 'add':
+            this.$refs.harborWarehouseIncomePriceSettingFormRef.dialogOpen('新增');
+            break;
+          case 'edit':
+            this.$refs.harborWarehouseIncomePriceSettingFormRef.dialogOpen('修改', row);
+            break;
+          case 'info':
+            this.$refs.harborWarehouseIncomePriceSettingInfoRef.dialogOpen(row.id);
+            break;
+          case 'perfectPrice':
+            this.$refs.perfectPriceRef.dialogOpen(row);
+            break;
+          case 'batchEnable':
+            if (this.selectedData.length === 0) return this.$message.warning('请选择数据后批量提交');
+            const ids = this.selectedData.map(item => item.id)
+              .join(',');
+            this.enableOrDisabled(ids, str);
+            break;
+          case 'enable':
+            this.enableOrDisabled(row.id, str);
+            break;
+          case 'disabled':
+            this.enableOrDisabled(row.id, str);
+            break;
+          case 'delete':
+            this.deleteData(row.id);
+            break;
+        }
+      },
+      /**
+       * 删除
+       * @param id 当前选中数据 id
+       */
+      deleteData(id) {
+        this.$confirm('确认删除当前数据？', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning',
+        })
+          .then(async () => {
+            const {
+              status,
+              message,
+            } = await portWarehouseConsignorPriceSettingDelete(id);
+            if (status !== 0) return this.$message.warning(message);
+            this.$message.success(message);
+            await this.getTableData();
+          });
+      },
+      /**
+       * 批量启用/启用/停用
+       * @param ids 当前选中数据 id
+       * @param str 区分启用停用
+       */
+      enableOrDisabled(ids, str) {
+        this.$confirm(`确认${str === 'disabled' ? '停用' : '启用'}当前选中数据？`, '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning',
+        })
+          .then(async () => {
+            const {
+              status,
+              message,
+            } = await portWarehouseConsignorPriceSettingEnableOrDisabled({ ids });
+            if (status !== 0) return this.$message.warning(message);
+            this.$message.success(message);
+            this.clearCheckTableData();
+          });
+      },
+      clearCheckTableData() {
+        this.$refs.registerTable.clearSelection();
+        this.selectedData = [];
+        this.getTableData();
+      },
+      // 导出数据
+      exportData() {
+        let token = getSessionStore('token');
+        window.location.href = `${baseUrl}/platform/price/consignor/portAndWarehouse/priceExport?access_token=${token}&customerName=${this.searchForm.customerName || ''}&settlementType=${this.searchForm.settlementType || ''}&name=${this.searchForm.name || ''}`;
+      },
+      selectionChange(selectionRow) {
+        this.selectedData = selectionRow;
+      },
+      contractSizeChange(row) {
+        this.searchForm.rows = row;
+        this.searchForm.page = 1;
+        this.getTableData();
+      },
+      contractCurrentChange(page) {
+        this.searchForm.page = page;
+        this.getTableData();
+      },
+      download() {
+        window.location.href = '/file/港口库房价格设置（收入）模板.xlsx';
+      },
+    },
+  };
+</script>
+
+
+<style lang='scss' scoped>
+  .mainContainer {
+    width: 100%;
+    padding: 20px 15px 0 15px;
+    background-color: #fff;
+
+    .nav {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+
+      &Btn {
+        display: flex;
+        align-items: center;
+        margin-bottom: 5px;
+      }
+    }
+
+    .content {
+      .paginationContainer {
+        margin-right: auto;
+        display: flex;
+        align-items: center;
+        margin-top: 10px;
+
+        span {
+          font-size: 13px;
+        }
+      }
+    }
+  }
+</style>

@@ -1,0 +1,118 @@
+名称   端  id
+审核管理 pt_examine
+	车主 pt_examine_carOwner
+		详情 pt_examine_carOwner_detail
+		通过 pt_examine_carOwner_adopt
+		驳回 pt_examine_carOwner_reject
+	司机 pt_examine_driver
+		详情 pt_examine_driver_detail
+		通过 pt_examine_driver_adopt
+		驳回 pt_examine_driver_reject
+	车辆 pt_examine_vehicle
+		详情 pt_examine_vehicle_detail
+		通过 pt_examine_vehicle_adopt
+		驳回 pt_examine_vehicle_reject
+
+
+信息管理 pt_infoAdmin
+	搅拌站 pt_infoAdmin_station
+		新增搅拌站 pt_infoAdmin_station_add
+		详情 pt_infoAdmin_station_detail
+		评价 pt_infoAdmin_station_evaluate
+		编辑 pt_infoAdmin_station_edit
+		删除 pt_infoAdmin_station_delet
+
+
+	工地 pt_infoAdmin_sites
+	  新增工地 pt_infoAdmin_sites_add
+		详情 pt_infoAdmin_sites_detail
+		关联 pt_infoAdmin_sites_bind
+		编辑 pt_infoAdmin_sites_edit
+		删除 pt_infoAdmin_sites_delet
+	
+	车主 pt_infoAdmin_carOwner
+		详情 pt_infoAdmin_carOwner_detail
+		禁用/启用 pt_infoAdmin_carOwner_forbid
+
+	司机 pt_infoAdmin_driver
+		详情 pt_infoAdmin_driver_detail
+		评价 pt_infoAdmin_driver_evaluate
+		禁用/启用 pt_infoAdmin_driver_forbid
+
+	车辆 pt_infoAdmin_vehicle
+		详情 pt_infoAdmin_vehicle_detail
+		禁用/启用 pt_infoAdmin_vehicle_forbid
+
+
+订单中心 pt_order
+	新建订单 pt_order_add
+	订单管理 pt_order_manage
+		详情 pt_order_detail
+			完成订单 pt_order_detail_finish
+			取消车辆 pt_order_detail_cancel
+			运单详情 pt_order_detail_bill_datail
+			评价运单 pt_order_detail_bill_evaluate
+		完成 pt_order_finish
+		取消 pt_order_cancel
+		唤醒 pt_order_wake
+
+	//(先不做不写)财务管理 pt_finance
+		结算管理 pt_financer_settle
+			车主列表 pt_financer_settle_carOwner
+			搅拌站列表 pt_financer_settle_stationList
+		提现管理 pt_financer_withdrawa
+		支付管理 pt_financer_payment
+		搅拌站结算设置 pt_financer_mixingSettle
+		车主结算设置 pt_financer_carOwnerSettle//
+
+
+统计分析 pt_census
+	动态车辆 pt_census_dynamic
+	车主运营报表 pt_census_carOwner
+	搅拌站运营报表  pt_census_cenMixing
+
+
+客服中心 pt_service
+  详情 pt_service__detail
+	处理 pt_service__deal
+
+
+配置中心 pt_congif
+	字典管理 pt_congif_dictionary
+		新增字典 pt_congif_dictionary_add
+		启用\禁用 pt_congif_dictionary_openOrClose
+		修改 pt_congif_dictionary_edit
+		删除 pt_congif_dictionary_delete
+	时间管理 pt_congif_time
+		修改 pt_congif_time_edit
+	标签管理 pt_congif_label
+		新增标签 pt_congif_label_add
+		修改 pt_congif_label_edit
+		删除 pt_congif_label_delete
+	版本管理 pt_congif_edition
+		新增 pt_congif_edition_add
+		修改 pt_congif_edition_edit
+
+	系统管理 pt_congif_system
+		角色管理 pt_congif_system_role
+			新增 pt_congif_system_role_add
+			修改 pt_congif_system_role_edit
+			删除 pt_congif_system_role_delete
+			成员维护 pt_congif_system_role_member
+		部门管理 pt_congif_system_depart
+			新增 pt_congif_system_depart_add
+			修改 pt_congif_system_depart_edit
+			删除 pt_congif_system_depart_delete
+		权限管理 pt_congif_system_power
+			提交权限 pt_congif_system_power_submit
+			权限管理 pt_congif_system_power_edit
+		员工管理 pt_congif_system_member
+			新增 pt_congif_system_member_add
+			修改 pt_congif_system_member_edit
+			删除 pt_congif_system_member_delete
+		
+
+
+
+
+
