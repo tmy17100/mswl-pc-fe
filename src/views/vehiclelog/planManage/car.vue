@@ -157,7 +157,7 @@
                 <el-row>
                   <el-form-item label="运输类型：" prop="resource" v-if="dialogTitle != '修改'">
                    <dev style="margin-right: 600px">
-                     <el-radio-group v-model="resource">
+                     <el-radio-group v-model="resource" @change='searchCarList()'>
                        <el-radio label="0">首端</el-radio>
                        <el-radio label="1">末端</el-radio>
                      </el-radio-group>
@@ -1296,6 +1296,7 @@ export default {
         modelName: this.entrust.modelName,
         arrivePort: this.entrust.arrivePort,
         arrivePlaceId: arriveId,
+        resource:this.resource,
         page: this.carPage.page,
         rows: this.carPage.size,
         pageType: 2,
