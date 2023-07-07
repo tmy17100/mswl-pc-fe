@@ -204,6 +204,9 @@
           <el-menu-item-group v-has="'pc_operate_detail'">
             <el-menu-item index='/vehicle/Devops'>运维管理</el-menu-item>
           </el-menu-item-group>
+          <el-menu-item-group v-has="'pc_operate_detail'">
+            <el-menu-item index='/vehicle/Cache'>缓存数据异常表</el-menu-item>
+          </el-menu-item-group>
           <el-menu-item-group v-has="'pc_cams_transfer_manage'">
             <el-menu-item index='/vehicle/transmissionManagement'>长安民生传输管理</el-menu-item>
           </el-menu-item-group>

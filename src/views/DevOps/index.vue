@@ -36,6 +36,22 @@
       </el-button>
     </div>
 
+<!--    <div class='mb20'>-->
+<!--      <h3>委托车逆向导入</h3>-->
+<!--      <el-divider />-->
+<!--      <el-upload-->
+<!--        ref='upload'-->
+<!--        class='upload-demo'-->
+<!--        :action='uploadUrl'-->
+<!--        :auto-upload='true'-->
+<!--        :show-file-list='false'-->
+<!--        :data='uploadData'-->
+<!--        :on-success='planOnSuccess'-->
+<!--        :before-upload='beforeUpload'-->
+<!--      >-->
+<!--        <i class='el-icon-upload el-icon&#45;&#45;right'>表格导入</i>-->
+<!--      </el-upload>-->
+<!--    </div>-->
     <!-- 水路运输计划 START -->
     <!-- 开放航次 -->
     <voyage-number ref='voyageNumberRef' />
@@ -69,8 +85,17 @@
   import UploadPackage from '@/views/DevOps/upload-package/index';
   import UploadPackageAPP from '@/views/DevOps/upload-package/index';
   import LargeScreenMaintenance from '@/views/DevOps/largeScreenMaintenance/index';
-
+  import { getImport } from '@/service/getIP';
   export default {
+    data(){
+        return{
+          importLoading: false,
+          uploadUrl: '',  // 导入路径
+          uploadData: {
+            mFile: '',
+          },
+        }
+    },
     name: 'index',
     components: {
       VoyageNumber,
@@ -79,6 +104,11 @@
       UploadPackage,
       UploadPackageAPP,
       LargeScreenMaintenance,
+    },
+    mounted() {
+      // let token = getSessionStore('token');
+      // this.uploadUrl  = baseUrl +`/platform/entryPort/entryPortExcel?access_token=${token}`
+      this.uploadUrl = getImport('/platform/maintain/batchExportEntrustedVehicleReverse');
     },
     methods: {
       // 开放航次
@@ -102,6 +132,31 @@
           case 'largeScreenMaintenance':
             this.$refs.largeScreenMaintenanceRef.openDialog();
             break;
+        }
+      },
+      // 表格导入
+      planOnSuccess(res) {
+        this.importLoading = false;
+        // if (res.status !== 0) return this.$message.error(res.message);
+        // this.$message.success(res.message);
+        // this.TableDatas = res.data;
+        // this._vehicleDeployInfoCvPortList();
+        this.$alert(res.message, '提示', {
+          confirmButtonText: '关闭',
+          callback: async () => {
+            this.TableDatas = res.data;
+            await this._vehicleDeployInfoCvPortList();
+          },
+        });
+      },
+      beforeUpload(file) {
+        // console.log(file);
+        if (file.name.split('.')[1] == 'xls' || file.name.split('.')[1] == 'xlsx') {
+          this.uploadData.mFile = file.name;
+          this.importLoading = true;
+        } else {
+          this.$message.error('请选择excel文件导入！！！');
+          return false;
         }
       },
     },

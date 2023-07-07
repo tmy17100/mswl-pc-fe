@@ -822,6 +822,7 @@
         </el-form>
       </div>
     </el-dialog>
+
   </div>
 </template>
 
@@ -855,7 +856,7 @@
 
       };
       return {
-      options: [{
+        options: [{
           value: '0',
           lable: '否',
         }, {

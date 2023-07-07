@@ -68,7 +68,7 @@ export const trainParticipatorDelete = (id) => fetch(`/platform/busi/trainPartic
  * 合同列表
  */
 // 分页
-export const contractWarningPage = (data) => fetch('/platform/contractAffairs/contractWarningPage', data, 'GET');
+
 export const contractPageList = (data) => fetch('/platform/contractAffairs/pageList', data, 'GET');
 // 修改
 export const contractUpdate = (data) => fetch('/platform/contractAffairs/update', data, 'POST');
@@ -91,7 +91,7 @@ export const deleteContract = (id) => fetch(`/platform/contractAffairs/deleteCon
 //合同启用
 export const enableContract = (id) => fetch(`/platform/contractAffairs/enableContract?id=${id}`, {}, 'GET');
 //合同预警
-// export const contractWarningPage = (data) => fetch('/platform/contractAffairs/contractWarningPage', data, 'GET');
+export const contractWarningPage = (data) => fetch('/platform/contractAffairs/contractWarningPage', data, 'GET');
 
 //合同类型下拉框
 export const contractTypeSelectList = (data) => fetch('/platform/contractType/selectList', data, 'GET');

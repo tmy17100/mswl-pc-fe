@@ -38,7 +38,6 @@ for (let key in vueFilter) {
 // 引入阿里图标
 import './assets/icons/iconfont.css';
 import { getSessionStore } from '@/config/mUtils';
-import id from "element-ui/src/locale/lang/id";
 
 Vue.config.productionTip = false;
 

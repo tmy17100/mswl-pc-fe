@@ -326,7 +326,7 @@
                     <el-pagination
                       background
                       small
-                      :page-sizes='[10, 20, 30, 40]'
+                      :page-sizes='[50, 80,110,140]'
                       layout='sizes,prev, pager, next,jumper'
                       :total='carPage.total'
                       :current-page.sync='carPage.page'
@@ -615,7 +615,7 @@ export default {
       checkCar: [],  // 修改时委托车已存在数据
       carLoad: false, // 委托车表格加载状态
       carPage: {
-        size: 10,
+        size: 50,
         page: 1,
         total: 0,
       }, // 选择委托车分页数据

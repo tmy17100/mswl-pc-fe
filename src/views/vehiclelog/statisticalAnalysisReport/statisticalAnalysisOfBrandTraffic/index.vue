@@ -492,7 +492,7 @@
     margin: 10px 0 30px 0;
   }
 
-  .exportButfton {
+  .exportButton {
     span {
       color: rgba(51, 136, 255, 1);
       margin-right: 10px;

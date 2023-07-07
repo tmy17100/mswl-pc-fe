@@ -47,11 +47,11 @@
         </el-form-item>
         <el-form-item label='航次结束时间：'>
           <el-date-picker v-model='form.endTime[0]' size='mini' style='width:150px'
-                          value-format='yyyy-MM-dd' @change='dateChange2' type='date'
+                          value-format='yyyy-MM-dd' @change='dateChange3' type='date'
                           placeholder='开始日期'/>
           <span style='display:inline-block;width:15px;text-align:center;font-size:18px'>-</span>
           <el-date-picker v-model='form.endTime[1]' size='mini' style='width:150px'
-                          value-format='yyyy-MM-dd' @change='dateChange2' type='date'
+                          value-format='yyyy-MM-dd' @change='dateChange3' type='date'
                           placeholder='结束日期'/>
         </el-form-item>
         <el-form-item label='是否生成对账单:' label-width='130px'>
@@ -410,6 +410,8 @@ export default {
         isReconciliation: this.form.isRecon,
         voyageNumber: this.form.voyageNumber,
         personnelName: this.form.personnelName,
+        endTimeStart: this.form.endTime[0] || '',
+        endTimeEnd: this.form.endTime[1] || '',
       }
       window.exportExcel(`${baseUrl}/platform/settlement/supplierLine/exportWaterwayXls?access_token=${token}`, exportParams, '供应商水路托运费结算');
 
@@ -585,6 +587,15 @@ export default {
       if (this.form.dealer[1] && this.form.dealer[0] && (this.form.dealer[1] <= this.form.dealer[0])) {
         if (val == this.form.dealer[1]) this.form.dealer[1] = '';
         if (val == this.form.dealer[0]) this.form.dealer[0] = '';
+        this.$forceUpdate();
+        return this.$message.warning('结束日期必须大于开始日期！');
+      }
+    },
+    // 交车开始-结束日期验证
+    dateChange3(val) {
+      if (this.form.endTime[1] && this.form.endTime[0] && (this.form.endTime[1] <= this.form.endTime[0])) {
+        if (val == this.form.endTime[1]) this.form.endTime[1] = '';
+        if (val == this.form.endTime[0]) this.form.endTime[0] = '';
         this.$forceUpdate();
         return this.$message.warning('结束日期必须大于开始日期！');
       }

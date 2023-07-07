@@ -253,3 +253,6 @@ export const addInvoicing = data => fetch('/platform/invoice/manage/Supplementar
 export const sendInvoice = data => fetch('/platform/invoice/manage/sendInvoice', data, 'POST');
 // 已收发票
 export const receiveInvoice = id => fetch(`/platform/invoice/manage/receiveInvoice/${id}`, {}, 'POST');
+
+// 缓存错误信息记录表
+export const cahcacheDataPage = data => fetch('/platform/maintain/cahcacheDataPage', data, 'POST');

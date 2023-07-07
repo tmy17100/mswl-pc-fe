@@ -1093,7 +1093,7 @@
           </div-border>
           <div class='btnContainer'>
             <el-button size='medium' class='searchBtn' @click=' auditConfirmClick ' :loading=' submitLoading '
-              :disabled=' !(settlementQuantityCalculation === 0 && otherNumCalculation === 0) '>
+            >
               确定
             </el-button>
             <el-button size='medium' class='resetBtn' @click=' auditClose '>关闭</el-button>

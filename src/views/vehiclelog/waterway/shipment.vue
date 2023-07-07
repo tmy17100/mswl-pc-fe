@@ -569,12 +569,11 @@
             size='mini' style='width:120px'
             placeholder='请输入批次号'/>
         </div>
-        <div class='navContainer'>
-          <p style='width:60px;display:inline-block;text-align:right'>车架号：</p>
-          <el-input
-            v-model='allotForm.frameNumber'
-            size='mini' style='width:120px'
-            placeholder='请输入车架号'/>
+        <div class='navContainer' style='width: 160px'>
+          <p style='font-size: 8px'>车架号：</p>
+          <el-input v-model='carList.frameNumber' size='mini' style='width:135px'
+                    placeholder='输入车架号'
+                    @paste.native.capture.prevent='(value)=>{ return searchCopyFormat(value)}'/>
         </div>
         <div class='navBtn'
              style='display: flex;justify-content: flex-end;'>
@@ -607,12 +606,13 @@
                            width="150"></el-table-column>
         </el-table>
       </div>
-      <div class='paginationContainer'>
+      <div class='paginationContainer' style='margin-top: 10px;'>
         <span>共{{ allotDataTotal }}条</span>
         <el-pagination
           background
-          :page-sizes='[10, 20, 30, 40]'
-          layout='sizes,prev, pager, next,jumper'
+          :page-size='10'
+          :page-sizes='[300, 20, 30 ,40]'
+          layout='sizes, prev, pager, next, jumper'
           :current-page.sync='allotForm.page'
           :total='allotDataTotal'
           @size-change='allotFormSizeChange'
@@ -742,7 +742,8 @@ export default {
         frameNumber: '',
         portId: '',
         page: 1,
-        size: 10,
+        rows:1000,
+        size: 1000,
       },
       headerCellStyle: {
         'color': '#3B3B3B',
@@ -1206,7 +1207,15 @@ export default {
     //分配委托车查询
     async _SearchBtn() {
       this.allotTableLoad = true;
-      const res = await selectUnAssignedVehicle(this.allotForm)
+      let obj={
+        batchNumber: this.allotForm.batchNumber,
+        waybillNo: this.allotForm.waybillNo,
+        frameNumber: this.carList.frameNumber,
+        portId: this.allotForm.portId,
+        page: 1,
+        rows: 1000,
+      };
+      const res = await selectUnAssignedVehicle(obj)
       this.allotTableLoad = false;
       if (res.status !== 0) return this.$message.error(res.message);
       this.allotData.table = res.data.records;
@@ -1220,12 +1229,11 @@ export default {
     allotResetBtn() {
       this.allotForm.waybillNo = '';
       this.allotForm.batchNumber = '';
-      this.allotForm.frameNumber = '';
+      this.carList.frameNumber = '';
     },
     //确认
     async submit() {
       console.log(this.allotDataSelection);
-      //.map() 方法通过箭头函数（=>）对数组中的每个元素执行操作，并返回一个由操作结果组成的新对象数组
      const shipAssignedVehicles = this.allotDataSelection.map(item => {
         return {
           shipDeployPortId: this.shipDeployPortId,
@@ -1236,7 +1244,6 @@ export default {
       console.log(shipAssignedVehicles);
      // const res = await assignVehicle(shipAssignedVehicles)
      //  if (res.status !== 0) return this.$message.error(res.message);
-      //提示框
       this.$confirm('是否分配委托车？', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
@@ -1246,7 +1253,7 @@ export default {
           const {
             status,
             message,
-          } = await assignVehicle(shipAssignedVehicles);//shipAssignedVehicles是数组
+          } = await assignVehicle(shipAssignedVehicles);
           if (status !== 0) return this.$message.warning(message);
           this.$message.success(message);
           await this._SearchBtn();
@@ -1261,12 +1268,10 @@ export default {
     getRowKey(row){
       return row.id; // 设置行的唯一标识
     },
-    // 切换每页数据条数
     allotFormSizeChange(sizes){
       this.allotForm.size = sizes;
       this._SearchBtn();
     },
-    //换页
     allotFormCurrentChange(page){
       this.allotForm.page = page;
       this._SearchBtn();
@@ -1836,6 +1841,7 @@ export default {
       this.teamData.table = res.data.records.length > 10 ? res.data.records.splice(0, 10) : res.data.records;
     },
     searchCopyFormat(value) {
+      debugger;
       let splitArr = value.clipboardData.getData('Text')
         .replace(/\s/g, ',')
         .split(',');

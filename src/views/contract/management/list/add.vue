@@ -393,7 +393,7 @@
 
       },
       async _contractTypeSelectList() {
-        let res = await contractTypeSelectList({contractTypeName: ''});
+        let res = await contractTypeSelectList({ contractTypeName: '' });
         if (res.status !== 0) return this.$message.error(res.message);
         this.contactTypeList = res.data.map((item) => {
           return {
@@ -439,13 +439,12 @@
         });
       },
       async _getParam() {
-        let res = await getParam({categoryCd: 'contract_total'});
+        let res = await getParam({ categoryCd: 'contract_total' });
         if (res.status !== 0) return this.$message.error(res.message);
         this.totalYearOption = res.data;
       },
 
       async _modifyDetail() {
-        debugger
         let res = await contractDetail(this.id);
         if (res.status !== 0) return this.$message.error(res.message);
         let {
@@ -580,11 +579,11 @@
         if (res.status == 0) {
           this.$message.success(res.message);
           if (this.uploadFlag) {//如果为替换，得到索引值进行替换
-            this.dialogImageUrlList.splice(this.uploadIndex, 1, {'id': res.data.id});
+            this.dialogImageUrlList.splice(this.uploadIndex, 1, { 'id': res.data.id });
             console.log(this.dialogImageUrlList);
             this.uploadFlag = false;
           } else {
-            this.dialogImageUrlList.push({'id': res.data.id});
+            this.dialogImageUrlList.push({ 'id': res.data.id });
             console.log(this.dialogImageUrlList);
           }
 
@@ -768,7 +767,57 @@
         this.bondFlag = false;
         this.$emit('addclose', false);
       },
-    }
+      enclosureAddClose() {
+        this.modifyData.depId = this.$refs.enclosure.department.id;
+        let checkedCities = this.$refs.enclosure.checkedCities;
+        this.modifyData.fileUserName = '';
+        this.modifyData.fileUserId = '';
+        checkedCities.forEach((item, index) => {
+          console.log(item);
+          this.modifyData.fileUserName += checkedCities.length - 1 === index ? item.name : item.name + ',';
+          this.modifyData.fileUserId += checkedCities.length - 1 === index ? item.id : item.id + ',';
+        });
+        this.$refs.enclosure.checkedCities = '';
+        this.$refs.enclosure.isIndeterminate = true;
+        this.$refs.enclosure.checkAll = false;
+        console.log(this.modifyData);
+      },
+      //查看附件人 子组件触发函数
+      transmit(data) {
+        let {
+          depId,
+          fileUserName,
+          fileUserId,
+          peopleList,
+        } = data;
+        this.modifyData.fileUserName = fileUserName;
+        this.modifyData.fileUserId = fileUserId;
+        this.modifyData.peopleList = peopleList;
+        this.modifyData.depId = depId;
+        this.enclosureFlag = false;
+      },
+      enclosureClose() {
+        this.enclosureFlag = false;
+        this.bondFlag = false;
+      },
+      enclosureAdd() {
+        console.log(this.modifyData.depId, 'add');
+        this.enclosureFlag = !this.enclosureFlag;
+        this.$nextTick(() => {
+          // 触发子组件函数
+          this.$refs.enclosure._qryDepartment();
+          clearTimeout(this.timer);
+          this.timer = setTimeout(() => {
+            this.$refs.enclosure.depNameChange(this.modifyData.depId);
+          }, 500);
+
+        });
+      },
+      enclosureAddData() {
+
+      },
+
+    },
   };
 </script>
 

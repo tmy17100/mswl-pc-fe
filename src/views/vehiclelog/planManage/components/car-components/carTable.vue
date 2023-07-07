@@ -43,7 +43,7 @@
     <el-table-column label='操作' min-width='300' align='center'>
       <template slot-scope='scope'>
         <div>
-          <el-button v-if='scope.row.fleetCount-scope.row.surplusCount>0' size='mini'
+          <el-button v-if='scope.row.fleetCount-scope.row.surplusCount>0 && scope.row.status != 2' size='mini'
                      class='resetBtn'
                      type='primary' @click='btnClick(scope.row,"分配运输车")'>分配运输车
           </el-button>

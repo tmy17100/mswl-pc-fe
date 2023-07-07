@@ -182,6 +182,7 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
     operating = r => require.ensure([], () => r(require('./views/statistical/operating/operating.vue')), 'operating'),
     storageRoom = r => require.ensure([], () => r(require('./views/warehouseManagement/storageRoom/index')), 'storageRoom'),
     Devops = r => require.ensure([], () => r(require('./views/DevOps/index')), 'Devops'),
+    Cache = r => require.ensure([], () => r(require('./views/DevOps/cache-data/cacheData')), 'Cache'),
     transmissionManagement = r => require.ensure([], () => r(require('./views/DevOps/transmissionManagement/index')), 'transmissionManagement'),
     statisticalAnalysisOfBrandTraffic = r => require.ensure([], () => r(require('./views/vehiclelog/statisticalAnalysisReport/statisticalAnalysisOfBrandTraffic/index')), 'statisticalAnalysisOfBrandTraffic'),
     shippingStatistics = r => require.ensure([], () => r(require('./views/vehiclelog/statisticalAnalysisReport/shippingStatistics/index')), 'shippingStatistics'),
@@ -751,6 +752,11 @@ export default new Router({
                             'path': '/vehicle/Devops',
                             'name': 'Devops',
                             'component': Devops
+                        },
+                        {
+                            'path': '/vehicle/Cache',
+                            'name': 'Cache',
+                            'component': Cache
                         },
                         // 运输管理
                         {

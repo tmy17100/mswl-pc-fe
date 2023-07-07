@@ -39,6 +39,7 @@
           style='width: 100%'
           :max-height='tableMaxHeight'
           border
+          :header-cell-style='headerCellStyle'
           @select='handleCurrentChange'
           @select-all='handleCurrentChange'
         >
