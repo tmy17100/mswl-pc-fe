@@ -553,7 +553,7 @@
       </div>
     </el-dialog>
     <el-dialog :title="dialogAllotTitle" :visible.sync="allotDialogVisible" center
-               :before-close="dialogAllotClose" :close-on-click-modal="false">
+               :before-close="dialogAllotClose" :close-on-click-modal="false" class="allotDialog">
       <div class='nav'>
         <div class='navContainer'>
           <p style='width:60px;display:inline-block;text-align:right'>运单号：</p>
@@ -588,7 +588,7 @@
           :data="allotData.table"
           :row-key='getRowKey'
           v-loading='allotTableLoad'
-          style='width: 100%'
+          style='width: 100%;height: 400px;overflow-y: auto'
           border
           :header-cell-style='headerCellStyle'
           @selection-change="allotDataSelectionChange"
@@ -597,7 +597,7 @@
           <el-table-column property="waybillNo" align='center' label="运单号"
                            width="150"></el-table-column>
           <el-table-column property="batchNumber" align='center' label="批次号"
-                           width="180"></el-table-column>
+                           width="167"></el-table-column>
           <el-table-column property="frameNumber" align='center' label="车架号"
                            width="150"></el-table-column>
           <el-table-column property="brandName" align='center' label="品牌"
@@ -613,6 +613,8 @@
           :page-size='10'
           :page-sizes='[300, 20, 30 ,40]'
           layout='sizes, prev, pager, next, jumper'
+          :page-sizes='[800,1600]'
+          layout='sizes,prev, pager, next,jumper'
           :current-page.sync='allotForm.page'
           :total='allotDataTotal'
           @size-change='allotFormSizeChange'
@@ -1233,7 +1235,6 @@ export default {
     },
     //确认
     async submit() {
-      console.log(this.allotDataSelection);
      const shipAssignedVehicles = this.allotDataSelection.map(item => {
         return {
           shipDeployPortId: this.shipDeployPortId,
@@ -1241,9 +1242,6 @@ export default {
           frameNumber: item.frameNumber
         }
       })
-      console.log(shipAssignedVehicles);
-     // const res = await assignVehicle(shipAssignedVehicles)
-     //  if (res.status !== 0) return this.$message.error(res.message);
       this.$confirm('是否分配委托车？', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
@@ -2391,28 +2389,18 @@ export class allotRef {
     .el-dialog{
       width: 55%;
     }
+    .el-dialog__body{
+      padding: 25px !important
+    }
   }
-
-  .assignment {
-    width: 100%;
-
-
-    .allotForm {
-      width: 100%;
-
-      .el-form--inline .el-form-item {
-        margin-right: -38px;
-      }
-
-      .el-input {
-        width: 65%;
-      }
-    }
-
-    .tableContent {
-      width: 100%;
-
-    }
+  .mainContainer .navContainer[data-v-6e4fe498]{
+    margin-right: 20px;
+  }
+  .paginationContainer{
+    overflow-y: hidden;
+  }
+  .el-table::before{
+    height: 0px;
   }
 }
 
