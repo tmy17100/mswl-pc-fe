@@ -610,9 +610,6 @@
         <span>共{{ allotDataTotal }}条</span>
         <el-pagination
           background
-          :page-size='10'
-          :page-sizes='[300, 20, 30 ,40]'
-          layout='sizes, prev, pager, next, jumper'
           :page-sizes='[800,1600]'
           layout='sizes,prev, pager, next,jumper'
           :current-page.sync='allotForm.page'
@@ -1266,8 +1263,8 @@ export default {
     getRowKey(row){
       return row.id; // 设置行的唯一标识
     },
-    allotFormSizeChange(sizes){
-      this.allotForm.size = sizes;
+    allotFormSizeChange(row){
+      this.allotForm.rows = row;
       this._SearchBtn();
     },
     allotFormCurrentChange(page){

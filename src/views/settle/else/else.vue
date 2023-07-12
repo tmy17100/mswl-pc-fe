@@ -296,6 +296,9 @@
                              ||item.name.substring(item.name.indexOf('.')) == '.png'
                              || item.name.substring(item.name.indexOf('.')) == '.gif'"></i>
                       </el-form-item>
+                      <el-col :span='2'>
+                        <i class='el-icon-download pointer' @click='downloadClick(item.id)' />
+                      </el-col>
                     </el-col>
                   </el-row>
                 </el-form>
@@ -870,6 +873,12 @@
           };
         });
         this.$set(this.detailData, 'img', array);
+      },
+      //详情附件下载
+      downloadClick(id) {
+        let token = getSessionStore('token');
+        window.location.href = baseUrl + '/web/attachmentFtp/download?attachmentId=' + id + '&access_token=' +
+          token;
       },
       // 重新提交
       againClick(row) {
