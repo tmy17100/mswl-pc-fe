@@ -190,6 +190,7 @@
             <template slot-scope='scope'>{{ scope.row.isReconciliation |isReconciliationFormat }}
             </template>
           </el-table-column>
+          <el-table-column prop='title' label='对账单标题' width='180' align='center'/>
         </el-table>
       </div>
       <div class='paginationContainer'>
@@ -302,6 +303,7 @@ export default {
         endTime: ['',''],//航次结束时间
         isRecon: '', // 是否生成账单
         firstTransportation: '',
+        title:'',//对账单标题
         page: 1,
         rows: 10,
       },
@@ -445,6 +447,7 @@ export default {
         endTimeStart: this.form.endTime[0] || '',
         endTimeEnd: this.form.endTime[1] || '',
         isReconciliation: isRecon,
+        title: this.form.title,
         page,
         rows,
       });
