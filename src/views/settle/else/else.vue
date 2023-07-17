@@ -102,6 +102,9 @@
               <el-button v-if='scope.row.auditType==4||scope.row.auditType==3' size='mini'
                          type='danger' @click='disableClick(scope.row.id)'>删除
               </el-button>
+              <el-button v-if='scope.row.auditType==2 && scope.row.isStatement !== 1' size='mini'
+                         type='primary' @click='referClick(scope.row)'>提交对账
+              </el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -327,17 +330,99 @@
     <el-dialog title='图片预览' :visible.sync='dialogImageVisible' append-to-body>
       <img width='100%' :src='dialogImageUrl' alt=''>
     </el-dialog>
+    <el-dialog :title='dialogBillTitle' :visible.sync='billDialogVisible' center
+               @before-close='dialogBillClose' :close-on-click-modal='false' >
+      <div class='nav'>
+        <div class='navContainer'>
+          <p style='width:120px;display:inline-block;text-align:right'>对账单编号：</p>
+          <el-input
+            v-model='billData.settNo '
+            size='mini' style='width:160px;'
+            placeholder='请输入对账单编号'/>
+        </div>
+        <div class='navContainer'>
+          <p style='width:60px;display:inline-block;text-align:right'>标题：</p>
+          <el-input
+            v-model='billData.title'
+            size='mini' style='width:120px'
+            placeholder='请输入标题'/>
+        </div>
+        <div class='navBtn'
+             style='display: flex;justify-content: flex-end;'>
+          <el-button size='small' class='searchBtn' @click='billSearchBtn'>查询</el-button>
+          <el-button size='small' class='resetBtn' @click='billResetBtn'>重置</el-button>
+          <el-button size='small' class='submit'  @click='submit'>确认</el-button>
+        </div>
+      </div>
+      <div class="tableContent">
+        <el-table
+          ref="billRef"
+          :data="billTable.table"
+          v-loading="billTableLoad"
+          style="width: 100%"
+          border
+          :header-cell-style='headerCellStyle'
+          highlight-current-row
+          @current-change="handleCurrentChange"
+        >
+        <el-table-column type='selection' align='center' width='50px' :reserve-selection='true'/>
+        <el-table-column property="settNo" align='center' label="对账单编号"
+                         width="139"></el-table-column>
+        <el-table-column property="title" align='center' label="标题"
+                         width="130"></el-table-column>
+        <el-table-column property="companyNameNew " align='center' label="公司"
+                         width="140"></el-table-column>
+          <el-table-column label='合计含税费用' align='center'>
+            <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
+              <div>
+                <span v-if='scope.row.settType === 1'>{{ scope.row.taxPrice }}</span>
+                <span v-else-if='scope.row.settType === 2'>{{ scope.row.taxSettPrice }}</span>
+                <span v-else>{{scope.row.taxPrice != null && scope.row.taxPrice > 0?scope.row.taxPrice:scope.row.taxSettPrice}}</span>
+              </div>
+            </template>
+          </el-table-column>
+          <el-table-column label='合计不含税费用' align='center'>
+            <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
+              <div>
+                <span v-if='scope.row.settType === 1'>{{ scope.row.noTaxPrice }}</span>
+                <span v-else>{{ scope.row.noTaxSettPrice }}</span>
+              </div>
+            </template>
+          </el-table-column>
+        </el-table>
+      </div>
+      <div class="paginationContainer"  style='margin-top: 10px;'>
+        <span>共{{ billDataTotal }}条</span>
+        <el-pagination
+          :page-sizes="[100, 200, 300, 400]"
+          :page-size="100"
+          layout=" sizes, prev, pager, next, jumper"
+          :total="billDataTotal"
+          @size-change="billSizeChange"
+          @current-change="billCurrentChange"
+        />
+      </div>
+    </el-dialog>
   </div>
 </template>
 
 <script>
   import { baseUrl } from '@/config/env';
   import {
-    otherExpenses, toExamine, othernewInvoice, delOtherNew,
-    feeId, cancelAudit, otherinvoicingModification, againOtherNew, detailList,
+    otherExpenses,
+    toExamine,
+    othernewInvoice,
+    delOtherNew,
+    feeId,
+    cancelAudit,
+    otherinvoicingModification,
+    againOtherNew,
+    detailList,
+    getReconciliation,
+    settlementId,
   } from '@/service/contract';
   import { highwayLineSelectList, highwayLineSelectWaterSupplier } from '@/service/financial';
-  import { supplierListSelectPort } from '@/service/vehiclelog';
+  import {assignVehicle, supplierListSelectPort} from '@/service/vehiclelog';
   import { customerInfoSelectList, selectListBySourceId } from '@/service/getData';
   import divBorder from '@/components/divBorder';
   import { getSessionStore } from '@/config/mUtils';
@@ -510,6 +595,35 @@
         },
         ids: '',
         companyTypeListMap: new Map(),
+
+        //提交对账单
+        dialogBillTitle: '选择对账单',
+        billDialogVisible: false,
+        billTableLoad: false,
+        billDataTotal: 0,
+        otherId: '',
+        settlementId: '',
+        title: '',
+         headerCellStyle:{
+          'color': '#3B3B3B',
+          'font-size': '13px',
+          'height': '90px',
+          'background': '#E8E8E8',
+        },
+        billData:{
+          settNo: '',
+          title: '',
+          companyNameNew: '',
+          companyId: '', //行数据id
+          page: 1,
+          size: 10,
+        },
+        billTable:{
+          table: [],
+          title: '',
+        },
+        currentRow: null,
+        billDataSelection: [],//对账单选择
       };
     },
     filters: {
@@ -1043,6 +1157,78 @@
           this.dialogClose();
         });
       },
+
+      //提交对账
+      referClick(row){
+        this.billDialogVisible = true
+        this.billData.companyId = row.companyId
+        this.otherId = row.id
+        this.billSearch()
+      },
+      //对账查询
+      async billSearch(){
+        this.billTableLoad = true
+        let obj = {
+          companyId:this.billData.companyId,
+          settNo: this.billData.settNo,
+          title: this.billData.title,
+          page: 1,
+          size: 10,
+        }
+        const res = await getReconciliation(obj)
+        this.billTableLoad = false;
+        if (res.status !== 0) return this.$message.error(res.message);
+        this.billTable.table = res.data.records;
+        this.billDataTotal = res.data.total;
+      },
+      billSearchBtn(){
+        this.billSearch();
+      },
+      //单选
+      handleCurrentChange(val) {
+        this.currentRow = val;
+      },
+
+      //重置
+      billResetBtn(){
+       this.billData.settNo = ''
+        this.billData.title = ''
+      },
+      //确认
+      async submit(title){
+        const params = this.billDataSelection.map(item => {
+          return {
+            otherId: this.otherId,
+            settlementId: item.id,
+          }
+        })
+        this.$confirm(`确认选择该对账单：标题是"${title}"吗？`, '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning',
+        })
+          .then(async () => {
+            const {
+              status,
+              message,
+            } = await settlementId(params);
+            if (status !== 0) return this.$message.warning(message);
+            this.$message.success(message);
+            await this.billSearch();
+          });
+      },
+      //关闭对话框
+      dialogBillClose(){
+        this.billResetBtn()
+        this.billDialogVisible = false
+        if (this.$refs.billRef) this.$refs.billRef.clearSelection();
+      },
+      billSizeChange(sizes){
+        this.billData.size = sizes;
+      },
+      billCurrentChange(page){
+        this.billData.page = page;
+      }
     },
   };
 </script>
@@ -1393,5 +1579,21 @@
     .el-dialog__body {
       padding: 0;
     }
+    .el-input--mini .el-input__inner{
+      padding: 0 7px;
+    }
+  }
+  .paginationContainer {
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+    margin-bottom: 0px;
+
+    span {
+      font-size: 13px;
+    }
+  }
+  .el-pagination{
+    padding: 5px 3px;
   }
 </style>
