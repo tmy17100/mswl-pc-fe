@@ -365,12 +365,17 @@
           highlight-current-row
           @current-change="handleCurrentChange"
         >
-        <el-table-column type='selection' align='center' width='50px' :reserve-selection='true'/>
+        <el-table-column align='center' width='50px'>
+          <template v-slot="{row,$index}">
+            <el-radio v-model="radioId" :label="row.id" @change="(val) => handleChange(val, row.id)" >&nbsp;</el-radio>
+          </template>
+
+        </el-table-column>
         <el-table-column property="settNo" align='center' label="对账单编号"
                          width="139"></el-table-column>
         <el-table-column property="title" align='center' label="标题"
                          width="130"></el-table-column>
-        <el-table-column property="companyNameNew " align='center' label="公司"
+        <el-table-column property="companyNameNew" align='center' label="公司"
                          width="140"></el-table-column>
           <el-table-column label='合计含税费用' align='center'>
             <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
@@ -432,6 +437,7 @@
     components: { divBorder },
     data() {
       return {
+        id:'',
         uploadUrl: baseUrl + '/web/attachmentFtp/upload',
         uploadData: {
           fileType: '0',
@@ -446,6 +452,7 @@
         formLoading: false,
         typeid: '0',
         companyListfee: [],
+        radioId:'',
         companyTypeList: [
           {
             companyTypeId: 0,
@@ -614,7 +621,8 @@
           settNo: '',
           title: '',
           companyNameNew: '',
-          companyId: '', //行数据id
+          companyId:'',
+          settlementId: '', //行数据id
           page: 1,
           size: 10,
         },
@@ -666,6 +674,9 @@
     },
 
     methods: {
+      handleChange(id,idx){
+        this.id=idx
+  },
       beforeAvatarUpload(file) {
         // const TypeArr = ['image/jpeg', 'image/png', 'image/bmp', 'image/gif', 'image/jpg']
         // const isJPG =TypeArr.includes(file.type)
@@ -1161,6 +1172,7 @@
       //提交对账
       referClick(row){
         this.billDialogVisible = true
+        this.billData.settlementId = row.id
         this.billData.companyId = row.companyId
         this.otherId = row.id
         this.billSearch()
@@ -1195,14 +1207,18 @@
         this.billData.title = ''
       },
       //确认
-      async submit(title){
-        const params = this.billDataSelection.map(item => {
-          return {
-            otherId: this.otherId,
-            settlementId: item.id,
-          }
-        })
-        this.$confirm(`确认选择该对账单：标题是"${title}"吗？`, '提示', {
+      async submit(){
+        // const params = this.billDataSelection.map(item => {
+        //   return {
+        //     otherId: this.otherId,
+        //     settlementId: item.id,
+        //   }
+        // })
+
+
+        const settId =this.id;
+        const otherId =this.billData.settlementId;
+        this.$confirm(`确认选择该对账单？`, '提示', {
           confirmButtonText: '确定',
           cancelButtonText: '取消',
           type: 'warning',
@@ -1211,10 +1227,11 @@
             const {
               status,
               message,
-            } = await settlementId(params);
+            } = await settlementId(otherId,settId);
             if (status !== 0) return this.$message.warning(message);
             this.$message.success(message);
-            await this.billSearch();
+            this.dialogBillClose();
+            await this.expensepaging();
           });
       },
       //关闭对话框

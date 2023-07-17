@@ -141,9 +141,9 @@
                 <el-button size='mini' v-if='scope.row.status==1&&planType&&scope.row.taskType!=1'
                            type='primary' class='yellow-bg' @click='unloadFinish(scope.row.id)'>卸车完成
                 </el-button>
-                <el-button size='mini' v-if='(scope.row.status==0||scope.row.status==1)'
+<!--                <el-button size='mini' v-if='(scope.row.status==0||scope.row.status==1)'
                            type='primary' @click='allotBtn(scope.row)'>分配委托车
-                </el-button>
+                </el-button>-->
               </div>
             </template>
           </el-table-column>
