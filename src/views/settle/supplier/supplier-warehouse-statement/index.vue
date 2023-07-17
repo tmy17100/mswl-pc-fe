@@ -111,8 +111,17 @@
             <el-button v-if=' scope.row.status === 1' size='mini' type='danger' @click='btnClick("cancelReview", scope.row)'>
               取消审核
             </el-button>
-            <el-button size='mini' type='info' @click='btnClick("delete", scope.row)'>删除
+            <el-button  v-if=' scope.row.status === 2 '
+                       size='mini' type='primary' @click=' fillInInvoice(scope.row.id) '>填写发票
             </el-button>
+            <el-button v-if='scope.row.status === 3' v-has="'pc_reckoning_supplier_depository_send_invoice'" size='mini' type='primary'
+                       @click='invoiceClick(scope.row.id)'>寄送发票
+            </el-button>
+            <el-button v-if='scope.row.status === 5' v-has="'pc_reckoning_supplier_depository_settlement'" size='mini' type='primary'
+                       @click='invoiceReceived(scope.row.id)'>确认收票
+            </el-button>
+<!--            <el-button size='mini' type='info' @click='btnClick("delete", scope.row)'>删除
+            </el-button>-->
           </template>
         </el-table-column>
       </el-table>
@@ -133,6 +142,10 @@
     <supplier-warehouse-statement-info ref='supplierWarehouseStatementInfoInfo' />
     <!-- 提交审核 -->
     <submit-review ref='submitReviewRef' />
+    <!-- 填写发票 -->
+    <invoice-information ref='invoiceInformation' @getList='accountList' />
+    <!-- 寄送发票 -->
+    <send-invoice ref='sendInvoiceRef' @success='accountList' />
   </div>
 </template>
 
@@ -140,15 +153,25 @@
   import { commercialCarPriceList } from '@/service/financial';
   import SupplierWarehouseStatementInfo from './components/info';
   import SubmitReview from './components/submitReview';
-  import { accountDelete, accountList, cancelApplyFor, submitAudit } from '@/service/getData';
+  import {
+    accountDelete,
+    accountList,
+    cancelApplyFor,
+    receiveInvoice,
+    submitAudit
+  } from '@/service/getData';
   import { getSessionStore } from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
+  import invoiceInformation from "@/components/invoiceInformation";
+  import SendInvoice from '@/components/sendInvoice';
 
   export default {
     name: 'supplierWarehouseStatement',
     components: {
+      invoiceInformation,
       SubmitReview,
       SupplierWarehouseStatementInfo,
+      SendInvoice,
     },
     data() {
       return {
@@ -276,6 +299,55 @@
       selectionDataChange(selection) {
         this.checkTableData = selection;
       },
+       invoiceClick(id) {
+        this.$refs.sendInvoiceRef.invoiceOpen(id);
+        this.searchBtn();
+      },
+      invoiceReceived(id) {
+        this.$confirm('您确认已经收票么？', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning',
+        })
+          .then(async () => {
+            const {
+              status,
+              message,
+            } = await receiveInvoice(id);
+            if (status !== 0) return this.$message.warning(message);
+            this.$message.success(message);
+            await this.accountList();
+          })
+          .catch(() => {
+
+          });
+      },
+       fillInInvoice(id) {
+        this.$refs.invoiceInformation.openDialog(id)
+         this.searchBtn();
+      },
+      async accountList() {
+        const obj = {
+          type: 14, // 供应商提车费结算对账单
+          settNo: this.searchForm.settNo,
+          title: this.searchForm.title,
+          companyName: this.searchForm.companyName,
+          startTime: this.settDate[0] ? this.settDate[0] : '',
+          endTime: this.settDate[1] ? this.settDate[1] : '',
+          status: this.searchForm.status,
+          page: this.searchForm.page,
+          rows: this.searchForm.rows,
+        };
+        this.tableLoad = true;
+        const res = await accountList(obj);
+        this.tableLoad = false;
+        if (res.status !== 0) {
+          this.$message.error(res.message);
+          return;
+        }
+        this.total = res.data.total;
+        this.tableData = res.data.records;
+      },
       clearCheckTableData() {
         this.$refs.listTable.clearSelection();
         this.checkTableData = [];
@@ -337,20 +409,7 @@
       },
       // 获取表格数据
       async getTableData() {
-        this.tableLoading = true;
-        const {
-          status,
-          message,
-          data,
-        } = await accountList({
-          ...this.searchForm,
-          startTime: this.settDate[0] ? this.settDate[0] : '',
-          endTime: this.settDate[1] ? this.settDate[1] : '',
-        });
-        this.tableLoading = false;
-        if (status !== 0) return this.$message.warning(message);
-        this.tableData = data.records;
-        this.total = data.total;
+      await this.accountList()
       },
       btnClick(str, row) {
         switch (str) {

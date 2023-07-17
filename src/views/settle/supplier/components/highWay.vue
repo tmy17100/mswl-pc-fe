@@ -136,6 +136,7 @@
             <template slot-scope='scope'>{{ scope.row.isReconciliation |isReconciliationFormat }}
             </template>
           </el-table-column>
+          <el-table-column prop='title' label='对账单标题' width='180' align='center'/>
         </el-table>
       </div>
       <div class='paginationContainer'>
@@ -259,6 +260,7 @@ export default {
         planTime: ['', ''], // 计划日期
         dealer: ['', ''], // 交车日期
         isRecon: '', // 是否生成账单
+        title:'',
         page: 1,
         rows: 10,
       },
@@ -373,6 +375,7 @@ export default {
         deliveryStartDate: this.form.dealer[0] || '',
         deliveryEndDate: this.form.dealer[1] || '',
         isReconciliation: this.form.isRecon,
+        title:this.form.title,
       }
       window.exportExcel(`${baseUrl}/platform/settlement/supplierLine/exportXls?access_token=${token}`, exportParams, '供应商公路托运费结算');
 

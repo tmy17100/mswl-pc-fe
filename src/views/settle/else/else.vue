@@ -538,11 +538,11 @@
             label: '全部',
           },
           {
-            value: 0,
+            value: 1,
             label: '是',
           },
           {
-            value: 1,
+            value: 0,
             label: '否',
           },
         ],
