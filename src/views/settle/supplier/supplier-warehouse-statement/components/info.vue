@@ -108,43 +108,30 @@
           <div class='baseInfo'>
             <div class='operationTable' style='margin-top:0;'>
               <el-table :data='settlementData' border script>
-                <el-table-column prop='batchNumber' label='批次号' min-width='100' align='center' show-overflow-tooltip />
-                <el-table-column prop='waybillNo' label='运单号' min-width='120' align='center' show-overflow-tooltip />
-                <el-table-column prop='frameNumber' label='车架号' min-width='150' align='center' show-overflow-tooltip />
-                <el-table-column label='运输方式' min-width='120' align='center' show-overflow-tooltip>
+                <el-table-column prop='supplierName' label='供应商' min-width='100' align='center' show-overflow-tooltip />
+                <el-table-column label='结算类型' min-width='120' align='center' show-overflow-tooltip>
                   <template slot-scope='scope'>
-                    {{ scope.row.transportationTerms === 1 ? '公路' : '水路' }}
+                    {{ scope.row.settlementType  === 0 ? '库房' : '港口' }}
                   </template>
                 </el-table-column>
-                <el-table-column prop='brandName' label='品牌' align='center' show-overflow-tooltip />
-                <el-table-column prop='modelName' label='型号' align='center' show-overflow-tooltip />
-                <el-table-column prop='departurePlace' label='起始地' min-width='150' align='center' show-overflow-tooltip>
+                <el-table-column prop='name' label='港口/库房名称' min-width='150' align='center' show-overflow-tooltip />
+                <el-table-column prop='standingBookMonth' label='台账月' align='center' show-overflow-tooltip />
+                <el-table-column prop='taskDate' label='作业时间' align='center' show-overflow-tooltip />
+                <el-table-column prop='taskNum' label='作业数量' min-width='150' align='center' show-overflow-tooltip/>
+                <el-table-column label='结算方式' min-width='120' align='center' show-overflow-tooltip>
                   <template slot-scope='scope'>
-                    {{
-                      scope.row.departurePlaceType === 1 ? scope.row.departurePlace : scope.row.departurePort
-                    }}
-                  </template>
-                </el-table-column>
-                <el-table-column prop='arrivePlace' label='交车地' min-width='150' align='center' show-overflow-tooltip>
-                  <template slot-scope='scope'>
-                    {{
-                      scope.row.arrivePlaceType === 1 ?
-                      scope.row.arrivePlace : scope.row.arrivePort
-                    }}
+                    {{ scope.row.settlementStyle  === 1 ? '合同价' : '预结算价' }}
                   </template>
                 </el-table-column>
                 <el-table-column prop='taxRate' label='税率' align='center' />
-                <el-table-column prop='standingBookMonth' label='台账月' min-width='100' align='center'
+                <el-table-column v-if='settlementStyle === 1' prop='taxPrice' label='含税合同价' align='center'
                   show-overflow-tooltip />
-                <el-table-column v-if='settlement === 1' prop='taxContractPrice' label='含税合同价' align='center'
-                  show-overflow-tooltip />
-                <el-table-column v-else prop='taxPreparePrice' label='含税预结算价' align='center' show-overflow-tooltip />
-                <el-table-column v-if='settlement === 1' prop='contractPrice' label='不含税合同价' align='center'
+                <el-table-column v-else prop='taxPrice' label='含税预结算价' align='center' show-overflow-tooltip />
+                <el-table-column v-if='settlementStyle === 1' prop='price' label='不含税合同价' align='center'
                   show-overflow-tooltip width='120' />
-                <el-table-column v-else prop='preparePrice' label='不含税预结算价' align='center'
+                <el-table-column v-else prop='price' label='不含税预结算价' align='center'
                   show-overflow-tooltipwidth='120' />
                 <el-table-column prop='taxAdjustPrice' label='含税调整金额' align='center' show-overflow-tooltip width='120' />
-                <el-table-column prop='oilPrice' label='油价联动金额' align='center' show-overflow-tooltip width='120' />
               </el-table>
             </div>
             <div class='paginationContainer' style='display: flex;align-items: center;padding: 10px 20px;'>
@@ -217,7 +204,7 @@ export default {
   data() {
     return {
       dialogVisible: false,
-      settlement: 1,
+      settlementStyle: '',
       activeName: 'first',
       dialogData: {},
       stepData: [],
@@ -283,6 +270,7 @@ export default {
       } = await accountDetail(id);
       this.loading = false;
       if (status !== 0) return this.$message.warning(message);
+      this.settlementStyle=data.settType;
       if (data.auditRecordList) {
         this.stepData = [];
         // 审核信息数据
