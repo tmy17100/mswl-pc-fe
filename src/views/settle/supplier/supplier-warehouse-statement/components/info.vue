@@ -172,7 +172,7 @@
         <el-tab-pane label='开票信息' v-if='dialogData.status !== 0 && dialogData.status !== 1' name='fourth'>
           <div class='baseInfo'>
             <div class='operationTable' style='margin-top:0'>
-              <el-table :data='invoiceData' border script>
+              <el-table :data='infoInvoice' border script>
                 <el-table-column label='序号' align='center' type='index' />
                 <el-table-column prop='invoiceNo' label='发票号码' align='center' />
                 <el-table-column prop='invoiceCode' label='发票代码' align='center' />
@@ -197,7 +197,7 @@
 
 <script>
 import { formatDateTime } from '@/config/mUtils';
-import { accountDetail, getPageListSCFI, getPageListSOCI } from '@/service/getData';
+import {accountDetail, getInfoInvoice, getPageListSCFI, getPageListSOCI} from '@/service/getData';
 
 export default {
   name: 'info',
@@ -225,7 +225,7 @@ export default {
       },
       otherSettlementData: [],
       otherSettlementDataTotal: 0,
-      invoiceData: [],
+      infoInvoice: [], // 详情 开票信息
     };
   },
   computed: {
@@ -260,6 +260,7 @@ export default {
     dialogOpen(id) {
       this.dialogVisible = true;
       this.getDetail(id);
+      this.getInfoInvoice(id);
     },
     async getDetail(id) {
       this.loading = true;
@@ -291,6 +292,15 @@ export default {
         settNo: data.settNo,
         settlementPrice: data.settlementPrice,
       }];
+    },
+    async getInfoInvoice(id) {
+      const {
+        status,
+        data,
+        message,
+      } = await getInfoInvoice(id);
+      if (status !== 0) return this.$message.warning(message);
+      this.infoInvoice = data;
     },
     dialogClose() {
       this.dialogVisible = false;
