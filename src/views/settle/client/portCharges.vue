@@ -1553,7 +1553,7 @@
         this.$axios({
           method: 'post',
           url: content.action + '&id=' + that.basicId,
-          timeout: 180 * 1000,
+          timeout: 600 * 1000,
           data: formData,
           headers: { 'content-type': 'multipart/form-data' },
         })
