@@ -601,6 +601,12 @@
                     </el-table>
                   </div>
                 </div>
+                <div class='paginationContainer'>
+                  <span>共{{ total2 }}条</span>
+                  <el-pagination background :page-sizes=' [100, 500, 1000] ' layout='sizes,prev, pager, next,jumper' :total=' total2 '
+                                 @size-change=' contractSizeChange2 ' @current-change=' contractCurrentChange2 '
+                                 @prev-click=' contractCurrentChange2 ' @next-click=' contractCurrentChange2 ' />
+                </div>
               </el-tab-pane>
             </el-tabs>
           </div>
@@ -1200,6 +1206,8 @@ export default {
         transportationTerms: '',
         planDates: ['', ''],
         deliveryDates: ['', ''],
+        page: 1,
+        rows: 100,
       },
       defaultSearchForm: {},
       searchForm: {
@@ -1269,6 +1277,7 @@ export default {
       page: 1,
       size: 10,
       total: 0,
+      total2: 0,
       tableLoad: false,
       tableLoad1: false,
       TableDatas: [],
@@ -1600,6 +1609,11 @@ export default {
       this.cost.rows = sizes;
       this._othercostGetAllByCompanyId();
     },
+    // 油价联动
+    contractSizeChange2(sizes) {
+      this.oilPriceLinkageSearchForm.rows = sizes;
+      this.searchOilPriceLinkage();
+    },
     // 主页面页数
     contractCurrentChange(page) {
       this.searchForm.page = page;
@@ -1608,6 +1622,11 @@ export default {
     contractCurrentChange1(page) {
       this.cost.page = page;
       this._othercostGetAllByCompanyId();
+    },
+    // 主页面页数
+    contractCurrentChange2(page) {
+      this.oilPriceLinkageSearchForm.page = page;
+      this.searchOilPriceLinkage();
     },
     detailClose() {
       this.detailDialogVisible = false;
@@ -2282,7 +2301,8 @@ export default {
       } = await oilPriceLinkageQuery(this.oilPriceLinkageSearchForm);
       this.tableLoading = false;
       if (status !== 0) return this.$message.warning(message);
-      this.tableData = data;
+      this.tableData = data ? data.records : [];
+      this.total2 = data.total;
     },
     async submitBillingClick(id) {
       // this.invoicingLoading = true;
