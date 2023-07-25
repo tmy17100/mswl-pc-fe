@@ -5,7 +5,7 @@
         <p>所属供应商：</p>
         <el-select v-model='fleetName' filterable size='mini' style='width:150px' placeholder='请选择'>
           <el-option v-for='item in fleetOption' :key='item.id' :label='item.name'
-                     :value='item.id' />
+                     :value='item.name' />
         </el-select>
       </div>
       <div class='navContainer' style='width: 230px'>
@@ -930,7 +930,8 @@
             id: '',
             name: '全部',
           }, ...res.data];
-          this.teamOption = res.data;
+          console.log(this.fleetOption);
+          // this.teamOption = res.data;
         }
       },
       async _truckPageList() {

@@ -141,9 +141,9 @@
                 <el-button size='mini' v-if='scope.row.status==1&&planType&&scope.row.taskType!=1'
                            type='primary' class='yellow-bg' @click='unloadFinish(scope.row.id)'>卸车完成
                 </el-button>
-                <el-button size='mini' v-if='(scope.row.status==0||scope.row.status==1)'
+<!--                <el-button size='mini' v-if='(scope.row.status==0||scope.row.status==1)'
                            type='primary' @click='allotBtn(scope.row)'>分配委托车
-                </el-button>
+                </el-button>-->
               </div>
             </template>
           </el-table-column>
@@ -1775,7 +1775,7 @@ export default {
       this.$axios({
         method: 'post',
         url: content.action + '&id=' + that.shippingId,
-        timeout: 180 * 1000,
+        timeout: 600 * 1000,
         data: formData,
         headers: {'content-type': 'multipart/form-data'},
       })

@@ -110,6 +110,7 @@
             <div slot-scope='scope'>{{ getState(scope.row.status) }}</div>
           </el-table-column>
           <el-table-column prop='createTime' label='生成时间' width='140' align='center' />
+          <el-table-column prop='operateRecord.operationName' label='操作人' width='140' align='center' show-overflow-tooltip />
           <el-table-column label='操作' width='425' align='center'>
             <template slot-scope='scope'>
               <div v-if='scope.row.childrenType === 100'>
@@ -1924,7 +1925,7 @@ export default {
       this.$axios({
         method: 'post',
         url: content.action + '&id=' + that.basicId,
-        timeout: 180 * 1000,
+        timeout: 600 * 1000,
         data: formData,
         headers: { 'content-type': 'multipart/form-data' },
       })

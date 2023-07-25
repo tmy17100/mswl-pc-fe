@@ -85,6 +85,7 @@
         <el-table-column label='合计含税费用' prop='taxPrice' align='center' />
         <el-table-column label='合计不含税费用' prop='noTaxPrice' align='center' />
         <el-table-column label='状态' prop='status' align='center' :formatter='statusFormat' />
+        <el-table-column prop='operateRecord.operationName' label='操作人' width='140' align='center' show-overflow-tooltip />
         <el-table-column label='生成时间' prop='createTime' align='center' />
         <el-table-column label='操作' width='360' align='center'>
           <template slot-scope='scope'>
