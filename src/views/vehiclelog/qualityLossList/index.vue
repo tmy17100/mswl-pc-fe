@@ -80,6 +80,8 @@
                          :formatter='dateFormat' />
         <el-table-column label='邮件报备日期' prop='reportingDate' align='center' width='180'
                          :formatter='dateFormat' />
+        <el-table-column label='批次号' prop='batchNumber' align='center' width='180' />
+        <el-table-column label='运单号' prop='waybillNo' align='center' width='180' />
         <el-table-column label='车架号' prop='frameNumber' align='center' width='180' />
         <el-table-column label='运输方式' prop='taskMode' align='center' :formatter='taskModeFormat'
                          width='120' />
@@ -148,8 +150,9 @@
     completionQualityLoss,
     deleteQualityLoss,
     perfectDropDownDataGather,
-    qualityDamageList,
+    qualityDamageList, tableListPage,
   } from '@/service/vehiclelog';
+  import message from "element-ui/packages/message";
 
   export default {
     name: 'qualityLossList',
@@ -189,6 +192,8 @@
           }],
         },
         searchForm: {
+          waybillNo: '',
+          batchNumber: '',
           frameNumber: '',
           typeName: '',
           partName: '',
@@ -397,12 +402,32 @@
       searchBtn() {
         this.searchForm.page = 1;
         this.getTableData();
+        // this.tableListData();
       },
       // 重置
       resetBtn() {
         this.searchForm = JSON.parse(JSON.stringify(this.defaultSearchForm));
         this.dateStr = '';
         this.date = ['', ''];
+      },
+      //分页查询
+      async tableListData(){
+        let obj = {
+              frameNumber: '',
+              typeName: '',
+              partName: '',
+              responsibleUnit: '',
+              page: 1,
+              rows: 10,
+              queryState: '',
+              startDate: '',
+              endDate: ''
+            }
+        const res = await tableListPage(obj)
+        if (res.status !== 0) return this.$message.error(message);
+        this.tableData = data.records;
+        this.total = data.total;
+
       },
       // 获取表格数据
       async getTableData() {
@@ -425,6 +450,7 @@
         if (status !== 0) return this.$message.error(message);
         this.tableData = data.records;
         this.total = data.total;
+        await this.tableListData();
       },
       selectionChange(selectionRow) {
         this.selectedData = selectionRow;

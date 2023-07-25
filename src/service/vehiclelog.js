@@ -558,6 +558,8 @@ export const deploymentCarList = (data) => fetch('/platform/qualitative/damage/e
 
 // 质损列表查询
 export const qualityDamageList = (data) => fetch('/platform/vehicleMassLossInfo/listPage', data, 'GET');
+//质损列表分页查询
+export const tableListPage = (data) => fetch('/platform/vehicleMassLossInfo/listPage', data, 'GET');
 // 质损完善下拉
 export const perfectDropDownDataGather = (data) => fetch('/platform/vehicleMassLossInfo/perfectDropDownDataGather', data, 'GET');
 // 质损完善
