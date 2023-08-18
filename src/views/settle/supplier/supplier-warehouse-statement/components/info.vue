@@ -118,6 +118,7 @@
                 <el-table-column prop='standingBookMonth' label='台账月' align='center' show-overflow-tooltip />
                 <el-table-column prop='taskDate' label='作业时间' align='center' show-overflow-tooltip />
                 <el-table-column prop='taskNum' label='作业数量' min-width='150' align='center' show-overflow-tooltip/>
+                <el-table-column prop='taskType' label='作业类型' min-width='150' align='center' show-overflow-tooltip/>
                 <el-table-column label='结算方式' min-width='120' align='center' show-overflow-tooltip>
                   <template slot-scope='scope'>
                     {{ scope.row.settlementStyle  === 1 ? '合同价' : '预结算价' }}

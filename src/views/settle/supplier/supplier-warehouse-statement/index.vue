@@ -112,10 +112,13 @@
             <el-button v-if=' scope.row.status === 1' size='mini' type='danger' @click='btnClick("cancelReview", scope.row)'>
               取消审核
             </el-button>
+            <el-button v-if='scope.row.status === 0' size='mini' type='primary'
+                       @click='titleChange(scope.row.id)'>更改标题
+            </el-button>
             <el-button  v-if=' scope.row.status === 2 '
                        size='mini' type='primary' @click=' fillInInvoice(scope.row.id) '>填写发票
             </el-button>
-            <el-button v-if='scope.row.status === 3' v-has="'pc_reckoning_supplier_depository_send_invoice'" size='mini' type='primary'
+            <el-button v-if='scope.row.status === 3' size='mini' type='primary'
                        @click='invoiceClick(scope.row.id)'>寄送发票
             </el-button>
             <el-button v-if='scope.row.status === 5' v-has="'pc_reckoning_supplier_depository_settlement'" size='mini' type='primary'
@@ -159,7 +162,8 @@
     accountList,
     cancelApplyFor,
     receiveInvoice,
-    submitAudit
+    submitAudit,
+    changeTitle
   } from '@/service/getData';
   import { getSessionStore } from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
@@ -285,6 +289,31 @@
     //  this.searchBtn();
     },
     methods: {
+      async titleChange(id) {
+        this.$prompt('标题', '更改标题', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          closeOnClickModal: false,
+        })
+          .then(async ({ value }) => {
+            const {
+              status,
+              message,
+            } = await changeTitle({
+              id,
+              title: value,
+            });
+            if (status !== 0) return this.$message.warning(message);
+            this.$message.success(message);
+            await this.accountList();
+          })
+          .catch(() => {
+            this.$message({
+              type: 'info',
+              message: '取消修改',
+            });
+          });
+      },
       // 导出数据
       exportData() {
         let token = getSessionStore('token');

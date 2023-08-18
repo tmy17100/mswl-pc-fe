@@ -89,27 +89,13 @@
         <el-table-column prop='operateRecord.operationName' label='操作人' width='140' align='center' show-overflow-tooltip />
         <el-table-column label='操作' width='490' align='center'>
           <template slot-scope='scope'>
-            <el-tooltip placement='bottom' effect='light'>
-              <div slot='content'>
-                <span style='color: rgb(16, 16, 16);font-weight: 700;'>提示</span><br />
-                <span>
-                  预结算超出合同价，已记录到
-                  <span style='color: rgb(58, 98, 215);cursor: pointer;'
-                        @click="$router.push('/settle/exceedContract');">
-                    补结算管理
-                  </span>
-                  页面中，下次结算可以选择是否抵消当前超出费用！
-                </span>
-              </div>
-              <i class='el-icon-warning' style='color: red;font-size: 18px;margin-right: 5px;' />
-            </el-tooltip>
             <el-button size='mini' class='searchBtn' type='primary'
                        @click='btnClick("info", scope.row)'>详情
             </el-button>
-            <el-button size='mini' type='primary' @click='btnClick("submitReview", scope.row)'>
+            <el-button v-if='scope.row.status === 0' size='mini' type='primary' @click='btnClick("submitReview", scope.row)'>
               提交审核
             </el-button>
-            <el-button size='mini' type='danger' @click='btnClick("cancelReview", scope.row)'>
+            <el-button v-if='scope.row.status === 1' size='mini' type='danger' @click='btnClick("cancelReview", scope.row)'>
               取消审核
             </el-button>
             <el-button v-if='scope.row.status === 0' size='mini' type='primary'
@@ -143,7 +129,7 @@
 <script>
   import ClientWarehouseStatementInfo from './components/info';
   import SubmitReview from './components/submitReview';
-  import { accountDelete, accountList, cancelApplyFor, changeTitle } from '@/service/getData';
+  import { accountDelete, accountList, cancelApplyFor, changeTitle , accountDetail} from '@/service/getData';
   import { getSessionStore } from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
 
@@ -367,6 +353,7 @@
       btnClick(str, row) {
         switch (str) {
           case 'info':
+            console.log(row.id);
             this.$refs.clientWarehouseStatementInfoRef.dialogOpen(row.id);
             break;
           case 'submitReview':

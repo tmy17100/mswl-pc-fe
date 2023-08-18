@@ -70,6 +70,7 @@
           <el-button size='small' type='primary' @click='generateAccount'>生成台账</el-button>
           <el-button size='small' type='primary' @click='submitReconciliation'>提交调账</el-button>
           <el-button size='small' type='primary' @click='priceRefreshBtn'>价格刷新</el-button>
+          <el-button size='small' type='primary' @click='refreshActualSettlementPrice'>实际结算价格刷新</el-button>
         </el-form-item>
       </el-form>
     </div>
@@ -187,7 +188,7 @@
     generateAccount,
     getAccountList,
     getPriceRefresh,
-    refreshAccountList
+    refreshAccountList, refreshActualSettlementPrice
   } from '@/service/account';
   import { getSessionStore } from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
@@ -537,6 +538,22 @@
           status,
           message
         } = await getPriceRefresh({
+          type: this.searchForm.typeStr
+        })
+        if (status !== 0) return this.$message.warning(message);
+        // 表格刷新
+        await this.getTableData();
+      },
+      // 实际结算价格刷新
+      async refreshActualSettlementPrice() {
+        if (!this.searchForm.typeStr) return this.$message.warning('费用类型不能为空');
+        let {
+          data,
+          status,
+          message
+        } = await refreshActualSettlementPrice({
+          consignorName: this.searchForm.consignorName,
+          supplierName: this.searchForm.supplierName,
           type: this.searchForm.typeStr
         })
         if (status !== 0) return this.$message.warning(message);
