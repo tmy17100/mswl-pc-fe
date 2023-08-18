@@ -648,7 +648,7 @@
         dialogTitle: '',
         dialogVisible: false,
         userData: {
-          fleetName: '',
+          fleetId: '',
           driver: '',
           license: '',
           brand: '',//品牌
@@ -931,7 +931,7 @@
             name: '全部',
           }, ...res.data];
           console.log(this.fleetOption);
-          // this.teamOption = res.data;
+           this.teamOption = res.data;
         }
       },
       async _truckPageList() {
@@ -1013,7 +1013,7 @@
         this.dialogTitle = '添加运输车';
         this.errorShow = false;
         this.userData = {
-          team: '',
+          fleetId: '',
           driver: '',
           num: '',
           type: '',

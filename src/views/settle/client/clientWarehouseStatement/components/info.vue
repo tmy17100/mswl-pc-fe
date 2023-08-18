@@ -39,13 +39,13 @@
                     <div slot='content'>
                       <span style='color: #999;'>
                         结算费用{{
-                          (dialogData.settType === 1 ? dialogData.taxPrice : dialogData.taxSettPrice) || 0
+                          (dialogData.settlementPrice ) || 0
                         }}元
                       </span><br />
                       <span style='color: #999;'>
                         其他结算费用
                         {{
-                          (dialogData.settType === 1 ? dialogData.noTaxPrice : dialogData.noTaxSettPrice) || 0
+                          (dialogData.otherPrice) || 0
                         }}元
                       </span><br />
                     </div>
@@ -93,7 +93,7 @@
               <span>操作记录</span>
             </div>
             <div class='operationTable'>
-              <el-table :data='dialogData.operationData' border>
+              <el-table :data='dialogData.operateRecordList' border>
                 <el-table-column label='操作时间' align='center' width='160px'>
                   <div slot-scope='scope'>{{ scope.row.createTime | timeFormat }}</div>
                 </el-table-column>
@@ -108,50 +108,38 @@
           <div class='baseInfo'>
             <div class='operationTable' style='margin-top:0;'>
               <el-table :data='settlementData' border script>
-                <el-table-column prop='batchNumber' label='批次号' min-width='100' align='center' show-overflow-tooltip />
-                <el-table-column prop='waybillNo' label='运单号' min-width='120' align='center' show-overflow-tooltip />
-                <el-table-column prop='frameNumber' label='车架号' min-width='150' align='center' show-overflow-tooltip />
-                <el-table-column label='运输方式' min-width='120' align='center' show-overflow-tooltip>
+                <el-table-column prop='customerName' label='委托商' min-width='100' align='center' show-overflow-tooltip />
+                <el-table-column label='结算类型' min-width='120' align='center' show-overflow-tooltip>
                   <template slot-scope='scope'>
-                    {{ scope.row.transportationTerms === 1 ? '公路' : '水路' }}
+                    {{ scope.row.settlementType  === 0 ? '库房' : '港口' }}
                   </template>
                 </el-table-column>
-                <el-table-column prop='brandName' label='品牌' align='center' show-overflow-tooltip />
-                <el-table-column prop='modelName' label='型号' align='center' show-overflow-tooltip />
-                <el-table-column prop='departurePlace' label='起始地' min-width='150' align='center' show-overflow-tooltip>
+                <el-table-column prop='name' label='港口/库房名称' min-width='150' align='center' show-overflow-tooltip />
+                <el-table-column prop='standingBookMonth' label='台账月' align='center' show-overflow-tooltip />
+                <el-table-column prop='taskDate' label='作业时间' align='center' show-overflow-tooltip />
+                <el-table-column prop='taskNum' label='作业数量' min-width='150' align='center' show-overflow-tooltip/>
+                <el-table-column prop='taskType' label='作业类型' min-width='150' align='center' show-overflow-tooltip/>
+                <el-table-column label='结算方式' min-width='120' align='center' show-overflow-tooltip>
                   <template slot-scope='scope'>
-                    {{
-                      scope.row.departurePlaceType === 1 ? scope.row.departurePlace : scope.row.departurePort
-                    }}
-                  </template>
-                </el-table-column>
-                <el-table-column prop='arrivePlace' label='交车地' min-width='150' align='center' show-overflow-tooltip>
-                  <template slot-scope='scope'>
-                    {{
-                      scope.row.arrivePlaceType === 1 ?
-                      scope.row.arrivePlace : scope.row.arrivePort
-                    }}
+                    {{ scope.row.settlementStyle  === 1 ? '合同价' : '预结算价' }}
                   </template>
                 </el-table-column>
                 <el-table-column prop='taxRate' label='税率' align='center' />
-                <el-table-column prop='standingBookMonth' label='台账月' min-width='100' align='center'
-                  show-overflow-tooltip />
-                <el-table-column v-if='settlement === 1' prop='taxContractPrice' label='含税合同价' align='center'
-                  show-overflow-tooltip />
-                <el-table-column v-else prop='taxPreparePrice' label='含税预结算价' align='center' show-overflow-tooltip />
-                <el-table-column v-if='settlement === 1' prop='contractPrice' label='不含税合同价' align='center'
-                  show-overflow-tooltip width='120' />
-                <el-table-column v-else prop='preparePrice' label='不含税预结算价' align='center'
-                  show-overflow-tooltipwidth='120' />
+                <el-table-column v-if='settlementStyle === 1' prop='taxPrice' label='含税合同价' align='center'
+                                 show-overflow-tooltip />
+                <el-table-column v-else prop='taxPrice' label='含税预结算价' align='center' show-overflow-tooltip />
+                <el-table-column v-if='settlementStyle === 1' prop='price' label='不含税合同价' align='center'
+                                 show-overflow-tooltip width='120' />
+                <el-table-column v-else prop='price' label='不含税预结算价' align='center'
+                                 show-overflow-tooltipwidth='120' />
                 <el-table-column prop='taxAdjustPrice' label='含税调整金额' align='center' show-overflow-tooltip width='120' />
-                <el-table-column prop='oilPrice' label='油价联动金额' align='center' show-overflow-tooltip width='120' />
               </el-table>
             </div>
             <div class='paginationContainer' style='display: flex;align-items: center;padding: 10px 20px;'>
               <span>共{{ settlementDataTotal }}条</span>
               <el-pagination background :page-sizes='[10, 20, 30, 40]' layout='sizes,prev, pager, next,jumper'
-                :total='settlementDataTotal' @size-change='settlementSizeChange' @current-change='settlementCurrentChange'
-                @prev-click='settlementCurrentChange' @next-click='settlementCurrentChange' />
+                             :total='settlementDataTotal' @size-change='settlementSizeChange' @current-change='settlementCurrentChange'
+                             @prev-click='settlementCurrentChange' @next-click='settlementCurrentChange' />
             </div>
           </div>
         </el-tab-pane>
@@ -176,16 +164,16 @@
             <div class='paginationContainer' style='display: flex;align-items: center;padding: 10px 20px;'>
               <span>共{{ otherSettlementDataTotal }}条</span>
               <el-pagination background :page-sizes='[10, 20, 30, 40]' layout='sizes,prev, pager, next,jumper'
-                :total='otherSettlementDataTotal' @size-change='otherSettlementSizeChange'
-                @current-change='otherSettlementCurrentChange' @prev-click='otherSettlementCurrentChange'
-                @next-click='otherSettlementCurrentChange' />
+                             :total='otherSettlementDataTotal' @size-change='otherSettlementSizeChange'
+                             @current-change='otherSettlementCurrentChange' @prev-click='otherSettlementCurrentChange'
+                             @next-click='otherSettlementCurrentChange' />
             </div>
           </div>
         </el-tab-pane>
         <el-tab-pane label='开票信息' v-if='dialogData.status !== 0 && dialogData.status !== 1' name='fourth'>
           <div class='baseInfo'>
             <div class='operationTable' style='margin-top:0'>
-              <el-table :data='invoiceData' border script>
+              <el-table :data='infoInvoice' border script>
                 <el-table-column label='序号' align='center' type='index' />
                 <el-table-column prop='invoiceNo' label='发票号码' align='center' />
                 <el-table-column prop='invoiceCode' label='发票代码' align='center' />
@@ -216,6 +204,9 @@ export default {
   name: 'info',
   data() {
     return {
+      detailData:{
+        statistics:''
+      },
       loading: false,
       dialogVisible: false,
       settlement: 1,

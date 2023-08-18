@@ -4,6 +4,8 @@ import fetch from '@/config/fetch';
 export const
     // 台账管理 台账明细 列表
     getAccountList = data => fetch('/platform/settlement/account/pageList', data, 'POST'),
+    // 台账管理 台账明细 刷新实际结算价格
+    refreshActualSettlementPrice =data =>fetch('/platform/settlement/account/refreshActualSettlementPrice',data,'POST'),
     // 台账管理 台账明细 生成台账/提交调账 详情
     getAccountDetail = data => fetch('/platform/settlement/account/accountDetail', data, 'GET'),
     // 台账管理 台账明细 生成台账/提交调账 提交

@@ -73,7 +73,7 @@ window.exportExcel = function(url, exportParams, exportName) {
             'Content-Type': 'application/json',
             'Authorization': token
         },
-        'timeout': 5 * 60 * 1000
+        'timeout': 50 * 60 * 1000
     })
         .then((res) => {
             return res.blob();
