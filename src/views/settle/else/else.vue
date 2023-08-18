@@ -54,21 +54,32 @@
         <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
         <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
         <el-button size='small' type='primary' @click='addBtn'>添加</el-button>
+        <el-button size='small' type='primary' @click='createBtn'>生成对账单</el-button>
       </div>
     </div>
     <div class='content'>
       <div class='tableContainer'>
         <el-table
+          ref='multipleTable'
           v-loading='tableLoad'
           :data='TableDatas'
           style='width: 100%'
           border
           stripe
+          tooltip-effect='dark'
+          @select='handleCurrentChange1'
+          @select-all='handleCurrentChangeAll'
+          :reserve-selection='true'
+          :row-key='(row)=>{return row.id}'
           :header-cell-style="{color:'#3B3B3B','font-size':'13px','height':'48px',background:'#E8E8E8'}"
           :cell-style="{'color':'#7F7F7F','font-size':'13px','height':'52px',}"
         >
+          <el-table-column type='selection' align='center' width='50px'
+                           :selectable='selectable'
+                           :reserve-selection='true'/>
           <el-table-column label='序号' align='center' width='50px' type='index' />
           <el-table-column prop='costNum' label='费用编号' align='center' show-overflow-tooltip />
+          <el-table-column prop='standingBookMonth' label='台账月' align='center' />
           <el-table-column prop='companyType' label='公司类型' align='center'>
             <span slot-scope='scope'>{{ scope.row.companyType|getCompanyType }}</span>
           </el-table-column>
@@ -104,6 +115,10 @@
               </el-button>
               <el-button v-if='scope.row.auditType==2 && scope.row.isStatement !== 1' size='mini'
                          type='primary' @click='referClick(scope.row)'>提交对账
+              </el-button>
+              <el-button
+                size="mini" type="primary"@click="confirmBtn(scope.row.id,scope.row.standingBookMonth)">
+                {{ scope.row.standingBookMonth === null ? '添加台账月' : '修改台账月' }}
               </el-button>
             </template>
           </el-table-column>
@@ -408,6 +423,29 @@
         />
       </div>
     </el-dialog>
+    <el-dialog :title='dialogLedgerTitle' :visible.sync='ledgerVisible' width='400px'  center
+               @close='ledgerClose'>
+      <div class='leader-input'>
+        <span>请输入台账月：</span>
+        <el-date-picker v-model='standingBookMonth' size='mini' value-format='yyyy-MM' type='month'
+                        placeholder='请选择台账月' />
+        <div style='display:inline-block;width:calc(100% - 130px);text-align:right;margin-top: 10px'>
+          <el-button size='small' class='searchBtn' @click='dialogSubmit(id)'>确 定</el-button>
+          <el-button size='small' class='resetBtn' @click='dialogMouthClose'>取 消</el-button>
+        </div>
+      </div>
+    </el-dialog>
+    <el-dialog   :title="importShow ? '导入生成对账单' : '生成对账单'"
+                 :visible.sync='dialogElseVisible'
+                 width='950px' center
+                 @close='dialogElseClose'>
+    <else-Add-account :check-table-data='JSON.parse(JSON.stringify(checkTableData))'
+             :import-show='importShow'
+             @selectionTable='selectChange'
+          ref='accountState'>
+      <template slot='label'>基础信息</template>
+    </else-Add-account>
+  </el-dialog>
   </div>
 </template>
 
@@ -424,17 +462,27 @@
     againOtherNew,
     detailList,
     getReconciliation,
-    settlementId,
+    settlementId, addStandingBookMonth,
   } from '@/service/contract';
   import { highwayLineSelectList, highwayLineSelectWaterSupplier } from '@/service/financial';
   import {assignVehicle, supplierListSelectPort} from '@/service/vehiclelog';
-  import { customerInfoSelectList, selectListBySourceId } from '@/service/getData';
+  import {changeTitle, customerInfoSelectList, selectListBySourceId} from '@/service/getData';
   import divBorder from '@/components/divBorder';
   import { getSessionStore } from '@/config/mUtils';
-
+  import accountState from "@/views/settle/supplier/components/accountState.vue";
+  import {updateStandingBook} from "@/service/basicfile";
+  import GenerateStatement
+    from "@/views/settle/client-port-warehouse-settlement/components/generateStatement.vue";
+  import {clientPortWarehouseSettlementUpdateBatchStandingBookMonth} from "@/service/warehouse";
+  import consignorAccount from "@/views/settle/entrust/components/consignorAccount.vue";
+import elseAddAccount from  "@/views/settle/else/components/elseAddAccount.vue"
+  import refuteResourcesCarAccount
+    from "@/views/settle/supplier/components/refuteResourcesCarAccount.vue";
   export default {
 
-    components: { divBorder },
+    components: {
+      refuteResourcesCarAccount,
+      consignorAccount, GenerateStatement, accountState, divBorder,elseAddAccount },
     data() {
       return {
         id:'',
@@ -515,6 +563,29 @@
             label: '已取消',
           },
         ],
+        selectedData: [],
+        dialogElseVisible: false,
+        settlement: '', // 生成对账单时的结算方式
+        checkList: [], // 导入生成账单 选择数据
+        billTitle: '',
+        checkLoad: false,
+        informationData: {
+          company:'', // 公司名称
+          Settlement: 1, // 结算方式
+          sumIncluded: '', // 合计含税费用
+          sumNotIncluded: '', // 合计不含税费用
+          title: '', //
+          isInvoicing: 0, // 是否抵扣开票
+          Invoicing: '', // 选择抵扣费用
+          Deductible: '', // 抵扣费用
+          remark: '',
+        },
+        sumNotIncluded: 0,
+        oldCompany: '', // 原公司
+        checkTableData:[],
+        visible: false, // 导入生成账单 显示
+        importShow: false,
+        stepData: [],
         companyList: [],
         modifyData: {
           companyTypeId: '',//公司类型
@@ -632,7 +703,30 @@
         },
         currentRow: null,
         billDataSelection: [],//对账单选择
+        // 台账月
+        standingBookMonth: '',
+        status:'',
+        dialogLedgerTitle:'修改台账月',
+        ledgerVisible: false,
+        ledgerLoad: false,
+        ledger: '',
+        ledgerData: [],
+        importLoading: false,
+        ledgerMonth: null,
+        tableData:[],
+        value:'',
+        standingBookMothData:{
+          id:'',
+          standingBookMoth:'',
+        },
+
       };
+    },
+    checkTableData(val) {
+      console.log(val);
+      this.sumNotIncluded = this.calculation(val, 'sumNotIncluded');
+      this.informationData.company = this.checkTableData[0].Waybill;
+      this.oldCompany = this.checkTableData[0].Waybill;
     },
     filters: {
       getCompanyType(val) {
@@ -660,7 +754,8 @@
         }
       },
     },
-    computed: {},
+    computed: {
+    },
     created() {
       this.searchBtn();
       this.feeIds();
@@ -670,9 +765,8 @@
         this.companyTypeListMap.set(item.companyTypeName, item.companyTypeId);
 
       });
-      this.init();
-    },
 
+    },
     methods: {
       handleChange(id,idx){
         this.id=idx
@@ -945,6 +1039,11 @@
         this.page = page;
         this.expensepaging();
       },
+      // 关闭弹窗并刷新页面
+      closeDialogAndSearch() {
+        this.dialogElseClose();
+        this.searchBtn();
+      },
       // 取消审核
       cancelClick(row) {
         this.$confirm('确认取消审核当前任务吗？', '提示', {
@@ -1102,6 +1201,86 @@
         this.modifyData = {};
         this.typeid = '0';
       },
+      //生成对账单
+      createBtn(){
+        if (this.checkTableData.length <= 0)
+          return this.$message.warning('请至少选择一条结算数据！');
+        let companyFlag= false; // 公司名称
+        let taxFlag = false; // 税率
+        let reconciliationFlag = false; // 是否生成对账单
+        if (this.checkTableData.length > 0) {
+          const {
+            consignorId,
+            taxRate,
+          } = this.checkTableData[0];
+          this.checkTableData.forEach((item) => {
+            if (item.consignorId !== consignorId) {
+              companyFlag = true;
+            }
+            if (item.taxRate !== taxRate) {
+              taxFlag = true;
+            }
+            if (item.isStatement) {
+              reconciliationFlag = true;
+            }
+          });
+        }
+        if (companyFlag) return this.$message.warning('只能选择同一家公司数据！');
+        if (taxFlag) return this.$message.warning('部分数据税率不相等！');
+        if (reconciliationFlag) return this.$message.warning('部分数据已生成对账单！');
+            // 生成对账单弹窗显示
+        this.dialogElseVisible = true;
+        this.$nextTick(() => {
+          this.$refs.accountState.$nextTick(() => {
+            this.$refs.accountState.init(this.checkTableData);
+          });
+          this.importShow = false;
+        });
+      },
+      // 多选事件触发
+      handleCurrentChange1(val) {
+        this.checkTableData = val;
+        let Waybill = '';
+        if (val.length > 0) {
+          const array = val.filter((item, index) => {
+            // 取第一行
+            if (index === 0) Waybill = item.companyName;
+            // 赛选不等于第一行的数据
+            return Waybill !== item.companyName;
+          });
+          // 筛选  供应商相同数据
+          this.checkTableData = val.filter(item => Waybill === item.companyName);
+          // 与第一行不相等的数据
+          array.forEach((value) => {
+            // 只有使用表格原数据，才会生效   从表格原数据中赛选
+            this.$message.warning('只能选择相同的供应商');
+            this.$refs.multipleTable.toggleRowSelection(this.TableDatas.find(item => value.id === item.id), false);
+          });
+        }
+      },
+      handleCurrentChangeAll(val) {
+        this.checkTableData = val;
+      },
+      // 子组件 表格勾选触发
+      selectChange(val) {
+        // 先清空选择
+        this.$refs.multipleTable.clearSelection();
+        // 将子组件表格数据赋值。
+        this.checkTableData = val;
+        this.$nextTick(() => {
+          val.forEach((row) => {
+            // 只有使用表格原数据，才会生效   从表格原数据中赛选  重新勾选
+            this.$refs.multipleTable.toggleRowSelection(this.TableDatas.find(item => row.id === item.id));
+          });
+        });
+      },
+      dialogElseClose(){
+        this.dialogElseVisible = false;  //关闭窗口
+      },
+      selectable(row, index) {
+        // 是否生成对账单 0：否 1：是  否 则不让勾选
+        return row.isStatement !== 1;
+      },
       //修改
       async modify(row) {
         this.dialogTitle = '修改其他发票';
@@ -1176,6 +1355,35 @@
         this.billData.companyId = row.companyId
         this.otherId = row.id
         this.billSearch()
+      },
+
+      //台账月
+      confirmBtn(id){
+          //打开弹窗
+          this.ledgerVisible = true;
+          this.settlement = id;
+          this.searchBtn();
+      },
+
+      //关闭弹窗
+        ledgerClose(){
+        this.ledgerVisible = false;
+      },
+      //取消
+      dialogMouthClose(){
+        this.ledgerVisible = false;
+    },
+      async dialogSubmit() {
+          const {
+            status,
+            message,
+          } = await addStandingBookMonth({
+            month: this.standingBookMonth,
+            id:this.settlement,
+          });
+          if (status !== 0) return this.$message.warning(message);
+          this.$message.success(message);
+          this.dialogMouthClose();
       },
       //对账查询
       async billSearch(){
@@ -1597,7 +1805,7 @@
       padding: 0;
     }
     .el-input--mini .el-input__inner{
-      padding: 0 7px;
+      padding: 0 25px;
     }
   }
   .paginationContainer {

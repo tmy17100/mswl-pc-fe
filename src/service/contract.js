@@ -122,7 +122,11 @@ export const feeId = (data) => fetch(`/platform/paramCategoryAttr/selectCategory
 //提交对账-查询
 export const getReconciliation = (data) => fetch(`/platform/othercost/getReconciliation`,  data, 'GET');
 //提交对账-确认
-export const settlementId = (otherId,settId) => fetch(`/platform/othercost/mergeReconciliation/${otherId}/${settId}`, {},'POST');
+export let settlementId = (otherId, settId) => fetch(`/platform/othercost/mergeReconciliation/${otherId}/${settId}`, {},'POST');
+//生成对账单
+export const elseAdd = data => fetch('/platform/customer/account/add', data, 'POST');
+//添加台账月
+export const addStandingBookMonth = (data) => fetch(`/platform/othercost/addStandingBookMonth`, data, 'GET');
 
 /**
  *抵扣开票费用
