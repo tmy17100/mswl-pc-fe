@@ -200,7 +200,8 @@ export const getDeductIdOptions = (data) => fetch('/platform/deductionInvoicingC
 export const getDeductionPriceId = (data) => fetch('/platform/customer/accountPriceDifference/getSelectData', data, 'GET');
 // 对账单发票列表
 export const getInvoiceList = id => fetch(`/platform/invoice/manage/invoiceManageList/${id}`, {}, 'GET');
-
+//对账单新增获取单位信息
+export const selectCategoryAttr = () => fetch(`/platform/paramCategoryAttr/selectCategoryAttr?categoryCd=zd_1692322609310`, {}, 'GET');
 // 对账单审核列表
 export const getStatementAuditList = data => fetch('/platform/customer/account/auditList', data, 'GET');
 // 对账单复核/财务确认列表

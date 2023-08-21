@@ -44,6 +44,26 @@
                 autosize />
             </el-form-item>
           </el-col>
+          <el-col :span='12'>
+            <el-form-item label='数量：' prop='quantity' label-width='150px'>
+              <el-input
+                v-model='invoiceData.quantity'
+                type='textarea'
+                autosize />
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label='单位：' prop='unit' label-width='150px'>
+              <el-select
+                v-model='invoiceData.unit' placeholder="请选择">
+                <el-option
+                  v-for='(item, index) in unitNameOptions'
+                  :key='index'
+                  :label='item.classaName'
+                  :value='item.classaName' />
+              </el-select>
+            </el-form-item>
+          </el-col>
           <el-col :span='24'>
             <el-form-item label='备注：' prop='remark' label-width='150px'>
               <el-input
@@ -153,9 +173,10 @@
     addInvoice,
     getDeductIdOptions, getDeductionPriceId,
     getSelectData,
-    getServiceName,
+    getServiceName, selectCategoryAttr,
     updateInvoice,
   } from '@/service/getData';
+  import {getPortName} from "@/service/vehiclelog";
 
   export default {
     name: 'addInvoice',
@@ -190,6 +211,8 @@
           taxPrice: 0,
           unitPrice: 0,
           specificaModel: '',
+          quantity: 0,
+          unit:'',
           remark: '',
           isDeduct: 0,
           deductId: '',
@@ -241,6 +264,20 @@
             {
               required: true,
               message: '请输入规格型号',
+              trigger: 'blur',
+            },
+          ],
+          quantity:  [
+            {
+              required: true,
+              message: '请输入数量',
+              trigger: 'blur',
+            },
+          ],
+          unit:  [
+            {
+              required: true,
+              message: '请选择单位',
               trigger: 'blur',
             },
           ],
@@ -310,6 +347,8 @@
         },
         // 服务名称数据
         serviceNameOptions: [],
+        //单位数据
+        unitNameOptions: [],
         // 抵扣开票数据
         deductIdOptions: [],
         // 超合同金额数据
@@ -341,6 +380,15 @@
         } = await getServiceName();
         if (status !== 0) return this.$message.warning(message);
         this.serviceNameOptions = data;
+      },
+      async _selectCategoryAttr(){
+        const {
+          data,
+          message,
+          status,
+        } = await selectCategoryAttr();
+        if (status !== 0) return this.$message.warning(message);
+        this.unitNameOptions = data;
       },
       auditConfirmClick() {
         console.log(this.invoiceData.settlementNum, this.settlementNum);
@@ -389,6 +437,8 @@
           taxPrice: 0,
           unitPrice: 0,
           specificaModel: '',
+          quantity: 0,
+          unit:'',
           remark: '',
           isDeduct: 0,
           deductId: '',

@@ -279,6 +279,7 @@
           this.$refs.addInvoice.addOrEdit = 'add';
           this.$refs.addInvoice.getServiceName();
           this.$refs.addInvoice.getSelection(this.purchaserId);
+          this.$refs.addInvoice._selectCategoryAttr()
           // this.$refs.addInvoice.settlementNum = this.settlementQuantityCalculation()
         });
       },
@@ -297,6 +298,7 @@
           this.$refs.addInvoice.addOrEdit = 'edit';
           this.$refs.addInvoice.getServiceName();
           this.$refs.addInvoice.getSelection(this.purchaserId);
+          this.$refs.addInvoice._selectCategoryAttr()
         });
       },
       deleteTableClick(id) {
