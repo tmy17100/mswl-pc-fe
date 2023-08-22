@@ -109,10 +109,12 @@ export default {
         sumIncluded: '', // 合计含税费用
         sumNotIncluded: '', // 合计不含税费用
         title: '', //
+        IsoilPrice: 0,
         isInvoicing: 0, // 是否抵扣开票
         Invoicing: '', // 选择抵扣费用
         Deductible: '', // 抵扣费用
         remark: '',
+        settIds:'',
       },
       InvoicingList: [], // 选择抵扣费用 下拉
       sumContract: 0,
@@ -126,6 +128,11 @@ export default {
         Deductible:'',
       },
       rules: {
+        plan: {
+          required: true,
+          message: ' ',
+          trigger: 'blur',
+        },
         title: {
           required: true,
           message: '请输入对账单标题',
@@ -187,6 +194,8 @@ export default {
   methods:{
     init(data) {
       this.tableData = JSON.parse(JSON.stringify(data));
+      this.informationData.sumIncluded = this.calculation(this.tableData, 'costAmount');
+      this.informationData.sumNotIncluded = this.calculation(this.tableData, 'excludingTaxAmount');
       this.informationData.company = this.oldCompany = this.tableData[0].companyName;
     },
     isInvoicingChange(value) {
@@ -213,13 +222,15 @@ export default {
         title,
         isInvoicing,
         Invoicing,
+        IsoilPrice,
         Deductible,
+        settIds,
         remark,
       } = this.informationData;
-      let settIds = '';
+      let otherCostIds = '';
       this.tableData.forEach((item, index) => {
         // 最后一个不加逗号
-        settIds += index === this.tableData.length - 1 ? item.id : `${item.id},`;
+        otherCostIds += index === this.tableData.length - 1 ? item.id : `${item.id},`;
       });
       const obj = {
         companyId: this.tableData[0].companyId,
@@ -228,13 +239,15 @@ export default {
         settType: this.settlement,
         taxPrice: Number(sumIncluded),
         noTaxPrice: Number(sumNotIncluded),
+        otherCostIds: this.tableData.length > 0 ? otherCostIds : '',
+        isOilPrice:IsoilPrice,
         title,
         isDeduct: isInvoicing,
         deductId: Invoicing.id,
         deductAmount: Deductible,
         remark,
         type: this.type,
-        settIds: this.tableData.length > 0 ? settIds : '',
+        settIds: settIds,
       };
       if (isInvoicing === 1) {
         delete obj.deductAmount;
@@ -274,6 +287,13 @@ export default {
       }
       // 清除提示
       this.$refs.ruleForm.resetFields();
+    },
+    calculation(table, zi) {
+      let sum = 0;
+      table.forEach((item) => {
+        sum += Number(item[zi]);
+      });
+      return sum.toFixed(2);
     },
   }
 }

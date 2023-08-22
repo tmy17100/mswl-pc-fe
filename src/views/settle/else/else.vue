@@ -1254,7 +1254,7 @@ export default {
         // 与第一行不相等的数据
         array.forEach((value) => {
           // 只有使用表格原数据，才会生效   从表格原数据中赛选
-          this.$message.warning('只能选择相同的供应商');
+          this.$message.warning('只能选择相同的公司');
           this.$refs.multipleTable.toggleRowSelection(this.TableDatas.find(item => value.id === item.id), false);
         });
       }
