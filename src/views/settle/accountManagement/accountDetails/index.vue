@@ -70,7 +70,7 @@
           <el-button size='small' type='primary' @click='generateAccount'>生成台账</el-button>
           <el-button size='small' type='primary' @click='submitReconciliation'>提交调账</el-button>
           <el-button size='small' type='primary' @click='priceRefreshBtn'>价格刷新</el-button>
-          <el-button size='small' type='primary' @click='refreshActualSettlementPrice'>实际结算价格刷新</el-button>
+<!--          <el-button size='small' type='primary' @click='refreshActualSettlementPrice'>实际结算价格刷新</el-button>-->
         </el-form-item>
       </el-form>
     </div>
