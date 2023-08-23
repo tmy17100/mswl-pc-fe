@@ -82,8 +82,22 @@
         </el-table-column>
         <el-table-column label='结算方式' prop='settType' align='center' :formatter='settTypeFormat' />
         <el-table-column label='税率（%）' prop='taxRate' align='center' />
-        <el-table-column label='合计含税费用' prop='taxPrice' align='center' />
-        <el-table-column label='合计不含税费用' prop='noTaxPrice' align='center' />
+        <el-table-column label='合计含税费用' align='center'>
+          <template slot-scope='scope'>
+            <div>
+              <span v-if='scope.row.settType === 1'>{{ scope.row.taxPrice }}</span>
+              <span v-else>{{ scope.row.taxSettPrice }}</span>
+            </div>
+          </template>
+        </el-table-column>
+        <el-table-column prop='noTaxPrice' label='合计不含税费用' width='120' align='center'>
+          <template slot-scope='scope'>
+            <div>
+              <span v-if='scope.row.settType === 1'>{{ scope.row.noTaxPrice }}</span>
+              <span v-else>{{ scope.row.noTaxSettPrice }}</span>
+            </div>
+          </template>
+        </el-table-column>
         <el-table-column label='状态' prop='status' align='center' :formatter='statusFormat' />
         <el-table-column prop='operateRecord.operationName' label='操作人' width='140' align='center' show-overflow-tooltip />
         <el-table-column label='生成时间' prop='createTime' align='center' />

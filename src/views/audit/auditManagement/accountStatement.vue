@@ -447,6 +447,14 @@
             label: '提车费',
             value: 9,
           },
+          {
+            label: '委托商港口库房费',
+            value: 13,
+          },
+          {
+            label: '供应商港口库房费',
+            value: 14,
+          },
         ],
         total: 0,
         tableLoad: false,
@@ -517,6 +525,12 @@
             break;
           case 9:
             returnStr = '提车费';
+            break;
+          case 13:
+            returnStr = '委托商港口库房费';
+            break;
+          case 14:
+            returnStr = '供应商港口库房费';
             break;
           default:
             returnStr = '--';
