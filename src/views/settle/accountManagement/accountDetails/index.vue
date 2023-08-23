@@ -70,7 +70,7 @@
           <el-button size='small' type='primary' @click='generateAccount'>生成台账</el-button>
           <el-button size='small' type='primary' @click='submitReconciliation'>提交调账</el-button>
           <el-button size='small' type='primary' @click='priceRefreshBtn'>价格刷新</el-button>
-<!--          <el-button size='small' type='primary' @click='refreshActualSettlementPrice'>实际结算价格刷新</el-button>-->
+         <el-button size='small' type='primary' @click='refreshActualSettlementPrice'>实际结算价格刷新</el-button>
         </el-form-item>
       </el-form>
     </div>
@@ -358,7 +358,7 @@
             }
             console.log(tipStr, index, tipStrArr.length);
           });
-          return this.$message.warning('车架号：' + tipStr + '差额为空无法提交调账');
+          return this.$message.warning('车架号：' + tipStr + '收入运费或收入装卸费或支出费用 差额为空无法提交调账');
         }
       },
       // 获取表格数据
