@@ -183,8 +183,11 @@
           <el-menu-item-group v-has="'pc_brand_transport_shipping'">
             <el-menu-item index='/vehicle/shippingStatistics'>发运统计报表</el-menu-item>
           </el-menu-item-group>
-          <el-menu-item-group v-has="'pc_operate_record_report'">
+          <el-menu-item-group>
             <el-menu-item index='/vehicle/operateRecordReport'>操作记录统计报表</el-menu-item>
+          </el-menu-item-group>
+          <el-menu-item-group >
+            <el-menu-item index='/vehicle/portInformation'>集港信息统计</el-menu-item>
           </el-menu-item-group>
         </el-submenu>
         <el-submenu index='/vehicle/line' v-has="'pc_logistics_configure'">
@@ -210,6 +213,7 @@
           <el-menu-item-group v-has="'pc_cams_transfer_manage'">
             <el-menu-item index='/vehicle/transmissionManagement'>长安民生传输管理</el-menu-item>
           </el-menu-item-group>
+
         </el-submenu>
       </el-menu>
     </div>

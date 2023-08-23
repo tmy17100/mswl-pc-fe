@@ -582,3 +582,9 @@ export const statisticalAnalysisOfBrandTrafficList = (data) => fetch('/platform/
 export const getShippingList = (data) => fetch('/platform/vehicleDeployCar/statisticsReportQuery', data, 'GET');
 // 船舶运行动态表
 export const shipRunningDynamicTableList = (data) => fetch('/platform/shipOperationInfo/queryList', data, 'GET');
+//集港信息统计-港口名称查询
+export const getPortsList = (data) => fetch('/platform/portFocusManage/getPorts', data, 'GET');
+//集港信息统计-品牌名称查询
+export const getPortName = (data) => fetch('/platform/portFocusManage/getBrands', data, 'GET');
+//集港信息统计-集港信息查询
+export const getPageListByPB = (data) => fetch('/platform/portFocusManage/pageListByPB', data, 'GET');

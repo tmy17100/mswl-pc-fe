@@ -187,6 +187,7 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
     statisticalAnalysisOfBrandTraffic = r => require.ensure([], () => r(require('./views/vehiclelog/statisticalAnalysisReport/statisticalAnalysisOfBrandTraffic/index')), 'statisticalAnalysisOfBrandTraffic'),
     shippingStatistics = r => require.ensure([], () => r(require('./views/vehiclelog/statisticalAnalysisReport/shippingStatistics/index')), 'shippingStatistics'),
     operateRecordReport = r => require.ensure([], () => r(require('./views/vehiclelog/statisticalAnalysisReport/operateRecordReport/index')), 'operateRecordReport'),
+    portInformation = r => require.ensure([], () => r(require('./views/vehiclelog/statisticalAnalysisReport/portInformation/index')), 'portInformation'),
     // 库房 START
     consignorWarehouseNew = r => require.ensure([], () => r(require('./views/basicfile/warehouseManagement/index')), 'consignorWarehouseNew'),
     portWarehouseCharges = r => require.ensure([], () => r(require('./views/warehouseManagement/port-warehouse-charges/index')), 'portWarehouseCharges'),
@@ -722,6 +723,12 @@ export default new Router({
                             'path': '/vehicle/shippingStatistics',
                             'name': 'shippingStatistics',
                             'component': shippingStatistics
+                        },
+                        // 集港信息统计
+                        {
+                            'path': '/vehicle/portInformation',
+                            'name': 'portInformation',
+                            'component': portInformation
                         },
                         //操作记录统计报表
                         {
@@ -1420,7 +1427,7 @@ export default new Router({
                             'meta': {
                                 'title': '整车结算'
                             }
-                        },
+                        }
                         // 财务审核-金融监管
                         // {
                         //     'path': '/audit/financialSupervision',
