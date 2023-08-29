@@ -1025,7 +1025,7 @@
                 estimatePrice: estimatePrice,
                 carModelList: model.map((item) => {
                   return {
-                    modelId: item[1],
+                    modelId: item[0],
                     modelName: this.modelMap.get(item[1]),
                     brandId: item[0],
                     brandName: this.brandMap.get(item[0]),

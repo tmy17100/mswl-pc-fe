@@ -296,8 +296,8 @@
         this.loading = false;
         if (status !== 0) return this.$message.warning(message);
         this.$message.success(message);
-        await this.resetBtn();
-        await this.getTableData();
+        //await this.resetBtn();
+       // await this.getTableData();
       },
       // 生成台账
       generateAccount() {
