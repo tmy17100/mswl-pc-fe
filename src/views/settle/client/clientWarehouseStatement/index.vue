@@ -122,7 +122,7 @@
     <!-- 详情 -->
     <client-warehouse-statement-info ref='clientWarehouseStatementInfoRef' />
     <!-- 提交审核 -->
-    <submit-review ref='submitReviewRef' />
+    <submit-review  ref='submitReviewRef' :searchBtn="searchBtn"/>
   </div>
 </template>
 

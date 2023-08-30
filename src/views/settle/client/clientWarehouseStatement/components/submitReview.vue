@@ -246,6 +246,13 @@
         return returnStr;
       },
     },
+    props:{
+      searchBtn:{
+        type:Function,
+        default:null,
+      }
+    },
+
     methods: {
       dialogOpen(id) {
         this.auditVisible = true;
@@ -330,13 +337,13 @@
             } = await submitAuditInvoice({
               id: this.basicId,
               isDetailedList: this.isSalesList,
-              type: this.searchForm.type,
+              type: 13,
             });
             if (status === 0) {
               this.$message.success(message);
               this.auditVisible = false;
               this.$refs.ruleForm2.resetFields();
-              await this.accountList();
+              await this.searchBtn();
             } else {
               this.$message.warning(message);
             }
