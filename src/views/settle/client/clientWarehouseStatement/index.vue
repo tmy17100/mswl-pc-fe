@@ -84,7 +84,9 @@
         <el-table-column label='税率（%）' prop='taxRate' align='center' />
         <el-table-column label='合计含税费用' prop='taxPrice' align='center' />
         <el-table-column label='合计不含税费用' prop='noTaxPrice' align='center' />
-        <el-table-column label='状态' prop='status' align='center' :formatter='statusFormat' />
+        <el-table-column prop='status' label='状态' align='center'>
+          <div slot-scope='scope'>{{ getState(scope.row.status) }}</div>
+        </el-table-column>
         <el-table-column label='生成时间' prop='createTime' align='center' />
         <el-table-column prop='operateRecord.operationName' label='操作人' width='140' align='center' show-overflow-tooltip />
         <el-table-column label='操作' width='490' align='center'>
@@ -130,7 +132,7 @@
   import ClientWarehouseStatementInfo from './components/info';
   import SubmitReview from './components/submitReview';
   import { accountDelete, accountList, cancelApplyFor, changeTitle , accountDetail} from '@/service/getData';
-  import { getSessionStore } from '@/config/mUtils';
+  import {formatDateTime, getSessionStore} from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
 
   export default {
@@ -244,6 +246,32 @@
         settlement: '',
         checkTableData: [], // 列表选中数据
       };
+    },
+    computed: {
+      getState(state) {
+        return function (state) {
+          switch (state) {
+            case 0:
+              return '待提交审核';
+            case 1:
+              return '审核对账单中';
+            case 2:
+              return '待提交开票';
+            case 3:
+              return '开票中';
+            case 4:
+              return '已开票';
+            case 6:
+              return '待财务审核';
+            case -1:
+              return '审核未通过';
+            case -2:
+              return '系统开票失败';
+            case -10:
+              return '已取消';
+          }
+        };
+      },
     },
     mounted() {
       this.defaultSearchForm = JSON.parse(JSON.stringify(this.searchForm));

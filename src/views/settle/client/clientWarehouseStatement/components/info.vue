@@ -211,7 +211,7 @@ export default {
       dialogVisible: false,
       settlement: 1,
       activeName: 'first',
-      dialogData: {},
+      dialogData: [],
       stepData: [],
       operationData: [],
       settlementSearchForm: {
@@ -275,6 +275,12 @@ export default {
       } = await accountDetail(id);
       this.loading = false;
       if (status !== 0) return this.$message.warning(message);
+      this.dialogData = data;
+      this.settlementSearchForm.id = this.otherSettlementSearchForm.id = id;
+      this.dialogData.table1 = [{
+        settNo: data.settNo,
+        settlementPrice: data.settlementPrice,
+      }];
       if (data.auditRecordList) {
         this.stepData = [];
         // 审核信息数据
@@ -289,12 +295,6 @@ export default {
           });
         });
       }
-      this.settlementSearchForm.id = this.otherSettlementSearchForm.id = id;
-      this.dialogData = data;
-      this.dialogData.table1 = [{
-        settNo: data.settNo,
-        settlementPrice: data.settlementPrice,
-      }];
     },
     dialogClose() {
       this.dialogVisible = false;
