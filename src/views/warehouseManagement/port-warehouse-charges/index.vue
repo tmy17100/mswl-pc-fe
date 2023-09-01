@@ -84,7 +84,7 @@
             <el-button size='mini' class='searchBtn' @click='btnClick("info",scope.row)'>详情
             </el-button>
             <el-button
-              v-if='!(scope.row.isCustomerSettlement === 1 || scope.row.isSupplierSettlement === 1) '
+              v-if='!(scope.row.isCustomerSettlement === 1 || scope.row.isSupplierSettlement === 1 || scope.row.status === 1) '
               size='mini' class='yellow-bg' @click='btnClick("edit",scope.row)'>修改
             </el-button>
             <el-button size='mini' class='resetBtn' @click='btnClick("delete",scope.row)'>删除

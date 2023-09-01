@@ -165,6 +165,10 @@
         dialogVisible: false,
         dialogTitle: '新增',
         defaultForm: {},
+        supplierForm:{
+          nameId:'',
+          settlementType:'',
+        },
         form: {
           customerId: '',
           settlementType: '',
@@ -355,11 +359,13 @@
       },
       // 通过 库房/港口ID 获取供应商
       async getSupplier(flag) {
+        this.supplierForm.nameId=this.form.nameId;
+        this.supplierForm.settlementType=this.form.settlementType;
         const {
           status,
           message,
           data,
-        } = await getSupplierById(this.form.nameId);
+        } = await getSupplierById(this.supplierForm);
         if (status !== 0) return this.$message.warning(message);
         this.supplierOptions = data;
         if (flag) {

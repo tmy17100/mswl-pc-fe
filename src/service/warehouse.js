@@ -3,7 +3,7 @@ import fetch from '@/config/fetch';
 export const
     getSupplier = (data) => fetch('/platform/warehouseManagement/getSupplier', data, 'GET'),
     getName = (data) => fetch('/platform/portWarehouseCost/getName', data, 'GET'),
-    getSupplierById = (id) => fetch(`/platform/portWarehouseCost/getSupplier?id=${id}`, {}, 'GET'),
+    getSupplierById = (data) => fetch(`/platform/portWarehouseCost/getSupplier`, data, 'GET'),
     getTaskType = (data) => fetch('/platform/portWarehouseCost/getTaskType', data, 'GET'),
     // 基础档案-库房管理-START
     warehouseManagementList = (data) => fetch('/platform/warehouseManagement/getPage', data, 'GET'),

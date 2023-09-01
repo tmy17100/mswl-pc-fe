@@ -99,6 +99,7 @@
           </template>
         </el-table-column>
         <el-table-column label='状态' prop='status' align='center' :formatter='statusFormat' />
+        <el-table-column prop='invoiceNo' label='发票号' width='140' align='center' show-overflow-tooltip />
         <el-table-column prop='operateRecord.operationName' label='操作人' width='140' align='center' show-overflow-tooltip />
         <el-table-column label='生成时间' prop='createTime' align='center' />
         <el-table-column label='操作' width='360' align='center'>
