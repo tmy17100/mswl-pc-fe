@@ -138,7 +138,6 @@
             } else {
               data = await warehouseManagementAdd({
                 ...this.form,
-                supplierIds: this.form.supplierIds.join(','),
                 areaId: this.form.areaId[this.form.areaId.length - 1],
               });
             }
