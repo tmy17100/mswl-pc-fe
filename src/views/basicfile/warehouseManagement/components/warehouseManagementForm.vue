@@ -15,7 +15,6 @@
       </el-form-item>
       <el-form-item label='所属供应商：' prop='supplierIds'>
         <el-select v-model='form.supplierIds' size='mini' filterable style='width:100%'
-                   :multiple='dialogTitle === "新增"'
                    collapse-tags placeholder='请选择所属供应商' value-key='id'>
           <el-option v-for='item in supplierOptions' :key='item.id' :label='item.name'
                      :value='item.id' />
