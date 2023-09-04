@@ -167,7 +167,6 @@
         defaultForm: {},
         supplierForm:{
           nameId:'',
-          settlementType:'',
         },
         form: {
           customerId: '',
@@ -360,7 +359,6 @@
       // 通过 库房/港口ID 获取供应商
       async getSupplier(flag) {
         this.supplierForm.nameId=this.form.nameId;
-        this.supplierForm.settlementType=this.form.settlementType;
         const {
           status,
           message,
