@@ -167,6 +167,7 @@
         defaultForm: {},
         supplierForm:{
           nameId:'',
+          settlementType:1//暂时的
         },
         form: {
           customerId: '',
