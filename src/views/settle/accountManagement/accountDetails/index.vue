@@ -157,9 +157,14 @@
               {{ scope.row.isAccount ? '是' : '否' }}
             </template>
           </el-table-column>
-          <el-table-column prop='isAdjust' label='是否提交调账' align='center' min-width='100px'>
+          <el-table-column prop='isAdjust' label='是否提交支出调账' align='center' min-width='100px'>
             <template slot-scope='scope'>
               {{ scope.row.isAdjust ? '是' : '否' }}
+            </template>
+          </el-table-column>
+          <el-table-column prop='isAdjustIncome' label='是否提交收入调账' align='center' min-width='100px'>
+            <template slot-scope='scope'>
+              {{ scope.row.isAdjustIncome ? '是' : '否' }}
             </template>
           </el-table-column>
           <el-table-column label='操作' width='100px' align='center'>
