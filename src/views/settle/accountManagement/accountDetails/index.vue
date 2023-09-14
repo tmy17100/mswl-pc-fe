@@ -190,6 +190,20 @@
         <el-button size='medium' class='resetBtn' @click='incomeClick'>收入</el-button>
       </div>
     </el-dialog>
+    <el-dialog :title='dialogAccoutTitle' :visible.sync='dialogAccoutVisible' width='450px' center top='10vh'
+               @close='dialogAccoutClose' :close-on-click-modal='false'>
+      <div class='btnContainer'>
+        <el-radio-group  v-model="radio">
+        <el-radio label="0">收入</el-radio>
+        <el-radio label="1">支出</el-radio>
+        <el-radio label="2">收入/支出</el-radio>
+        </el-radio-group>
+      </div>
+      <div class='btnContainer'>
+        <el-button size='medium' class='searchBtn' @click='submit'>确认</el-button>
+        <el-button size='medium' class='resetBtn' @click='cancel'>取消</el-button>
+      </div>
+    </el-dialog>
     <account-and-reconciliation ref='accountAndReconciliation' @getTableData='getTableData' />
   </div>
 </template>
@@ -198,7 +212,7 @@
   import AccountAndReconciliation
     from '@/views/settle/accountManagement/accountDetails/components/accountAndReconciliation';
   import {
-    generateAccount, generateAccountByDifference,
+    generateAccount, generateAccountByDifference, generateAccountByDifferenceBatch,
     getAccountList,
     getPriceRefresh,
     refreshAccountList, refreshActualSettlementPrice
@@ -231,6 +245,7 @@
           isContactPrice: '',
           dealer: ['', ''], // 交车日期
           settNo :'',
+          type:'',
           page: 1,
           rows: 10,
         },
@@ -255,6 +270,9 @@
         total: 0,
         dialogTitle:'提交对账',
         dialogVisible: false,
+        dialogAccoutTitle:'提交对账',
+        dialogAccoutVisible: false,
+        radio:'',
       };
     },
     mounted() {
@@ -381,7 +399,28 @@
         //   });
         //   return this.$message.warning('车架号：' + tipStr + '收入运费或收入装卸费或支出费用 差额为空无法提交调账');
         // }
+        this.dialogAccoutVisible = true
       },
+      //确认
+      async submit() {
+        this.searchForm.type = this.radio
+        const {
+          status,
+          message,
+        } = await generateAccountByDifferenceBatch(this.searchForm);
+        if (status !== 0) return this.$message.warning(message);
+        this.$message.success(message);
+        this.dialogAccoutClose();
+      },
+      //取消
+      cancel(){
+        this.dialogAccoutVisible = false
+      },
+      dialogAccoutClose() {
+        this.dialogAccoutVisible = false
+      },
+
+      //提交对账
       submitBtn(row){
         this.dialogVisible = true
         this.searchForm.parentId = row.parentId
@@ -854,6 +893,7 @@
           margin: 0 15px;
         }
       }
+
     }
 
     ::v-deep {

@@ -12,6 +12,8 @@ export const
     generateAccount = data => fetch('/platform/settlement/account/generateAccount', data, 'POST'),
     // 台账管理 台账明细 生成台账/提交调账 提交
     generateAccountByDifference = data => fetch('/platform/settlement/account/generateAccountByDifference', data, 'POST'),
+    // 台账管理 台账明细 生成台账/提交调账 提交
+    generateAccountByDifferenceBatch = data => fetch('/platform/settlement/account/generateAccountByDifferenceBatch', data, 'POST'),
 
     // 台账管理 台账明细 刷新结算
     refreshAccountList = data => fetch('/platform/settlement/account/addSettlementAccount', data, 'POST'),
