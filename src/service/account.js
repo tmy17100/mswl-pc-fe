@@ -10,6 +10,9 @@ export const
     getAccountDetail = data => fetch('/platform/settlement/account/accountDetail', data, 'GET'),
     // 台账管理 台账明细 生成台账/提交调账 提交
     generateAccount = data => fetch('/platform/settlement/account/generateAccount', data, 'POST'),
+    // 台账管理 台账明细 生成台账/提交调账 提交
+    generateAccountByDifference = data => fetch('/platform/settlement/account/generateAccountByDifference', data, 'POST'),
+
     // 台账管理 台账明细 刷新结算
     refreshAccountList = data => fetch('/platform/settlement/account/addSettlementAccount', data, 'POST'),
     // 台账管理 财务台账/财务调账

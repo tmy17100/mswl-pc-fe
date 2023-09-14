@@ -89,6 +89,7 @@
           border
           :header-cell-style='headerCellStyle'
           :span-method='objectSpanMethod'
+          @row-click="handleRowClick"
         >
           <el-table-column type='selection' align='center' min-width='80px' />
           <el-table-column prop='consignorName' label='委托商' align='center' min-width='240px' />
@@ -161,6 +162,11 @@
               {{ scope.row.isAdjust ? '是' : '否' }}
             </template>
           </el-table-column>
+          <el-table-column label='操作' width='100px' align='center'>
+            <template slot-scope="scope">
+              <el-button size='small' type='primary' @click='submitBtn(scope.row)'>提交调账</el-button>
+            </template>
+          </el-table-column>
         </el-table>
       </div>
       <div class='paginationContainer'>
@@ -176,7 +182,14 @@
         />
       </div>
     </div>
-
+    <el-dialog :title='dialogTitle' :visible.sync='dialogVisible' width='400px' center top='10vh'
+               @close='dialogClose' :close-on-click-modal='false'>
+      <div class='btnContainer'>
+        <el-button size='medium' class='searchBtn' @click='disburseClick'>支出
+        </el-button>
+        <el-button size='medium' class='resetBtn' @click='incomeClick'>收入</el-button>
+      </div>
+    </el-dialog>
     <account-and-reconciliation ref='accountAndReconciliation' @getTableData='getTableData' />
   </div>
 </template>
@@ -185,7 +198,7 @@
   import AccountAndReconciliation
     from '@/views/settle/accountManagement/accountDetails/components/accountAndReconciliation';
   import {
-    generateAccount,
+    generateAccount, generateAccountByDifference,
     getAccountList,
     getPriceRefresh,
     refreshAccountList, refreshActualSettlementPrice
@@ -199,7 +212,13 @@
     data() {
       return {
         loading: false,
+        addForm:{
+          id:'',
+          parentId:'',
+        },
         searchForm: {
+          id:'',
+          parentId:'',
           waybillNo: '',
           frameNumber: '',
           consignorName: '',
@@ -234,6 +253,8 @@
           'background': '#E8E8E8',
         },
         total: 0,
+        dialogTitle:'提交对账',
+        dialogVisible: false,
       };
     },
     mounted() {
@@ -332,34 +353,71 @@
       },
       // 提交调账
       submitReconciliation() {
-        if (this.$refs.registerTable.selection.length === 0) return this.$message.warning('请选择数据后提交调账');
-        const childIds = [],
-          tipStrArr = [];
-        let tipFlag = true,
-          tipStr = '';
-        this.$refs.registerTable.selection.forEach((item, index) => {
-          if (item.taxPriceDiffer === null || item.zxPriceDiffer === null || item.taxPriceDiffer2 === null) {
-            tipFlag = false;
-            tipStrArr.push(item.frameNumber);
-          }
-          childIds.push(item.id);
+        // if (this.$refs.registerTable.selection.length === 0) return this.$message.warning('请选择数据后提交调账');
+        // const childIds = [],
+        //   tipStrArr = [];
+        // let tipFlag = true,
+        //   tipStr = '';
+        // this.$refs.registerTable.selection.forEach((item, index) => {
+        //   if (item.taxPriceDiffer === null || item.zxPriceDiffer === null || item.taxPriceDiffer2 === null) {
+        //     tipFlag = false;
+        //     tipStrArr.push(item.frameNumber);
+        //   }
+        //   childIds.push(item.id);
+        // });
+        // if (tipFlag) {
+        //   this.$refs.accountAndReconciliation.dialogOpen({
+        //     name: '提交调账',
+        //     ids: childIds,
+        //   });
+        // } else {
+        //   tipStrArr.forEach((item, index) => {
+        //     if (index + 1 === tipStrArr.length) {
+        //       tipStr += item;
+        //     } else {
+        //       (index + 1) % 2 === 0 ? tipStr += item + ',' : tipStr += item + ',\n';
+        //     }
+        //     console.log(tipStr, index, tipStrArr.length);
+        //   });
+        //   return this.$message.warning('车架号：' + tipStr + '收入运费或收入装卸费或支出费用 差额为空无法提交调账');
+        // }
+      },
+      submitBtn(row){
+        this.dialogVisible = true
+        this.searchForm.parentId = row.parentId
+        this.searchForm.id = row.id
+      },
+      //支出
+      async disburseClick() {
+        const {
+          status,
+          message,
+        } = await generateAccountByDifference({
+          id: this.searchForm.id
         });
-        if (tipFlag) {
-          this.$refs.accountAndReconciliation.dialogOpen({
-            name: '提交调账',
-            ids: childIds,
-          });
-        } else {
-          tipStrArr.forEach((item, index) => {
-            if (index + 1 === tipStrArr.length) {
-              tipStr += item;
-            } else {
-              (index + 1) % 2 === 0 ? tipStr += item + ',' : tipStr += item + ',\n';
-            }
-            console.log(tipStr, index, tipStrArr.length);
-          });
-          return this.$message.warning('车架号：' + tipStr + '收入运费或收入装卸费或支出费用 差额为空无法提交调账');
-        }
+        if (status !== 0) return this.$message.warning(message);
+        this.$message.success(message);
+        this.$emit('getTableData');
+        this.dialogClose();
+      },
+      //收入
+      async incomeClick() {
+        const {
+          status,
+          message,
+        } = await generateAccountByDifference({
+          parentId: this.searchForm.parentId
+        });
+        if (status !== 0) return this.$message.warning(message);
+        this.$message.success(message);
+        this.$emit('getTableData');
+        this.dialogClose();
+      },
+      dialogClose(){
+        this.dialogVisible = false
+      },
+      handleRowClick(){
+
       },
       // 获取表格数据
       async getTableData() {
