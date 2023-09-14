@@ -181,11 +181,11 @@
             value: 'srRate',
           },
           {
-            columnIndex: 3,
+            columnIndex: 4,
             value: 'consignorNum',
           },
           {
-            columnIndex: 4,
+            columnIndex: 3,
             value: 'taxSrPrice',
           },
           {
