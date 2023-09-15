@@ -135,6 +135,8 @@ export const stockpileRefreshSettlement = data => fetch('/platform/finance/stock
 export const accountList = data => fetch('/platform/customer/account/list', data, 'GET');
 // 对账单-油价联动分页
 export const oilPriceLinkageQuery = data => fetch('/platform/settlement/oilPrice/linkage/oilPriceLinkageQuery', data, 'POST');
+export const oilPriceLinkQueryByRsi = data => fetch('/platform/settlement/oilPrice/linkage/oilPriceLinkQueryByRsi', data, 'GET');
+
 // 对账单-油价联动添加
 export const addOilPriceLinkage = data => fetch('/platform/settlement/oilPrice/linkage/addOilPriceLinkage', data, 'POST');
 // 对账单-标题修改

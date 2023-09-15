@@ -1146,7 +1146,13 @@ import {
   getPageListSOCI,
   othercostGetAllByCompanyId,
   updateAndDeleteAmount,
-  cancelApplyFor, delOther, accountDetail, getInfoInvoice, oilPriceLinkageQuery, changeTitle,
+  cancelApplyFor,
+  delOther,
+  accountDetail,
+  getInfoInvoice,
+  oilPriceLinkageQuery,
+  changeTitle,
+  oilPriceLinkQueryByRsi,
 } from '@/service/getData';
 import AddShippingInvoice from './components/addShippingInvoice';
 import { getImport } from '@/service/getIP';
@@ -1157,6 +1163,7 @@ import AddOilPriceLinkageForm
   from '@/views/settle/client/components/shippingCharges/addOilPriceLinkageForm';
 import { incomeSubmitInvoiceAdd } from '@/service/financial';
 import SubmitBilling from '@/components/submitBilling';
+import {push} from "echarts/lib/component/dataZoom/history";
 
 export default {
   components: {
@@ -1199,6 +1206,7 @@ export default {
         }],
       },
       submitLoading: false,
+      id:'',
       oilPriceLinkageSearchForm: {
         waybillNo: '',
         frameNumber: '',
@@ -2028,6 +2036,7 @@ export default {
       };
     },
     async changeClick(id) {
+      this.id=id;
       const {
         status,
         data,
@@ -2040,7 +2049,7 @@ export default {
       this.dialogVisible = true;
       this.settlement = data.settType;
       this.companyData = data;
-      await this.getOtherData();
+      await this.getOtherData()
     },
     searchBtn() {
       this.page = 1;
@@ -2293,12 +2302,23 @@ export default {
       this.accountList();
     },
     async searchOilPriceLinkage() {
+
       this.tableLoading = true;
+      // const {
+      //   status,
+      //   message,
+      //   data,
+      // } = await oilPriceLinkageQuery(this.oilPriceLinkageSearchForm);
       const {
         status,
         message,
         data,
-      } = await oilPriceLinkageQuery(this.oilPriceLinkageSearchForm);
+      } = await oilPriceLinkQueryByRsi({
+        id: this.id,
+        page: 1,
+        rows: 100,
+      });
+      console.log(this.id)
       this.tableLoading = false;
       if (status !== 0) return this.$message.warning(message);
       this.tableData = data ? data.records : [];
