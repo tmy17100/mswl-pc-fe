@@ -77,7 +77,7 @@
         <el-table-column label='品牌' prop='brand' align='center' />
         <el-table-column label='作业类型' prop='taskType' align='center' width='100' />
         <el-table-column label='作业数量' prop='taskNum' align='center' />
-        <el-table-column label='生成时间' prop='creatTime' align='center' width='180' />
+        <el-table-column label='生成时间' prop='createTime' align='center' width='180' />
         <el-table-column label='状态' prop='status' align='center' :formatter='statusFormat' />
         <el-table-column label='操作' fixed='right' width='300' align='center'>
           <template slot-scope='scope'>
