@@ -72,20 +72,6 @@
               trigger: 'blur',
             },
           ],
-          leader: [
-            {
-              required: true,
-              message: '请输入部门负责人姓名',
-              trigger: 'blur',
-            },
-          ],
-          leaderPhone: [
-            {
-              required: true,
-              validator: validateTell,
-              trigger: 'blur',
-            },
-          ],
         },
       };
     },
