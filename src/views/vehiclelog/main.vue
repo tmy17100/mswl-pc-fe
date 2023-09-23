@@ -213,7 +213,9 @@
           <el-menu-item-group v-has="'pc_cams_transfer_manage'">
             <el-menu-item index='/vehicle/transmissionManagement'>长安民生传输管理</el-menu-item>
           </el-menu-item-group>
-
+          <el-menu-item-group >
+            <el-menu-item index='/vehicle/electronicFence'>电子围栏管理模块</el-menu-item>
+          </el-menu-item-group>
         </el-submenu>
       </el-menu>
     </div>
