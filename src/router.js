@@ -76,6 +76,7 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
     steam = r => require.ensure([], () => r(require('./views/basicfile/carriers/team.vue')), 'steam'),
     truck = r => require.ensure([], () => r(require('./views/basicfile/carriers/truck.vue')), 'truck'),
     water = r => require.ensure([], () => r(require('./views/basicfile/carriers/water.vue')), 'water'),
+    supplier = r => require.ensure([], () => r(require('./views/basicfile/carriers/supplier.vue')), 'supplier'),
     adress = r => require.ensure([], () => r(require('./views/basicfile/adress/adress.vue')), 'adress'),
     area = r => require.ensure([], () => r(require('./views/basicfile/adress/area.vue')), 'area'),
     harbor = r => require.ensure([], () => r(require('./views/basicfile/adress/harbor.vue')), 'harbor'),
@@ -184,6 +185,7 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
     Devops = r => require.ensure([], () => r(require('./views/DevOps/index')), 'Devops'),
     Cache = r => require.ensure([], () => r(require('./views/DevOps/cache-data/cacheData')), 'Cache'),
     transmissionManagement = r => require.ensure([], () => r(require('./views/DevOps/transmissionManagement/index')), 'transmissionManagement'),
+    electronicFence = r => require.ensure([], () => r(require('./views/DevOps/electronicFence/index.vue')), 'electronicFence'),
     statisticalAnalysisOfBrandTraffic = r => require.ensure([], () => r(require('./views/vehiclelog/statisticalAnalysisReport/statisticalAnalysisOfBrandTraffic/index')), 'statisticalAnalysisOfBrandTraffic'),
     shippingStatistics = r => require.ensure([], () => r(require('./views/vehiclelog/statisticalAnalysisReport/shippingStatistics/index')), 'shippingStatistics'),
     operateRecordReport = r => require.ensure([], () => r(require('./views/vehiclelog/statisticalAnalysisReport/operateRecordReport/index')), 'operateRecordReport'),
@@ -361,6 +363,12 @@ export default new Router({
                             'path': '/basicfile/water',
                             'name': 'water',
                             'component': water
+                        },
+                        // 供应商管理
+                        {
+                            'path': '/basicfile/supplier',
+                            'name': 'supplier',
+                            'component': supplier
                         },
                         // 船舶管理
                         {
@@ -770,6 +778,12 @@ export default new Router({
                             'path': '/vehicle/transmissionManagement',
                             'name': 'transmissionManagement',
                             'component': transmissionManagement
+                        },
+                        // 运维管理
+                        {
+                            'path': '/vehicle/electronicFence',
+                            'name': 'electronicFence',
+                            'component': electronicFence
                         }
                     ]
                 },

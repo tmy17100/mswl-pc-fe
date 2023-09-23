@@ -27,4 +27,17 @@ export const
     // 大屏维护-获取配置
     queryDataConfig = data => fetch('/platform/dataReportManage/queryDataConfig', data, 'GET'),
     // 大屏维护-新增/修改
-    addOrUpdateDataConfig = data => fetch('/platform/dataReportManage/addOrUpdateDataConfig', data, 'POST');
+    addOrUpdateDataConfig = data => fetch('/platform/dataReportManage/addOrUpdateDataConfig', data, 'POST'),
+
+    //电子围栏管理-分页查询
+    getPage = data => fetch('/platform/area/fenceCollection/getPage', data, 'GET'),
+    //电子围栏管理-新增
+    addElectronicFence = data => fetch('/platform/area/fenceCollection/add', data, 'POST'),
+    //电子围栏管理-详情
+    getPageId = (data) => fetch(`/platform/area/fenceCollection/queryRegion/${data.id}`, {}, 'GET'),
+    //电子围栏管理-删除所选电子围栏信息
+    electronicFenceDelete = (data) => fetch('/platform/area/fenceCollection/delete', data, 'POST'),
+    //电子围栏管理-停用、启用所选电子围栏信息
+    updateStatus = (data) => fetch('/platform/area/fenceCollection/updateStatus', data, 'POST');
+
+
