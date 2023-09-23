@@ -33,12 +33,13 @@
                     <el-form-item label='停用状态：'>
                       <el-select v-model='searchForm.isEnable' filterable size='mini'
                                  placeholder='请选择停用状态'>
+                        <el-option label='全部' value=''></el-option>
                         <el-option label='是' value='1'></el-option>
                         <el-option label='否' value='0'></el-option>
                       </el-select>
                     </el-form-item>
                     <el-form-item label='时间：' label-width='60px'>
-                      <el-date-picker v-model="transmissionDate" type="daterange" size='mini'
+                      <el-date-picker v-model="transmissionDate" type="date range" size='mini'
                                       range-separator='-'
                                       start-placeholder="开始日期" end-placeholder="结束日期">
                       </el-date-picker>
