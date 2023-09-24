@@ -74,6 +74,10 @@
                               :uploadText='"转换模板"' :is-button='true' :button-size='"small"'
                               @triggerLoading='importLoading = !importLoading'/>
           <el-button size='small' type='primary' @click='priceRefresh'>价格刷新</el-button>
+          <oil-import class='ml10'
+                      :uploadUrl='"/platform/settlement/supplierLine/importSupplierOilPriceLink"'
+                      :uploadText='"油价联动导入"' :is-button='true' :button-size='"small"'
+                      @triggerLoading='importLoading = !importLoading'/>
         </el-form-item>
 
       </el-form>
@@ -81,6 +85,7 @@
     <el-row>
       <el-col :span='24' style='text-align: end;font-size: 14px!important;' class='exportButton'>
         <span @click='download(false)' class='pointer'>模板下载</span>
+        <span @click='OilDownload' class='pointer'>油价联动模板下载</span>
         <span style='cursor: pointer;display: inline-block;'>
         <import-statement @getList='_supplierLinePageList(1)'
                           @changeImportLoading='changeImportLoading' :type='5'/>
@@ -276,6 +281,7 @@ import {
 } from '@/service/basicfile';
 import accountState from './accountState.vue';
 import {baseUrl} from '@/config/env';
+import oilImport from './oilImport.vue';
 import ImportStatement from '@/views/settle/entrust/components/import-statement';
 import WaterBatchImport from './water-components/waterBatchImport';
 import Team from "../../../basicfile/carriers/team";
@@ -283,6 +289,7 @@ import Team from "../../../basicfile/carriers/team";
 export default {
   components: {
     Team,
+    oilImport,
     ImportStatement,
     accountState,
     WaterBatchImport,
@@ -722,6 +729,9 @@ export default {
     },
     download(flag) {
       flag ? window.location.href = '/file/支出水路对账模板.xlsx' : window.location.href = '/file/供应商导入模板（含结算方式）.xlsx';
+    },
+    OilDownload() {
+      window.location.href = '/file/油价联动模板.xlsx';
     },
     changeImportLoading(flag) {
       this.importLoading = flag;

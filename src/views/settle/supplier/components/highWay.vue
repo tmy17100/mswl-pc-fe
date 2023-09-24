@@ -58,12 +58,17 @@
           <el-button size='small' type='primary' @click='addResetBtn'>刷新结算</el-button>
           <el-button size='small' type='primary' @click='ledgerRevise'>修改台账月</el-button>
           <el-button size='small' type='primary' @click='priceRefresh'>价格刷新</el-button>
+          <oil-import class='ml10'
+                      :uploadUrl='"/platform/settlement/supplierLine/importSupplierOilPriceLink"'
+                      :uploadText='"油价联动导入"' :is-button='true' :button-size='"small"'
+                      @triggerLoading='importLoading = !importLoading'/>
         </el-form-item>
       </el-form>
     </div>
     <el-row>
       <el-col :span='24' style='text-align: end;font-size: 14px!important;' class='exportButton'>
         <span @click='download' class='pointer'>模板下载</span>
+        <span @click='OilDownload' class='pointer'>油价联动模板下载</span>
         <span style='cursor: pointer;display: inline-block;'>
         <import-statement @getList='_supplierLinePageList(0)'
                           @changeImportLoading='changeImportLoading' :type='4'/>
@@ -240,10 +245,12 @@ import {
 } from '@/service/basicfile';
 import accountState from './accountState.vue';
 import {baseUrl} from '@/config/env';
+import oilImport from './oilImport.vue';
 import ImportStatement from '@/views/settle/entrust/components/import-statement';
 
 export default {
   components: {
+    oilImport,
     ImportStatement,
     accountState,
   },
@@ -695,6 +702,9 @@ export default {
     },
     download() {
       window.location.href = '/file/供应商导入模板（含结算方式）.xlsx';
+    },
+    OilDownload() {
+      window.location.href = '/file/油价联动模板.xlsx';
     },
     changeImportLoading(flag) {
       this.importLoading = flag;

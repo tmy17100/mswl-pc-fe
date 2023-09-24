@@ -15,6 +15,7 @@
             <i class='el-icon-upload el-icon--right'>导入对账单</i>
           </el-upload>
         </span>
+        <span @click='downloadOil' class='pointer'>油价联动模板下载</span>
 
         <span @click='exportData' class='pointer'>导出数据</span>
       </div>
@@ -942,6 +943,9 @@ export default {
     },
     download() {
       window.location.href = '/file/委托商托运费导入模板.xlsx';
+    },
+    downloadOil() {
+      window.location.href = '/file/油价联动模板.xlsx';
     },
   },
   watch: {

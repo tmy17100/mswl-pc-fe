@@ -74,8 +74,11 @@
         <el-button size='small' type='primary' @click='addBtn'>生成对账单</el-button>
         <el-button size='small' type='primary' @click='addResetBtn'>刷新结算</el-button>
         <el-button size='small' type='primary' @click='ledgerRevise'>修改台账月</el-button>
-        <el-button size='small' type='primary' @click='priceRefresh(carType)'>价格刷新
-        </el-button>
+        <el-button size='small' type='primary' @click='priceRefresh(carType)'>价格刷新</el-button>
+        <oil-import class='ml10'
+                    :uploadUrl='"/platform/customer/account/importConsignorOilPriceLink"'
+                    :uploadText='"油价联动导入"' :is-button='true' :button-size='"small"'
+                    @triggerLoading='importLoading = !importLoading'/>
       </div>
     </div>
     <el-row v-if='carType === 1'>
@@ -252,6 +255,7 @@
 
 <script>
 import checkTable from '@/components/checkTable.vue';
+import oilImport from './components/oilImport.vue';
 import consignorAccount from '@/views/settle/entrust/components/consignorAccount.vue';
 import consignorResourcesCarAccount
   from '@/views/settle/entrust/components/consignorResourcesCarAccount';
@@ -268,6 +272,7 @@ import ImportStatement from '@/views/settle/entrust/components/import-statement'
 
 export default {
   components: {
+    oilImport,
     checkTable,
     consignorAccount,
     consignorResourcesCarAccount,
