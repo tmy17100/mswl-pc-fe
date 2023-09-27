@@ -191,6 +191,7 @@
           </el-table-column> -->
           <el-table-column prop='taxPreparePrice' label='含税预结算价' align='center'/>
           <el-table-column prop='preparePrice' label='不含税预结算价' width='110' align='center'/>
+          <el-table-column prop='oilPrice' label='油价联动金额' width='100' align='center'/>
           <el-table-column prop='isReconciliation' label='生成对账单' align='center'>
             <template slot-scope='scope'>{{ scope.row.isReconciliation |isReconciliationFormat }}
             </template>
