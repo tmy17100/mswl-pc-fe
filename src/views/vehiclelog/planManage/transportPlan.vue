@@ -117,11 +117,10 @@
       <div class='navContainer' style='width: 400px'>
         <p>计划时间：</p>
         <el-date-picker v-model='entrust.startTimeIpt' size='mini' style='width:150px' value-format='yyyy-MM-dd'
-                        :clearable='false' :editable='false'
-          @change='dateChange' type='date' placeholder='开始日期' />
+                        @change='dateChange' type='date' placeholder='开始日期' />
         <span style='display:inline-block;width:15px;text-align:center;font-size:18px'>-</span>
         <el-date-picker v-model='entrust.endTimeIpt' size='mini' style='width:150px' value-format='yyyy-MM-dd'
-          @change='dateChange' type='date' placeholder='结束日期' />
+                        @change='dateChange' type='date' placeholder='结束日期' />
       </div>
       <div class='navContainer' style='width: 230px'>
         <p>锁定状态：</p>
@@ -1616,8 +1615,8 @@ export default {
         receiptType: this.transport.receiptType,
         switchState: this.transport.switchState,
         planTypeName: this.transport.planType,
-        startTime: this.transformTime(this.entrust.startTimeIpt),
-        endTime: this.transformTime(this.entrust.endTimeIpt),
+        startTime: this.entrust.startTimeIpt,
+        endTime: this.entrust.endTimeIpt,
         rows: this.size,
         page: this.page,
       };
@@ -1645,8 +1644,8 @@ export default {
         brandName: this.entrust.brand,  // 品牌
 
         transportMode: this.entrust.termsIpt,//运输方式
-        startDate: this.transformTime(this.entrust.startTimeIpt),
-        endDate: this.transformTime(this.entrust.endTimeIpt),
+        startTime: this.entrust.startTimeIpt,
+        endTime: this.entrust.endTimeIpt,
 
         switchState: this.entrust.locking,  // 锁定状态
 
@@ -1678,19 +1677,44 @@ export default {
     },
     // 重置
     resetBtn() {
-      for (let key in this.transport) {
-        this.transport[key] = '';
-      }
-      for (let key in this.entrust) {
-        if (key === 'startTimeIpt' || key === 'endTimeIpt') {
-          if (key === 'startTimeIpt') {
-            this.entrust[key] = this.startDate;
-          } else if (key === 'endTimeIpt') {
-            this.entrust[key] = this.endDate;
-          }
-        } else {
-          this.entrust[key] = '';
+      let dateItem = new Date(new Date().getTime() - 144 * 60 * 60 * 1000);	//使用当天时间戳减去以前的时间毫秒（小时*分*秒*毫秒）
+      let startDay = dateItem.getFullYear() + '-' +
+        (dateItem.getMonth() + 1).toString()
+          .padStart(2, '0') + '-' +
+        dateItem.getDate()
+          .toString()
+          .padStart(2, '0');
+      let endDay = new Date().getFullYear() + '-' +
+        (new Date().getMonth() + 1).toString()
+          .padStart(2, '0') + '-' +
+        new Date().getDate()
+          .toString()
+          .padStart(2, '0');
+      this.transport = { consignorName: '',   // 委托商名称
+        batchNumber: '',   // 批次号
+        transportMode: '',   // 运输方式
+        receiptType: '',  // 回单类型
+        switchState: '',  // 锁定状态
+        planType: '',   // 计划类型
         }
+      this.entrust = {
+        batchIpt: '',  // 批次号
+        waybill_no: '',  //运单号
+        frame_number: '',//车架号号
+        entrustIpt: '',  // 委托商
+        pickCar: '',  // 提车场点
+        startArea: '',  // 起运地
+        endArea: '',  // 目的地
+        startPort: '',  // 起运港
+        endPort: '',  // 目的港
+        collect: '',  // 收车单位
+        brand: '',  // 品牌
+        termsIpt: '',  // 运输方式
+        startTimeIpt: startDay,  // 计划时间 起始
+        endTimeIpt: endDay,    // 计划时间 结束
+        locking: '',  // 锁定状态
+        stateIpt: '',    // 状态
+        virtualIdentity: '',//是否资源车}
       }
     },
     // 切换菜单
