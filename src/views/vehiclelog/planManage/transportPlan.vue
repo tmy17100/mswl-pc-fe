@@ -117,6 +117,7 @@
       <div class='navContainer' style='width: 400px'>
         <p>计划时间：</p>
         <el-date-picker v-model='entrust.startTimeIpt' size='mini' style='width:150px' value-format='yyyy-MM-dd'
+                        :clearable='false' :editable='false'
           @change='dateChange' type='date' placeholder='开始日期' />
         <span style='display:inline-block;width:15px;text-align:center;font-size:18px'>-</span>
         <el-date-picker v-model='entrust.endTimeIpt' size='mini' style='width:150px' value-format='yyyy-MM-dd'
@@ -1049,6 +1050,19 @@ export default {
     divBorder,
   },
   data() {
+    let dateItem = new Date(new Date().getTime() - 144 * 60 * 60 * 1000);	//使用当天时间戳减去以前的时间毫秒（小时*分*秒*毫秒）
+    let startDay = dateItem.getFullYear() + '-' +
+      (dateItem.getMonth() + 1).toString()
+        .padStart(2, '0') + '-' +
+      dateItem.getDate()
+        .toString()
+        .padStart(2, '0');
+    let endDay = new Date().getFullYear() + '-' +
+      (new Date().getMonth() + 1).toString()
+        .padStart(2, '0') + '-' +
+      new Date().getDate()
+        .toString()
+        .padStart(2, '0');
     return {
       importLoading: false,
       condition: { waybillNo: '' },
@@ -1097,8 +1111,8 @@ export default {
         collect: '',  // 收车单位
         brand: '',  // 品牌
         termsIpt: '',  // 运输方式
-        startTimeIpt: '',  // 计划时间 起始
-        endTimeIpt: '',    // 计划时间 结束
+        startTimeIpt: startDay,  // 计划时间 起始
+        endTimeIpt: endDay,    // 计划时间 结束
         locking: '',  // 锁定状态
         stateIpt: '',    // 状态
         virtualIdentity: '',//是否资源车
@@ -1558,7 +1572,7 @@ export default {
     },
   },
   mounted() {
-    this.getDefaultDate();
+    // this.getDefaultDate();
     this.areaOption = JSON.parse(getSessionStore('areaList'));
     this.init();
   },
