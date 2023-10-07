@@ -102,10 +102,10 @@
                            @click='transportClick(scope.row.id)'>完成运输
                 </el-button>
                 <el-button size="mini" v-if='(scope.row.status===1 && scope.row.look===1) || (scope.row.status===2 && scope.row.look===1)'  type="primary" @click="driverTaskPopupClick(scope.row)">添加装车任务</el-button>
-<!--                <el-button v-if='scope.row.status==1' size='mini' type='primary'-->
-<!--                           @click='sectionDeliveryClick(scope.row.id)'>-->
-<!--                  分段交车-->
-<!--                </el-button>-->
+                <el-button v-if='scope.row.status==1' size='mini' type='primary'
+                           @click='sectionDeliveryClick(scope.row.id)'>
+                  分段交车
+                </el-button>
               </div>
             </template>
           </el-table-column>
