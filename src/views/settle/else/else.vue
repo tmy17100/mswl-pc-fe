@@ -451,48 +451,53 @@
     </el-dialog>
     <el-dialog title='添加附件' :visible.sync='dialogAddVisible' width='900px' center
                @close='dialogAddClose' :close-on-click-modal='false' top='20vh'>
-      <div-border label='上传附件' :is-need='true'>
-        <div class='imgUp'>
-          <el-upload
-            ref='upload'
-            class='upload-demo'
-            :action='uploadUrl'
-            :auto-upload='true'
-            :before-upload='beforeAvatarUpload'
-            :show-file-list='false'
-            :data='uploadData'
-            :on-change='uploadChange'
-            :on-success='(res) => uploadImgFun(res, 2)'
-            :file-list='modifyData.img'
-            :limit='5'
-          >
-            <!--                    <i class="el-icon-plus"/>-->
-            <el-button size='small' type='primary'>点击上传</el-button>
-            <div slot='tip' style='margin-top: 6px;margin-left: 10px'>支持扩展名：.rar .zip .doc
-              .docx .pdf .jpg...
+      <el-form :model='modifyData' label-width='95px'  ref='ruleForm'>
+        <div-border label='上传附件' :is-need='true'>
+          <el-form-item style='margin-top:15px; ' prop='img'>
+            <div class='imgUp'>
+              <el-upload
+                ref='upload'
+                class='upload-demo'
+                :action='uploadUrl'
+                :auto-upload='true'
+                :before-upload='beforeAvatarUpload'
+                :show-file-list='false'
+                :data='uploadData'
+                :on-change='uploadChange'
+                :on-success='(res) => uploadImgFun(res, 2)'
+                :file-list='modifyData.img'
+                :limit='5'
+              >
+                <!--                    <i class="el-icon-plus"/>-->
+                <el-button size='small' type='primary'>点击上传</el-button>
+                <div slot='tip' style='margin-top: 6px;margin-left: 10px'>支持扩展名：.rar .zip .doc
+                  .docx .pdf .jpg...
+                </div>
+              </el-upload>
+              <div v-for='(item,index) in modifyData.img'>
+                <div class='upload' style='display: flex;justify-content: space-between;'>
+                  {{ item.name }}
+                  <div>
+                    <i class='el-icon-loading' v-if="item.status !=='success'"></i>
+                    <i class='el-icon-zoom-in' @click='handlePictureCardPreview(item,index)'
+                       v-if="item.name.substring(item.name.indexOf('.')) == '.jpeg'
+                             ||item.name.substring(item.name.indexOf('.')) == '.jpg'
+                             ||item.name.substring(item.name.indexOf('.')) == '.png'
+                             || item.name.substring(item.name.indexOf('.')) == '.gif'"></i>
+                    <i class='el-icon-upload2' @click='uploadClick(item,index)'></i>
+                    <i class='el-icon-delete' @click='handleRemove(item,index)'></i></div>
+                </div>
+              </div>
+
             </div>
-          </el-upload>
-          <div v-for='(item,index) in modifyData.img'>
-            <div class='upload' style='display: flex;justify-content: space-between;'>
-              {{ item.name }}
-              <div>
-                <i class='el-icon-loading' v-if="item.status !=='success'"></i>
-                <i class='el-icon-zoom-in' @click='handlePictureCardPreview(item,index)'
-                   v-if="item.name.substring(item.name.indexOf('.')) == '.jpeg'
-                               ||item.name.substring(item.name.indexOf('.')) == '.jpg'
-                               ||item.name.substring(item.name.indexOf('.')) == '.png'
-                               || item.name.substring(item.name.indexOf('.')) == '.gif'"></i>
-                <i class='el-icon-upload2' @click='uploadClick(item,index)'></i>
-                <i class='el-icon-delete' @click='handleRemove(item,index)'></i></div>
-            </div>
-          </div>
+          </el-form-item>
+        </div-border>
+        <div class='btnContainer'>
+          <el-button size='medium' class='searchBtn' :loading='addLoad' @click='addAttachmentBtn()'>确认
+          </el-button>
+          <el-button size='medium' class='resetBtn' @click='dialogAddClose'>关闭</el-button>
         </div>
-      </div-border>
-      <div class='btnContainer'>
-        <el-button size='medium' class='searchBtn' :loading='addLoad' @click='addAttachmentBtn()'>确认
-        </el-button>
-        <el-button size='medium' class='resetBtn' @click='dialogAddClose'>关闭</el-button>
-      </div>
+      </el-form>
     </el-dialog>
   </div>
 </template>
@@ -987,12 +992,13 @@ export default {
     //添加附件
     addAttachmentClick(row){
       this.modifyData.img = []
+      this.modifyData = {}
       this.dialogAddVisible = true
       this.id = row.id
     },
    async addAttachmentBtn(){
      if (this.modifyData.img && this.modifyData.img.length > 0) {
-       this.modifyData.attachmentIdStr = this.modifyData.img.map(item => item.id || item.response.data.id)
+       this.modifyData.attachmentIdStr = this.modifyData.img.map(item =>  item.response.data.id)
          .join(',');
      }
      const {
@@ -1004,11 +1010,11 @@ export default {
      });
      if (status !== 0) return this.$message.warning(message);
      this.$message.success(message);
-     this.searchBtn()
      this.dialogAddVisible = false
     },
     dialogAddClose(){
       this.dialogAddVisible = false
+      this.modifyData.img = []
     },
     //费用类型
     async feeIds() {
@@ -1892,7 +1898,5 @@ export default {
 .el-pagination{
   padding: 5px 3px;
 }
-.transport[data-v-7ca9e5bd]{
-  padding: 25px 10px;
-}
+
 </style>
