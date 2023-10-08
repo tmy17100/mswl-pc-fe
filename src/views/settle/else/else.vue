@@ -91,7 +91,7 @@
           <el-table-column prop='costTime' label='费用时间' align='center' show-overflow-tooltip />
           <el-table-column prop='taxRate' label='税率(%)' align='center' />
           <el-table-column prop='costAmount' label='费用金额' align='center' />
-          <el-table-column prop='auditType' label='审核状态' align='center'>
+          <el-table-column prop='auditType' label='是否有附件' align='center'>
             <span slot-scope='scope'>{{ scope.row.auditType|getAuditType }}</span>
           </el-table-column>
           <el-table-column prop='isStatement' label='生成对账单' min-width='80' align='center'>
@@ -105,13 +105,13 @@
               <el-button v-if='scope.row.auditType==1||scope.row.auditType==3' size='mini'
                          type='primary' @click='modify(scope.row)' class='yellow-bg'>修改
               </el-button>
-              <el-button v-if='scope.row.auditType==1' size='mini' type='info'
-                         @click='cancelClick(scope.row)'>取消审核
-              </el-button>
+<!--              <el-button v-if='scope.row.auditType==1' size='mini' type='info'-->
+<!--                         @click='cancelClick(scope.row)'>取消审核-->
+<!--              </el-button>-->
               <el-button v-if='scope.row.auditType==4' size='mini' type='primary'
                          @click='againClick(scope.row)'>重新提交
               </el-button>
-              <el-button v-if='scope.row.auditType==4||scope.row.auditType==3' size='mini'
+              <el-button v-if='scope.row.auditType==1' size='mini'
                          type='danger' @click='disableClick(scope.row.id)'>删除
               </el-button>
               <el-button v-if='scope.row.auditType==2 && scope.row.isStatement !== 1' size='mini'
@@ -120,6 +120,8 @@
               <el-button
                 size="mini" type="primary"@click="confirmBtn(scope.row.id,scope.row.standingBookMonth)">
                 {{ scope.row.standingBookMonth === null ? '添加台账月' : '修改台账月' }}
+              </el-button>
+              <el-button size='mini' type='primary' @click='addAttachmentClick(scope.row)'>添加附件
               </el-button>
             </template>
           </el-table-column>
@@ -447,6 +449,51 @@
         <template slot='label'>基础信息</template>
       </else-Add-account>
     </el-dialog>
+    <el-dialog title='添加附件' :visible.sync='dialogAddVisible' width='900px' center
+               @close='dialogAddClose' :close-on-click-modal='false' top='20vh'>
+      <div-border label='上传附件' :is-need='true'>
+        <div class='imgUp'>
+          <el-upload
+            ref='upload'
+            class='upload-demo'
+            :action='uploadUrl'
+            :auto-upload='true'
+            :before-upload='beforeAvatarUpload'
+            :show-file-list='false'
+            :data='uploadData'
+            :on-change='uploadChange'
+            :on-success='(res) => uploadImgFun(res, 2)'
+            :file-list='modifyData.img'
+            :limit='5'
+          >
+            <!--                    <i class="el-icon-plus"/>-->
+            <el-button size='small' type='primary'>点击上传</el-button>
+            <div slot='tip' style='margin-top: 6px;margin-left: 10px'>支持扩展名：.rar .zip .doc
+              .docx .pdf .jpg...
+            </div>
+          </el-upload>
+          <div v-for='(item,index) in modifyData.img'>
+            <div class='upload' style='display: flex;justify-content: space-between;'>
+              {{ item.name }}
+              <div>
+                <i class='el-icon-loading' v-if="item.status !=='success'"></i>
+                <i class='el-icon-zoom-in' @click='handlePictureCardPreview(item,index)'
+                   v-if="item.name.substring(item.name.indexOf('.')) == '.jpeg'
+                               ||item.name.substring(item.name.indexOf('.')) == '.jpg'
+                               ||item.name.substring(item.name.indexOf('.')) == '.png'
+                               || item.name.substring(item.name.indexOf('.')) == '.gif'"></i>
+                <i class='el-icon-upload2' @click='uploadClick(item,index)'></i>
+                <i class='el-icon-delete' @click='handleRemove(item,index)'></i></div>
+            </div>
+          </div>
+        </div>
+      </div-border>
+      <div class='btnContainer'>
+        <el-button size='medium' class='searchBtn' :loading='addLoad' @click='addAttachmentBtn()'>确认
+        </el-button>
+        <el-button size='medium' class='resetBtn' @click='dialogAddClose'>关闭</el-button>
+      </div>
+    </el-dialog>
   </div>
 </template>
 
@@ -463,7 +510,7 @@ import {
   againOtherNew,
   detailList,
   getReconciliation,
-  settlementId, addStandingBookMonth,
+  settlementId, addStandingBookMonth, addAttachment,
 } from '@/service/contract';
 import { highwayLineSelectList, highwayLineSelectWaterSupplier } from '@/service/financial';
 import {assignVehicle, supplierListSelectPort} from '@/service/vehiclelog';
@@ -600,6 +647,7 @@ export default {
         img: [],
       },
       companyData: {},
+      dialogAddVisible: false,
       dialogTitle: '',
       dialogVisible: false,
       addLoad: false,
@@ -745,13 +793,9 @@ export default {
     getAuditType(val) {
       switch (val) {
         case 1:
-          return '待审核';
+          return '否';
         case 2:
-          return '已通过';
-        case 3:
-          return '已拒绝';
-        case 4:
-          return '已取消';
+          return '是';
       }
     },
   },
@@ -939,6 +983,32 @@ export default {
     },
     init() {
       this.uploadUrl = baseUrl + '/web/attachmentFtp/upload';
+    },
+    //添加附件
+    addAttachmentClick(row){
+      this.modifyData.img = []
+      this.dialogAddVisible = true
+      this.id = row.id
+    },
+   async addAttachmentBtn(){
+     if (this.modifyData.img && this.modifyData.img.length > 0) {
+       this.modifyData.attachmentIdStr = this.modifyData.img.map(item => item.id || item.response.data.id)
+         .join(',');
+     }
+     const {
+       status,
+       message,
+     } =  await addAttachment({
+       attachmentIdStr: this.modifyData.attachmentIdStr,//附件id
+       id: this.id
+     });
+     if (status !== 0) return this.$message.warning(message);
+     this.$message.success(message);
+     this.searchBtn()
+     this.dialogAddVisible = false
+    },
+    dialogAddClose(){
+      this.dialogAddVisible = false
     },
     //费用类型
     async feeIds() {
@@ -1821,5 +1891,8 @@ export default {
 }
 .el-pagination{
   padding: 5px 3px;
+}
+.transport[data-v-7ca9e5bd]{
+  padding: 25px 10px;
 }
 </style>

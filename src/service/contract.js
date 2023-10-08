@@ -127,6 +127,8 @@ export let settlementId = (otherId, settId) => fetch(`/platform/othercost/mergeR
 export const elseAdd = data => fetch('/platform/customer/account/add', data, 'POST');
 //添加台账月
 export const addStandingBookMonth = (data) => fetch(`/platform/othercost/addStandingBookMonth`, data, 'GET');
+//添加附件
+export const addAttachment = (data) => fetch('/platform/othercost/addAttachment', data, 'POST');
 
 /**
  *抵扣开票费用
