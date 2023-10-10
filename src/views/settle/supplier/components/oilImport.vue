@@ -61,7 +61,8 @@
       planOnSuccess(res) {
         this.$emit('triggerLoading');
         if (res.status !== 0) return this.$message.warning(res.message);
-        this.$refs.successTipsRef.dialogOpen(res.data);
+        this.$message.success(res.message);
+        // this.$refs.successTipsRef.dialogOpen(res.data);
         // this.$alert(`${res.message}\n${res.message}` || '导入成功', '提示', {
         //   confirmButtonText: '关闭',
         //   callback: async () => {
