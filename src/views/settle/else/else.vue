@@ -102,7 +102,7 @@
             <template slot-scope='scope'>
               <el-button size='mini' type='primary' @click='detailClick(scope.row.id)'>详情
               </el-button>
-              <el-button v-if='scope.row.auditType==1||scope.row.auditType==3' size='mini'
+              <el-button v-if='scope.row.isStatement==0' size='mini'
                          type='primary' @click='modify(scope.row)' class='yellow-bg'>修改
               </el-button>
 <!--              <el-button v-if='scope.row.auditType==1' size='mini' type='info'-->
@@ -111,7 +111,7 @@
               <el-button v-if='scope.row.auditType==4' size='mini' type='primary'
                          @click='againClick(scope.row)'>重新提交
               </el-button>
-              <el-button v-if='scope.row.auditType==1' size='mini'
+              <el-button v-if='scope.row.isStatement==0' size='mini'
                          type='danger' @click='disableClick(scope.row.id)'>删除
               </el-button>
               <el-button v-if='scope.row.auditType==2 && scope.row.isStatement !== 1' size='mini'
