@@ -187,9 +187,9 @@
       },
       settlementTypeFormat(r, c, cellValue) {
         switch (cellValue) {
-          case 0:
-            return '港口';
           case 1:
+            return '港口';
+          case 0:
             return '库房';
         }
       },
