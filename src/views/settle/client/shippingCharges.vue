@@ -258,10 +258,13 @@
                     <el-tooltip placement='bottom' effect='light'>
                       <div slot='content'>
                         <span style='color: #999;'>
-                          结算费用{{ detailData.settlementPrice || 0 }}元
+                          结算费用:{{ detailData.settlementPrice || 0 }}元
                         </span><br />
                         <span style='color: #999;'>
-                          其他结算费用{{ detailData.otherPrice || 0 }}元
+                          其他结算费用:{{ detailData.otherPrice || 0 }}元
+                        </span><br />
+                        <span style='color: #999;'>
+                          油价联动金额:{{ detailData.oilPrice || 0 }}元
                         </span><br />
                       </div>
                       <i class='el-icon-warning' style='color: red;font-size: 18px;margin-right: 5px;' />
