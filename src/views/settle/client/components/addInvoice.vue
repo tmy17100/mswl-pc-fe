@@ -47,7 +47,7 @@
           <el-col :span='12'>
             <el-form-item label='数量：' prop='quantity' label-width='150px'>
               <el-input
-                v-model='invoiceData.quantity'
+                v-model='invoiceData.number'
                 type='textarea'
                 autosize />
             </el-form-item>
@@ -211,7 +211,7 @@
           taxPrice: 0,
           unitPrice: 0,
           specificaModel: '',
-          quantity: 0,
+          number: 0,
           unit:'',
           remark: '',
           isDeduct: 0,
