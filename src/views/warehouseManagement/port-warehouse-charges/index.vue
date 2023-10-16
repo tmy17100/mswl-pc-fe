@@ -75,8 +75,9 @@
         <el-table-column label='港口/库房名称' prop='name' align='center' width='120' />
         <el-table-column label='作业时间' prop='taskTime' align='center' width='100' />
         <el-table-column label='品牌' prop='brand' align='center' />
+        <el-table-column label='委托商作业数量' prop='customerTaskNum' align='center' width='120'/>
         <el-table-column label='作业类型' prop='taskType' align='center' width='100' />
-        <el-table-column label='作业数量' prop='taskNum' align='center' />
+        <el-table-column label='供应商作业数量' prop='supplierTaskNum' align='center' width='120'/>
         <el-table-column label='生成时间' prop='createTime' align='center' width='180' />
         <el-table-column label='状态' prop='status' align='center' :formatter='statusFormat' />
         <el-table-column label='操作' fixed='right' width='300' align='center'>

@@ -84,12 +84,12 @@
         </el-col>
       </el-row>
       <div-border label='品牌列表' v-if='dialogTitle === "新增"'>
-        <el-row v-for='(item, index) in form.brandAndNums' :gutter='10'>
-          <el-col :span='24'>
+        <el-row v-for='(item, index) in form.brandAndNums' :gutter='10' >
+          <el-col :span='24' >
             <i v-show='form.brandAndNums.length > 1' class='el-icon-error pointer right'
                @click='removeBrand(index)' />
           </el-col>
-          <el-col :span='12'>
+          <el-col :span='12' >
             <el-form-item label='品牌：' :prop='`brandAndNums.${index}.brandId`'
                           :rules='rules.brandId'>
               <el-select v-model='item.brandId' size='mini' filterable style='width:100%'
@@ -99,15 +99,19 @@
               </el-select>
             </el-form-item>
           </el-col>
-          <el-col :span='12'>
+          <el-col :span='12' style="margin-left: 20px">
             <div style='display: flex'>
-              <el-form-item label='数量：' :prop='`brandAndNums.${index}.taskNum`'
-                            :rules='rules.taskNum'>
-                <el-input v-model='item.taskNum' size='mini' type='number' placeholder='请输入作业数量' />
+              <el-form-item label='委托商数量:' :prop='`brandAndNums.${index}.customerTaskNum`'
+                            :rules='rules.customerTaskNum'>
+                <el-input v-model='item.customerTaskNum' size='mini' type='number' placeholder='请输入委托商数量' style="width: 150px"/>
+              </el-form-item>
+              <el-form-item label='供应商数量:' :prop='`brandAndNums.${index}.supplierTaskNum`'
+                            :rules='rules.supplierTaskNum'>
+                <el-input v-model='item.supplierTaskNum' size='mini' type='number' placeholder='请输入供应商数量' style="width: 150px"/>
               </el-form-item>
               <el-form-item label='' :prop='`brandAndNums.${index}.unit`' label-width='10px'
                             :rules='rules.unit'>
-                <el-select v-model='item.unit' size='mini' filterable style='width:100%'
+                <el-select v-model='item.unit' size='mini' filterable style="width: 150px"
                            placeholder='请选择计量单位' value-key='id'>
                   <el-option v-for='listItem in unitOptions' :key='listItem.id'
                              :label='listItem.unit' :value='listItem.unit' />
@@ -179,7 +183,8 @@
           square: '',
           brandAndNums: [{
             brandId: '',
-            taskNum: '',
+            customerTaskNum: '',
+            supplierTaskNum: '',
             unit: '',
           }],
         },
@@ -233,10 +238,17 @@
               trigger: 'blur',
             },
           ],
-          taskNum: [
+          customerTaskNum: [
             {
               required: true,
-              message: '请输入作业数量',
+              message: '请输入委托商数量',
+              trigger: 'blur',
+            },
+          ],
+          supplierTaskNum: [
+            {
+              required: true,
+              message: '请输入供应商数量',
               trigger: 'blur',
             },
           ],
