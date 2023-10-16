@@ -151,25 +151,25 @@
           </template>
           <el-menu-item-group>
             <el-menu-item index='/settle/accountDetails' v-has="'pc_settlement_account_detail'">
-              台账明细
+              结算台账(运输)
             </el-menu-item>
             <el-menu-item index='/settle/financeAccount' v-has="'pc_settlement_account_tz'">
-              财务台账
+              财务分析
             </el-menu-item>
             <el-menu-item index='/settle/ledgerSummary' v-has="'pc_settlement_tz_collect'">
-              台账汇总
+              结算台账汇总
             </el-menu-item>
             <el-menu-item index='/settle/financeReconciliation'
                           v-has="'pc_settlement_account_adjust'">
               财务调账
             </el-menu-item>
-            <el-menu-item index='/settle/reconciliationSummary'
+<!--            <el-menu-item index='/settle/reconciliationSummary'
                           v-has="'pc_settlement_adjust_collect'">
               调账汇总
-            </el-menu-item>
+            </el-menu-item>-->
             <el-menu-item index='/settle/portWarehouseLedger'
                           v-has="'pc_settlement_account_portAndWarehouse'">
-              港口库房台账
+              结算台账(库房及其他)
             </el-menu-item>
           </el-menu-item-group>
         </el-submenu>
