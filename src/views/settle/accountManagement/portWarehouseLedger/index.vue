@@ -78,6 +78,7 @@
                            :formatter='settlementTypeFormat' />
           <el-table-column prop='name' label='港口/库房名称' align='center' min-width='200px' />
           <el-table-column prop='brand' label='品牌' align='center' min-width='100px' />
+          <el-table-column prop='consignorTaskCount' label='委托商作业数量' align='center' min-width='120px' />
           <el-table-column prop='consignorTaxRate' label='税率(%)' align='center' min-width='100px' />
           <el-table-column prop='consignorTaxPrice' label='含税费用' align='center' min-width='180px' />
           <el-table-column prop='consignorSettlementPrice' label='实际结算费用' align='center'
@@ -87,7 +88,7 @@
           <el-table-column prop='supplierName' label='供应商' align='center' min-width='180px' />
           <el-table-column prop='workType' label='作业类型' align='center' min-width='100px' />
           <el-table-column prop='taskDate' label='作业时间' align='center' min-width='100px' />
-          <el-table-column prop='taskCount' label='作业数量' align='center' min-width='100px' />
+          <el-table-column prop='supplierTaskCount' label='供应商作业数量' align='center' min-width='120px' />
           <el-table-column prop='supplierTaxRate' label='税率(%)' align='center'
                            min-width='100px' />
           <el-table-column prop='supplierTaxPrice' label='含税费用' align='center'
