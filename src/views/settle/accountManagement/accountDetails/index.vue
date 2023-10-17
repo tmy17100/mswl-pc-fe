@@ -38,8 +38,8 @@
           </el-select>
         </el-form-item>
         <el-form-item label='费用类型：'>
-          <el-select v-model='searchForm.typeStr' clearable filterable
-                     size='mini' placeholder='请选择费用类型'>
+          <el-select v-model='searchForm.typeStr' multiple  clearable filterable
+                     size='mini' placeholder='请选择费用类型' >
             <el-option v-for="item in priceType" :key="item.value" :label="item.lable" :value="item.value"></el-option>
           </el-select>
         </el-form-item>
@@ -246,7 +246,7 @@
           isAccount: '',
           isAdjust: '',
           brandName: '',
-          typeStr: '',
+          typeStr: [],
           isContactPrice: '',
           dealer: ['', ''], // 交车日期
           settNo :'',
@@ -254,7 +254,7 @@
           page: 1,
           rows: 10,
         },
-        priceType:[{value:'0',lable:'收入'},
+        priceType:[
           {value:'1',lable:'公路运费'},
           {value:'2',lable:'水路运费'},
           {value:'3',lable:'装船费'},
