@@ -38,7 +38,7 @@
           </el-select>
         </el-form-item>
         <el-form-item label='费用类型：'>
-          <el-select v-model='searchForm.typeStr' multiple  clearable filterable
+          <el-select v-model='searchForm.typeStrs' multiple  clearable filterable
                      size='mini' placeholder='请选择费用类型' >
             <el-option v-for="item in priceType" :key="item.value" :label="item.lable" :value="item.value"></el-option>
           </el-select>
@@ -246,7 +246,7 @@
           isAccount: '',
           isAdjust: '',
           brandName: '',
-          typeStr: [],
+          typeStrs: [],
           isContactPrice: '',
           dealer: ['', ''], // 交车日期
           settNo :'',
@@ -602,7 +602,7 @@
             isAccount: this.searchForm.isAccount,
             isAdjust: this.searchForm.isAdjust,
             brandName: this.searchForm.brandName,
-            typeStr: this.searchForm.typeStr,
+            typeStrs: this.searchForm.typeStrs,
             isContactPrice: this.searchForm.isContactPrice,
           }), // 这里放请求数据
           headers: {
@@ -634,13 +634,13 @@
       },
       // 价格刷新
       async priceRefreshBtn() {
-        if (!this.searchForm.typeStr) return this.$message.warning('费用类型不能为空');
+        if (!this.searchForm.typeStrs) return this.$message.warning('费用类型不能为空');
         let {
           data,
           status,
           message
         } = await getPriceRefresh({
-          type: this.searchForm.typeStr
+          type: this.searchForm.typeStrs
         })
         if (status !== 0) return this.$message.warning(message);
         // 表格刷新
@@ -648,7 +648,7 @@
       },
       // 实际结算价格刷新
       async refreshActualSettlementPrice() {
-        if (!this.searchForm.typeStr) return this.$message.warning('费用类型不能为空');
+        if (!this.searchForm.typeStrs) return this.$message.warning('费用类型不能为空');
         let {
           data,
           status,
@@ -656,7 +656,7 @@
         } = await refreshActualSettlementPrice({
           consignorName: this.searchForm.consignorName,
           supplierName: this.searchForm.supplierName,
-          type: this.searchForm.typeStr
+          type: this.searchForm.typeStrs
         })
         if (status !== 0) return this.$message.warning(message);
         // 表格刷新
