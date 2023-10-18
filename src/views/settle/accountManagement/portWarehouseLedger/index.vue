@@ -130,11 +130,11 @@
 <script>
   import AccountAndReconciliation
     from '@/views/settle/accountManagement/accountDetails/components/accountAndReconciliation';
-  import { getAccountList, refreshAccountList } from '@/service/account';
+  import {getAccountDetail, getAccountList, refreshAccountList} from '@/service/account';
   import { getSessionStore } from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
   import {
-    getTaskType,
+    getTaskType, portWarehouseLedgerGenerate,
     portWarehouseLedgerList,
     portWarehouseLedgerRefresh,
   } from '@/service/warehouse';
@@ -217,24 +217,35 @@
         await this.getTableData();
       },
       // 生成台账
-      generateAccount() {
-        // if (this.$refs.registerTable.selection.length === 0) return this.$message.warning('请选择数据后生成台账');
-        const ids = [];
-        let flag = true;
-        this.$refs.registerTable.selection.forEach(item => {
-          if (item.isAccount === 1) {
-            flag = false;
-          }
-          ids.push(item.id);
+      async generateAccount() {
+        const {
+          status,
+          message,
+        } = await getAccountDetail({
+          standingBookMonth: this.searchForm.standingBookMonth
         });
-        if (flag) {
-          this.$refs.accountAndReconciliation.dialogOpen({
-            name: '生成台账',
-            ids,
-          });
-        } else {
-          return this.$message.warning('已选择生成台账数据，不可重复生成');
-        }
+        console.log(this.searchForm.standingBookMonth)
+        if (status !== 0) return this.$message.warning(message);
+        this.$message.success(message);
+        this.tableData = data.records;
+        this.total = data.total;
+        // if (this.$refs.registerTable.selection.length === 0) return this.$message.warning('请选择数据后生成台账');
+        // const ids = [];
+        // let flag = true;
+        // this.$refs.registerTable.selection.forEach(item => {
+        //   if (item.isAccount === 1) {
+        //     flag = false;
+        //   }
+        //   ids.push(item.id);
+        // });
+        // if (flag) {
+        //   this.$refs.accountAndReconciliation.dialogOpen({
+        //     name: '生成台账',
+        //     ids,
+        //   });
+        // } else {
+        //   return this.$message.warning('已选择生成台账数据，不可重复生成');
+        // }
       },
       // 提交调账
       submitReconciliation() {
