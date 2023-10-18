@@ -63,6 +63,15 @@
                           value-format='yyyy-MM-dd' @change='dateChange1' type='date'
                           placeholder='结束日期' />
         </el-form-item>
+        <el-form-item label='交车时间：'>
+          <el-date-picker v-model='searchForm.delivery[0]' size='mini' style='width:150px'
+                          value-format='yyyy-MM-dd' @change='dateChange2' type='date'
+                          placeholder='开始日期' />
+          <span style='display:inline-block;width:15px;text-align:center;font-size:18px'>-</span>
+          <el-date-picker v-model='searchForm.delivery[1]' size='mini' style='width:150px'
+                          value-format='yyyy-MM-dd' @change='dateChange2' type='date'
+                          placeholder='结束日期' />
+        </el-form-item>
         <el-form-item>
           <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
           <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
@@ -248,7 +257,8 @@
           brandName: '',
           typeStrs: [],
           isContactPrice: '',
-          dealer: ['', ''], // 交车日期
+          dealer: ['', ''], // 计划日期
+          delivery: ['', ''], // 交车日期
           settNo :'',
           type:'',
           page: 1,
@@ -475,6 +485,8 @@
           carList: this.searchForm.frameNumber.length > 0 ? this.searchForm.frameNumber.split(',') : [],
           startDate: this.searchForm.dealer[0],
           endDate: this.searchForm.dealer[1],
+          deliveryDateStart: this.searchForm.delivery[0],
+          deliveryDateEnd: this.searchForm.delivery[1],
         });
         this.tableLoading = false;
         if (status !== 0) return this.$message.warning(message);
@@ -632,6 +644,16 @@
           return this.$message.warning('结束日期必须大于开始日期！');
         }
       },
+      // 交车开始-结束日期验证
+      dateChange2(val) {
+        if (this.searchForm.delivery[1] && this.searchForm.delivery[0] && (this.searchForm.delivery[1] <= this.searchForm.delivery[0])) {
+          if (val == this.searchForm.delivery[1]) this.searchForm.delivery[1] = '';
+          if (val == this.searchForm.delivery[0]) this.searchForm.delivery[0] = '';
+          this.$forceUpdate();
+          return this.$message.warning('结束日期必须大于开始日期！');
+        }
+      },
+
       // 价格刷新
       async priceRefreshBtn() {
         if (!this.searchForm.typeStrs) return this.$message.warning('费用类型不能为空');
