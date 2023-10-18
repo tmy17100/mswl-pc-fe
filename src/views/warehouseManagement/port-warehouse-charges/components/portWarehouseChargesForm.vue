@@ -78,8 +78,11 @@
           </el-form-item>
         </el-col>
         <el-col :span='12' v-if='dialogTitle === "修改"'>
-          <el-form-item label='数量：' prop='taskNum'>
-            <el-input v-model='form.taskNum' size='mini' type='number' placeholder='请输入作业数量' />
+          <el-form-item label='委托商数量：' prop='customerTaskNum'>
+            <el-input v-model='form.customerTaskNum' size='mini' type='number' placeholder='请输入作业数量' />
+          </el-form-item>
+          <el-form-item label='供应商数量：' prop='supplierTaskNum'>
+            <el-input v-model='form.supplierTaskNum' size='mini' type='number' placeholder='请输入作业数量' />
           </el-form-item>
         </el-col>
       </el-row>
@@ -313,7 +316,8 @@
         if (flag) return this.$message.warning('请选择品牌并输入作业数量后添加品牌！');
         this.form.brandAndNums.push({
           brandId: '',
-          taskNum: '',
+          customerTaskNum: '',
+          supplierTaskNum: ''
         });
       },
       emptySubordinates() {
