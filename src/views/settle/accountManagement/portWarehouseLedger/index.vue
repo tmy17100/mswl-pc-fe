@@ -218,7 +218,7 @@
       },
       // 生成台账
       generateAccount() {
-        if (this.$refs.registerTable.selection.length === 0) return this.$message.warning('请选择数据后生成台账');
+        // if (this.$refs.registerTable.selection.length === 0) return this.$message.warning('请选择数据后生成台账');
         const ids = [];
         let flag = true;
         this.$refs.registerTable.selection.forEach(item => {
