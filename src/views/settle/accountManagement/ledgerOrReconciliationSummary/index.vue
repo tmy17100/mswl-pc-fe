@@ -1,13 +1,30 @@
 <template>
   <div class='massLoss-list'>
     <div class='nav'>
-      <el-form :model='searchForm' label-width='110px' :inline='true'
+      <el-form :model='searchForm'  :inline='true'
                class='demo-form-inline flex1' ref='searchForm'>
         <!-- update-begin--author:ZhouShiPeng---date:2023/5/4-->
-        <el-form-item label='台账编号：'>
+        <el-form-item label='板块：' label-width='60px'>
+          <el-select v-model='searchForm.plate' filterable size='mini' style='width:150px'
+                     placeholder='请选择板块'>
+            <el-option v-for='item in plateOption' :key='item.label' :label='item.label'
+                       :value='item.value' />
+          </el-select>
+        </el-form-item>
+        <el-form-item label='类别：' label-width='60px'>
+          <el-select v-model='searchForm.type' filterable size='mini' style='width:150px'
+                     placeholder='请选择类别'>
+            <el-option v-for='item in typeOption' :key='item.label' :label='item.label'
+                       :value='item.value' />
+          </el-select>
+        </el-form-item>
+        <el-form-item label='台账编号：' label-width='110px'>
 <!--          <el-date-picker v-model='searchForm.actualSbm' size='mini' value-format='yyyyMM'-->
 <!--                          type='month' placeholder='请选择台账月' />-->
           <el-input v-model='searchForm.ledgerNumber' size='mini' placeholder='请输入台账编号' />
+        </el-form-item>
+        <el-form-item label='标题：' label-width='60px'>
+          <el-input v-model='searchForm.title' size='mini' placeholder='请输入标题' style='width:170px'/>
         </el-form-item>
         <el-form-item>
           <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
@@ -25,7 +42,14 @@
           :header-cell-style='headerCellStyle'
         >
           <el-table-column type='index' label='序号' align='center' />
+          <el-table-column prop='plate' label='板块' align='center' />
+          <el-table-column prop='type' label='类别' align='center' />
           <el-table-column prop='ledgerNumber' label='台账编号' align='center' />
+          <el-table-column prop='title' label='标题' align='center' />
+<!--          <el-table-column prop='ledgerNumber' label='数量' align='center' />-->
+<!--          <el-table-column prop='ledgerNumber' label='金额' align='center' />-->
+          <el-table-column prop='createTime' label='提交时间' align='center' />
+<!--          <el-table-column prop='ledgerNumber' label='提交人' align='center' />-->
           <el-table-column label='操作' align='center'>
             <template slot-scope='scope'>
               <el-button size='mini' class='searchBtn' type='primary'
@@ -82,11 +106,50 @@ import {editTheLedgerCode, pageSbmCountList} from '@/service/account';
     data() {
       return {
         searchForm: {
+          plate: '',
+          type: '',
           ledgerNumber: '',
+          title: '',
           submitType: 0,
           page: 1,
           rows: 10,
         },
+        plateOption: [
+          {
+            label: '全部',
+            value: '',
+          },
+          {
+            label: '运输',
+            value: '1',
+          },
+          {
+            label: '库房及其他',
+            value: '2',
+          },
+          {
+            label: '其他费用',
+            value: '3',
+          }
+        ],
+        typeOption: [
+          {
+            label: '全部',
+            value: '',
+          },
+          {
+            label: '提交台账',
+            value: '1',
+          },
+          {
+            label: '更正台账',
+            value: '2',
+          },
+          {
+            label: '调整台账',
+            value: '3',
+          }
+        ],
         defaultSearchForm: {},
         tableLoading: false,
         tableData: [],
@@ -148,6 +211,7 @@ import {editTheLedgerCode, pageSbmCountList} from '@/service/account';
       // 重置
       resetBtn() {
         this.searchForm = JSON.parse(JSON.stringify(this.defaultSearchForm));
+        this.searchBtn()
       },
       // 获取表格数据
       async getTableData() {
