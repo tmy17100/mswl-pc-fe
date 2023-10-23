@@ -55,6 +55,8 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
     portSettle = r => require.ensure([], () => r(require('./views/settle/supplier/portSettle.vue')), 'portSettle'),
     fuelCost = r => require.ensure([], () => r(require('./views/settle/supplier/components/electrify.vue')), 'fuelCost'),
     storeroom = r => require.ensure([], () => r(require('./views/settle/supplier/storeroom.vue')), 'storeroom'),
+  supplierElseStatements = r => require.ensure([], () => r(require('./views/settle/supplier/supplierElseStatements.vue')), 'supplierElseStatements'),
+
     shippingCharges = r => require.ensure([], () => r(require('./views/settle/client/shippingCharges.vue')), 'shippingCharges'),
     // shippingCharges = r => require.ensure([], () => r(require('./views/settle/client/newShippingCharges.vue')), 'shippingCharges'),
     portCharges1 = r => require.ensure([], () => r(require('./views/settle/client/portCharges.vue')), 'portCharges1'),
@@ -199,6 +201,9 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
     supplierPortWarehouseSettlement = r => require.ensure([], () => r(require('./views/settle/supplier/supplier-port-warehouse-settlement/index')), 'supplierPortWarehouseSettlement'),
     portWarehouseLedger = r => require.ensure([], () => r(require('./views/settle/accountManagement/portWarehouseLedger/index')), 'portWarehouseLedger'),
     clientWarehouseStatement = r => require.ensure([], () => r(require('./views/settle/client/clientWarehouseStatement/index')), 'clientWarehouseStatement'),
+    clientElseStatements = r => require.ensure([], () => r(require('./views/settle/client/clientElseStatements.vue')), 'clientElseStatements'),
+
+
     supplierWarehouseStatement = r => require.ensure([], () => r(require('./views/settle/supplier/supplier-warehouse-statement/index')), 'supplierWarehouseStatement'),
     // 库房 END
 
@@ -928,6 +933,12 @@ export default new Router({
                             'name': 'clientWarehouseStatement',
                             'component': clientWarehouseStatement
                         },
+                        // 其他费用对账单（委托商）
+                        {
+                            'path': '/settle/clientElseStatements',
+                            'name': 'clientElseStatements',
+                            'component': clientElseStatements
+                        },
                         // 港口费用对账单
                         {
                             'path': '/settle/portCharges1',
@@ -963,6 +974,12 @@ export default new Router({
                             'path': '/settle/supplierWarehouseStatement',
                             'name': 'supplierWarehouseStatement',
                             'component': supplierWarehouseStatement
+                        },
+                        // 其他费用对账单（供应商）
+                        {
+                            'path': '/settle/supplierElseStatements',
+                            'name': 'supplierElseStatements',
+                            'component': supplierElseStatements
                         },
                         // 台账明细
                         {
