@@ -155,41 +155,8 @@ export default {
         },
 
       },
-      type:16,
+      type: '',
     }
-  },
-  filters:{
-    prepareTypeFormat(value) {
-      let returnStr = '';
-      switch (value) {
-        case 1:
-          returnStr = '固定';
-          break;
-        case 2:
-          returnStr = '比例';
-          break;
-        default:
-          returnStr = '';
-          break;
-      }
-      return returnStr;
-    },
-
-    isReconciliationFormat(value) {
-      let returnStr = '';
-      switch (value) {
-        case 1:
-          returnStr = '否';
-          break;
-        case 2:
-          returnStr = '是';
-          break;
-        default:
-          returnStr = '';
-          break;
-      }
-      return returnStr;
-    },
   },
   methods:{
     init(data) {
@@ -246,7 +213,7 @@ export default {
         deductId: Invoicing.id,
         deductAmount: Deductible,
         remark,
-        type: this.type,
+        type:  this.tableData[0].companyType === 0 ? 16:17,
         settIds: settIds,
       };
       if (isInvoicing === 1) {
