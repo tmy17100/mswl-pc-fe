@@ -53,6 +53,11 @@
         <el-table-column label='品牌' prop='brands' align='center' min-width='120'
                          show-overflow-tooltip />
         <el-table-column label='作业类型' prop='taskType' align='center' min-width='120' />
+        <el-table-column label='价格有效期' prop='date' align='center' width='200' >
+          <template slot-scope='scope'>
+            {{ scope.row.startDate |validityDady }}--{{ scope.row.endDate |validityDady }}
+          </template>
+        </el-table-column>
         <el-table-column label='税率%' prop='taxRate' align='center' min-width='80' />
         <el-table-column label='合同单价' prop='contractPrice' align='center' min-width='100' />
         <el-table-column label='预结算单价' prop='preparePrice' align='center' min-width='100' />
@@ -116,7 +121,7 @@
   import PerfectPrice
     from '@/views/financial/price/port-warehouse-expenditure-price-setting/components/perfect-price';
   import BatchImport from '@/components/batchImport';
-  import { getSessionStore } from '@/config/mUtils';
+  import {formatTime, getSessionStore} from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
   import {
     portWarehouseSupplierPriceSettingDelete, portWarehouseSupplierPriceSettingEnableOrDisabled,
@@ -192,6 +197,12 @@
     mounted() {
       this.defaultSearchForm = JSON.parse(JSON.stringify(this.searchForm));
       this.searchBtn();
+    },
+    filters: {
+      //有效期
+      validityDady(val) {
+        return formatTime(val, 'yyyy-mm-dd');
+      },
     },
     methods: {
       // 结算类型
@@ -339,7 +350,7 @@
         window.location.href = '/file/港口库房价格设置（支出）模板.xlsx';
       },
     },
-  };
+  }
 </script>
 
 

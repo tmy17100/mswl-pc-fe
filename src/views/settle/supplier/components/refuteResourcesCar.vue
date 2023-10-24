@@ -49,7 +49,7 @@
           <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
           <el-button size='small' type='primary' @click='addBtn'>生成对账单</el-button>
           <el-button size='small' type='primary' @click='addResetBtn'>刷新结算</el-button>
-          <el-button size='small' type='primary' @click='ledgerRevise'>修改台账月
+<!--          <el-button size='small' type='primary' @click='ledgerRevise'>修改台账月-->
           </el-button>
         </el-form-item>
 

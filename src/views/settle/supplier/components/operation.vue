@@ -66,7 +66,7 @@
           <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
           <el-button size='small' type='primary' @click='addBtn'>生成对账单</el-button>
           <el-button size='small' type='primary' @click='addResetBtn'>刷新结算</el-button>
-          <el-button size='small' type='primary' @click='ledgerRevise'>修改台账月</el-button>
+<!--          <el-button size='small' type='primary' @click='ledgerRevise'>修改台账月</el-button>-->
           <el-button size='small' type='primary' @click='download(true)'>码头模板</el-button>
           <operation-batch-import class='ml10'
                                   :uploadUrl='"/platform/settlement/supplierPortOperation/exportWithImport"'
@@ -932,12 +932,12 @@ export default {
       this.$message.success(message);
     },
     // 修改台账月 -- 打开弹窗
-    ledgerRevise() {
-      if (!this.checkTableData.length || this.checkTableData.length === 0) return this.$message.error('请选择至少一条数据！');
-      if (this.checkTableData.length > 100) return this.$message.error('最多选择100条数据！');
-      this.ledgerData = this.checkTableData;
-      this.ledgerVisible = true;
-    },
+    // ledgerRevise() {
+    //   if (!this.checkTableData.length || this.checkTableData.length === 0) return this.$message.error('请选择至少一条数据！');
+    //   if (this.checkTableData.length > 100) return this.$message.error('最多选择100条数据！');
+    //   this.ledgerData = this.checkTableData;
+    //   this.ledgerVisible = true;
+    // },
     download(flag) {
       flag ? window.location.href = '/file/港口对账模板.xlsx' : window.location.href = '/file/供应商导入模板（含结算方式）.xlsx';
     },

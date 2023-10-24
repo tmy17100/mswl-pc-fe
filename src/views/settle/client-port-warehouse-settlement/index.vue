@@ -38,7 +38,7 @@
           <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
           <el-button size='small' type='primary' @click='generateStatement'>生成对账单</el-button>
           <el-button size='small' type='primary' @click='refreshSettlement'>刷新结算</el-button>
-          <el-button size='small' type='primary' @click='modifyLedgerMonth'>修改台账月</el-button>
+<!--          <el-button size='small' type='primary' @click='modifyLedgerMonth'>修改台账月</el-button>-->
         </el-form-item>
       </el-form>
     </div>
@@ -208,11 +208,11 @@
       /**
        * 修改台账月
        */
-      modifyLedgerMonth() {
-        if (!this.selectedData.length || this.selectedData.length === 0) return this.$message.warning('请选择至少一条数据！');
-        if (this.selectedData.length > 100) return this.$message.warning('最多选择100条数据！');
-        this.$refs.modifyLedgerMonthRef.dialogOpen(this.selectedData);
-      },
+      // modifyLedgerMonth() {
+      //   if (!this.selectedData.length || this.selectedData.length === 0) return this.$message.warning('请选择至少一条数据！');
+      //   if (this.selectedData.length > 100) return this.$message.warning('最多选择100条数据！');
+      //   this.$refs.modifyLedgerMonthRef.dialogOpen(this.selectedData);
+      // },
       // 结算类型格式化
       settlementTypeFormat(row, column, cellValue) {
         switch (cellValue) {
