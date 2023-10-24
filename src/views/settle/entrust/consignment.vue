@@ -73,7 +73,7 @@
         <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
         <el-button size='small' type='primary' @click='addBtn'>生成对账单</el-button>
         <el-button size='small' type='primary' @click='addResetBtn'>刷新结算</el-button>
-        <el-button size='small' type='primary' @click='ledgerRevise'>修改台账月</el-button>
+<!--        <el-button size='small' type='primary' @click='ledgerRevise'>修改台账月</el-button>-->
         <el-button size='small' type='primary' @click='priceRefresh(carType)'>价格刷新</el-button>
         <oil-import class='ml10'
                     :uploadUrl='"/platform/customer/account/importConsignorOilPriceLink"'
@@ -960,12 +960,12 @@ export default {
       this.$message.success(message);
     },
     // 修改台账月 -- 打开弹窗
-    ledgerRevise() {
-      if (!this.checkData.length || this.checkData.length == 0) return this.$message.error('请选择至少一条数据！');
-      if (this.checkData.length > 100) return this.$message.error('最多选择100条数据！');
-      this.ledgerData = this.checkData;
-      this.ledgerVisible = true;
-    },
+    // ledgerRevise() {
+    //   if (!this.checkData.length || this.checkData.length == 0) return this.$message.error('请选择至少一条数据！');
+    //   if (this.checkData.length > 100) return this.$message.error('最多选择100条数据！');
+    //   this.ledgerData = this.checkData;
+    //   this.ledgerVisible = true;
+    // },
     /* // 修改台账月 -- 台账月改变
     leadChange(val) {
       if (this.ledgerData.length > 0) {

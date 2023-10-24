@@ -67,7 +67,7 @@
           <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
           <el-button size='small' type='primary' @click='addBtn'>生成对账单</el-button>
           <el-button size='small' type='primary' @click='addResetBtn'>刷新结算</el-button>
-          <el-button size='small' type='primary' @click='ledgerRevise'>修改台账月</el-button>
+<!--          <el-button size='small' type='primary' @click='ledgerRevise'>修改台账月</el-button>-->
           <el-button size='small' type='primary' @click='download(true)'>对账模板</el-button>
           <water-batch-import class='ml10'
                               :uploadUrl='"/platform/settlement/supplierLine/exportWithImport"'
@@ -643,12 +643,12 @@ export default {
       this.$message.success(message);
     },
     // 修改台账月 -- 打开弹窗
-    ledgerRevise() {
-      if (!this.checkTableDataProps.length || this.checkTableDataProps.length == 0) return this.$message.error('请选择至少一条数据！');
-      if (this.checkTableDataProps.length > 100) return this.$message.error('最多选择100条数据！');
-      this.ledgerData = this.checkTableDataProps;
-      this.ledgerVisible = true;
-    },
+    // ledgerRevise() {
+    //   if (!this.checkTableDataProps.length || this.checkTableDataProps.length == 0) return this.$message.error('请选择至少一条数据！');
+    //   if (this.checkTableDataProps.length > 100) return this.$message.error('最多选择100条数据！');
+    //   this.ledgerData = this.checkTableDataProps;
+    //   this.ledgerVisible = true;
+    // },
     // 修改台账月 -- 删除
     delLedger(index) {
       this.ledgerData.splice(index, 1);
