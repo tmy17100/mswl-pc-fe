@@ -44,7 +44,7 @@
           <!--          <el-button v-if='pageType' size='small' type='primary' @click='addResetBtn'>刷新结算
                     </el-button>-->
           <el-button v-if='pageType' size='small' type='primary' @click='addData(0)'>新增</el-button>
-          <el-button v-if='pageType' size='small' type='primary' @click='ledgerRevise'>修改台账月
+<!--          <el-button v-if='pageType' size='small' type='primary' @click='ledgerRevise'>修改台账月-->
           </el-button>
         </el-form-item>
 

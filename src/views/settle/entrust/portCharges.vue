@@ -49,7 +49,7 @@
           <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
           <el-button size='small' type='primary' @click='addBtn'>生成对账单</el-button>
           <el-button size='small' type='primary' @click='addResetBtn'>刷新结算</el-button>
-          <el-button size='small' type='primary' @click='ledgerRevise'>修改台账月</el-button>
+<!--          <el-button size='small' type='primary' @click='ledgerRevise'>修改台账月</el-button>-->
           <el-button size='small' type='primary' @click='priceRefresh'>价格刷新</el-button>
         </el-form-item>
 
@@ -773,12 +773,12 @@ export default {
       this.$message.success(message);
     },
     // 修改台账月 -- 打开弹窗
-    ledgerRevise() {
-      if (!this.checkTableData.length || this.checkTableData.length === 0) return this.$message.error('请选择至少一条数据！');
-      if (this.checkTableData.length > 100) return this.$message.error('最多选择100条数据！');
-      this.ledgerData = this.checkTableData;
-      this.ledgerVisible = true;
-    },
+    // ledgerRevise() {
+    //   if (!this.checkTableData.length || this.checkTableData.length === 0) return this.$message.error('请选择至少一条数据！');
+    //   if (this.checkTableData.length > 100) return this.$message.error('最多选择100条数据！');
+    //   this.ledgerData = this.checkTableData;
+    //   this.ledgerVisible = true;
+    // },
     // 关闭弹窗并刷新页面
     closeDialogAndSearch() {
       this.dialogClose();
