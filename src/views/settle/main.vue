@@ -26,7 +26,7 @@
             <el-menu-item index='/settle/portCharges'>港口费用结算</el-menu-item>
           </el-menu-item-group>
           <el-menu-item-group v-has="'pc_settlement_consignor_portAndWarehouse'">
-            <el-menu-item index='/settle/clientPortWarehouseSettlement'>港口库房结算</el-menu-item>
+            <el-menu-item index='/settle/clientPortWarehouseSettlement'>库场及其他</el-menu-item>
           </el-menu-item-group>
           <!--          <el-menu-item-group v-has="'pc_settlement_consignor_unknown'">
                       <el-menu-item index="/settle/unknown">未知费用结算</el-menu-item>

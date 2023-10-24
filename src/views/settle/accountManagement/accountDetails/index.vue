@@ -51,6 +51,13 @@
             <el-option label='无' :value='0'></el-option>
           </el-select>
         </el-form-item>
+        <el-form-item label='结算方式：'>
+          <el-select v-model='searchForm.settType' filterable size='mini'
+                     placeholder='请选择结算方式'>
+            <el-option v-for='item in settTypeOption' :key='item.label' :label='item.label'
+                       :value='item.value' />
+          </el-select>
+        </el-form-item>
         <el-form-item label='对账单编号：'>
           <el-input v-model='searchForm.settNo' size='mini' placeholder='请输入对账单编号'></el-input>
         </el-form-item>
@@ -255,6 +262,7 @@
           isAccount: '',
           isAdjust: '',
           brandName: '',
+          settType: '',
           typeStrs: [],
           isContactPrice: '',
           dealer: ['', ''], // 计划日期
@@ -264,6 +272,20 @@
           page: 1,
           rows: 10,
         },
+        settTypeOption: [
+          {
+            value: '',
+            label: '全部',
+          },
+          {
+            value: 1,
+            label: '合同价',
+          },
+          {
+            value: 2,
+            label: '预结算价',
+          },
+        ],
         priceType:[
           {value:'1',lable:'公路运费'},
           {value:'2',lable:'水路运费'},
@@ -613,6 +635,7 @@
             standingBookMonth: this.searchForm.standingBookMonth,
             isAccount: this.searchForm.isAccount,
             isAdjust: this.searchForm.isAdjust,
+            settType: this.searchForm.settType,
             brandName: this.searchForm.brandName,
             typeStrs: this.searchForm.typeStrs,
             isContactPrice: this.searchForm.isContactPrice,
