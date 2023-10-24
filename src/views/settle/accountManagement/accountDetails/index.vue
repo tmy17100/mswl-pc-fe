@@ -133,7 +133,7 @@
                            min-width='100px' />
           <el-table-column prop='taxMdglPrice' label='含税末端公路运费' align='center'
                            min-width='140px' />
-          <el-table-column prop='freightSettNo' label='运费对账单编号' align='center' min-width='120px' />
+          <el-table-column prop='freightSettNo' label='收入对账单号' align='center' min-width='120px' />
           <el-table-column prop='taxActualPrice' label='实际结算含税运费' align='center'
                            min-width='140px' />
           <el-table-column prop='actualSettType' label='实际结算方式' align='center'
