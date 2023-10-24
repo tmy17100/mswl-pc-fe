@@ -1,6 +1,6 @@
 <template>
   <div class='portSettle'>
-    <div class='tabs' v-if='!flag'>
+<!--    <div class='tabs' v-if='!flag'>
       <div @click='typeFun(0)' class='left' :class='{ active: planType === 0 }'>操作费</div>
       <div @click='typeFun(1)' :class='{ active: planType === 1 }'>燃油费</div>
       <div @click='typeFun(2)' :class='{ active: planType === 2 }'>堆存费</div>
@@ -9,7 +9,7 @@
     <div class='tabs' v-else>
       <div @click='typeFun(0)' style='border-radius: 10px' :class='{ active: planType === 0 }'>操作费
       </div>
-    </div>
+    </div>-->
     <div class='componentsContainer'>
       <operation v-if='planType === 0' ref='operation' />
       <electrify v-else-if='planType === 1' ref='electrify' />

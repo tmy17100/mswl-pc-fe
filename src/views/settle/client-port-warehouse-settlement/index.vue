@@ -79,6 +79,7 @@
         <el-table-column label='不含税金额' prop='price' align='center' />
         <el-table-column label='是否生成对账单' prop='isReconciliation' align='center'
                          :formatter='isReconciliationFormat' />
+        <el-table-column label='对账单编号' prop='settNo' align='center' />
       </el-table>
       <div class='paginationContainer'>
         <el-pagination

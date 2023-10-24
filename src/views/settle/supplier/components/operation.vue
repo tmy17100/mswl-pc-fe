@@ -151,6 +151,7 @@
             <template slot-scope='scope'>{{ scope.row.isReconciliation|isReconciliationFormat }}
             </template>
           </el-table-column>
+          <el-table-column label='对账单编号' prop='settNo' align='center' />
         </el-table>
       </div>
       <div class='paginationContainer'>
