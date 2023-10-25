@@ -39,13 +39,14 @@
                       </el-select>
                     </el-form-item>
                     <el-form-item label='时间：' label-width='60px'>
-                      <el-date-picker v-model="transmissionDate" type="date range" size='mini'
+                      <el-date-picker v-model="transmissionDate" type="daterange" size='mini'
                                       range-separator='-'
                                       start-placeholder="开始日期" end-placeholder="结束日期">
                       </el-date-picker>
                     </el-form-item>
                     <el-form-item>
                       <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
+                      <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
                       <el-button size='small' type='danger' @click='btnClick("delete")'>删除
                       </el-button>
                       <el-button size='small' type='warning' @click='btnClick("batchOutage")'>
@@ -324,6 +325,13 @@ export default {
       if (res.status !== 0) return this.$message.error(res.message);
       this.tableData = res.data.records;
       this.total = res.data.total;
+    },
+    //重置
+    resetBtn(){
+      this.searchForm.regionName = ''
+      this.searchForm.fenceName = ''
+      this.searchForm.isEnable = ''
+      this.transmissionDate = ''
     },
     contractSizeChange(row) {
       this.searchForm.rows = row;
