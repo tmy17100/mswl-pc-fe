@@ -1,5 +1,5 @@
 <template>
-  <div class='mainContainer'>
+  <div class='mainContainer'  v-loading='importLoading'>
     <div class='nav'>
       <el-form :model='searchForm' label-width='120px' :inline='true'>
         <el-form-item label='委托商：'>
@@ -27,7 +27,8 @@
       <el-col :span='24' style='text-align: end;' class='exportButton'>
         <div style='display: flex;justify-content: flex-end;'>
           <span @click='download'>模板下载</span>
-          <batch-import :uploadUrl='uploadUrl' @importSuccess='searchBtn' />
+          <batch-import :uploadUrl='uploadUrl' @importSuccess='searchBtn'
+                        @triggerLoading='importLoading = !importLoading'/>
           <span class='mr0' @click='exportData'>导出数据</span>
         </div>
       </el-col>
@@ -135,6 +136,7 @@
     },
     data() {
       return {
+        importLoading: false,
         pickerOptions: {
           shortcuts: [{
             text: '最近一周',

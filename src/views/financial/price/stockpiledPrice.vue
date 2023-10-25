@@ -18,7 +18,11 @@
       </div> -->
       <div class='navContainer' style='width: 230px'>
         <p>状态：</p>
-        <el-input v-model='condition.state' size='mini' style='width:150px' placeholder='请选择状态' />
+        <el-select v-model='condition.status' size='mini' filterable style='width:150px'
+                   placeholder='请选择状态'>
+          <el-option v-for='item in stateOption' :key='item.label' :label='item.label'
+                     :value='item.value' />
+        </el-select>
       </div>
       <div class='navBtn'>
         <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
@@ -567,8 +571,26 @@
         condition: {
           portName: '', // 港口名称
           // startTime: '', // 有效起始
-          state: '', // 状态
+          status: '', // 状态
         },
+        stateOption: [
+          {
+            value: '',
+            label: '全部',
+          },
+          {
+            value: 0,
+            label: '待生效',
+          },
+          {
+            value: 1,
+            label: '生效中',
+          },
+          {
+            value: 2,
+            label: '已失效',
+          },
+        ],
         page: 1,  // 当前页
         size: 10,  // 每页数据条数
         total: 0,  // 总数居条数
@@ -770,7 +792,7 @@
           {
             portName: this.condition.portName,
             // startTime:this.condition.startTime,
-            state: this.condition.state,
+            status: this.condition.status,
             rows: this.size,
             page: this.page,
           },
@@ -817,8 +839,8 @@
       resetBtn() {
         this.condition = {
           portName: '',
-          state: '',
-        };
+          status: '',
+        }
       },
       // 更改每页条数
       contractSizeChange(sizes) {
