@@ -23,20 +23,21 @@
         <el-table-column prop='endPort' label='交车港' align='center' min-width='100px'/>
       </el-table-column>
       <el-table-column label='成本端' align='center'>
-        <template slot-scope='scope'
-                  v-for='(item, index) in scope.row.adjustAccountDetailSupplierVos'>
-          <el-table-column :prop='item.supplierName' label='供应商' align='center'
-                           min-width='100px'/>
-          <el-table-column :prop='item.type' label='费用类型' align='center' min-width='100px'/>
-          <el-table-column :prop='item.zcRate' label='支出税率' align='center' min-width='100px'/>
-          <el-table-column :prop='item.zcPrice' label='支出总金额' align='center'
-                           min-width='100px'/>
-          <el-table-column :prop='item.zcCount' label='供应商数量' align='center'
-                           min-width='100px'/>
-          <el-table-column :prop='item.startPlace' label='起始地' align='center' min-width='100px'/>
-          <el-table-column :prop='item.startPort' label='起始港' align='center' min-width='100px'/>
-          <el-table-column :prop='item.endPlace' label='交车地' align='center' min-width='100px'/>
-          <el-table-column :prop='item.endPort' label='交车港' align='center' min-width='100px'/>
+        <template slot-scope='scope'>
+          <div v-for='(item, index) in scope.row.adjustAccountDetailSupplierVos'>
+            <el-table-column :prop='item.supplierName' label='供应商' align='center'
+                             min-width='100px'/>
+            <el-table-column :prop='item.type' label='费用类型' align='center' min-width='100px'/>
+            <el-table-column :prop='item.zcRate' label='支出税率' align='center' min-width='100px'/>
+            <el-table-column :prop='item.zcPrice' label='支出总金额' align='center'
+                             min-width='100px'/>
+            <el-table-column :prop='item.zcCount' label='供应商数量' align='center'
+                             min-width='100px'/>
+            <el-table-column :prop='item.startPlace' label='起始地' align='center' min-width='100px'/>
+            <el-table-column :prop='item.startPort' label='起始港' align='center' min-width='100px'/>
+            <el-table-column :prop='item.endPlace' label='交车地' align='center' min-width='100px'/>
+            <el-table-column :prop='item.endPort' label='交车港' align='center' min-width='100px'/>
+          </div>
         </template>
       </el-table-column>
     </el-table>
