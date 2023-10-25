@@ -2,10 +2,11 @@
   <div class='mainContainer'>
     <div class='tabs'>
       <div @click='typeFun(1)' class='left' :class='{ active: searchForm.type === 1 }'>常规车</div>
-      <div @click='typeFun(10)' class='right' :class='{ active: searchForm.type === 10 }'>资源车</div>
+      <div @click='typeFun(10)' class='center' :class='{ active: searchForm.type === 10 }'>资源车</div>
+      <div @click='typeFun(2)' class='right' :class='{ active: searchForm.type === 2 }'>港口费用</div>
     </div>
 
-    <div class='nav'>
+    <div class='nav' v-if="searchForm.type == 1 || searchForm.type == 10">
       <div class='navContainer' style='width: 240px'>
         <p>对账单编号：</p>
         <el-input v-model='searchForm.settNo' size='mini' style='width:150px' placeholder='请输入对账单编号' />
@@ -43,12 +44,12 @@
         <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
       </div>
     </div>
-    <el-row>
+    <el-row  v-if="searchForm.type == 1 || searchForm.type == 10">
       <el-col :span='24' style='text-align: end;font-size: 14px!important;' class='exportButton'>
         <span @click='exportData'>导出数据</span>
       </el-col>
     </el-row>
-    <div class='content'>
+    <div class='content'  v-if="searchForm.type == 1 || searchForm.type == 10">
       <div class='tableContainer'>
         <el-table v-loading='tableLoad' :data='TableDatas' style='width: 100%' max-height='600px' ref='listTable' border
           stripe :header-cell-style='headerCellStyle' :cell-style='cellStyle' :expand-row-keys='expands'
@@ -1128,6 +1129,8 @@
     <add-oil-price-linkage-form ref='addOilPriceLinkageFormRef' @clearCheckData=' clearCheckData ' />
     <!-- 提交开票 -->
     <submit-billing ref='submitBillingRef' @submitBilling=' submitBilling ' />
+    <!-- 港口费用对账单 -->
+    <port-charges v-if="searchForm.type == 2" ref='portChargesRef' />
   </div>
 </template>
 
@@ -1167,9 +1170,11 @@ import AddOilPriceLinkageForm
 import { incomeSubmitInvoiceAdd } from '@/service/financial';
 import SubmitBilling from '@/components/submitBilling';
 import {push} from "echarts/lib/component/dataZoom/history";
+import PortCharges from "@/views/settle/client/portCharges.vue";
 
 export default {
   components: {
+    PortCharges,
     SubmitBilling,
     AddOilPriceLinkageForm,
     AddContractPrice,

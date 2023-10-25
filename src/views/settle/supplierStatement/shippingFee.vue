@@ -3,10 +3,11 @@
     <div class='tabs'>
       <div @click='typeFun(4)' class='left' :class='{ active: planType === 4 }'>公路</div>
       <div @click='typeFun(5)' :class='{ active: planType === 5 }'>水路</div>
-      <div @click='typeFun(11)' class='right' :class='{ active: planType === 11 }'>水路（资源车）</div>
+      <div style="width: 150px" @click='typeFun(11)' :class='{ active: planType === 11 }'>水路（资源车）</div>
+      <div @click='typeFun(1)' class='right' :class='{ active: planType === 1 }'>提车费</div>
     </div>
 
-    <div class='nav'>
+    <div class='nav' v-if="planType === 4 || planType === 5 || planType === 11">
       <div class='navContainer' style='width: 240px'>
         <p>对账单编号：</p>
         <el-input v-model='numIpt' size='mini' style='width:150px' placeholder='请输入对账单编号' />
@@ -45,12 +46,12 @@
         <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
       </div>
     </div>
-    <el-row>
+    <el-row v-if="planType === 4 || planType === 5 || planType === 11">
       <el-col :span='24' style='text-align: end;font-size: 14px!important;' class='exportButton'>
         <span @click='exportData'>导出数据</span>
       </el-col>
     </el-row>
-    <div class='content'>
+    <div class='content' v-if="planType === 4 || planType === 5 || planType === 11">
       <div class='tableContainer'>
         <el-table v-loading='tableLoad' :data='TableDatas' style='width: 100%' max-height='600px' ref='listTable' border
           stripe :header-cell-style="{ color: '#3B3B3B', 'font-size': '13px', 'height': '48px', background: '#E8E8E8' }"
@@ -989,6 +990,8 @@
     <send-invoice ref='sendInvoiceRef' @success=' accountList ' />
     <!-- 退回 -->
     <statement-returned ref='statementReturnedRef' @success=' accountList ' />
+    <!-- 提车费 -->
+    <warehouse-fee v-if="planType === 1"/>
   </div>
 </template>
 
@@ -1016,9 +1019,11 @@ import { getImport } from '@/service/getIP';
 import AddContractPrice from '@/components/addContractPrice';
 import SendInvoice from '@/components/sendInvoice';
 import StatementReturned from '@/components/statementReturned';
+import WarehouseFee from "@/views/settle/supplierStatement/warehouseFee.vue";
 
 export default {
   components: {
+    WarehouseFee,
     StatementReturned,
     SendInvoice,
     AddContractPrice,
@@ -2211,7 +2216,6 @@ export default {
 .mainContainer {
   width: 100%;
   padding: 20px 15px 0 25px;
-  background-color: #fff;
 
   .tabs {
     float: left;

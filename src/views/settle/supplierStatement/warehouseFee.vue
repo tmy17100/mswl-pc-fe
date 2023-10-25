@@ -1788,7 +1788,7 @@ export default {
 .mainContainer {
   width: 100%;
   padding: 20px 15px 0 25px;
-  background-color: #fff;
+  margin-top: 30px;
 
   .img-box {
     position: relative;
