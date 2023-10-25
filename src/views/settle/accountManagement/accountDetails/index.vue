@@ -4,7 +4,8 @@
       <el-form :model='searchForm' label-width='110px' :inline='true'
                class='demo-form-inline flex1'>
         <el-form-item label='运单编号：'>
-          <el-input v-model='searchForm.waybillNo' size='mini' placeholder='请输入运单编号'></el-input>
+          <el-input v-model='searchForm.waybillNo' size='mini'
+                    placeholder='请输入运单编号'></el-input>
         </el-form-item>
         <el-form-item label='车架号：'>
           <el-input v-model='searchForm.frameNumber' size='mini' placeholder='请输入车架号'
@@ -15,32 +16,36 @@
                     placeholder='请输入委托商名称'></el-input>
         </el-form-item>
         <el-form-item label='供应商：'>
-          <el-input v-model='searchForm.supplierName' size='mini' placeholder='请输入供应商名称'></el-input>
+          <el-input v-model='searchForm.supplierName' size='mini'
+                    placeholder='请输入供应商名称'></el-input>
         </el-form-item>
         <el-form-item label='台账月：'>
-          <el-input v-model='searchForm.standingBookMonth' size='mini' placeholder='请输入台账月' />
+          <el-input v-model='searchForm.standingBookMonth' size='mini' placeholder='请输入台账月'/>
         </el-form-item>
         <el-form-item label='品牌：'>
-          <el-input v-model='searchForm.brandName' size='mini' placeholder='请输入品牌' />
+          <el-input v-model='searchForm.brandName' size='mini' placeholder='请输入品牌'/>
         </el-form-item>
         <el-form-item label='是否生成台账：'>
-          <el-select v-model='searchForm.isAccount' filterable size='mini' placeholder='请选择是否生成台账'>
+          <el-select v-model='searchForm.isAccount' filterable size='mini'
+                     placeholder='请选择是否生成台账'>
             <el-option label='全部' value=''></el-option>
             <el-option label='是' value='1'></el-option>
             <el-option label='否' value='0'></el-option>
           </el-select>
         </el-form-item>
         <el-form-item label='是否提交调账：'>
-          <el-select v-model='searchForm.isAdjust' filterable size='mini' placeholder='请选择是否提交调账'>
+          <el-select v-model='searchForm.isAdjust' filterable size='mini'
+                     placeholder='请选择是否提交调账'>
             <el-option label='全部' value=''></el-option>
             <el-option label='是' value='1'></el-option>
             <el-option label='否' value='0'></el-option>
           </el-select>
         </el-form-item>
         <el-form-item label='费用类型：'>
-          <el-select v-model='searchForm.typeStrs' multiple  clearable filterable
-                     size='mini' placeholder='请选择费用类型' >
-            <el-option v-for="item in priceType" :key="item.value" :label="item.lable" :value="item.value"></el-option>
+          <el-select v-model='searchForm.typeStrs' multiple clearable filterable
+                     size='mini' placeholder='请选择费用类型'>
+            <el-option v-for="item in priceType" :key="item.value" :label="item.lable"
+                       :value="item.value"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item label='有无含税金额：'>
@@ -55,38 +60,43 @@
           <el-select v-model='searchForm.settType' filterable size='mini'
                      placeholder='请选择结算方式'>
             <el-option v-for='item in settTypeOption' :key='item.label' :label='item.label'
-                       :value='item.value' />
+                       :value='item.value'/>
           </el-select>
         </el-form-item>
         <el-form-item label='对账单编号：'>
-          <el-input v-model='searchForm.settNo' size='mini' placeholder='请输入对账单编号'></el-input>
+          <el-input v-model='searchForm.settNo' size='mini'
+                    placeholder='请输入对账单编号'></el-input>
         </el-form-item>
         <el-form-item label='计划时间：'>
           <el-date-picker v-model='searchForm.dealer[0]' size='mini' style='width:150px'
                           value-format='yyyy-MM-dd' @change='dateChange1' type='date'
-                          placeholder='开始日期' />
+                          placeholder='开始日期'/>
           <span style='display:inline-block;width:15px;text-align:center;font-size:18px'>-</span>
           <el-date-picker v-model='searchForm.dealer[1]' size='mini' style='width:150px'
                           value-format='yyyy-MM-dd' @change='dateChange1' type='date'
-                          placeholder='结束日期' />
+                          placeholder='结束日期'/>
         </el-form-item>
         <el-form-item label='交车时间：'>
           <el-date-picker v-model='searchForm.delivery[0]' size='mini' style='width:150px'
                           value-format='yyyy-MM-dd' @change='dateChange2' type='date'
-                          placeholder='开始日期' />
+                          placeholder='开始日期'/>
           <span style='display:inline-block;width:15px;text-align:center;font-size:18px'>-</span>
           <el-date-picker v-model='searchForm.delivery[1]' size='mini' style='width:150px'
                           value-format='yyyy-MM-dd' @change='dateChange2' type='date'
-                          placeholder='结束日期' />
+                          placeholder='结束日期'/>
         </el-form-item>
         <el-form-item>
           <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
           <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
-<!--          <el-button size='small' type='primary' @click='refreshAccount'>刷新台账</el-button>-->
+          <!--          <el-button size='small' type='primary' @click='refreshAccount'>刷新台账</el-button>-->
           <el-button size='small' type='primary' @click='generateAccount'>生成台账</el-button>
           <el-button size='small' type='primary' @click='submitReconciliation'>提交调账</el-button>
           <el-button size='small' type='primary' @click='priceRefreshBtn'>价格刷新</el-button>
-         <el-button size='small' type='primary' @click='refreshActualSettlementPrice'>实际结算价格刷新</el-button>
+          <el-button size='small' type='primary' @click='refreshActualSettlementPrice'>
+            实际结算价格刷新
+          </el-button>
+          <el-button size='small' type='primary' @click='correctionAndAdjustment'>纠错调账
+          </el-button>
         </el-form-item>
       </el-form>
     </div>
@@ -107,49 +117,57 @@
           :span-method='objectSpanMethod'
           @row-click="handleRowClick"
         >
-          <el-table-column type='selection' align='center' min-width='80px' />
-          <el-table-column prop='consignorName' label='委托商' align='center' min-width='240px' />
-          <el-table-column prop='standingBookMonth' label='台账月' align='center' min-width='100px' />
-          <el-table-column prop='waybillNo' label='运单编号' align='center' min-width='120px' />
-          <el-table-column prop='frameNumber' label='车架号' align='center' min-width='200px' />
-          <el-table-column prop='brandName' label='品牌' align='center' min-width='100px' />
-          <el-table-column prop='modelName' label='型号' align='center' min-width='100px' />
-          <el-table-column prop='departurePlace' label='起始地' align='center' min-width='180px' />
-          <el-table-column prop='departurePort' label='起运港' align='center' min-width='100px' />
-          <el-table-column prop='arrivePort' label='交车港' align='center' min-width='100px' />
-          <el-table-column prop='arrivePlace' label='交车地' align='center' min-width='180px' />
-          <el-table-column prop='plannedDate' label='计划时间' align='center' min-width='100px' />
+          <el-table-column type='selection' align='center' min-width='80px'/>
+          <el-table-column prop='consignorName' label='委托商' align='center' min-width='240px'/>
+          <el-table-column prop='standingBookMonth' label='台账月' align='center'
+                           min-width='100px'/>
+          <el-table-column prop='waybillNo' label='运单编号' align='center' min-width='120px'/>
+          <el-table-column prop='frameNumber' label='车架号' align='center' min-width='200px'/>
+          <el-table-column prop='brandName' label='品牌' align='center' min-width='100px'/>
+          <el-table-column prop='modelName' label='型号' align='center' min-width='100px'/>
+          <el-table-column prop='departurePlace' label='起始地' align='center' min-width='180px'/>
+          <el-table-column prop='departurePort' label='起运港' align='center' min-width='100px'/>
+          <el-table-column prop='arrivePort' label='交车港' align='center' min-width='100px'/>
+          <el-table-column prop='arrivePlace' label='交车地' align='center' min-width='180px'/>
+          <el-table-column prop='plannedDate' label='计划时间' align='center' min-width='100px'/>
           <el-table-column prop='transType' label='运输方式' align='center' min-width='100px'>
             <template slot-scope='scope'>
-              {{ scope.row.transType === 1 ? '公路' : scope.row.transType === 2 ? '水路' : '水陆联运' }}
+              {{
+                scope.row.transType === 1 ? '公路' : scope.row.transType === 2 ? '水路' : '水陆联运'
+              }}
             </template>
           </el-table-column>
-          <el-table-column prop='oilPrice' label='油价联动金额' align='center' min-width='100px' />
+          <el-table-column prop='oilPrice' label='油价联动金额' align='center' min-width='100px'/>
           <el-table-column prop='taxContractPrice' label='含税总运费' align='center'
-                           min-width='100px' />
+                           min-width='100px'/>
           <el-table-column prop='taxGlPrice' label='含税公路运费' align='center'
-                           min-width='100px' />
+                           min-width='100px'/>
           <el-table-column prop='taxSlPrice' label='含税水路运费' align='center'
-                           min-width='100px' />
+                           min-width='100px'/>
           <el-table-column prop='taxMdglPrice' label='含税末端公路运费' align='center'
-                           min-width='140px' />
-          <el-table-column prop='freightSettNo' label='运费对账单编号' align='center' min-width='120px' />
+                           min-width='140px'/>
+          <el-table-column prop='freightSettNo' label='运费对账单编号' align='center'
+                           min-width='120px'/>
           <el-table-column prop='taxActualPrice' label='实际结算含税运费' align='center'
-                           min-width='140px' />
+                           min-width='140px'/>
           <el-table-column prop='actualSettType' label='实际结算方式' align='center'
-                           min-width='100px' />
+                           min-width='100px'/>
           <el-table-column prop='taxPriceDiffer' label='运费差额' align='center'
-                           min-width='100px' />
-          <el-table-column prop='operationSettNo' label='装卸费对账单编号' align='center' min-width='120px' />
+                           min-width='100px'/>
+          <el-table-column prop='operationSettNo' label='装卸费对账单编号' align='center'
+                           min-width='120px'/>
           <el-table-column prop='taxZxPrice' label='含税装卸费' align='center'
-                           min-width='100px' />
+                           min-width='100px'/>
           <el-table-column prop='zxActualPrice' label='实际结算含税装卸费' align='center'
-                           min-width='100px' />
-          <el-table-column prop='zxPriceDiffer' label='装卸费差额' align='center' min-width='100px' />
-          <el-table-column prop='supplierName' label='供应商' align='center' min-width='180px' />
-          <el-table-column prop='departurePlacePort' label='起始地' align='center' min-width='180px' />
-          <el-table-column prop='arrivePlacePort' label='交车地' align='center' min-width='180px' />
-          <el-table-column prop='plannedDate2' label='计划/作业时间' align='center' min-width='100px'>
+                           min-width='100px'/>
+          <el-table-column prop='zxPriceDiffer' label='装卸费差额' align='center'
+                           min-width='100px'/>
+          <el-table-column prop='supplierName' label='供应商' align='center' min-width='180px'/>
+          <el-table-column prop='departurePlacePort' label='起始地' align='center'
+                           min-width='180px'/>
+          <el-table-column prop='arrivePlacePort' label='交车地' align='center' min-width='180px'/>
+          <el-table-column prop='plannedDate2' label='计划/作业时间' align='center'
+                           min-width='100px'>
             <template slot-scope='scope'>
               {{ scope.row.plannedDate2 ? scope.row.plannedDate2.substring(0, 10) : '--' }}
             </template>
@@ -159,33 +177,37 @@
               {{ getType(scope.row.type2) }}
             </template>
           </el-table-column>
-          <el-table-column prop='taxRate2' label='税率' align='center' min-width='100px' />
+          <el-table-column prop='taxRate2' label='税率' align='center' min-width='100px'/>
           <el-table-column prop='taxContractPrice2' label='含税费用' align='center'
-                           min-width='100px' />
-          <el-table-column prop='paySettNo' label='支出对账单编号' align='center' min-width='180px' />
+                           min-width='100px'/>
+          <el-table-column prop='paySettNo' label='支出对账单编号' align='center'
+                           min-width='180px'/>
           <el-table-column prop='taxActualPrice2' label='实际结算含税金额' align='center'
-                           min-width='100px' />
+                           min-width='100px'/>
           <el-table-column prop='actualSettType2' label='实际结算方式' align='center'
-                           min-width='100px' />
-          <el-table-column prop='taxPriceDiffer2' label='差额' align='center' min-width='100px' />
+                           min-width='100px'/>
+          <el-table-column prop='taxPriceDiffer2' label='差额' align='center' min-width='100px'/>
           <el-table-column prop='isAccount' label='是否生成台账' align='center' min-width='100px'>
             <template slot-scope='scope'>
               {{ scope.row.isAccount ? '是' : '否' }}
             </template>
           </el-table-column>
-          <el-table-column prop='isAdjust' label='是否提交支出调账' align='center' min-width='100px'>
+          <el-table-column prop='isAdjust' label='是否提交支出调账' align='center'
+                           min-width='100px'>
             <template slot-scope='scope'>
               {{ scope.row.isAdjust ? '是' : '否' }}
             </template>
           </el-table-column>
-          <el-table-column prop='isAdjustIncome' label='是否提交收入调账' align='center' min-width='100px'>
+          <el-table-column prop='isAdjustIncome' label='是否提交收入调账' align='center'
+                           min-width='100px'>
             <template slot-scope='scope'>
               {{ scope.row.isAdjustIncome ? '是' : '否' }}
             </template>
           </el-table-column>
           <el-table-column label='操作' width='100px' align='center'>
             <template slot-scope="scope">
-              <el-button size='small' type='primary' @click='submitBtn(scope.row)'>提交调账</el-button>
+              <el-button size='small' type='primary' @click='submitBtn(scope.row)'>提交调账
+              </el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -211,13 +233,14 @@
         <el-button size='medium' class='resetBtn' @click='incomeClick'>收入</el-button>
       </div>
     </el-dialog>
-    <el-dialog :title='dialogAccoutTitle' :visible.sync='dialogAccoutVisible' width='450px' center top='10vh'
+    <el-dialog :title='dialogAccoutTitle' :visible.sync='dialogAccoutVisible' width='450px' center
+               top='10vh'
                @close='dialogAccoutClose' :close-on-click-modal='false'>
       <div class='btnContainer'>
-        <el-radio-group  v-model="radio">
-        <el-radio label="0">收入</el-radio>
-        <el-radio label="1">支出</el-radio>
-        <el-radio label="2">收入/支出</el-radio>
+        <el-radio-group v-model="radio">
+          <el-radio label="0">收入</el-radio>
+          <el-radio label="1">支出</el-radio>
+          <el-radio label="2">收入/支出</el-radio>
         </el-radio-group>
       </div>
       <div class='btnContainer'>
@@ -225,777 +248,783 @@
         <el-button size='medium' class='resetBtn' @click='cancel'>取消</el-button>
       </div>
     </el-dialog>
-    <account-and-reconciliation ref='accountAndReconciliation' @getTableData='getTableData' />
+    <account-and-reconciliation ref='accountAndReconciliation' @getTableData='getTableData'/>
+    <correction-and-adjustment ref="correctionAndAdjustmentRef"/>
   </div>
 </template>
 
 <script>
-  import AccountAndReconciliation
-    from '@/views/settle/accountManagement/accountDetails/components/accountAndReconciliation';
-  import {
-    generateAccount, generateAccountByDifference, generateAccountByDifferenceBatch,
-    getAccountList,
-    getPriceRefresh,
-    refreshAccountList, refreshActualSettlementPrice
-  } from '@/service/account';
-  import { getSessionStore } from '@/config/mUtils';
-  import { baseUrl } from '@/config/env';
+import AccountAndReconciliation
+  from '@/views/settle/accountManagement/accountDetails/components/accountAndReconciliation';
+import {
+  generateAccount, generateAccountByDifference, generateAccountByDifferenceBatch,
+  getAccountList,
+  getPriceRefresh,
+  refreshAccountList, refreshActualSettlementPrice
+} from '@/service/account';
+import {getSessionStore} from '@/config/mUtils';
+import {baseUrl} from '@/config/env';
+import CorrectionAndAdjustment
+  from "@/views/settle/accountManagement/accountDetails/components/correctionAndAdjustment.vue";
 
-  export default {
-    name: 'accountDetails',
-    components: { AccountAndReconciliation },
-    data() {
-      return {
-        loading: false,
-        addForm:{
-          id:'',
-          parentId:'',
+export default {
+  name: 'accountDetails',
+  components: {CorrectionAndAdjustment, AccountAndReconciliation},
+  data() {
+    return {
+      loading: false,
+      addForm: {
+        id: '',
+        parentId: '',
+      },
+      searchForm: {
+        id: '',
+        parentId: '',
+        waybillNo: '',
+        frameNumber: '',
+        consignorName: '',
+        supplierName: '',
+        standingBookMonth: '',
+        isAccount: '',
+        isAdjust: '',
+        brandName: '',
+        settType: '',
+        typeStrs: [],
+        isContactPrice: '',
+        dealer: ['', ''], // 计划日期
+        delivery: ['', ''], // 交车日期
+        settNo: '',
+        type: '',
+        page: 1,
+        rows: 10,
+      },
+      settTypeOption: [
+        {
+          value: '',
+          label: '全部',
         },
-        searchForm: {
-          id:'',
-          parentId:'',
-          waybillNo: '',
-          frameNumber: '',
-          consignorName: '',
-          supplierName: '',
-          standingBookMonth: '',
-          isAccount: '',
-          isAdjust: '',
-          brandName: '',
-          settType: '',
-          typeStrs: [],
-          isContactPrice: '',
-          dealer: ['', ''], // 计划日期
-          delivery: ['', ''], // 交车日期
-          settNo :'',
-          type:'',
-          page: 1,
-          rows: 10,
+        {
+          value: 1,
+          label: '合同价',
         },
-        settTypeOption: [
-          {
-            value: '',
-            label: '全部',
-          },
-          {
-            value: 1,
-            label: '合同价',
-          },
-          {
-            value: 2,
-            label: '预结算价',
-          },
-        ],
-        priceType:[
-          {value:'1',lable:'公路运费'},
-          {value:'2',lable:'水路运费'},
-          {value:'3',lable:'装船费'},
-          {value:'4',lable:'卸船费'},
-          {value:'5',lable:'过驳费'},
-          {value:'6',lable:'转船费'},
-          {value:'7',lable:'堆存费'},
-          {value:'8',lable:'提车费'}],
-        defaultSearchForm: {},
-        tableLoading: false,
-        tableData: [],
-        headerCellStyle: {
-          'color': '#3B3B3B',
-          'font-size': '13px',
-          'height': '48px',
-          'background': '#E8E8E8',
+        {
+          value: 2,
+          label: '预结算价',
         },
-        total: 0,
-        dialogTitle:'提交对账',
-        dialogVisible: false,
-        dialogAccoutTitle:'提交对账',
-        dialogAccoutVisible: false,
-        radio:'',
-      };
+      ],
+      priceType: [
+        {value: '1', lable: '公路运费'},
+        {value: '2', lable: '水路运费'},
+        {value: '3', lable: '装船费'},
+        {value: '4', lable: '卸船费'},
+        {value: '5', lable: '过驳费'},
+        {value: '6', lable: '转船费'},
+        {value: '7', lable: '堆存费'},
+        {value: '8', lable: '提车费'}],
+      defaultSearchForm: {},
+      tableLoading: false,
+      tableData: [],
+      headerCellStyle: {
+        'color': '#3B3B3B',
+        'font-size': '13px',
+        'height': '48px',
+        'background': '#E8E8E8',
+      },
+      total: 0,
+      dialogTitle: '提交对账',
+      dialogVisible: false,
+      dialogAccoutTitle: '提交对账',
+      dialogAccoutVisible: false,
+      radio: '',
+    };
+  },
+  mounted() {
+    this.defaultSearchForm = JSON.parse(JSON.stringify(this.searchForm));
+    // this.searchBtn();
+  },
+  methods: {
+    searchCopyFormat(value, flag) {
+      let splitArr = value.clipboardData.getData('Text')
+        .replace(/\s/g, ',')
+        .split(',');
+      splitArr = splitArr.filter(item => item);
+      splitArr = splitArr[splitArr.length - 1] === '' ? splitArr.slice(0, splitArr.length - 1) : splitArr;
+      switch (flag) {
+        case 'frameNumber':
+          this.searchForm.frameNumber = splitArr.length > 1 ? splitArr.join(',') : splitArr[0];
+          break;
+      }
     },
-    mounted() {
-      this.defaultSearchForm = JSON.parse(JSON.stringify(this.searchForm));
-      // this.searchBtn();
+    getType(type) {
+      switch (type) {
+        case 0:
+          return '收入';
+        case 1:
+          return '公路运费';
+        case 2:
+          return '水路运费';
+        case 3:
+          return '装船费';
+        case 4:
+          return '卸船费';
+        case 5:
+          return '过驳费';
+        case 6:
+          return '转船费';
+        case 7:
+          return '堆存费';
+        case 8:
+          return '提车费';
+        default:
+          return '--';
+      }
     },
-    methods: {
-      searchCopyFormat(value, flag) {
-        let splitArr = value.clipboardData.getData('Text')
-          .replace(/\s/g, ',')
-          .split(',');
-        splitArr = splitArr.filter(item => item);
-        splitArr = splitArr[splitArr.length - 1] === '' ? splitArr.slice(0, splitArr.length - 1) : splitArr;
-        switch (flag) {
-          case 'frameNumber':
-            this.searchForm.frameNumber = splitArr.length > 1 ? splitArr.join(',') : splitArr[0];
-            break;
+    // 查询
+    searchBtn() {
+      this.searchForm.page = 1;
+      this.getTableData();
+    },
+    // 重置
+    resetBtn() {
+      this.searchForm = JSON.parse(JSON.stringify(this.defaultSearchForm));
+    },
+    // 刷新台账
+    async refreshAccount() {
+      this.loading = true;
+      const {
+        status,
+        message,
+      } = await refreshAccountList();
+      this.loading = false;
+      if (status !== 0) return this.$message.warning(message);
+      this.$message.success(message);
+      //await this.resetBtn();
+      // await this.getTableData();
+    },
+    // 生成台账
+    generateAccount() {
+      let flag = false;
+      for (let searchFormKey in this.searchForm) {
+        if (searchFormKey === 'page' || searchFormKey === 'rows') continue;
+        if (this.searchForm[searchFormKey] !== '') {
+          flag = true;
         }
-      },
-      getType(type) {
-        switch (type) {
-          case 0:
-            return '收入';
-          case 1:
-            return '公路运费';
-          case 2:
-            return '水路运费';
-          case 3:
-            return '装船费';
-          case 4:
-            return '卸船费';
-          case 5:
-            return '过驳费';
-          case 6:
-            return '转船费';
-          case 7:
-            return '堆存费';
-          case 8:
-            return '提车费';
-          default:
-            return '--';
-        }
-      },
-      // 查询
-      searchBtn() {
-        this.searchForm.page = 1;
-        this.getTableData();
-      },
-      // 重置
-      resetBtn() {
-        this.searchForm = JSON.parse(JSON.stringify(this.defaultSearchForm));
-      },
-      // 刷新台账
-      async refreshAccount() {
-        this.loading = true;
-        const {
-          status,
-          message,
-        } = await refreshAccountList();
-        this.loading = false;
-        if (status !== 0) return this.$message.warning(message);
-        this.$message.success(message);
-        //await this.resetBtn();
-       // await this.getTableData();
-      },
-      // 生成台账
-      generateAccount() {
-        let flag = false;
-        for (let searchFormKey in this.searchForm) {
-          if (searchFormKey === 'page' || searchFormKey === 'rows') continue;
-          if (this.searchForm[searchFormKey] !== '') {
-            flag = true;
-          }
 
-        }
-        if (!flag) return this.$message.warning('请输入查询条件后生成台账！');
-        this.$confirm('确认是否生成台账？', '提示', {
-          confirmButtonText: '确定',
-          cancelButtonText: '取消',
-          type: 'warning',
-        })
-          .then(async () => {
-            this.loading = true;
-            const {
-              status,
-              message,
-            } = await generateAccount({
-              ...this.searchForm,
-              carList: this.searchForm.frameNumber.length > 0 ? this.searchForm.frameNumber.split(',') : [],
-            });
-            this.loading = false;
-            if (status !== 0) return this.$message.warning(message);
-            this.$message.success(message);
-            this.searchBtn();
-          });
-      },
-      // 提交调账
-      submitReconciliation() {
-        // if (this.$refs.registerTable.selection.length === 0) return this.$message.warning('请选择数据后提交调账');
-        // const childIds = [],
-        //   tipStrArr = [];
-        // let tipFlag = true,
-        //   tipStr = '';
-        // this.$refs.registerTable.selection.forEach((item, index) => {
-        //   if (item.taxPriceDiffer === null || item.zxPriceDiffer === null || item.taxPriceDiffer2 === null) {
-        //     tipFlag = false;
-        //     tipStrArr.push(item.frameNumber);
-        //   }
-        //   childIds.push(item.id);
-        // });
-        // if (tipFlag) {
-        //   this.$refs.accountAndReconciliation.dialogOpen({
-        //     name: '提交调账',
-        //     ids: childIds,
-        //   });
-        // } else {
-        //   tipStrArr.forEach((item, index) => {
-        //     if (index + 1 === tipStrArr.length) {
-        //       tipStr += item;
-        //     } else {
-        //       (index + 1) % 2 === 0 ? tipStr += item + ',' : tipStr += item + ',\n';
-        //     }
-        //     console.log(tipStr, index, tipStrArr.length);
-        //   });
-        //   return this.$message.warning('车架号：' + tipStr + '收入运费或收入装卸费或支出费用 差额为空无法提交调账');
-        // }
-        this.dialogAccoutVisible = true
-      },
-      //确认
-      async submit() {
-        this.searchForm.type = this.radio
-        const {
-          status,
-          message,
-        } = await generateAccountByDifferenceBatch(this.searchForm);
-        if (status !== 0) return this.$message.warning(message);
-        this.$message.success(message);
-        this.dialogAccoutClose();
-      },
-      //取消
-      cancel(){
-        this.dialogAccoutVisible = false
-      },
-      dialogAccoutClose() {
-        this.dialogAccoutVisible = false
-      },
-
-      //提交对账
-      submitBtn(row){
-        this.dialogVisible = true
-        this.searchForm.parentId = row.parentId
-        this.searchForm.id = row.id
-      },
-      //支出
-      async disburseClick() {
-        const {
-          status,
-          message,
-        } = await generateAccountByDifference({
-          id: this.searchForm.id
-        });
-        if (status !== 0) return this.$message.warning(message);
-        this.$message.success(message);
-        this.$emit('getTableData');
-        this.dialogClose();
-      },
-      //收入
-      async incomeClick() {
-        const {
-          status,
-          message,
-        } = await generateAccountByDifference({
-          parentId: this.searchForm.parentId
-        });
-        if (status !== 0) return this.$message.warning(message);
-        this.$message.success(message);
-        this.$emit('getTableData');
-        this.dialogClose();
-      },
-      dialogClose(){
-        this.dialogVisible = false
-      },
-      handleRowClick(){
-
-      },
-      // 获取表格数据
-      async getTableData() {
-        this.tableLoading = true;
-        const {
-          data,
-          status,
-          message,
-        } = await getAccountList({
-          ...this.searchForm,
-          carList: this.searchForm.frameNumber.length > 0 ? this.searchForm.frameNumber.split(',') : [],
-          startDate: this.searchForm.dealer[0],
-          endDate: this.searchForm.dealer[1],
-          deliveryDateStart: this.searchForm.delivery[0],
-          deliveryDateEnd: this.searchForm.delivery[1],
-        });
-        this.tableLoading = false;
-        if (status !== 0) return this.$message.warning(message);
-        this.tableData = data.records;
-        this.total = data.total;
-      },
-      contractSizeChange(row) {
-        this.searchForm.rows = row;
-        this.searchForm.page = 1;
-        this.getTableData();
-      },
-      contractCurrentChange(page) {
-        this.searchForm.page = page;
-        this.getTableData();
-      },
-      // 合并相同列
-      objectSpanMethod({
-                         row,
-                         column,
-                         rowIndex,
-                         columnIndex,
-                       }) {
-        // data ：需要修改的列数和列的属性 第一列从0开始
-        const data = [
-          {
-            columnIndex: 4,
-            value: 'frameNumber',
-          },
-          // {
-          //   columnIndex: 2,
-          //   value: 'consignorName',
-          // },
-          // {
-          //   columnIndex: 3,
-          //   value: 'standingBookMonth',
-          // },
-          // {
-          //   columnIndex: 4,
-          //   value: 'waybillNo',
-          // },
-          // {
-          //   columnIndex: 5,
-          //   value: 'brandName',
-          // },
-          // {
-          //   columnIndex: 6,
-          //   value: 'modelName',
-          // },
-          // {
-          //   columnIndex: 7,
-          //   value: 'departurePlace',
-          // },
-          // {
-          //   columnIndex: 8,
-          //   value: 'arrivePlace',
-          // },
-          // {
-          //   columnIndex: 9,
-          //   value: 'plannedDate',
-          // },
-          // {
-          //   columnIndex: 10,
-          //   value: 'transType',
-          // },
-          // {
-          //   columnIndex: 11,
-          //   value: 'taxContractPrice',
-          // },
-          // {
-          //   columnIndex: 12,
-          //   value: 'taxZxPrice',
-          // },
-          // {
-          //   columnIndex: 13,
-          //   value: 'taxActualPrice',
-          // },
-          // {
-          //   columnIndex: 14,
-          //   value: 'taxPriceDiffer',
-          // },
-        ];
-        for (let index = 0; index < data.length; index++) {
-          if (columnIndex === data[index].columnIndex) {
-            const _row = this.filterData(this.tableData, data[index].value)[rowIndex];
-            const _col = _row > 0 ? 1 : 0;
-            return {
-              rowspan: _row,
-              colspan: _col,
-            };
-          }
-        }
-      },
-      // 根据是否有相同数据返回一个如[2,0,3,0,0]格式的数组(公共的)
-      filterData(arr, value) {
-        let spanOneArr = [];
-        let concatOne = 0;
-        arr.forEach((item, index) => {
-          if (index === 0) {
-            spanOneArr.push(1);
-          } else {
-            // name 修改
-            if (item[value] === arr[index - 1][value]) {
-              spanOneArr[concatOne] += 1;
-              spanOneArr.push(0);
-            } else {
-              spanOneArr.push(1);
-              concatOne = index;
-            }
-          }
-        });
-        return spanOneArr;
-      },
-      // 导出数据
-      exportData() {
-        let token = getSessionStore('token');
-        this.loading = true;
-        fetch(`${baseUrl}/platform/settlement/account/exportXls?access_token=${token}`, {
-          method: 'POST',
-          body: JSON.stringify({
-            waybillNo: this.searchForm.waybillNo,
+      }
+      if (!flag) return this.$message.warning('请输入查询条件后生成台账！');
+      this.$confirm('确认是否生成台账？', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning',
+      })
+        .then(async () => {
+          this.loading = true;
+          const {
+            status,
+            message,
+          } = await generateAccount({
+            ...this.searchForm,
             carList: this.searchForm.frameNumber.length > 0 ? this.searchForm.frameNumber.split(',') : [],
-            consignorName: this.searchForm.consignorName,
-            supplierName: this.searchForm.supplierName,
-            standingBookMonth: this.searchForm.standingBookMonth,
-            isAccount: this.searchForm.isAccount,
-            isAdjust: this.searchForm.isAdjust,
-            settType: this.searchForm.settType,
-            brandName: this.searchForm.brandName,
-            typeStrs: this.searchForm.typeStrs,
-            isContactPrice: this.searchForm.isContactPrice,
-          }), // 这里放请求数据
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: token,
-          },
-          timeout: 5 * 60 * 1000,
-        })
-          .then((res) => {
-            this.loading = false;
-            return res.blob();
-          })
-          .then(response => {
-            const blob = new Blob([response], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }); // 导出.xlsx结尾的文件
-            const a = document.createElement('a');
-            a.href = window.URL.createObjectURL(blob);
-            a.download = '台账明细' + '.xls';
-            a.click();
           });
-      },
-      // 计划开始-结束日期验证
-      dateChange1(val) {
-        if (this.searchForm.dealer[1] && this.searchForm.dealer[0] && (this.searchForm.dealer[1] <= this.searchForm.dealer[0])) {
-          if (val == this.searchForm.dealer[1]) this.searchForm.dealer[1] = '';
-          if (val == this.searchForm.dealer[0]) this.searchForm.dealer[0] = '';
-          this.$forceUpdate();
-          return this.$message.warning('结束日期必须大于开始日期！');
-        }
-      },
-      // 交车开始-结束日期验证
-      dateChange2(val) {
-        if (this.searchForm.delivery[1] && this.searchForm.delivery[0] && (this.searchForm.delivery[1] <= this.searchForm.delivery[0])) {
-          if (val == this.searchForm.delivery[1]) this.searchForm.delivery[1] = '';
-          if (val == this.searchForm.delivery[0]) this.searchForm.delivery[0] = '';
-          this.$forceUpdate();
-          return this.$message.warning('结束日期必须大于开始日期！');
-        }
-      },
+          this.loading = false;
+          if (status !== 0) return this.$message.warning(message);
+          this.$message.success(message);
+          this.searchBtn();
+        });
+    },
+    // 提交调账
+    submitReconciliation() {
+      // if (this.$refs.registerTable.selection.length === 0) return this.$message.warning('请选择数据后提交调账');
+      // const childIds = [],
+      //   tipStrArr = [];
+      // let tipFlag = true,
+      //   tipStr = '';
+      // this.$refs.registerTable.selection.forEach((item, index) => {
+      //   if (item.taxPriceDiffer === null || item.zxPriceDiffer === null || item.taxPriceDiffer2 === null) {
+      //     tipFlag = false;
+      //     tipStrArr.push(item.frameNumber);
+      //   }
+      //   childIds.push(item.id);
+      // });
+      // if (tipFlag) {
+      //   this.$refs.accountAndReconciliation.dialogOpen({
+      //     name: '提交调账',
+      //     ids: childIds,
+      //   });
+      // } else {
+      //   tipStrArr.forEach((item, index) => {
+      //     if (index + 1 === tipStrArr.length) {
+      //       tipStr += item;
+      //     } else {
+      //       (index + 1) % 2 === 0 ? tipStr += item + ',' : tipStr += item + ',\n';
+      //     }
+      //     console.log(tipStr, index, tipStrArr.length);
+      //   });
+      //   return this.$message.warning('车架号：' + tipStr + '收入运费或收入装卸费或支出费用 差额为空无法提交调账');
+      // }
+      this.dialogAccoutVisible = true
+    },
+    //确认
+    async submit() {
+      this.searchForm.type = this.radio
+      const {
+        status,
+        message,
+      } = await generateAccountByDifferenceBatch(this.searchForm);
+      if (status !== 0) return this.$message.warning(message);
+      this.$message.success(message);
+      this.dialogAccoutClose();
+    },
+    //取消
+    cancel() {
+      this.dialogAccoutVisible = false
+    },
+    dialogAccoutClose() {
+      this.dialogAccoutVisible = false
+    },
 
-      // 价格刷新
-      async priceRefreshBtn() {
-        if (!this.searchForm.typeStrs) return this.$message.warning('费用类型不能为空');
-        let {
-          data,
-          status,
-          message
-        } = await getPriceRefresh({
-          type: this.searchForm.typeStrs
-        })
-        if (status !== 0) return this.$message.warning(message);
-        // 表格刷新
-        await this.getTableData();
-      },
-      // 实际结算价格刷新
-      async refreshActualSettlementPrice() {
-        if (!this.searchForm.typeStrs) return this.$message.warning('费用类型不能为空');
-        let {
-          data,
-          status,
-          message
-        } = await refreshActualSettlementPrice({
+    //提交对账
+    submitBtn(row) {
+      this.dialogVisible = true
+      this.searchForm.parentId = row.parentId
+      this.searchForm.id = row.id
+    },
+    //支出
+    async disburseClick() {
+      const {
+        status,
+        message,
+      } = await generateAccountByDifference({
+        id: this.searchForm.id
+      });
+      if (status !== 0) return this.$message.warning(message);
+      this.$message.success(message);
+      this.$emit('getTableData');
+      this.dialogClose();
+    },
+    //收入
+    async incomeClick() {
+      const {
+        status,
+        message,
+      } = await generateAccountByDifference({
+        parentId: this.searchForm.parentId
+      });
+      if (status !== 0) return this.$message.warning(message);
+      this.$message.success(message);
+      this.$emit('getTableData');
+      this.dialogClose();
+    },
+    dialogClose() {
+      this.dialogVisible = false
+    },
+    handleRowClick() {
+
+    },
+    // 获取表格数据
+    async getTableData() {
+      this.tableLoading = true;
+      const {
+        data,
+        status,
+        message,
+      } = await getAccountList({
+        ...this.searchForm,
+        carList: this.searchForm.frameNumber.length > 0 ? this.searchForm.frameNumber.split(',') : [],
+        startDate: this.searchForm.dealer[0],
+        endDate: this.searchForm.dealer[1],
+        deliveryDateStart: this.searchForm.delivery[0],
+        deliveryDateEnd: this.searchForm.delivery[1],
+      });
+      this.tableLoading = false;
+      if (status !== 0) return this.$message.warning(message);
+      this.tableData = data.records;
+      this.total = data.total;
+    },
+    contractSizeChange(row) {
+      this.searchForm.rows = row;
+      this.searchForm.page = 1;
+      this.getTableData();
+    },
+    contractCurrentChange(page) {
+      this.searchForm.page = page;
+      this.getTableData();
+    },
+    // 合并相同列
+    objectSpanMethod({
+                       row,
+                       column,
+                       rowIndex,
+                       columnIndex,
+                     }) {
+      // data ：需要修改的列数和列的属性 第一列从0开始
+      const data = [
+        {
+          columnIndex: 4,
+          value: 'frameNumber',
+        },
+        // {
+        //   columnIndex: 2,
+        //   value: 'consignorName',
+        // },
+        // {
+        //   columnIndex: 3,
+        //   value: 'standingBookMonth',
+        // },
+        // {
+        //   columnIndex: 4,
+        //   value: 'waybillNo',
+        // },
+        // {
+        //   columnIndex: 5,
+        //   value: 'brandName',
+        // },
+        // {
+        //   columnIndex: 6,
+        //   value: 'modelName',
+        // },
+        // {
+        //   columnIndex: 7,
+        //   value: 'departurePlace',
+        // },
+        // {
+        //   columnIndex: 8,
+        //   value: 'arrivePlace',
+        // },
+        // {
+        //   columnIndex: 9,
+        //   value: 'plannedDate',
+        // },
+        // {
+        //   columnIndex: 10,
+        //   value: 'transType',
+        // },
+        // {
+        //   columnIndex: 11,
+        //   value: 'taxContractPrice',
+        // },
+        // {
+        //   columnIndex: 12,
+        //   value: 'taxZxPrice',
+        // },
+        // {
+        //   columnIndex: 13,
+        //   value: 'taxActualPrice',
+        // },
+        // {
+        //   columnIndex: 14,
+        //   value: 'taxPriceDiffer',
+        // },
+      ];
+      for (let index = 0; index < data.length; index++) {
+        if (columnIndex === data[index].columnIndex) {
+          const _row = this.filterData(this.tableData, data[index].value)[rowIndex];
+          const _col = _row > 0 ? 1 : 0;
+          return {
+            rowspan: _row,
+            colspan: _col,
+          };
+        }
+      }
+    },
+    // 根据是否有相同数据返回一个如[2,0,3,0,0]格式的数组(公共的)
+    filterData(arr, value) {
+      let spanOneArr = [];
+      let concatOne = 0;
+      arr.forEach((item, index) => {
+        if (index === 0) {
+          spanOneArr.push(1);
+        } else {
+          // name 修改
+          if (item[value] === arr[index - 1][value]) {
+            spanOneArr[concatOne] += 1;
+            spanOneArr.push(0);
+          } else {
+            spanOneArr.push(1);
+            concatOne = index;
+          }
+        }
+      });
+      return spanOneArr;
+    },
+    // 导出数据
+    exportData() {
+      let token = getSessionStore('token');
+      this.loading = true;
+      fetch(`${baseUrl}/platform/settlement/account/exportXls?access_token=${token}`, {
+        method: 'POST',
+        body: JSON.stringify({
+          waybillNo: this.searchForm.waybillNo,
+          carList: this.searchForm.frameNumber.length > 0 ? this.searchForm.frameNumber.split(',') : [],
           consignorName: this.searchForm.consignorName,
           supplierName: this.searchForm.supplierName,
-          type: this.searchForm.typeStrs
+          standingBookMonth: this.searchForm.standingBookMonth,
+          isAccount: this.searchForm.isAccount,
+          isAdjust: this.searchForm.isAdjust,
+          settType: this.searchForm.settType,
+          brandName: this.searchForm.brandName,
+          typeStrs: this.searchForm.typeStrs,
+          isContactPrice: this.searchForm.isContactPrice,
+        }), // 这里放请求数据
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: token,
+        },
+        timeout: 5 * 60 * 1000,
+      })
+        .then((res) => {
+          this.loading = false;
+          return res.blob();
         })
-        if (status !== 0) return this.$message.warning(message);
-        // 表格刷新
-        await this.getTableData();
-      },
+        .then(response => {
+          const blob = new Blob([response], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}); // 导出.xlsx结尾的文件
+          const a = document.createElement('a');
+          a.href = window.URL.createObjectURL(blob);
+          a.download = '台账明细' + '.xls';
+          a.click();
+        });
     },
-  };
+    // 计划开始-结束日期验证
+    dateChange1(val) {
+      if (this.searchForm.dealer[1] && this.searchForm.dealer[0] && (this.searchForm.dealer[1] <= this.searchForm.dealer[0])) {
+        if (val == this.searchForm.dealer[1]) this.searchForm.dealer[1] = '';
+        if (val == this.searchForm.dealer[0]) this.searchForm.dealer[0] = '';
+        this.$forceUpdate();
+        return this.$message.warning('结束日期必须大于开始日期！');
+      }
+    },
+    // 交车开始-结束日期验证
+    dateChange2(val) {
+      if (this.searchForm.delivery[1] && this.searchForm.delivery[0] && (this.searchForm.delivery[1] <= this.searchForm.delivery[0])) {
+        if (val == this.searchForm.delivery[1]) this.searchForm.delivery[1] = '';
+        if (val == this.searchForm.delivery[0]) this.searchForm.delivery[0] = '';
+        this.$forceUpdate();
+        return this.$message.warning('结束日期必须大于开始日期！');
+      }
+    },
+
+    // 价格刷新
+    async priceRefreshBtn() {
+      if (!this.searchForm.typeStrs) return this.$message.warning('费用类型不能为空');
+      let {
+        data,
+        status,
+        message
+      } = await getPriceRefresh({
+        type: this.searchForm.typeStrs
+      })
+      if (status !== 0) return this.$message.warning(message);
+      // 表格刷新
+      await this.getTableData();
+    },
+    // 实际结算价格刷新
+    async refreshActualSettlementPrice() {
+      if (!this.searchForm.typeStrs) return this.$message.warning('费用类型不能为空');
+      let {
+        data,
+        status,
+        message
+      } = await refreshActualSettlementPrice({
+        consignorName: this.searchForm.consignorName,
+        supplierName: this.searchForm.supplierName,
+        type: this.searchForm.typeStrs
+      })
+      if (status !== 0) return this.$message.warning(message);
+      // 表格刷新
+      await this.getTableData();
+    },
+    async correctionAndAdjustment() {
+      this.$refs.correctionAndAdjustmentRef.dialogOpen(this.searchForm)
+    }
+  },
+};
 </script>
 
 
 <style lang='scss' scoped>
-  .massLoss-list {
+.massLoss-list {
+  /*width:100%;*/
+  padding: 20px 15px 0 25px;
+  height: 100%;
+  /*overflow: auto;*/
+  .nav {
     /*width:100%;*/
-    padding: 20px 15px 0 25px;
-    height: 100%;
-    /*overflow: auto;*/
-    .nav {
-      /*width:100%;*/
-      display: flex;
-      /*align-items: center;*/
-      /*height:30px;*/
-      overflow: hidden;
+    display: flex;
+    /*align-items: center;*/
+    /*height:30px;*/
+    overflow: hidden;
 
-      .flex1 {
-        flex: 1;
-      }
-
-      .el-input {
-        width: 150px;
-      }
-
-      .el-select {
-        width: 150px;
-      }
-
-      ::v-deep {
-        label.el-form-item__label {
-          font-weight: 500;
-          color: #101010;
-        }
-
-        .el-select__tags {
-          max-width: 100% !important;
-        }
-      }
+    .flex1 {
+      flex: 1;
     }
 
-    ::v-deep .detail {
-      .el-form-item {
-        margin-bottom: 2px;
-
-        .el-form-item__label {
-          /*color: #060606;*/
-          font-weight: 700;
-        }
-      }
-
-      .line {
-        width: 12px;
-        height: 32px;
-        background-color: rgba(51, 84, 131, 100);
-        margin-right: 10px;
-      }
-
-      .line + span {
-        font-size: 16px;
-        color: rgba(51, 84, 131, 100);
-        font-weight: 600;
-      }
-
-      width: 100%;
-      padding: 10px 0 20px 20px;
-
-      .baseInfo {
-        display: flex;
-        flex-direction: column;
-
-        &Title {
-          display: flex;
-          align-items: flex-end;
-
-          p {
-            font-weight: 700;
-            font-size: 14px;
-            color: rgba(249, 166, 6);
-            margin-left: 10px;
-          }
-        }
-
-        &Content {
-          display: flex;
-          flex-direction: column;
-          justify-content: space-between;
-          padding: 20px 23px 0 23px;
-          font-size: 14px;
-
-          .center-f {
-            display: flex;
-          }
-
-
-        }
-      }
-
-      .operation {
-        display: flex;
-        flex-direction: column;
-
-        &Title {
-          display: flex;
-          align-items: flex-end;
-
-          p {
-            font-weight: 700;
-            font-size: 14px;
-            color: rgba(51, 136, 255, 1);
-            margin-left: 10px;
-          }
-        }
-
-        &Content {
-          display: flex;
-          flex-direction: column;
-          justify-content: space-between;
-          padding: 20px 23px 0 23px;
-          font-size: 14px;
-
-        }
-
-        &Table {
-          width: 100%;
-          margin-top: 10px;
-          padding-right: 20px;
-        }
-      }
+    .el-input {
+      width: 150px;
     }
 
-
-    ::v-deep .add {
-      .el-form-item__label {
-        font-weight: 700;
-      }
-
-      width: 100%;
-
-      .baseInfo {
-        display: flex;
-        flex-direction: column;
-
-        &Content {
-          display: flex;
-          flex-direction: column;
-          justify-content: space-between;
-          padding: 20px 23px 0 23px;
-          font-size: 14px;
-
-          .center-f {
-            display: flex;
-          }
-
-          .yang {
-            .el-form-item {
-              .el-form-item__error {
-                left: 40px;
-              }
-
-              margin-bottom: 5px;
-
-              .el-form-item__label {
-                // width: 150px !important;
-                /*color: #060606;*/
-              }
-
-            }
-
-          }
-
-          .repair {
-            .el-input {
-              width: 80%;
-            }
-
-            .el-form-item {
-              .el-form-item__error {
-                /*left: 41px;*/
-                padding-top: 0px;
-              }
-
-              margin-bottom: 7px;
-
-              .el-form-item__label {
-                /*width: 155px  !important;*/
-                /*color: #060606;*/
-              }
-            }
-
-            .el-upload-list__item {
-              width: 100px;
-              height: 100px;
-            }
-
-            .el-upload--picture-card {
-              width: 100px;
-              height: 100px;
-              line-height: 100px;
-            }
-
-            /*display: none;*/
-            .imgUp {
-              display: flex;
-              flex-direction: column;
-
-              .imgLength {
-                display: flex;
-                align-items: center;
-                width: 100%;
-
-                span {
-                  margin-left: auto;
-                  color: rgb(183, 183, 183);
-                  font-size: 16px;
-                }
-              }
-            }
-          }
-
-        }
-      }
-
-      .btnContainer {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin-bottom: 13px;
-        margin-top: 20px;
-
-        button {
-          margin: 0 15px;
-        }
-      }
-
+    .el-select {
+      width: 150px;
     }
 
     ::v-deep {
-
-      .el-dialog__header {
-        padding: 9px 20px 9px;
-        background: #335483;
+      label.el-form-item__label {
+        font-weight: 500;
+        color: #101010;
       }
 
-      .el-dialog__title {
-        line-height: 24px;
+      .el-select__tags {
+        max-width: 100% !important;
+      }
+    }
+  }
+
+  ::v-deep .detail {
+    .el-form-item {
+      margin-bottom: 2px;
+
+      .el-form-item__label {
+        /*color: #060606;*/
+        font-weight: 700;
+      }
+    }
+
+    .line {
+      width: 12px;
+      height: 32px;
+      background-color: rgba(51, 84, 131, 100);
+      margin-right: 10px;
+    }
+
+    .line + span {
+      font-size: 16px;
+      color: rgba(51, 84, 131, 100);
+      font-weight: 600;
+    }
+
+    width: 100%;
+    padding: 10px 0 20px 20px;
+
+    .baseInfo {
+      display: flex;
+      flex-direction: column;
+
+      &Title {
+        display: flex;
+        align-items: flex-end;
+
+        p {
+          font-weight: 700;
+          font-size: 14px;
+          color: rgba(249, 166, 6);
+          margin-left: 10px;
+        }
+      }
+
+      &Content {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 20px 23px 0 23px;
         font-size: 14px;
-        color: #FFFFFF;
+
+        .center-f {
+          display: flex;
+        }
+
+
+      }
+    }
+
+    .operation {
+      display: flex;
+      flex-direction: column;
+
+      &Title {
+        display: flex;
+        align-items: flex-end;
+
+        p {
+          font-weight: 700;
+          font-size: 14px;
+          color: rgba(51, 136, 255, 1);
+          margin-left: 10px;
+        }
       }
 
-      .el-dialog__headerbtn {
-        top: 9px;
+      &Content {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 20px 23px 0 23px;
+        font-size: 14px;
+
       }
 
-      .el-dialog__headerbtn .el-dialog__close {
-        color: #fff;
-        font-size: 25px;
+      &Table {
+        width: 100%;
+        margin-top: 10px;
+        padding-right: 20px;
       }
+    }
+  }
 
-      .el-dialog__body {
-        padding: 0;
-        overflow: auto;
-        max-height: 75vh;
-        color: #606266;
+
+  ::v-deep .add {
+    .el-form-item__label {
+      font-weight: 700;
+    }
+
+    width: 100%;
+
+    .baseInfo {
+      display: flex;
+      flex-direction: column;
+
+      &Content {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 20px 23px 0 23px;
+        font-size: 14px;
+
+        .center-f {
+          display: flex;
+        }
+
+        .yang {
+          .el-form-item {
+            .el-form-item__error {
+              left: 40px;
+            }
+
+            margin-bottom: 5px;
+
+            .el-form-item__label {
+              // width: 150px !important;
+              /*color: #060606;*/
+            }
+
+          }
+
+        }
+
+        .repair {
+          .el-input {
+            width: 80%;
+          }
+
+          .el-form-item {
+            .el-form-item__error {
+              /*left: 41px;*/
+              padding-top: 0px;
+            }
+
+            margin-bottom: 7px;
+
+            .el-form-item__label {
+              /*width: 155px  !important;*/
+              /*color: #060606;*/
+            }
+          }
+
+          .el-upload-list__item {
+            width: 100px;
+            height: 100px;
+          }
+
+          .el-upload--picture-card {
+            width: 100px;
+            height: 100px;
+            line-height: 100px;
+          }
+
+          /*display: none;*/
+          .imgUp {
+            display: flex;
+            flex-direction: column;
+
+            .imgLength {
+              display: flex;
+              align-items: center;
+              width: 100%;
+
+              span {
+                margin-left: auto;
+                color: rgb(183, 183, 183);
+                font-size: 16px;
+              }
+            }
+          }
+        }
+
       }
+    }
 
-      .el-form--inline .el-form-item {
-        margin-bottom: 5px;
+    .btnContainer {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 13px;
+      margin-top: 20px;
+
+      button {
+        margin: 0 15px;
       }
-
     }
 
   }
 
-  .tableContainer {
-    margin: 10px 0 30px 0;
-  }
+  ::v-deep {
 
-  .exportButton {
-    span {
-      color: rgba(51, 136, 255, 1);
+    .el-dialog__header {
+      padding: 9px 20px 9px;
+      background: #335483;
+    }
+
+    .el-dialog__title {
+      line-height: 24px;
       font-size: 14px;
+      color: #FFFFFF;
+    }
 
-      &:hover {
-        cursor: pointer;
-      }
+    .el-dialog__headerbtn {
+      top: 9px;
+    }
+
+    .el-dialog__headerbtn .el-dialog__close {
+      color: #fff;
+      font-size: 25px;
+    }
+
+    .el-dialog__body {
+      padding: 0;
+      overflow: auto;
+      max-height: 75vh;
+      color: #606266;
+    }
+
+    .el-form--inline .el-form-item {
+      margin-bottom: 5px;
+    }
+
+  }
+
+}
+
+.tableContainer {
+  margin: 10px 0 30px 0;
+}
+
+.exportButton {
+  span {
+    color: rgba(51, 136, 255, 1);
+    font-size: 14px;
+
+    &:hover {
+      cursor: pointer;
     }
   }
+}
 
 </style>

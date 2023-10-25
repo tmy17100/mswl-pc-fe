@@ -2,28 +2,30 @@ import fetch from '@/config/fetch';
 
 
 export const
-    // 台账管理 台账明细 列表
-    getAccountList = data => fetch('/platform/settlement/account/pageList', data, 'POST'),
-    // 台账管理 台账明细 刷新实际结算价格
-    refreshActualSettlementPrice =data =>fetch('/platform/settlement/account/refreshActualSettlementPrice',data,'POST'),
-    // 台账管理 台账明细 生成台账/提交调账 详情
-    getAccountDetail = data => fetch('/platform/settlement/portAndWarehouse/addStandingBook', data, 'POST'),
-    // 台账管理 台账明细 生成台账/提交调账 提交
-    generateAccount = data => fetch('/platform/settlement/account/generateAccount', data, 'POST'),
-    // 台账管理 台账明细 生成台账/提交调账 提交
-    generateAccountByDifference = data => fetch('/platform/settlement/account/generateAccountByDifference', data, 'POST'),
-    // 台账管理 台账明细 生成台账/提交调账 提交
-    generateAccountByDifferenceBatch = data => fetch('/platform/settlement/account/generateAccountByDifferenceBatch', data, 'POST'),
+  // 台账管理 台账明细 列表
+  getAccountList = data => fetch('/platform/settlement/account/pageList', data, 'POST'),
+  // 台账管理 台账明细 刷新实际结算价格
+  refreshActualSettlementPrice = data => fetch('/platform/settlement/account/refreshActualSettlementPrice', data, 'POST'),
+  // 台账管理 台账明细 生成台账/提交调账 详情
+  getAccountDetail = data => fetch('/platform/settlement/portAndWarehouse/addStandingBook', data, 'POST'),
+  // 台账管理 台账明细 生成台账/提交调账 提交
+  generateAccount = data => fetch('/platform/settlement/account/generateAccount', data, 'POST'),
+  // 台账管理 台账明细 生成台账/提交调账 提交
+  generateAccountByDifference = data => fetch('/platform/settlement/account/generateAccountByDifference', data, 'POST'),
+  // 台账管理 台账明细 生成台账/提交调账 提交
+  generateAccountByDifferenceBatch = data => fetch('/platform/settlement/account/generateAccountByDifferenceBatch', data, 'POST'),
+  // 台账管理 台账明细 纠错调账
+  adjustAccountDetail = data => fetch('/platform/settlement/account/adjustAccountDetail', data, 'POST'),
 
-    // 台账管理 台账明细 刷新结算
-    refreshAccountList = data => fetch('/platform/settlement/account/addSettlementAccount', data, 'POST'),
-    // 台账管理 财务台账/财务调账
-    getPageList = data => fetch('/platform/settlement/accountCollect/pageList', data, 'GET'),
-    // 台账管理 汇总表 财务台账/财务调账
-    getSummaryPageList = data => fetch('/platform/settlement/accountCollect/pageCountList', data, 'GET'),
-    // 台账管理 台账汇总
-    pageSbmCountList = data => fetch('/platform/settlement/accountCollect/summary/summaryQuery', data, 'GET'),
-    // 台账管理 台账汇总 编辑台账编码
-    editTheLedgerCode = data => fetch('/platform/settlement/accountCollect/summary/updateSummary', data, 'POST'),
-    // 台账管理 价格刷新
-    getPriceRefresh = data => fetch('/platform/settlement/account/updateSettlementAccount', data, 'POST');
+  // 台账管理 台账明细 刷新结算
+  refreshAccountList = data => fetch('/platform/settlement/account/addSettlementAccount', data, 'POST'),
+  // 台账管理 财务台账/财务调账
+  getPageList = data => fetch('/platform/settlement/accountCollect/pageList', data, 'GET'),
+  // 台账管理 汇总表 财务台账/财务调账
+  getSummaryPageList = data => fetch('/platform/settlement/accountCollect/pageCountList', data, 'GET'),
+  // 台账管理 台账汇总
+  pageSbmCountList = data => fetch('/platform/settlement/accountCollect/summary/summaryQuery', data, 'GET'),
+  // 台账管理 台账汇总 编辑台账编码
+  editTheLedgerCode = data => fetch('/platform/settlement/accountCollect/summary/updateSummary', data, 'POST'),
+  // 台账管理 价格刷新
+  getPriceRefresh = data => fetch('/platform/settlement/account/updateSettlementAccount', data, 'POST');
