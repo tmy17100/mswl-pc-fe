@@ -83,10 +83,10 @@
             <span>其它结算管理</span>
           </template>
           <el-menu-item-group>
-            <el-menu-item index='/settle/discount' v-has="'pc_discount_invoicing'">抵扣开票费用
-            </el-menu-item>
+            <el-menu-item index='/settle/discount' v-has="'pc_discount_invoicing'">抵扣开票费用</el-menu-item>
             <el-menu-item index='/settle/else' v-has="'pc_other_cost'">其它费用</el-menu-item>
             <el-menu-item index='/settle/recordAdjust' v-has="'pc_recon_adjust'">对账调整</el-menu-item>
+            <el-menu-item index='/settle/oilPrice'>油价费用</el-menu-item>
           </el-menu-item-group>
         </el-submenu>
         <el-submenu index='/settle/shippingCharges' v-has="'pc_reckoning_consignor'">
@@ -98,9 +98,9 @@
             <el-menu-item index='/settle/shippingCharges' v-has="'pc_reckoning_consignor_freight'">
               托运费用对账单
             </el-menu-item>
-            <el-menu-item index='/settle/portCharges1' v-has="'pc_reckoning_consignor_port'">
-              港口费用对账单
-            </el-menu-item>
+<!--            <el-menu-item index='/settle/portCharges1' v-has="'pc_reckoning_consignor_port'">-->
+<!--              港口费用对账单-->
+<!--            </el-menu-item>-->
             <el-menu-item index='/settle/clientWarehouseStatement'
                           v-has="'pc_reckoning_consignor_portAndWarehouse'">
               港口库房对账单
@@ -124,9 +124,9 @@
             </el-menu-item>
             <el-menu-item index='/settle/portFee' v-has="'pc_reckoning_supplier_port'">港口费对账单
             </el-menu-item>
-            <el-menu-item index='/settle/warehouseFee' v-has="'pc_reckoning_supplier_depository'">
-              提车费对账单
-            </el-menu-item>
+<!--            <el-menu-item index='/settle/warehouseFee' v-has="'pc_reckoning_supplier_depository'">-->
+<!--              提车费对账单-->
+<!--            </el-menu-item>-->
             <el-menu-item index='/settle/supplierWarehouseStatement'
                           v-has="'pc_reckoning_supplier_portAndWarehouse'">
               港口库房对账单

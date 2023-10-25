@@ -7,16 +7,16 @@
                   placeholder='请输入对账单编号' />
       </div>
       <div class='navContainer' style='width: 240px'>
-        <p>标题：</p>
+        <p style="width: 50px">标题：</p>
         <el-input v-model='searchForm.title' size='mini' style='width:150px' placeholder='请输入标题' />
       </div>
       <div class='navContainer' style='width: 240px'>
-        <p>委托商：</p>
+        <p style="width: 60px;margin-left: -35px">委托商：</p>
         <el-input v-model='searchForm.companyName' size='mini' style='width:150px'
                   placeholder='请输入委托商' />
       </div>
       <div class='navContainer' style='width: 420px'>
-        <p style='width: 120px'>对账单生成时间：</p>
+        <p style='width: 120px;margin-left: -65px'>对账单生成时间：</p>
         <el-date-picker v-model='searchForm.startTime' size='mini' style='width:150px'
                         value-format='yyyy-MM-dd' @change='dateChange' type='date'
                         placeholder='开始日期' />
@@ -26,14 +26,14 @@
                         placeholder='结束日期' />
       </div>
       <div class='navContainer' style='width: 240px'>
-        <p>状态：</p>
+        <p style="width: 50px">状态：</p>
         <el-select v-model='searchForm.status' filterable size='mini' style='width:150px'
                    placeholder='请选择状态'>
           <el-option v-for='item in stateOption' :key='item.label' :label='item.label'
                      :value='item.value' />
         </el-select>
       </div>
-      <div class='navBtn'>
+      <div class='navBtn' style="margin-left: -25px">
         <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
         <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
       </div>
@@ -1763,7 +1763,8 @@
   .mainContainer {
     width: 100%;
     padding: 20px 15px 0 25px;
-    background-color: #fff;
+    margin-top: 30px;
+    background-color: rgb(244, 247, 251);
 
     .line {
       width: 12px;
@@ -2287,5 +2288,8 @@
     color: rgb(51, 136, 255);
     cursor: pointer;
     margin-left: 10px;
+  }
+  .mainContainer[data-v-2b2de187]{
+    background-color: rgb(244, 247, 251);
   }
 </style>
