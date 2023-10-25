@@ -1,17 +1,17 @@
 <template>
   <div class='mainContainer'>
     <div class='nav'>
-      <el-form :model='searchForm' label-width='130px' :inline='true'>
-        <el-form-item label='对账单编号：'>
+      <el-form :model='searchForm'  :inline='true'>
+        <el-form-item label='对账单编号：' label-width='100px'>
           <el-input v-model='searchForm.settNo' size='mini' placeholder='请输入对账单编号' />
         </el-form-item>
-        <el-form-item label='标题：'>
+        <el-form-item label='标题：' label-width='60px'>
           <el-input v-model='searchForm.title' size='mini' placeholder='请输入标题' />
         </el-form-item>
-        <el-form-item label='委托商：'>
+        <el-form-item label='委托商：'label-width='70px'>
           <el-input v-model='searchForm.companyName' size='mini' placeholder='请输入委托商' />
         </el-form-item>
-        <el-form-item label='对账单生成时间：'>
+        <el-form-item label='对账单生成时间：' label-width='130px'>
           <el-date-picker
             v-model='settDate'
             size='mini'
@@ -25,14 +25,14 @@
             :picker-options='pickerOptions'>
           </el-date-picker>
         </el-form-item>
-        <el-form-item label='结算方式：'>
+        <el-form-item label='结算方式：' label-width='100px'>
           <el-select v-model='searchForm.settType' size='mini' filterable placeholder='请选择结算方式'
                      value-key='id'>
             <el-option v-for='item in settTypeOptions' :key='item.value' :label='item.label'
                        :value='item.value' />
           </el-select>
         </el-form-item>
-        <el-form-item label='状态：'>
+        <el-form-item label='状态：' label-width='60px'>
           <el-select v-model='searchForm.status' size='mini' filterable placeholder='请选择状态'
                      value-key='id'>
             <el-option v-for='item in statusOptions' :key='item.value' :label='item.label'
