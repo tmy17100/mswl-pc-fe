@@ -203,6 +203,8 @@
               {{ scope.row.isAdjustIncome ? '是' : '否' }}
             </template>
           </el-table-column>
+          <el-table-column prop='ledgeNumber' label='提交台账批次' align='center'
+                           min-width='100px'/>
           <el-table-column label='操作' width='100px' align='center'>
             <template slot-scope="scope">
               <el-button size='small' type='primary' @click='submitBtn(scope.row)'>提交调账
@@ -559,61 +561,102 @@ export default {
       // data ：需要修改的列数和列的属性 第一列从0开始
       const data = [
         {
+          columnIndex: 1,
+          value: 'consignorName',
+        },
+        {
+          columnIndex: 2,
+          value: 'standingBookMonth',
+        },
+        {
+          columnIndex: 3,
+          value: 'waybillNo',
+        },
+        {
           columnIndex: 4,
           value: 'frameNumber',
         },
-        // {
-        //   columnIndex: 2,
-        //   value: 'consignorName',
-        // },
-        // {
-        //   columnIndex: 3,
-        //   value: 'standingBookMonth',
-        // },
-        // {
-        //   columnIndex: 4,
-        //   value: 'waybillNo',
-        // },
-        // {
-        //   columnIndex: 5,
-        //   value: 'brandName',
-        // },
-        // {
-        //   columnIndex: 6,
-        //   value: 'modelName',
-        // },
-        // {
-        //   columnIndex: 7,
-        //   value: 'departurePlace',
-        // },
-        // {
-        //   columnIndex: 8,
-        //   value: 'arrivePlace',
-        // },
-        // {
-        //   columnIndex: 9,
-        //   value: 'plannedDate',
-        // },
-        // {
-        //   columnIndex: 10,
-        //   value: 'transType',
-        // },
-        // {
-        //   columnIndex: 11,
-        //   value: 'taxContractPrice',
-        // },
-        // {
-        //   columnIndex: 12,
-        //   value: 'taxZxPrice',
-        // },
-        // {
-        //   columnIndex: 13,
-        //   value: 'taxActualPrice',
-        // },
-        // {
-        //   columnIndex: 14,
-        //   value: 'taxPriceDiffer',
-        // },
+        {
+          columnIndex: 5,
+          value: 'brandName',
+        },
+        {
+          columnIndex: 6,
+          value: 'modelName',
+        },
+        {
+          columnIndex: 7,
+          value: 'departurePlace',
+        },
+        {
+          columnIndex: 8,
+          value: 'departurePort',
+        },
+        {
+          columnIndex: 9,
+          value: 'arrivePort',
+        },
+
+        {
+          columnIndex: 10,
+          value: 'arrivePlace',
+        },
+        {
+          columnIndex: 11,
+          value: 'plannedDate',
+        },
+        {
+          columnIndex: 12,
+          value: 'transType',
+        },
+        {
+          columnIndex: 13,
+          value: 'oilPrice',
+        },
+        {
+          columnIndex: 14,
+          value: 'taxContractPrice',
+        },
+        {
+          columnIndex: 15,
+          value: 'taxGlPrice',
+        }, {
+          columnIndex: 16,
+          value: 'taxSlPrice',
+        }, {
+          columnIndex: 17,
+          value: 'taxMdglPrice',
+        },
+        {
+          columnIndex: 18,
+          value: 'freightSettNo',
+        },
+        {
+          columnIndex: 19,
+          value: 'taxActualPrice',
+        },
+        {
+          columnIndex: 20,
+          value: 'actualSettType',
+        },{
+          columnIndex: 21,
+          value: 'taxPriceDiffer',
+        },{
+          columnIndex: 22,
+          value: 'operationSettNo',
+        },
+        {
+          columnIndex: 23,
+          value: 'taxZxPrice',
+        },
+        {
+          columnIndex: 24,
+          value: 'zxActualPrice',
+        },
+        {
+          columnIndex: 25,
+          value: 'zxPriceDiffer',
+        },
       ];
       for (let index = 0; index < data.length; index++) {
         if (columnIndex === data[index].columnIndex) {
