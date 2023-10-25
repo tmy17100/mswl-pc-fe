@@ -839,8 +839,8 @@
       resetBtn() {
         this.condition = {
           portName: '',
-          state: '',
-        };
+          status: '',
+        }
       },
       // 更改每页条数
       contractSizeChange(sizes) {
