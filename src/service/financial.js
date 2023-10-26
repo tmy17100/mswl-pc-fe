@@ -149,10 +149,11 @@ export const highwayEnable = (data) => fetch('/platform/price/highwayLine/update
 export const highwayDelete = (data) => fetch(`/platform/price/highwayLine/delete/${data}`, {}, 'POST');
 //公路供应商
 export const highwayLineSelectList = (data) => fetch('/platform/highwaySupplier/selectList', data, 'GET');
+
 //公路价格 —— 添加
 export const highwayLineAdd = (data) => fetch('/platform/price/highwayLine/addSupplierHighwayLine', data, 'POST');
 // 公路价格 —— 修改
-export const highwayLineUpdate = (data) => fetch('/platform/price/highwayLine/updateSupplierHighwayLine', data, 'POST');
+export const highwayLineUpdate = (data) => fetch('/platform/price/waterwayLine/addWaterwayLine', data, 'POST');
 // 公路价格 —— 完善价格
 export const completeHighPrice = (data) => fetch(`/platform/price/highwayLine/perfectPrice${data}`, {}, 'POST');
 // 支出线路价格设置分页查询   水路
@@ -166,7 +167,7 @@ export const highwayLineSelectWaterSupplier = (data) => fetch('/platform/waterSu
 //水路价格添加
 export const waterwayLineAdd = (data) => fetch('/platform/price/waterwayLine/addWaterwayLine', data, 'POST');
 //水路价格修改
-export const waterwayLineUpdate = (data) => fetch('/platform/price/waterwayLine/updateWaterwayLine', data, 'POST');
+export const waterwayLineUpdate = (data) => fetch('/platform/price/waterwayLine/addWaterwayLine', data, 'POST');
 // 水路价格 —— 完善价格
 export const completeWaterPrice = (data) => fetch('/platform/price/waterwayLine/perfectPrice', data, 'POST');
 // 水路删除
