@@ -146,7 +146,8 @@
                            min-width='100px'/>
           <el-table-column prop='taxMdglPrice' label='含税末端公路运费' align='center'
                            min-width='140px'/>
-          <el-table-column prop='freightSettNo' label='收入对账单号' align='center' min-width='120px' />
+          <el-table-column prop='freightSettNo' label='收入对账单号' align='center'
+                           min-width='120px'/>
           <el-table-column prop='taxActualPrice' label='实际结算含税运费' align='center'
                            min-width='140px'/>
           <el-table-column prop='actualSettType' label='实际结算方式' align='center'
@@ -205,7 +206,7 @@
           </el-table-column>
           <el-table-column prop='ledgeNumber' label='提交台账批次' align='center'
                            min-width='100px'/>
-          <el-table-column label='操作' width='100px' align='center'>
+          <el-table-column label='操作' width='150px' align='center'>
             <template slot-scope="scope">
               <el-button size='small' type='primary' @click='submitBtn(scope.row)'>提交调账
               </el-button>
@@ -638,10 +639,10 @@ export default {
         {
           columnIndex: 20,
           value: 'actualSettType',
-        },{
+        }, {
           columnIndex: 21,
           value: 'taxPriceDiffer',
-        },{
+        }, {
           columnIndex: 22,
           value: 'operationSettNo',
         },
@@ -776,6 +777,7 @@ export default {
       await this.getTableData();
     },
     async correctionAndAdjustment() {
+      if (this.searchForm.frameNumber === '') return this.$message.warning('请输入车架号后纠错调账！')
       this.$refs.correctionAndAdjustmentRef.dialogOpen(this.searchForm)
     }
   },
