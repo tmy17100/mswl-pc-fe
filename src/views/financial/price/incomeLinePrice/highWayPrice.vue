@@ -108,6 +108,12 @@
             </template>
           </el-table-column>
           <el-table-column prop='estimatePrice' label='预估单价' align='center' width='80' />
+          <el-table-column prop='createTime' label='创建时间' show-overflow-tooltip width='150'
+                           align='center' >
+            <template slot-scope='scope'>{{ scope.row.createTime|getCreatTime }}</template>
+          </el-table-column>
+          <el-table-column prop='createByName' label='录入人员' show-overflow-tooltip width='150'
+                           align='center' />
           <el-table-column prop='startDate' label='有效起始' :formatter='getDate' align='center'
                            width='110' />
           <el-table-column prop='endDate' label='结束时间' :formatter='getDate' align='center'
@@ -426,7 +432,7 @@
   import { publicSelectLine } from '@/service/vehiclelog';
   import { getImport } from '@/service/getIP';
   import divBorder from '@/components/divBorder';
-  import { getSessionStore } from '@/config/mUtils';
+  import {formatDateTime, getSessionStore} from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
   import changePrice from "@/components/changePrice";
 
@@ -534,6 +540,13 @@
             return '比例';
         }
       },
+      getCreatTime(val){
+        if (val) {
+          return formatDateTime(val, "yyyy-mm-dd hh:ii:ss")
+        } else {
+          return '';
+        }
+      }
     },
     mounted() {
       this.$nextTick(() => {

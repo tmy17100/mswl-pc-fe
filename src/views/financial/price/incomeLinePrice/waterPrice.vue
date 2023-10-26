@@ -98,6 +98,12 @@
             </template>
           </el-table-column>
           <el-table-column prop='estimatePrice' label='预估单价' align='center' />
+          <el-table-column prop='createTime' label='创建时间' show-overflow-tooltip width='150'
+                           align='center' >
+            <template slot-scope='scope'>{{ scope.row.createTime|getCreatTime }}</template>
+          </el-table-column>
+          <el-table-column prop='createByName' label='录入人员' show-overflow-tooltip width='150'
+                           align='center' />
           <el-table-column prop='startDate' label='有效起始' :formatter='getDate' align='center'
                            width='160' />
           <el-table-column prop='endDate' label='结束时间' :formatter='getDate' align='center'
@@ -499,7 +505,7 @@
   } from '@/service/financial';
   import divBorder from '@/components/divBorder';
   import { getImport } from '@/service/getIP';
-  import { getSessionStore } from '@/config/mUtils';
+  import {formatDateTime, getSessionStore} from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
   import changePrice from "@/components/changePrice";
 
@@ -669,6 +675,13 @@
             return '比例';
         }
       },
+      getCreatTime(val){
+        if (val) {
+          return formatDateTime(val, "yyyy-mm-dd hh:ii:ss")
+        } else {
+          return '';
+        }
+      }
     },
     created() {
       this.uploadUrl = getImport('/platform/price/waterwayLine/batchWaterLinePrice');

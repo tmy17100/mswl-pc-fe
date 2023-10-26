@@ -139,6 +139,12 @@
               {{ scope.row.estimatePrice != 0 ? scope.row.estimatePrice : '' }}
             </template>
           </el-table-column>
+          <el-table-column prop='createTime' label='创建时间' show-overflow-tooltip width='150'
+                           align='center' >
+            <template slot-scope='scope'>{{ scope.row.createTime|getCreatTime }}</template>
+          </el-table-column>
+          <el-table-column prop='createByName' label='录入人员' show-overflow-tooltip width='150'
+                           align='center' />
           <el-table-column prop='startDate' label='开始时间' show-overflow-tooltip width='100'
                            align='center'>
             <template slot-scope='scope'>{{ scope.row.startDate|getTime }}</template>
@@ -596,6 +602,13 @@
           return '';
         }
       },
+      getCreatTime(val){
+        if (val) {
+          return formatDateTime(val, "yyyy-mm-dd hh:ii:ss")
+        } else {
+          return '';
+        }
+      }
     },
     mounted() {
       this._publicSelectLine(1);
