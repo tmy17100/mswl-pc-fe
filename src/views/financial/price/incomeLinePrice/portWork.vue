@@ -93,7 +93,7 @@
                 </el-button>
                 <el-button v-if='scope.row.status == 1' size='mini' type='danger' @click='disableClick(scope.row)'>停用
                 </el-button>
-                <el-button v-if='scope.row.status == 0' size='mini' type='info' @click='deleteClick(scope.row.id)'>删除
+                <el-button v-if='scope.row.status == 0 || scope.row.status==2' size='mini' type='info' @click='deleteClick(scope.row.id)'>删除
                 </el-button>
               </div>
             </template>
