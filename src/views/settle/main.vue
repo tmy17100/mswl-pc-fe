@@ -74,7 +74,7 @@
             <el-menu-item index='/settle/supplier/storeroom'>提车费结算</el-menu-item>
           </el-menu-item-group>
           <el-menu-item-group v-has="'pc_settlement_supplier_portAndWarehouse'">
-            <el-menu-item index='/settle/supplierPortWarehouseSettlement'>港口库房结算</el-menu-item>
+            <el-menu-item index='/settle/supplierPortWarehouseSettlement'>库场及其他结算</el-menu-item>
           </el-menu-item-group>
         </el-submenu>
         <el-submenu index='/settle/discount' v-has="'pc_settlement_other'">
