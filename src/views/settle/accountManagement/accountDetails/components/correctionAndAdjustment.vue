@@ -242,6 +242,9 @@ export default {
     };
   },
   methods: {
+    /**
+     * 纠错调账提交
+     */
     async submitClick(){
       this.submitLoading = true;
       const {
@@ -262,6 +265,9 @@ export default {
       this.customerInfoSelectList()
       this.getSupplier()
     },
+    /**
+     * 获取表格数据
+     */
     async getTableData(searchForm) {
       this.tableLoading = true;
       const data = await adjustAccountDetail(searchForm);

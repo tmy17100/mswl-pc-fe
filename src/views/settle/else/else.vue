@@ -1,53 +1,53 @@
 <template>
-  <div class='mainContainer'>
+  <div class='mainContainer' v-loading='importLoading'>
     <div class='nav'>
       <div class='navContainer' style='width: 230px'>
         <p>费用编号：</p>
-        <el-input v-model='shipIpt' size='mini' style='width:150px' placeholder='请输入费用编号' />
+        <el-input v-model='shipIpt' size='mini' style='width:150px' placeholder='请输入费用编号'/>
       </div>
       <div class='navContainer' style='width: 230px'>
         <p>公司类型：</p>
         <el-select v-model='voyageIpt' filterable clearable size='mini' style='width:150px'
                    placeholder='请选择公司类型'>
           <el-option v-for='item in companyOptions' :key='item.val' :label='item.label'
-                     :value='item.val' />
+                     :value='item.val'/>
         </el-select>
       </div>
       <div class='navContainer' style='width: 230px'>
         <p>公司名称：</p>
-        <el-input v-model='numberIpt' size='mini' style='width:150px' placeholder='请输入公司名称' />
+        <el-input v-model='numberIpt' size='mini' style='width:150px' placeholder='请输入公司名称'/>
       </div>
       <div class='navContainer' style='width: 230px'>
         <p>费用类型：</p>
         <el-select v-model='batchIpt' filterable clearable size='mini' style='width:150px'
                    placeholder='请选择费用类型'>
           <el-option v-for='item in companyListfee' :key='item.typeId' :label='item.typeName'
-                     :value='item.typeId' />
+                     :value='item.typeId'/>
         </el-select>
       </div>
       <div class='navContainer' style='width: 400px'>
         <p>费用时间：</p>
         <el-date-picker v-model='timeIpt[0]' size='mini' style='width:150px'
                         value-format='yyyy-MM-dd HH:mm:ss' @change='dateChange' type='date'
-                        placeholder='开始日期' />
+                        placeholder='开始日期'/>
         <span style='display:inline-block;width:15px;text-align:center;font-size:18px'>-</span>
         <el-date-picker v-model='timeIpt[1]' size='mini' style='width:150px'
                         value-format='yyyy-MM-dd HH:mm:ss' @change='dateChange' type='date'
-                        placeholder='结束日期' />
+                        placeholder='结束日期'/>
       </div>
       <div class='navContainer' style='width: 230px'>
         <p>审核状态：</p>
         <el-select v-model='auditIp' filterable clearable size='mini' style='width:150px'
                    placeholder='请选择审核状态'>
           <el-option v-for='item in auditOptions' :key='item.val' :label='item.label'
-                     :value='item.val' />
+                     :value='item.val'/>
         </el-select>
       </div>
       <div class='navContainer' style='width: 240px'>
         <p>生成对账单：</p>
         <el-select v-model='typeIpt' filterable size='mini' style='width:150px'>
           <el-option v-for='item in typeOption' :key='item.label' :label='item.label'
-                     :value='item.value' />
+                     :value='item.value'/>
         </el-select>
       </div>
       <div class='navBtn'>
@@ -55,10 +55,32 @@
         <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
         <el-button size='small' type='primary' @click='addBtn'>添加</el-button>
         <el-button size='small' type='primary' @click='createBtn'>生成对账单</el-button>
+        <!--        <el-button size='mini' type='primary' @click='exportClick'>导出</el-button>-->
+        <!--        <span @click='download' class='pointer'>模板下载</span>-->
       </div>
     </div>
     <div class='content'>
       <div class='tableContainer'>
+        <div class='tableContainerNav'>
+          <span class='el-icon-download el-icon--right'
+                style='cursor:pointer;font-size: 16px;margin-right: 20px;color: rgba(51, 136, 255, 1);display: flex;align-items: center;'
+                @click='download'>模板下载</span>
+          <span @click='exportClick' style='cursor:pointer;font-size: 16px;'>导出数据</span>
+          <span style='cursor: pointer'>
+            <el-upload
+              ref='upload'
+              class='upload-demo'
+              :action='importUrl'
+              :auto-upload='true'
+              :show-file-list='false'
+              :data='uploadData1'
+              :on-success='planOnSuccess'
+              :before-upload='beforeUpload'
+            >
+              <i class='el-icon-upload el-icon--right'>批量导入</i>
+            </el-upload>
+          </span>
+        </div>
         <el-table
           ref='multipleTable'
           v-loading='tableLoad'
@@ -77,27 +99,27 @@
           <el-table-column type='selection' align='center' width='50px'
                            :selectable='selectable'
                            :reserve-selection='true'/>
-          <el-table-column label='序号' align='center' width='50px' type='index' />
-          <el-table-column prop='costNum' label='费用编号' align='center' show-overflow-tooltip />
-          <el-table-column prop='standingBookMonth' label='台账月' align='center' />
+          <el-table-column label='序号' align='center' width='50px' type='index'/>
+          <el-table-column prop='costNum' label='费用编号' align='center' show-overflow-tooltip/>
+          <el-table-column prop='standingBookMonth' label='台账月' align='center'/>
           <el-table-column prop='companyType' label='公司类型' align='center'>
             <span slot-scope='scope'>{{ scope.row.companyType|getCompanyType }}</span>
           </el-table-column>
           <el-table-column prop='companyName' label='公司名称' align='center' width='150'
-                           show-overflow-tooltip />
-          <el-table-column prop='costTypeName' label='费用类型' align='center' />
+                           show-overflow-tooltip/>
+          <el-table-column prop='costTypeName' label='费用类型' align='center'/>
           <el-table-column prop='costInstruction' label='费用说明' align='center' width='150'
-                           show-overflow-tooltip />
-          <el-table-column prop='costTime' label='费用时间' align='center' show-overflow-tooltip />
-          <el-table-column prop='taxRate' label='税率(%)' align='center' />
-          <el-table-column prop='costAmount' label='费用金额' align='center' />
+                           show-overflow-tooltip/>
+          <el-table-column prop='costTime' label='费用时间' align='center' show-overflow-tooltip/>
+          <el-table-column prop='taxRate' label='税率(%)' align='center'/>
+          <el-table-column prop='costAmount' label='费用金额' align='center'/>
           <el-table-column prop='auditType' label='是否有附件' align='center'>
             <span slot-scope='scope'>{{ scope.row.auditType|getAuditType }}</span>
           </el-table-column>
           <el-table-column prop='isStatement' label='生成对账单' min-width='80' align='center'>
             <span slot-scope='scope'>{{ scope.row.isStatement === 1 ? '是' : '否' }}</span>
           </el-table-column>
-          <el-table-column prop='title' label='对账单标题' align='center' />
+          <el-table-column prop='title' label='对账单标题' align='center'/>
           <el-table-column label='操作' width='530' align='center'>
             <template slot-scope='scope'>
               <el-button size='mini' type='primary' @click='detailClick(scope.row.id)'>详情
@@ -105,9 +127,9 @@
               <el-button v-if='scope.row.isStatement==0' size='mini'
                          type='primary' @click='modify(scope.row)' class='yellow-bg'>修改
               </el-button>
-<!--              <el-button v-if='scope.row.auditType==1' size='mini' type='info'-->
-<!--                         @click='cancelClick(scope.row)'>取消审核-->
-<!--              </el-button>-->
+              <!--              <el-button v-if='scope.row.auditType==1' size='mini' type='info'-->
+              <!--                         @click='cancelClick(scope.row)'>取消审核-->
+              <!--              </el-button>-->
               <el-button v-if='scope.row.auditType==4' size='mini' type='primary'
                          @click='againClick(scope.row)'>重新提交
               </el-button>
@@ -118,7 +140,8 @@
                          type='primary' @click='referClick(scope.row)'>提交对账
               </el-button>
               <el-button
-                size="mini" type="primary"@click="confirmBtn(scope.row.id,scope.row.standingBookMonth)">
+                size="mini" type="primary"
+                @click="confirmBtn(scope.row.id,scope.row.standingBookMonth)">
                 {{ scope.row.standingBookMonth === null ? '添加台账月' : '修改台账月' }}
               </el-button>
               <el-button size='mini' type='primary' @click='addAttachmentClick(scope.row)'>添加附件
@@ -170,7 +193,7 @@
             </el-form-item>
             <el-form-item label='费用说明：' prop='content'>
               <el-input type='textarea' placeholder='请输入内容' v-model='modifyData.content'
-                        size='mini' />
+                        size='mini'/>
             </el-form-item>
             <el-form-item label='费用时间：' prop='startTime'>
               <el-date-picker
@@ -182,10 +205,10 @@
             </el-form-item>
             <el-form-item label='费用金额：' prop='contentes'>
               <el-input type='text' placeholder='请输入内容' v-model='modifyData.contentes'
-                        size='mini' />
+                        size='mini'/>
             </el-form-item>
             <el-form-item label='税率：' prop='rate'>
-              <el-input type='text' placeholder='请输入内容' v-model='modifyData.rate' size='mini' />
+              <el-input type='text' placeholder='请输入内容' v-model='modifyData.rate' size='mini'/>
             </el-form-item>
           </div-border>
           <div-border label='上传附件' :is-need='true'>
@@ -206,7 +229,8 @@
                 >
                   <!--                    <i class="el-icon-plus"/>-->
                   <el-button size='small' type='primary'>点击上传</el-button>
-                  <div slot='tip' style='margin-top: 6px;margin-left: 10px'>支持扩展名：.rar .zip .doc
+                  <div slot='tip' style='margin-top: 6px;margin-left: 10px'>支持扩展名：.rar .zip
+                    .doc
                     .docx .pdf .jpg...
                   </div>
                 </el-upload>
@@ -240,7 +264,7 @@
       <div class='detail' v-loading='detailLoading'>
         <div class='baseInfo'>
           <div class='baseInfoTitle'>
-            <div class='line' />
+            <div class='line'/>
             <span>基础信息</span>
           </div>
           <div class='baseInfoContent'>
@@ -292,7 +316,7 @@
           <div class='operation'
                v-if='detailData.attachmentList  && detailData.attachmentList.length>0'>
             <div class='operationTitle'>
-              <div class='line' />
+              <div class='line'/>
               <span>附件信息</span>
             </div>
             <div class='baseInfoContent'>
@@ -318,7 +342,7 @@
                              || item.name.substring(item.name.indexOf('.')) == '.gif'"></i>
                       </el-form-item>
                       <el-col :span='2'>
-                        <i class='el-icon-download pointer' @click='downloadClick(item.id)' />
+                        <i class='el-icon-download pointer' @click='downloadClick(item.id)'/>
                       </el-col>
                     </el-col>
                   </el-row>
@@ -328,15 +352,15 @@
           </div>
           <div class='operation'>
             <div class='operationTitle'>
-              <div class='line' />
+              <div class='line'/>
               <span>操作记录</span>
             </div>
             <div class='baseInfoTable mt10'>
               <el-table :data='detailData.operateRecordList' border max-height='300'>
-                <el-table-column prop='createTime' label='操作时间' align='center' width='160px' />
-                <el-table-column prop='operateType' label='操作类型' align='center' />
-                <el-table-column prop='operationName' label='操作人' align='center' />
-                <el-table-column prop='remark' label='备注' align='center' />
+                <el-table-column prop='createTime' label='操作时间' align='center' width='160px'/>
+                <el-table-column prop='operateType' label='操作类型' align='center'/>
+                <el-table-column prop='operationName' label='操作人' align='center'/>
+                <el-table-column prop='remark' label='备注' align='center'/>
               </el-table>
             </div>
           </div>
@@ -349,7 +373,7 @@
       <img width='100%' :src='dialogImageUrl' alt=''>
     </el-dialog>
     <el-dialog :title='dialogBillTitle' :visible.sync='billDialogVisible' center
-               @before-close='dialogBillClose' :close-on-click-modal='false' >
+               @before-close='dialogBillClose' :close-on-click-modal='false'>
       <div class='nav'>
         <div class='navContainer'>
           <p style='width:120px;display:inline-block;text-align:right'>对账单编号：</p>
@@ -369,7 +393,7 @@
              style='display: flex;justify-content: flex-end;'>
           <el-button size='small' class='searchBtn' @click='billSearchBtn'>查询</el-button>
           <el-button size='small' class='resetBtn' @click='billResetBtn'>重置</el-button>
-          <el-button size='small' class='submit'  @click='submit'>确认</el-button>
+          <el-button size='small' class='submit' @click='submit'>确认</el-button>
         </div>
       </div>
       <div class="tableContent">
@@ -385,7 +409,9 @@
         >
           <el-table-column align='center' width='50px'>
             <template v-slot="{row,$index}">
-              <el-radio v-model="radioId" :label="row.id" @change="(val) => handleChange(val, row.id)" >&nbsp;</el-radio>
+              <el-radio v-model="radioId" :label="row.id"
+                        @change="(val) => handleChange(val, row.id)">&nbsp;
+              </el-radio>
             </template>
 
           </el-table-column>
@@ -396,16 +422,21 @@
           <el-table-column property="companyNameNew" align='center' label="公司"
                            width="140"></el-table-column>
           <el-table-column label='合计含税费用' align='center'>
-            <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
+            <template slot-scope='scope'
+                      style='display:flex;align-items:center;justify-content:center'>
               <div>
                 <span v-if='scope.row.settType === 1'>{{ scope.row.taxPrice }}</span>
                 <span v-else-if='scope.row.settType === 2'>{{ scope.row.taxSettPrice }}</span>
-                <span v-else>{{scope.row.taxPrice != null && scope.row.taxPrice > 0?scope.row.taxPrice:scope.row.taxSettPrice}}</span>
+                <span
+                  v-else>{{
+                    scope.row.taxPrice != null && scope.row.taxPrice > 0 ? scope.row.taxPrice : scope.row.taxSettPrice
+                  }}</span>
               </div>
             </template>
           </el-table-column>
           <el-table-column label='合计不含税费用' align='center'>
-            <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
+            <template slot-scope='scope'
+                      style='display:flex;align-items:center;justify-content:center'>
               <div>
                 <span v-if='scope.row.settType === 1'>{{ scope.row.noTaxPrice }}</span>
                 <span v-else>{{ scope.row.noTaxSettPrice }}</span>
@@ -414,7 +445,7 @@
           </el-table-column>
         </el-table>
       </div>
-      <div class="paginationContainer"  style='margin-top: 10px;'>
+      <div class="paginationContainer" style='margin-top: 10px;'>
         <span>共{{ billDataTotal }}条</span>
         <el-pagination
           :page-sizes="[100, 200, 300, 400]"
@@ -426,22 +457,23 @@
         />
       </div>
     </el-dialog>
-    <el-dialog :title='dialogLedgerTitle' :visible.sync='ledgerVisible' width='400px'  center
+    <el-dialog :title='dialogLedgerTitle' :visible.sync='ledgerVisible' width='400px' center
                @close='ledgerClose'>
       <div class='leader-input'>
         <span>请输入台账月：</span>
         <el-date-picker v-model='standingBookMonth' size='mini' value-format='yyyy-MM' type='month'
-                        placeholder='请选择台账月' />
-        <div style='display:inline-block;width:calc(100% - 130px);text-align:right;margin-top: 10px'>
+                        placeholder='请选择台账月'/>
+        <div
+          style='display:inline-block;width:calc(100% - 130px);text-align:right;margin-top: 10px'>
           <el-button size='small' class='searchBtn' @click='dialogSubmit(id)'>确 定</el-button>
           <el-button size='small' class='resetBtn' @click='dialogMouthClose'>取 消</el-button>
         </div>
       </div>
     </el-dialog>
-    <el-dialog   :title="importShow ? '导入生成对账单' : '生成对账单'"
-                 :visible.sync='dialogElseVisible'
-                 width='950px' center
-                 @close='dialogElseClose'>
+    <el-dialog :title="importShow ? '导入生成对账单' : '生成对账单'"
+               :visible.sync='dialogElseVisible'
+               width='950px' center
+               @close='dialogElseClose'>
       <else-Add-account :check-table-data='JSON.parse(JSON.stringify(checkTableData))'
                         :import-show='importShow'
                         @selectionTable='selectChange'
@@ -451,7 +483,7 @@
     </el-dialog>
     <el-dialog title='添加附件' :visible.sync='dialogAddVisible' width='900px' center
                @close='dialogAddClose' :close-on-click-modal='false' top='20vh'>
-      <el-form :model='modifyData' label-width='95px'  ref='ruleForm'>
+      <el-form :model='modifyData' label-width='95px' ref='ruleForm'>
         <div-border label='上传附件' :is-need='true'>
           <el-form-item style='margin-top:15px; ' prop='img'>
             <div class='imgUp'>
@@ -493,7 +525,8 @@
           </el-form-item>
         </div-border>
         <div class='btnContainer'>
-          <el-button size='medium' class='searchBtn' :loading='addLoad' @click='addAttachmentBtn()'>确认
+          <el-button size='medium' class='searchBtn' :loading='addLoad' @click='addAttachmentBtn()'>
+            确认
           </el-button>
           <el-button size='medium' class='resetBtn' @click='dialogAddClose'>关闭</el-button>
         </div>
@@ -503,7 +536,7 @@
 </template>
 
 <script>
-import { baseUrl } from '@/config/env';
+import {baseUrl} from '@/config/env';
 import {
   otherExpenses,
   toExamine,
@@ -517,32 +550,36 @@ import {
   getReconciliation,
   settlementId, addStandingBookMonth, addAttachment,
 } from '@/service/contract';
-import { highwayLineSelectList, highwayLineSelectWaterSupplier } from '@/service/financial';
+import {highwayLineSelectList, highwayLineSelectWaterSupplier} from '@/service/financial';
 import {assignVehicle, supplierListSelectPort} from '@/service/vehiclelog';
 import {changeTitle, customerInfoSelectList, selectListBySourceId} from '@/service/getData';
 import divBorder from '@/components/divBorder';
-import { getSessionStore } from '@/config/mUtils';
+import {getSessionStore} from '@/config/mUtils';
 import accountState from "@/views/settle/supplier/components/accountState.vue";
 import {updateStandingBook} from "@/service/basicfile";
 import GenerateStatement
   from "@/views/settle/client-port-warehouse-settlement/components/generateStatement.vue";
 import {clientPortWarehouseSettlementUpdateBatchStandingBookMonth} from "@/service/warehouse";
 import consignorAccount from "@/views/settle/entrust/components/consignorAccount.vue";
-import elseAddAccount from  "@/views/settle/else/components/elseAddAccount.vue"
+import elseAddAccount from "@/views/settle/else/components/elseAddAccount.vue"
 import refuteResourcesCarAccount
   from "@/views/settle/supplier/components/refuteResourcesCarAccount.vue";
+
 export default {
 
   components: {
     refuteResourcesCarAccount,
-    consignorAccount, GenerateStatement, accountState, divBorder,elseAddAccount },
+    consignorAccount, GenerateStatement, accountState, divBorder, elseAddAccount
+  },
   data() {
     return {
-      id:'',
+      id: '',
       uploadUrl: baseUrl + '/web/attachmentFtp/upload',
       uploadData: {
         fileType: '0',
       },
+      uploadData1: {mFile: ''},
+      importUrl: '',//导入地址
       dialogImageUrl: '',
       dialogImageVisible: false,
       uploadIndex: '',//替换索引
@@ -553,7 +590,7 @@ export default {
       formLoading: false,
       typeid: '0',
       companyListfee: [],
-      radioId:'',
+      radioId: '',
       companyTypeList: [
         {
           companyTypeId: 0,
@@ -623,7 +660,7 @@ export default {
       billTitle: '',
       checkLoad: false,
       informationData: {
-        company:'', // 公司名称
+        company: '', // 公司名称
         Settlement: 1, // 结算方式
         sumIncluded: '', // 合计含税费用
         sumNotIncluded: '', // 合计不含税费用
@@ -635,7 +672,7 @@ export default {
       },
       sumNotIncluded: 0,
       oldCompany: '', // 原公司
-      checkTableData:[],
+      checkTableData: [],
       visible: false, // 导入生成账单 显示
       importShow: false,
       stepData: [],
@@ -736,22 +773,22 @@ export default {
       otherId: '',
       settlementId: '',
       title: '',
-      headerCellStyle:{
+      headerCellStyle: {
         'color': '#3B3B3B',
         'font-size': '13px',
         'height': '90px',
         'background': '#E8E8E8',
       },
-      billData:{
+      billData: {
         settNo: '',
         title: '',
         companyNameNew: '',
-        companyId:'',
+        companyId: '',
         settlementId: '', //行数据id
         page: 1,
         size: 10,
       },
-      billTable:{
+      billTable: {
         table: [],
         title: '',
       },
@@ -759,19 +796,19 @@ export default {
       billDataSelection: [],//对账单选择
       // 台账月
       standingBookMonth: '',
-      status:'',
-      dialogLedgerTitle:'修改台账月',
+      status: '',
+      dialogLedgerTitle: '修改台账月',
       ledgerVisible: false,
       ledgerLoad: false,
       ledger: '',
       ledgerData: [],
       importLoading: false,
       ledgerMonth: null,
-      tableData:[],
-      value:'',
-      standingBookMothData:{
-        id:'',
-        standingBookMoth:'',
+      tableData: [],
+      value: '',
+      standingBookMothData: {
+        id: '',
+        standingBookMoth: '',
       },
 
     };
@@ -804,22 +841,21 @@ export default {
       }
     },
   },
-  computed: {
-  },
+  computed: {},
   created() {
     this.searchBtn();
     this.feeIds();
+    let token = getSessionStore('token');
+    this.importUrl = baseUrl + `/platform/othercost/import?access_token=${token}`;
   },
   mounted() {
     this.companyTypeList.forEach((item) => {
       this.companyTypeListMap.set(item.companyTypeName, item.companyTypeId);
-
     });
-
   },
   methods: {
-    handleChange(id,idx){
-      this.id=idx
+    handleChange(id, idx) {
+      this.id = idx
     },
     beforeAvatarUpload(file) {
       // const TypeArr = ['image/jpeg', 'image/png', 'image/bmp', 'image/gif', 'image/jpg']
@@ -990,35 +1026,35 @@ export default {
       this.uploadUrl = baseUrl + '/web/attachmentFtp/upload';
     },
     //添加附件
-    addAttachmentClick(row){
+    addAttachmentClick(row) {
       this.modifyData.img = []
       this.modifyData = {}
       this.dialogAddVisible = true
       this.id = row.id
     },
-   async addAttachmentBtn(){
-     if (this.modifyData.img && this.modifyData.img.length > 0) {
-       this.modifyData.attachmentIdStr = this.modifyData.img.map(item =>  item.response.data.id)
-         .join(',');
-     }
-     const {
-       status,
-       message,
-     } =  await addAttachment({
-       attachmentIdStr: this.modifyData.attachmentIdStr,//附件id
-       id: this.id
-     });
-     if (status !== 0) return this.$message.warning(message);
-     this.$message.success(message);
-     this.dialogAddVisible = false
+    async addAttachmentBtn() {
+      if (this.modifyData.img && this.modifyData.img.length > 0) {
+        this.modifyData.attachmentIdStr = this.modifyData.img.map(item => item.response.data.id)
+          .join(',');
+      }
+      const {
+        status,
+        message,
+      } = await addAttachment({
+        attachmentIdStr: this.modifyData.attachmentIdStr,//附件id
+        id: this.id
+      });
+      if (status !== 0) return this.$message.warning(message);
+      this.$message.success(message);
+      this.dialogAddVisible = false
     },
-    dialogAddClose(){
+    dialogAddClose() {
       this.dialogAddVisible = false
       this.modifyData.img = []
     },
     //费用类型
     async feeIds() {
-      const data = { categoryCd: 'other_cost_type' };
+      const data = {categoryCd: 'other_cost_type'};
       let res = await feeId(data);
       if (res.status !== 0) return this.$message.error(res.message);
       this.companyListfee = res.data.map((item) => {
@@ -1202,6 +1238,31 @@ export default {
       this.page = 1;
       this.expensepaging();
     },
+    // 批量导入
+    planOnSuccess(res) {
+      this.importLoading = false;
+      // if (res.status !== 0) return this.$message.error(res.message);
+      // this.$message.success(res.message);
+      // this.TableDatas = res.data;
+      // this._customerInfoPageList();
+      this.$alert(res.message, '提示', {
+        confirmButtonText: '关闭',
+        callback: async () => {
+          // this.TableDatas = res.data;
+          await this.searchBtn();
+        },
+      });
+    },
+    beforeUpload(file) {
+      // console.log(file);
+      if (file.name.split('.')[1] == 'xls' || file.name.split('.')[1] == 'xlsx') {
+        this.uploadData1.mFile = file.name;
+        this.importLoading = true;
+      } else {
+        this.$message.error('请选择excel文件导入！！！');
+        return false;
+      }
+    },
     // 分页查询
     async expensepaging() {
       const params = {
@@ -1278,11 +1339,19 @@ export default {
       this.modifyData = {};
       this.typeid = '0';
     },
+    download() {
+      window.location.href = '/file/其它结算费用模板.xlsx';
+    },
+    //导出
+    exportClick() {
+      let token = getSessionStore('token');
+      window.location.href = `${baseUrl}/platform/othercost/exportResourcesCarXls?access_token=${token}&costNum=${this.shipIpt}&companyType=${this.voyageIpt}&companyName=${this.numberIpt}&costTypeId=${this.batchIpt}&auditType=${this.auditIp}&startTime=${this.timeIpt[0] === undefined ? '' : this.timeIpt[0]}&endTime=${this.timeIpt[1] === undefined ? '' : this.timeIpt[1]}&isStatement=${this.typeIpt}`;
+    },
     //生成对账单
-    createBtn(){
+    createBtn() {
       if (this.checkTableData.length <= 0)
         return this.$message.warning('请至少选择一条结算数据！');
-      let companyFlag= false; // 公司名称
+      let companyFlag = false; // 公司名称
       let taxFlag = false; // 税率
       let reconciliationFlag = false; // 是否生成对账单
       if (this.checkTableData.length > 0) {
@@ -1351,7 +1420,7 @@ export default {
         });
       });
     },
-    dialogElseClose(){
+    dialogElseClose() {
       this.dialogElseVisible = false;  //关闭窗口
     },
     selectable(row, index) {
@@ -1426,7 +1495,7 @@ export default {
     },
 
     //提交对账
-    referClick(row){
+    referClick(row) {
       this.billDialogVisible = true
       this.billData.settlementId = row.id
       this.billData.companyId = row.companyId
@@ -1435,7 +1504,7 @@ export default {
     },
 
     //台账月
-    confirmBtn(id){
+    confirmBtn(id) {
       //打开弹窗
       this.ledgerVisible = true;
       this.settlement = id;
@@ -1443,11 +1512,11 @@ export default {
     },
 
     //关闭弹窗
-    ledgerClose(){
+    ledgerClose() {
       this.ledgerVisible = false;
     },
     //取消
-    dialogMouthClose(){
+    dialogMouthClose() {
       this.ledgerVisible = false;
     },
     async dialogSubmit() {
@@ -1456,17 +1525,17 @@ export default {
         message,
       } = await addStandingBookMonth({
         month: this.standingBookMonth,
-        id:this.settlement,
+        id: this.settlement,
       });
       if (status !== 0) return this.$message.warning(message);
       this.$message.success(message);
       this.dialogMouthClose();
     },
     //对账查询
-    async billSearch(){
+    async billSearch() {
       this.billTableLoad = true
       let obj = {
-        companyId:this.billData.companyId,
+        companyId: this.billData.companyId,
         settNo: this.billData.settNo,
         title: this.billData.title,
         page: 1,
@@ -1478,7 +1547,7 @@ export default {
       this.billTable.table = res.data.records;
       this.billDataTotal = res.data.total;
     },
-    billSearchBtn(){
+    billSearchBtn() {
       this.billSearch();
     },
     //单选
@@ -1487,12 +1556,12 @@ export default {
     },
 
     //重置
-    billResetBtn(){
+    billResetBtn() {
       this.billData.settNo = ''
       this.billData.title = ''
     },
     //确认
-    async submit(){
+    async submit() {
       // const params = this.billDataSelection.map(item => {
       //   return {
       //     otherId: this.otherId,
@@ -1501,8 +1570,8 @@ export default {
       // })
 
 
-      const settId =this.id;
-      const otherId =this.billData.settlementId;
+      const settId = this.id;
+      const otherId = this.billData.settlementId;
       this.$confirm(`确认选择该对账单？`, '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
@@ -1512,7 +1581,7 @@ export default {
           const {
             status,
             message,
-          } = await settlementId(otherId,settId);
+          } = await settlementId(otherId, settId);
           if (status !== 0) return this.$message.warning(message);
           this.$message.success(message);
           this.dialogBillClose();
@@ -1520,15 +1589,15 @@ export default {
         });
     },
     //关闭对话框
-    dialogBillClose(){
+    dialogBillClose() {
       this.billResetBtn()
       this.billDialogVisible = false
       if (this.$refs.billRef) this.$refs.billRef.clearSelection();
     },
-    billSizeChange(sizes){
+    billSizeChange(sizes) {
       this.billData.size = sizes;
     },
-    billCurrentChange(page){
+    billCurrentChange(page) {
       this.billData.page = page;
     }
   },
@@ -1858,6 +1927,10 @@ export default {
 }
 
 ::v-deep {
+  .tableContainerNav span i.el-icon-upload.el-icon--right {
+    font-size: 16px;
+  }
+
   .el-dialog__header {
     padding: 9px 20px 9px;
     background: #335483;
@@ -1881,10 +1954,12 @@ export default {
   .el-dialog__body {
     padding: 0;
   }
-  .el-input--mini .el-input__inner{
+
+  .el-input--mini .el-input__inner {
     padding: 0 25px;
   }
 }
+
 .paginationContainer {
   margin-right: auto;
   display: flex;
@@ -1895,7 +1970,8 @@ export default {
     font-size: 13px;
   }
 }
-.el-pagination{
+
+.el-pagination {
   padding: 5px 3px;
 }
 
