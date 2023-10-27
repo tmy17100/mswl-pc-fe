@@ -69,6 +69,12 @@
           <el-table-column prop='endDate' label='结束时间' min-width='140' align='center' />
           <el-table-column prop='taxRate' label='税率' min-width='100' align='center' />
           <el-table-column prop='price' label='单价' min-width='100' align='center' />
+          <el-table-column prop='createTime' label='创建时间' show-overflow-tooltip width='150'
+                           align='center' >
+            <template slot-scope='scope'>{{ scope.row.createTime|getCreatTime }}</template>
+          </el-table-column>
+          <el-table-column prop='createByName' label='录入人员' show-overflow-tooltip width='150'
+                           align='center' />
           <!--          <el-table-column prop="status" label="状态" align="center">-->
           <!--            <div slot-scope="scope">{{ getState(scope.row.status) }}</div>-->
           <!--          </el-table-column>-->
@@ -580,6 +586,13 @@
           return formatDateTime(time, 'yyyy年mm月dd日 hh:ii:ss');
         };
       },
+      getCreatTime(val){
+        if (val) {
+          return formatDateTime(val, "yyyy-mm-dd hh:ii:ss")
+        } else {
+          return '';
+        }
+      }
     },
     async mounted() {
       await this._consignorHandoverList();

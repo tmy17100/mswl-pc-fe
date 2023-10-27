@@ -71,6 +71,12 @@
           <el-table-column prop='customerCarName' label='适配车型' show-overflow-tooltip
                            align='center' />
           <el-table-column prop='taxRate' label='税率%' align='center' />
+          <el-table-column prop='createTime' label='创建时间' show-overflow-tooltip width='150'
+                           align='center' >
+            <template slot-scope='scope'>{{ scope.row.createTime|getCreatTime }}</template>
+          </el-table-column>
+          <el-table-column prop='createByName' label='录入人员' show-overflow-tooltip width='150'
+                           align='center' />
           <el-table-column prop='startDate' label='有效起始' align='center' />
           <el-table-column prop='endDate' label='结束时间' align='center' />
           <el-table-column label='状态' align='center'>
@@ -931,6 +937,13 @@
           return formatDateTime(time, 'yyyy年mm月dd日 hh:ii:ss');
         };
       },
+      getCreatTime(val){
+        if (val) {
+          return formatDateTime(val, "yyyy-mm-dd hh:ii:ss")
+        } else {
+          return '';
+        }
+      }
     },
     async mounted() {
     //  await this._portConfigureInforList();

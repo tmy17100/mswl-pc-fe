@@ -70,6 +70,10 @@
               {{ scope.row.isUnloadSettlement == 1 ? '是' : (scope.row.isUnload == 1 ? '--' : '否') }}
             </div>
           </el-table-column>
+          <el-table-column prop='createTime' label='创建时间' show-overflow-tooltip width='150' align='center' >
+            <template slot-scope='scope'>{{ scope.row.createTime|getCreatTime }}</template>
+          </el-table-column>
+          <el-table-column prop='createByName' label='录入人员' show-overflow-tooltip width='150' align='center' />
           <el-table-column prop='startDate' label='有效起始' min-width='150' align='center' />
           <el-table-column prop='endDate' label='结束时间' min-width='150' align='center' />
           <el-table-column label='状态' align='center'>
@@ -579,6 +583,15 @@ export default {
         return formatDateTime(time, 'yyyy年mm月dd日 hh:ii:ss');
       };
     },
+  },
+  filters: {
+    getCreatTime(val){
+      if (val) {
+        return formatDateTime(val, "yyyy-mm-dd hh:ii:ss")
+      } else {
+        return '';
+      }
+    }
   },
   async mounted() {
   //  await this._consignorOtherList();

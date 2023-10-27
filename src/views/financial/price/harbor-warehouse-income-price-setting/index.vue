@@ -62,6 +62,10 @@
         <el-table-column label='合同单价' prop='contractPrice' align='center' />
         <el-table-column label='预结算单价' prop='preparePrice' align='center' width='140' />
         <el-table-column label='预估单价' prop='estimatePrice' align='center' />
+        <el-table-column prop='createTime' label='创建时间' show-overflow-tooltip width='150' align='center' >
+          <template slot-scope='scope'>{{ scope.row.createTime|getCreatTime }}</template>
+        </el-table-column>
+        <el-table-column prop='createByName' label='录入人员' show-overflow-tooltip width='150' align='center' />
         <el-table-column label='状态' prop='status' align='center' :formatter='statusFormat' />
         <el-table-column label='操作' width='450' align='center' fixed='right'>
           <template slot-scope='scope'>
@@ -118,7 +122,7 @@
   import PerfectPrice
     from '@/views/financial/price/harbor-warehouse-income-price-setting/components/perfect-price';
   import BatchImport from '@/components/batchImport';
-  import {formatTime, getSessionStore} from '@/config/mUtils';
+  import {formatDateTime, formatTime, getSessionStore} from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
   import {
     portWarehouseConsignorPriceSettingDelete,
@@ -200,6 +204,13 @@
       validityDady(val) {
         return formatTime(val, 'yyyy-mm-dd');
       },
+      getCreatTime(val){
+        if (val) {
+          return formatDateTime(val, "yyyy-mm-dd hh:ii:ss")
+        } else {
+          return '';
+        }
+      }
     },
     methods: {
       // 结算类型
