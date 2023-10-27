@@ -5,9 +5,6 @@
         <el-form-item label='标题:'>
           <el-input v-model='changeData.title' size='mini' placeholder='请输入标题' />
         </el-form-item>
-        <el-form-item label='编号:'>
-          <el-input v-model='changeData.number' size='mini' placeholder='请输入编号' />
-        </el-form-item>
         <el-form-item>
           <el-button size='small' class='searchBtn' @click='submit'>确认</el-button>
           <el-button size='small' class='resetBtn' @click='dialogClose'>取消</el-button>
@@ -25,8 +22,7 @@ export default {
       detailDialogVisible: false,
       detailLoading: false,
       changeData: {
-        title: '',
-        number: ''
+        title: ''
       }
     }
   },
