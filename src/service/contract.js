@@ -148,3 +148,25 @@ export const viewDetails = (id) => fetch(`/platform/deductionInvoicingCost/detai
 export const cancelDiscount = (id) => fetch(`/platform/deductionInvoicingCost/cancelApplyFor/${id}`, {}, 'POST');
 // 重新提交
 export const againDiscount = (id) => fetch(`/platform/deductionInvoicingCost/resubmit/${id}`, {}, 'POST');
+
+/**
+ *油价费用
+ * @param data
+ */
+//查询
+export const getPage = (data) => fetch('/platform/oilPriceCost/getPage', data, 'GET');
+//详情
+export const getDetail = (data) => fetch('/platform/oilPriceCost//oilPriceCost/detail', data, 'GET');
+//修改
+export const oilEdit = (id) => fetch(`/platform/oilPriceCost/edit/${id}`, {}, 'POST');
+//删除
+export const oilDelete = (id) => fetch(`/platform/oilPriceCost/delete/${id}`, {}, 'POST');
+//提交对账-查询
+export const getReconciliationList = (data) => fetch('/platform/oilPriceCost/getReconciliation', data, 'GET');
+//提交对账
+// eslint-disable-next-line no-shadow
+export let mergeReconciliation = (oilId, settlementId) => fetch(`/platform/oilPriceCost/mergeReconciliation/${oilId}/${settlementId}`, {},'POST');
+
+
+
+
