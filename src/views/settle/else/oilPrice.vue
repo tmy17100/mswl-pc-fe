@@ -90,9 +90,9 @@
 
 <script>
 import { getPage, oilDelete} from '@/service/contract'
-import OilDetails from "@/views/settle/else/components/oilDetails.vue";
+import OilDetails from "@/views/settle/else/components/oilDetails.vue"
 import changeOil from '@/views/settle/else/components/editOil.vue'
-import billOil from "@/views/settle/else/components/billOil.vue";
+import billOil from "@/views/settle/else/components/billOil.vue"
 export default {
   components: {OilDetails,changeOil,billOil},
   data() {

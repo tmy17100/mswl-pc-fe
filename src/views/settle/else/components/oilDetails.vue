@@ -16,7 +16,7 @@
               </el-col>
               <el-col :span='12'>
                 <el-form-item label='对账单标题:'>
-                  <span>{{ detailData.reconciliationTitl }}</span>
+                  <span>{{ detailData.reconciliationTitle }}</span>
                 </el-form-item>
               </el-col>
               <el-col :span='12'>
@@ -75,7 +75,7 @@ export default {
         number: '',
         companyName: '',
         companyType: '',
-        reconciliationTitl: '',
+        reconciliationTitle: '',
         oilPrice: ''
       }
     }

@@ -72,12 +72,7 @@
   </el-dialog>
 </template>
 <script>
-import {
-  getReconciliation,
-  getReconciliationList,
-  mergeReconciliation,
-  settlementId
-} from "@/service/contract";
+import {getReconciliationList, mergeReconciliation,} from "@/service/contract";
 import {number} from "echarts/lib/export";
 
 export default {

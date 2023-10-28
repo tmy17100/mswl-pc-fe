@@ -14,7 +14,7 @@
   </el-dialog>
 </template>
 <script>
-import { oilEdit} from "@/service/contract";
+import { oilEdit} from "@/service/contract"
 
 export default {
   data(){
