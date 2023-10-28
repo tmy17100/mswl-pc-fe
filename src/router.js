@@ -50,12 +50,13 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
     elsePrice = r => require.ensure([], () => r(require('./views/settle/else/else.vue')), 'elsePrice'),
     recordAdjust = r => require.ensure([], () => r(require('./views/settle/recordAdjust/index.vue')), 'recordAdjust'),
     discount = r => require.ensure([], () => r(require('./views/settle/else/discount.vue')), 'discount'),
+    oilPrice = r => require.ensure([], () => r(require('./views/settle/else/oilPrice.vue')), 'oilPrice'),
     statement = r => require.ensure([], () => r(require('./views/settle/bill/statement.vue')), 'statement'),
     consignSettle = r => require.ensure([], () => r(require('./views/settle/supplier/consignSettle.vue')), 'consignSettle'),
     portSettle = r => require.ensure([], () => r(require('./views/settle/supplier/portSettle.vue')), 'portSettle'),
     fuelCost = r => require.ensure([], () => r(require('./views/settle/supplier/components/electrify.vue')), 'fuelCost'),
     storeroom = r => require.ensure([], () => r(require('./views/settle/supplier/storeroom.vue')), 'storeroom'),
-  supplierElseStatements = r => require.ensure([], () => r(require('./views/settle/supplier/supplierElseStatements.vue')), 'supplierElseStatements'),
+    supplierElseStatements = r => require.ensure([], () => r(require('./views/settle/supplier/supplierElseStatements.vue')), 'supplierElseStatements'),
 
     shippingCharges = r => require.ensure([], () => r(require('./views/settle/client/shippingCharges.vue')), 'shippingCharges'),
     // shippingCharges = r => require.ensure([], () => r(require('./views/settle/client/newShippingCharges.vue')), 'shippingCharges'),
@@ -865,6 +866,12 @@ export default new Router({
                             'path': '/settle/recordAdjust',
                             'name': 'recordAdjust',
                             'component': recordAdjust
+                        },
+                        //  油价费用
+                        {
+                            'path': '/settle/oilPrice',
+                            'name': 'oilPrice',
+                            'component': oilPrice
                         },
                         // 供应商结算管理
                         // 托运费用结算
