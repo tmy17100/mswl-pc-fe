@@ -57,7 +57,7 @@
           <el-button size='small' type='primary' @click='addBtn'>生成对账单</el-button>
           <el-button size='small' type='primary' @click='addResetBtn'>刷新结算</el-button>
 <!--          <el-button size='small' type='primary' @click='ledgerRevise'>修改台账月</el-button>-->
-          <el-button size='small' type='primary' @click='priceRefresh'>价格刷新</el-button>
+<!--          <el-button size='small' type='primary' @click='priceRefresh'>价格刷新</el-button>-->
           <oil-import class='ml10'
                       :uploadUrl='"/platform/settlement/supplierLine/importSupplierOilPriceLink"'
                       :uploadText='"油价联动导入"' :is-button='true' :button-size='"small"'

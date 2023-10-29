@@ -73,7 +73,7 @@
                               :uploadUrl='"/platform/settlement/supplierLine/exportWithImport"'
                               :uploadText='"转换模板"' :is-button='true' :button-size='"small"'
                               @triggerLoading='importLoading = !importLoading'/>
-          <el-button size='small' type='primary' @click='priceRefresh'>价格刷新</el-button>
+<!--          <el-button size='small' type='primary' @click='priceRefresh'>价格刷新</el-button>-->
           <oil-import class='ml10'
                       :uploadUrl='"/platform/settlement/supplierLine/importSupplierOilPriceLink"'
                       :uploadText='"油价联动导入"' :is-button='true' :button-size='"small"'
