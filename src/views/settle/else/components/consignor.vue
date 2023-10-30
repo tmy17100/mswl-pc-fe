@@ -33,12 +33,18 @@
           <el-table-column type='selection' align='center' width='50px'
                            :reserve-selection='true'/>
           <el-table-column label='序号' align='center' width='50px' type='index' />
-          <el-table-column prop="companyName"  label='委托商' align='center'  show-overflow-tooltip/>
-          <el-table-column prop='title' label='标题' align='center'  show-overflow-tooltip/>
+          <el-table-column prop="companyName"  label='委托商' align='center'  show-overflow-tooltip width='150'/>
+          <el-table-column prop='title' label='标题' align='center'  show-overflow-tooltip  width='150'/>
           <el-table-column prop='number' label='编号' align='center' width='150'
                            show-overflow-tooltip />
-          <el-table-column prop='oilPrice' label='油价总金额' align='center' />
-          <el-table-column prop='isReconciliation' label='是否绑定对账单' align='center' width='150'/>
+          <el-table-column prop='taxPrice"' label='合计含税费用' align='center'  width='100'/>
+          <el-table-column prop='taxSettPrice' label='合计含税预结算费用' align='center'  width="180px"/>
+          <el-table-column prop='settlementPrice' label='合计结算费用' align='center'  width='100'/>
+          <el-table-column prop='otherPrice' label='其他费用' align='center' />
+          <el-table-column prop='oilPrice' label='油价费用' align='center' />
+          <el-table-column prop='isReconciliation' label='是否绑定对账单' align='center' width='140'>
+            <span slot-scope='scope'>{{ scope.row.isReconciliation|getIsReconciliation }}</span>
+          </el-table-column>
           <el-table-column label='操作' width='530' align='center'>
             <template slot-scope='scope'>
               <el-button size='mini' type='primary' @click='detailClick(scope.row.id)'>详情
@@ -102,6 +108,16 @@ export default {
       TableDatas: [],
       selectedData: [],
     };
+  },
+  filters:{
+    getIsReconciliation(val) {
+      switch (val) {
+        case 0:
+          return '否';
+        case 1:
+          return '是';
+      }
+    },
   },
   created() {
     this.searchBtn();
