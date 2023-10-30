@@ -49,10 +49,10 @@
             <template slot-scope='scope'>
               <el-button size='mini' type='primary' @click='detailClick(scope.row.id)'>详情
               </el-button>
-              <el-button size="mini" v-if='scope.row.title === null' type="warning"
+              <el-button  v-if='scope.row.title === null & scope.row.isReconciliation == null' type="warning"  size="mini"
                          @click='addBtn( scope.row,0)'>添加标题
               </el-button>
-              <el-button size='mini' v-else type='success'
+              <el-button v-if='scope.row.title !== null & scope.row.isReconciliation == null' size='mini' v-else type='success'
                          @click='editBtn( scope.row)'>修改标题
               </el-button>
               <el-button size='mini' type='danger' @click='btnClick("deleted", scope.row)'>删除
@@ -78,8 +78,8 @@
     </div>
     <!--详情-->
     <oil-details ref="oilDetails"/>
-    <!--修改-->
-    <change-oil ref="changeOil"/>
+    <!--添加/修改-->
+    <change-oil ref="changeOil" />
     <!--提交对账-->
     <bill-oil ref="billOil"/>
   </div>

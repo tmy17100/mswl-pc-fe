@@ -1,5 +1,5 @@
 <template>
-  <el-dialog :title="dialogType == 0? '添加': '修改'" :visible.sync='detailDialogVisible' width='700px' center @close="dialogClose">
+  <el-dialog :title="dialogType == 0? '添加标题': '修改标题'" :visible.sync='detailDialogVisible' width='700px' center @close="dialogClose">
     <div class='detail' >
       <el-form :model='changeData' >
         <el-form-item label='标题:'style="margin-left: 40px">
@@ -43,7 +43,6 @@ export default {
       const res = await oilEdit(obj)
       if (res.status !== 0) return this.$message.warning(res.message);
       this.$message.success(res.message);
-      this.$emit('success')
       this.reset()
       this.dialogClose()
     },
