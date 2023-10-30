@@ -56,12 +56,11 @@
         <el-table v-loading='tableLoad' :data='TableDatas' style='width: 100%' max-height='600px' ref='listTable' border
           stripe :header-cell-style="{ color: '#3B3B3B', 'font-size': '13px', 'height': '48px', background: '#E8E8E8' }"
           :cell-style="{ 'color': '#7F7F7F', 'font-size': '13px', 'height': '52px', }" :expand-row-keys='expands'
-          :row-key='(row) => { return row.id }' :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
           @selection-change='selectionDataChange'>
           <el-table-column type='selection' align='center' width='50px' />
           <el-table-column prop='settNo' label='对账单编号' width='160px' align='center' />
           <el-table-column prop='title' label='标题' width='110px' align='center' show-overflow-tooltip />
-          <el-table-column label='供应商类型' width='100' align='center'>
+          <el-table-column label='环节' width='100' align='center'>
             <template slot-scope='scope'>
               <span v-if='scope.row.childrenType === 0'>{{ getCompany }}</span>
               <span v-else></span>
@@ -242,7 +241,7 @@
                 </div>
                 <div class='baseInfoContentItem specialItem'>
                   <div class='specialOne'>
-                    <span class='span1'>供应商类型：</span>
+                    <span class='span1'>环节：</span>
                     <!-- <span>{{detailData.customerNatureName}}</span> -->
                     <span>{{ this.planType === 4 ? '公路' : '水路' }}</span>
                   </div>
@@ -633,7 +632,7 @@
                                   </template>
                                 </el-table-column>-->
 
-                <el-table-column label='供应商类型' align='center' show-overflow-tooltip>
+                <el-table-column label='环节' align='center' show-overflow-tooltip>
                   <template slot-scope='scope'>
                     {{ planType === 4 ? '公路' : '水路' }}
                   </template>
