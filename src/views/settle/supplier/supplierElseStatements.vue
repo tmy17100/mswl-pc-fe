@@ -80,8 +80,9 @@
             </el-tooltip>
           </template>
         </el-table-column>
-        <el-table-column label='结算方式' prop='settType' align='center' :formatter='settTypeFormat' />
+<!--        <el-table-column label='结算方式' prop='settType' align='center' :formatter='settTypeFormat' />-->
         <el-table-column label='税率（%）' prop='taxRate' align='center' />
+        <el-table-column label='抵扣费用' prop='deductAmount' align='center' />
         <el-table-column label='合计含税费用' align='center'>
           <template slot-scope='scope'>
             <div>
@@ -90,14 +91,14 @@
             </div>
           </template>
         </el-table-column>
-        <el-table-column prop='noTaxPrice' label='合计不含税费用' width='120' align='center'>
-          <template slot-scope='scope'>
-            <div>
-              <span v-if='scope.row.settType === 1'>{{ scope.row.noTaxPrice }}</span>
-              <span v-else>{{ scope.row.noTaxSettPrice }}</span>
-            </div>
-          </template>
-        </el-table-column>
+<!--        <el-table-column prop='noTaxPrice' label='合计不含税费用' width='120' align='center'>-->
+<!--          <template slot-scope='scope'>-->
+<!--            <div>-->
+<!--              <span v-if='scope.row.settType === 1'>{{ scope.row.noTaxPrice }}</span>-->
+<!--              <span v-else>{{ scope.row.noTaxSettPrice }}</span>-->
+<!--            </div>-->
+<!--          </template>-->
+<!--        </el-table-column>-->
         <el-table-column label='状态' prop='status' align='center' :formatter='statusFormat' />
         <el-table-column prop='invoiceNo' label='发票号' width='140' align='center' show-overflow-tooltip />
         <el-table-column prop='operateRecord.operationName' label='操作人' width='140' align='center' show-overflow-tooltip />
@@ -337,10 +338,17 @@ methods: {
   selectionDataChange(selection) {
     this.checkTableData = selection;
   },
-  invoiceClick(id) {
+//填写发票
+  fillInInvoice(id){
+    this.$refs.invoiceInformation.openDialog(id)
+    this.searchBtn();
+  },
+  //寄送发票
+  invoiceClick(id){
     this.$refs.sendInvoiceRef.invoiceOpen(id);
     this.searchBtn();
   },
+  //确认收票
   invoiceReceived(id) {
     this.$confirm('您确认已经收票么？', '提示', {
       confirmButtonText: '确定',
@@ -354,15 +362,11 @@ methods: {
         } = await receiveInvoice(id);
         if (status !== 0) return this.$message.warning(message);
         this.$message.success(message);
-        await this.accountList();
+        await this.getTableData();
       })
       .catch(() => {
 
       });
-  },
-  fillInInvoice(id) {
-    this.$refs.invoiceInformation.openDialog(id)
-    this.searchBtn();
   },
   async accountList() {
     const obj = {
