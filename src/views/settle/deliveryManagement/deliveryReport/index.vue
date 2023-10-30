@@ -59,9 +59,9 @@
         <el-table-column type='selection' align='center' min-width='50'/>
         <el-table-column label='委托商' prop='consignorName' align='center'/>
         <el-table-column label='品牌' prop='brandName' align='center'/>
-        <el-table-column label='交单编号' prop='brandName' align='center'/>
+<!--        <el-table-column label='交单编号' prop='brandName' align='center'/>
         <el-table-column label='交单日期' prop='brandName' align='center'/>
-        <el-table-column label='交单人' prop='operationName' align='center'/>
+        <el-table-column label='交单人' prop='operationName' align='center'/>-->
         <el-table-column label='应交单数量' align='center'>
           <template slot-scope='scope'>
             <div style='color: #0aabf6' class='pointer' @click='btnClick("allInfo", scope.row)'>

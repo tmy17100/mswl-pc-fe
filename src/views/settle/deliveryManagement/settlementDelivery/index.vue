@@ -57,6 +57,7 @@
         :reserve-selection='true'
         @selection-change='selectionChange'>
         <el-table-column type='selection' align='center' min-width='50' />
+        <el-table-column label='交单编号' prop='number' align='center' width='160' />
         <el-table-column label='委托商' prop='consignorName' align='center' width='280' />
         <el-table-column label='品牌' prop='brandName' align='center' />
         <el-table-column label='交单日期' prop='surrenderDate' align='center' width='200' />
@@ -68,6 +69,7 @@
         <el-table-column label='创建时间' prop='createTime' align='center' width='200' />
         <el-table-column label='状态' prop='status' align='center'
                          :formatter='statusFormat' />
+        <el-table-column label='交单人' prop='surrenderName' align='center' width='100' />
         <el-table-column label='操作' width='350' align='center'>
           <template slot-scope='scope'>
             <el-button size='mini' class='searchBtn' type='primary'
