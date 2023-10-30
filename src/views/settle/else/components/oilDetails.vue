@@ -64,6 +64,7 @@
 </template>
 <script>
 import {getDetail} from "@/service/contract";
+import {getPageId} from "@/service/DevOps";
 
 export default {
   data(){
@@ -81,11 +82,21 @@ export default {
     }
   },
   methods: {
-    async dialogOpen(id) {
+    dialogOpen(id) {
       this.detailDialogVisible = true;
-      let res = await getDetail(id);
-      if (res.status !== 0) return this.$message.warning(res.message);
-      this.detailData = res.data;
+      this.getPageId(id)
+    },
+    async getPageId(id) {
+      const {
+        status,
+        message,
+        data,
+      } = await getDetail({
+        id,
+      });
+      if (status !== 0) return this.$message.warning(message);
+      this.detailData = data;
+      this.total = data.total;
     },
   }
 }

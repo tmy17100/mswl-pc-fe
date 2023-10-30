@@ -1,198 +1,35 @@
 <template>
   <div class='mainContainer'>
-    <div class='nav'>
-      <el-form :model='searchForm' label-width='80px' :inline='true'
-               class='demo-form-inline flex1'>
-        <el-form-item label='委托商：'>
-          <el-input v-model='searchForm.companyName' size='mini'
-                    placeholder='请输入委托商名称' />
-        </el-form-item><el-form-item label='供应商：'>
-        <el-input v-model='searchForm.companyName' size='mini'
-                  placeholder='请输入供应商名称' />
-      </el-form-item>
-
-        <el-form-item label='标题：'>
-          <el-input v-model='searchForm.title' size='mini'
-                    placeholder='请输入标题' />
-        </el-form-item>
-        <el-form-item label='编号：'>
-          <el-input v-model='searchForm.number' size='mini' placeholder='请输入编号' />
-        </el-form-item>
-
-        <el-form-item>
-          <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
-          <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
-          <el-button size='small' type='danger' @click='btnClick("delete")'>删除</el-button>
-        </el-form-item>
-      </el-form>
+    <div class='tabs'>
+      <div @click='typeFun(0)' class='left' :class='{ active: carType === 0 }'>委托商油价费用</div>
+      <div @click='typeFun(1)' class='right' :class='{ active: carType === 1 }'>供应商油价费用</div>
     </div>
-    <div class='content'>
-      <div class='tableContainer'>
-        <el-table
-          ref='multipleTable'
-          v-loading='tableLoad'
-          :data='TableDatas'
-          style='width: 100%'
-          border
-          stripe
-          tooltip-effect='dark'
-          :reserve-selection='true'
-          :row-key='(row)=>{return row.id}'
-          :header-cell-style="{color:'#3B3B3B','font-size':'13px','height':'48px',background:'#E8E8E8'}"
-          :cell-style="{'color':'#7F7F7F','font-size':'13px','height':'52px',}"
-        >
-          <el-table-column type='selection' align='center' width='50px'
-                           :reserve-selection='true'/>
-          <el-table-column label='序号' align='center' width='50px' type='index' />
-          <el-table-column prop='companyName' label='委托商' align='center' show-overflow-tooltip />
-          <el-table-column prop='companyName' label='供应商' align='center'  show-overflow-tooltip/>
-          <el-table-column prop='title' label='标题' align='center'  show-overflow-tooltip/>
-          <el-table-column prop='number' label='编号' align='center' width='150'
-                           show-overflow-tooltip />
-          <el-table-column prop='costTypeName' label='油价总金额' align='center' />
-          <el-table-column prop='costInstruction' label='是否绑定对账单' align='center' width='150'/>
-          <el-table-column label='操作' width='530' align='center'>
-            <template slot-scope='scope'>
-              <el-button size='mini' type='primary' @click='detailClick(scope.row.id)'>详情
-              </el-button>
-              <el-button  size='mini' type='primary' @click='modify(scope.row)' class='yellow-bg'>修改
-              </el-button>
-              <el-button size='mini' type='danger' @click='btnClick("deleted", scope.row)'>删除
-              </el-button>
-              <el-button  size='mini' type='primary' @click='referClick(scope.row)'>提交对账
-              </el-button>
-            </template>
-          </el-table-column>
-        </el-table>
-      </div>
-      <div class='paginationContainer'>
-        <span>共{{ total }}条</span>
-        <el-pagination
-          background
-          :page-sizes='[10, 20, 30, 40]'
-          layout='sizes,prev, pager, next,jumper'
-          :total='total'
-          @size-change='contractSizeChange'
-          @current-change='contractCurrentChange'
-          @prev-click='contractCurrentChange'
-          @next-click='contractCurrentChange'
-        />
-      </div>
+    <div class='componentsContainer'>
+      <!-- 公路 -->
+      <consignor v-if="carType===0" ref="consignorRef" />
+      <!-- 水路 -->
+      <supplier v-else-if="carType === 1" ref="supplierRef"/>
     </div>
-    <!--详情-->
-    <oil-details ref="oilDetails"/>
-    <!--修改-->
-    <change-oil ref="changeOil"/>
-    <!--提交对账-->
-    <bill-oil ref="billOil"/>
   </div>
 </template>
 
 <script>
-import { getPage, oilDelete} from '@/service/contract'
-import OilDetails from "@/views/settle/else/components/oilDetails.vue"
-import changeOil from '@/views/settle/else/components/editOil.vue'
-import billOil from "@/views/settle/else/components/billOil.vue"
+import consignor from './components/consignor.vue'
+import Supplier from "@/views/settle/else/components/supplier.vue";
 export default {
-  components: {OilDetails,changeOil,billOil},
+  components: {Supplier, consignor},
   data() {
     return {
-      searchForm: {
-        companyName: '',
-        companyType: '',
-        number: '',
-        title: '',
-        page: 1,
-        size: 10,
-      },
-      total: 0,
-      tableLoad: false,
-      TableDatas: [],
-      selectedData: [],
-    };
-  },
-  created() {
-    this.searchBtn();
-  },
-  methods: {
-    btnClick(str, row) {
-      switch (str) {
-        case 'delete':
-          if (this.selectedData.length === 0) return this.$message.warning('请选择数据后删除！');
-          const deleteIds = this.selectedData.map(item => item.id)
-            .join(',');
-          this.disableClick(deleteIds);
-          break;
-        case 'deleted':
-          this.disableClick(row.id, str);
-          break;
-      }
-    },
-    // 查询
-    searchBtn() {
-      this.page = 1;
-      this.getPage();
-    },
-    // 分页查询
-    async getPage() {
-      this.tableLoad = true;
-      const {
-        status,
-        message,
-        data,
-      } = await getPage(this.searchForm);
-      this.tableLoad = false;
-      if (status !== 0) return this.$message.warning(message);
-      this.total = data.total;
-      this.TableDatas = data.records;
-    },
-    // 重置
-    resetBtn() {
-      this.searchForm.companyName = '';
-      this.searchForm.number = '';
-      this.searchForm.title = '';
-    },
-
-    billCurrentChange(page){
-      this.billData.page = page;
-    },
-    contractSizeChange(sizes) {
-      this.size = sizes;
-      this.searchBtn();
-    },
-    contractCurrentChange(page) {
-      this.page = page;
-      this.expensepaging();
-    },
-    //详情
-    detailClick(id){
-      this.$refs.oilDetails.dialogOpen(id)
-    },
-    //修改
-    modify(id){
-      this.$refs.changeOil.dialogOpen(id)
-    },
-    //删除
-    disableClick(id){
-      this.$confirm('确定要删除当前数据吗？', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        type: 'warning',
-      })
-        .then(async () => {
-          let res = await oilDelete(id);
-          if (res.status !== 0) return this.$message.error(res.message);
-          this.$message.success(res.message);
-          this.searchBtn();
-        })
-        .catch(() => {
-        });
-    },
-    //提交对账
-    referClick(row){
-      this.$refs.billOil.dialogOpen(row.id)
+      carType: 0, // 0：委托商 1：供应商
     }
   },
+  methods: {
+    // 委托商/供应商 切换
+    typeFun(val) {
+      this.carType = val;
+
+    },
+  }
 }
 </script>
 
@@ -202,6 +39,46 @@ export default {
   padding: 20px 15px 0 25px;
   background-color: #fff;
 
+
+  .tabs {
+    float: left;
+    margin-left: 20px;
+    margin-top: 2px;
+    display: flex;
+    justify-content: space-between;
+    width: 239px;
+    margin-bottom: 20px;
+
+    div {
+      //background: #ccc;
+      width: 120px;
+      height: 30px;
+      line-height: 30px;
+      color: #48599E;
+      text-align: center;
+      font-size: 13px;
+      cursor: pointer;
+      border: 1px solid #48599E;
+      font-weight: 700;
+      transition: all .3s;
+    }
+
+    .left {
+      border-top-left-radius: 10px;
+      border-bottom-left-radius: 10px;
+    }
+
+    .right {
+      /*width: 160px;*/
+      border-top-right-radius: 10px;
+      border-bottom-right-radius: 10px;
+    }
+
+    .active {
+      background: #48599E;
+      color: #fff;
+    }
+  }
   .nav {
     width: 100%;
     display: flex;
