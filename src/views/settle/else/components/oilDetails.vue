@@ -26,7 +26,7 @@
               </el-col>
               <el-col :span='12'>
                 <el-form-item label='公司类型:'>
-                  <span>{{ detailData.companyType }}</span>
+                  <span>{{ detailData.companyType|getCompanyType }}</span>
                 </el-form-item>
               </el-col>
               <el-col :span='12'>
@@ -80,6 +80,16 @@ export default {
         oilPrice: ''
       }
     }
+  },
+  filters:{
+    getCompanyType(val) {
+      switch (val) {
+        case 0:
+          return '委托商';
+        case 1:
+          return '供应商';
+      }
+    },
   },
   methods: {
     dialogOpen(id) {

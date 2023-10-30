@@ -5,9 +5,9 @@
       <div @click='typeFun(1)' class='right' :class='{ active: carType === 1 }'>供应商油价费用</div>
     </div>
     <div class='componentsContainer'>
-      <!-- 公路 -->
+      <!-- 委托商 -->
       <consignor v-if="carType===0" ref="consignorRef" />
-      <!-- 水路 -->
+      <!-- 供应商 -->
       <supplier v-else-if="carType === 1" ref="supplierRef"/>
     </div>
   </div>

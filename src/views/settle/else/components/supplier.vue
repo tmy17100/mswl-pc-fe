@@ -6,7 +6,7 @@
           <el-input v-model='searchForm.companyName' size='mini' placeholder='请输入供应商'></el-input>
         </el-form-item>
         <el-form-item label='标题：'>
-          <el-input v-model='searchForm.title' size='mini' placeholder='请输入标题' />
+          <el-input v-model='searchForm.title' size='mini' placeholder='请输入标题' style="width: 200px"/>
         </el-form-item>
         <el-form-item label='编号：'>
           <el-input v-model='searchForm.number' size='mini' placeholder='请输入编号' />
@@ -14,7 +14,7 @@
         <el-form-item>
           <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
           <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
-          <el-button size='small' type='danger' @click='btnClick("delete")'>删除</el-button>
+          <el-button size='small' type='danger' @click='btnClick("delete")'>批量删除</el-button>
         </el-form-item>
       </el-form>
     </div>
@@ -37,21 +37,21 @@
           <el-table-column prop='title' label='标题' align='center'  show-overflow-tooltip/>
           <el-table-column prop='number' label='编号' align='center' width='150'
                            show-overflow-tooltip />
-          <el-table-column prop='costTypeName' label='油价总金额' align='center' />
-          <el-table-column prop='costInstruction' label='是否绑定对账单' align='center' width='150'/>
+          <el-table-column prop='oilPrice' label='油价总金额' align='center' />
+          <el-table-column prop='isReconciliation' label='是否绑定对账单' align='center' width='150'/>
           <el-table-column label='操作' width='530' align='center'>
             <template slot-scope='scope'>
               <el-button size='mini' type='primary' @click='detailClick(scope.row.id)'>详情
               </el-button>
               <el-button size="mini" v-if='scope.row.title === null' type="warning"
-                         @click='addBtn( scope.row,0)'>添加
+                         @click='addBtn( scope.row,0)'>添加标题
               </el-button>
               <el-button size='mini' v-else type='success'
-                         @click='editBtn( scope.row)'>修改
+                         @click='editBtn( scope.row)'>修改标题
               </el-button>
               <el-button size='mini' type='danger' @click='btnClick("deleted", scope.row)'>删除
               </el-button>
-              <el-button  size='mini' type='primary' @click='referClick(scope.row)'>提交对账
+              <el-button v-if="scope.row.isReconciliation === null" size='mini' type='primary' @click='referClick(scope.row)'>提交对账
               </el-button>
             </template>
           </el-table-column>
