@@ -81,6 +81,7 @@
           </template>
         </el-table-column>
         <el-table-column label='结算方式' prop='settType' align='center' :formatter='settTypeFormat' />
+        <el-table-column label='抵扣费用'prop='deductAmount'  align='center' width='150' show-overflow-tooltip />
         <el-table-column label='税率（%）' prop='taxRate' align='center' />
         <el-table-column label='合计含税费用' prop='taxPrice' align='center' />
         <el-table-column label='合计不含税费用' prop='noTaxPrice' align='center' />

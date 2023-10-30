@@ -75,6 +75,7 @@
               </el-tooltip>
             </div>
           </el-table-column>
+          <el-table-column prop='deductAmount' label='抵扣费用' align='center' width='150' show-overflow-tooltip />
           <el-table-column prop='createTime' label='对账单生成时间' min-width='120' align='center' />
           <el-table-column prop='taxPrice' label='合计含税费用' align='center' />
           <el-table-column prop='noTaxPrice' label='合计不含税费用' min-width='110' align='center' />

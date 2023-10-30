@@ -76,6 +76,7 @@
               </el-tooltip>
             </div>
           </el-table-column>
+          <el-table-column prop='deductAmount' label='抵扣费用' align='center' width='150' show-overflow-tooltip />
           <el-table-column prop='settType' label='结算方式' align='center'>
             <template slot-scope='scope'>
               <span v-if='scope.row.childrenType === 0'>

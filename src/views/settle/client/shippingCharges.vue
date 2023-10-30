@@ -71,6 +71,7 @@
               <span>{{ scope.row.settType === 1 ? '合同价' : scope.row.settType === 2 ? '预结算价':'合同/预结算'}}</span>
             </template>
           </el-table-column>
+          <el-table-column prop='deductAmount' label='抵扣费用' align='center' width='150' show-overflow-tooltip />
           <el-table-column prop='taxRate' label='税率' align='center'>
             <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
               <span>{{ scope.row.taxRate }}</span>

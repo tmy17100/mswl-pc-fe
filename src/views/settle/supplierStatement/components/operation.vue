@@ -62,6 +62,7 @@
               </el-tooltip>
             </div>
           </el-table-column>
+          <el-table-column prop='deductAmount' label='抵扣费用' align='center' width='150' show-overflow-tooltip />
           <el-table-column prop='createTime' label='对账单生成时间' align='center' min-width='100' />
           <el-table-column prop='settType' label='结算方式' align='center'>
             <template slot-scope='scope'>{{ scope.row.settType | settTypeFormat }}</template>
