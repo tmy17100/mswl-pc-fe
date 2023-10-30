@@ -16,6 +16,12 @@
         <el-input v-model='searchForm.title' size='mini' style='width:150px' placeholder='请输入标题' />
       </div>
       <div class='navContainer' style='width: 240px'>
+        <p>结算方式：</p>
+        <el-select v-model='searchForm.settType' filterable size='mini' style='width:150px' placeholder='请选择发票方式'>
+          <el-option v-for='item in typeOption' :key='item.label' :label='item.label' :value='item.value' />
+        </el-select>
+      </div>
+      <div class='navContainer' style='width: 240px'>
         <p>委托商：</p>
         <el-input v-model='searchForm.companyName' size='mini' style='width:150px' placeholder='请输入委托商' />
       </div>
@@ -26,12 +32,6 @@
         <span style='display:inline-block;width:15px;text-align:center;font-size:18px'>-</span>
         <el-date-picker v-model='searchForm.endTime' size='mini' style='width:150px' value-format='yyyy-MM-dd'
           @change='dateChange' type='date' placeholder='结束日期' />
-      </div>
-      <div class='navContainer' style='width: 240px'>
-        <p>结算方式：</p>
-        <el-select v-model='searchForm.settType' filterable size='mini' style='width:150px' placeholder='请选择发票方式'>
-          <el-option v-for='item in typeOption' :key='item.label' :label='item.label' :value='item.value' />
-        </el-select>
       </div>
       <div class='navContainer' style='width: 240px'>
         <p>状态：</p>
@@ -53,18 +53,17 @@
       <div class='tableContainer'>
         <el-table v-loading='tableLoad' :data='TableDatas' style='width: 100%' max-height='600px' ref='listTable' border
           stripe :header-cell-style='headerCellStyle' :cell-style='cellStyle' :expand-row-keys='expands'
-          :row-key='bindRowKeys' :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
           @selection-change='selectionDataChange'>
           <el-table-column type='selection' align='center' width='50px' />
           <el-table-column prop='settNo' label='对账单编号' width='160' align='center' show-overflow-tooltip />
           <el-table-column prop='title' label='标题' align='center' width='150' show-overflow-tooltip />
           <el-table-column label='委托商' width='150' align='center' :show-overflow-tooltip='true'>
             <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
-              <span v-if='scope.row.childrenType === 0'>{{ scope.row.companyNameNew }}</span>
-              <span v-else></span>
-              <el-tooltip :content='`原结算单位：${scope.row.companyNameOld}`' placement='bottom' effect='light'><img
-                  v-if='scope.row.tip' alt='' :src="require('@/assets/images/warnning.png')" />
-              </el-tooltip>
+              <span>{{ scope.row.companyNameNew }}</span>
+<!--              <span v-else></span>-->
+<!--              <el-tooltip :content='`原结算单位：${scope.row.companyNameOld}`' placement='bottom' effect='light'><img-->
+<!--                  v-if='scope.row.tip' alt='' :src="require('@/assets/images/warnning.png')" />-->
+<!--              </el-tooltip>-->
             </template>
           </el-table-column>
           <el-table-column label='结算方式' align='center'>
@@ -1579,6 +1578,7 @@ export default {
     async accountList() {
       this.tableLoad = true;
       const res = await accountList(this.searchForm);
+      console.log(this.searchForm)
       this.tableLoad = false;
       if (res.status !== 0) return this.$message.warning(res.methods);
       this.total = res.data.total;
