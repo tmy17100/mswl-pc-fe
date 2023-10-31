@@ -3,7 +3,7 @@
     <div class='nav'>
       <el-form :model='form' label-width='85px' :inline='true' class='demo-form-inline flex1'>
         <el-form-item label='委托商:'>
-          <el-input v-model='form.companyName' size='mini' placeholder='请输入委托商'></el-input>
+          <el-input v-model='form.companyName' size='mini' placeholder='请输入委托商' style="width: 200px"></el-input>
         </el-form-item>
         <el-form-item label='标题：'>
           <el-input v-model='form.title' size='mini' placeholder='请输入标题'  style="width: 200px"/>
@@ -33,16 +33,10 @@
           <el-table-column type='selection' align='center' width='50px'
                            :reserve-selection='true'/>
           <el-table-column label='序号' align='center' width='50px' type='index' />
-          <el-table-column prop="companyName"  label='委托商' align='center'  show-overflow-tooltip width='150'/>
+          <el-table-column prop="companyName"  label='委托商' align='center'  show-overflow-tooltip width='200'/>
           <el-table-column prop='title' label='标题' align='center'  show-overflow-tooltip  width='150'/>
-          <el-table-column prop='number' label='编号' align='center' width='150'
-                           show-overflow-tooltip />
-          <el-table-column prop='taxPrice"' label='合计含税费用' align='center'  width='100'/>
-          <el-table-column prop='taxSettPrice' label='合计含税预结算费用' align='center'  width="180px"/>
-          <el-table-column prop='settlementPrice' label='合计结算费用' align='center'  width='100'/>
-          <el-table-column prop='otherPrice' label='其他费用' align='center' />
-          <el-table-column prop='oilPrice' label='油价费用' align='center' />
-          <el-table-column prop='deductAmount' label='抵扣费用' align='center' width='150' show-overflow-tooltip />
+          <el-table-column prop='number' label='编号' align='center' width='150'/>
+          <el-table-column prop='oilPrice' label='油价费用' align='center' width='150'/>
           <el-table-column prop='isReconciliation' label='是否绑定对账单' align='center' width='140'>
             <span slot-scope='scope'>{{ scope.row.isReconciliation|getIsReconciliation }}</span>
           </el-table-column>
@@ -117,6 +111,8 @@ export default {
           return '否';
         case 1:
           return '是';
+        case null:
+          return '否';
       }
     },
   },
