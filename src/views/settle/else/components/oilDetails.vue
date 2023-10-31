@@ -193,7 +193,9 @@ export default {
       });
       if (status !== 0) return this.$message.warning(message);
       this.detailData = data;
-      this.detailTable = data.settlementConsignorFreightInfos
+      this.detailTable = data.settlementConsignorFreightInfos;
+      this.detailTable = data.settlementSupplierFreightInfos
+      console.log(this.detailData)
       this.total = data.total;
     },
     // 结算费用条数
