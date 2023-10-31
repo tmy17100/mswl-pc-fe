@@ -62,9 +62,6 @@
               {{ getTransTypeStr(scope.row.type, scope.row.transType) }}
             </template>
           </el-table-column>
-          <el-table-column prop='taxPrice' label='合计含税费用' align='center' />
-          <el-table-column prop='settlementPrice' label='合计结算费用' align='center' />
-          <el-table-column prop='deductAmount' label='抵扣费用' align='center' />
           <el-table-column prop='contactTaxRate' label='合同价税率(%)' align='center' />
           <el-table-column prop='prepareTaxRate' label='预结算税率(%)' align='center' />
           <el-table-column prop='contactTaxPrice' label='含税合同价' align='center' />
