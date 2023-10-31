@@ -34,7 +34,7 @@
         <el-col :span='12'>
           <el-form-item label='供应商：' prop='supplierId' ref="supplier">
             <el-select v-model='form.supplierId' size='mini' filterable style='width:100%'
-                       placeholder='请选择供应商' value-key='supplier_id' @change="customerChange">
+                       placeholder='请选择供应商' value-key='supplier_id' @change="supplierChange">
               <el-option v-for='item in supplierOptions' :key='item.supplier_id'
                          :label='item.supplier_name' :value='item.supplier_id' />
             </el-select>
@@ -104,8 +104,8 @@
           </el-col>
           <el-col :span='12' style="margin-left: 20px">
             <div style='display: flex'>
-              <el-form-item label='委托商数量:' :prop='`brandAndNums.${index}.customerTaskNum`'
-                            :rules='rules.customerTaskNum' :required="isHaveTo">
+              <el-form-item label='委托商数量:'  :prop='`brandAndNums.${index}.customerTaskNum`'
+                            :rules='rules.customerTaskNum'  :required="isHaveTo">
                 <el-input v-model='item.customerTaskNum' size='mini' type='number' placeholder='请输入委托商数量' style="width: 150px"/>
               </el-form-item>
               <el-form-item label='供应商数量:' :prop='`brandAndNums.${index}.supplierTaskNum`'
@@ -168,19 +168,15 @@
         }
       };
       let validateCustomer = (rule, value, callback) => {
-        if (this.rules.customerTaskNum === "" && this.isHaveTo) {
-          callback(new Error("请输入委托商数量"));
-        } else {
-          callback();
+        if (value === "" && this.isHaveTo) {
+          callback(new Error('请输入委托商数量'));
         }
       };
-      let validateSupplier= (rule, value, callback) => {
-        if (this.rules.supplierTaskNum === "" && this.isShow) {
-          callback(new Error("请输入供应商数量"));
-        } else {
-          callback();
+      let validateSupplier = (rule, value, callback) => {
+        if (value === "" && this.isShow) {
+          callback(new Error('请输入供应商数量'));
         }
-      }
+      };
 
       return {
         dialogVisible: false,
@@ -301,10 +297,11 @@
       customerChange(){
         if(this.form.customerId !== null){
           this.isHaveTo = true
-          this.isShow= false;
-        }else if(this.form.supplierId !== null) {
+        }
+      },
+      supplierChange(){
+        if(this.form.supplierId !== null){
           this.isShow = true
-          this.isHaveTo = false;
         }
       },
       removeBrand(index) {
@@ -422,22 +419,22 @@
       dialogClose() {
         this.dialogVisible = false;
       },
-      submit() {
-        this.$refs.ruleForm.validate(async (valid) => {
-          if (valid) {
-            let data;
-            if (this.form.id) {
-              data = await portWarehouseCostUpdate(this.form);
-            } else {
-              data = await portWarehouseCostAdd(this.form);
-            }
-            if (data.status !== 0) return this.$message.warning(data.message);
-            this.$message.success(data.message);
-            this.$emit('searchBtn');
-            this.dialogClose();
-          }
-        });
-      },
+      async submit() {
+        // this.$refs.ruleForm.validate(async (valid) => {
+        //   if (valid) {
+        let data;
+        if (this.form.id) {
+          data = await portWarehouseCostUpdate(this.form);
+        } else {
+          data = await portWarehouseCostAdd(this.form);
+        }
+        if (data.status !== 0) return this.$message.warning(data.message);
+        this.$message.success(data.message);
+        this.$emit('searchBtn');
+        this.dialogClose();
+      }
+      //   });
+      // },
     },
   };
 </script>
