@@ -46,18 +46,31 @@
                 </el-radio-group>
               </el-form-item>
               <el-row :gutter='24' v-if='informationData.isInvoicing ===1'>
-                <el-col :span='14'>
+                <el-col :span="10">
+                  <el-form-item label="选择抵扣费用：" style="margin-bottom: 17px;width:100%"
+                                class="costList" prop="instruction">
+                    <el-select size="mini" filterable v-model="informationData.instruction"
+                               placeholder="请选择抵扣费用数据" style=" width: 100%;"
+                               @change="(value)=>{
+                                   this.informationData.Deductible = value.remainingDiscountAmount
+                                 }">
+                      <el-option v-for="item in InvoicingList" :key="item.id" :value="item"
+                                 :label="item.deductionNum"></el-option>
+                    </el-select>
+                  </el-form-item>
+                </el-col>
+                <el-col :span='12'>
                   <el-form-item label='抵扣费用：' label-width='130px' style='margin-bottom: 17px;'
                                 prop='Deductible'>
-                    <el-input size='mini' v-model='informationData.Deductible' style='width:100%;'>
+                    <el-input size='mini' v-model='informationData.Deductible' :disabled="informationData.instruction?false:true" :placeholder="informationData.instruction?'请输入抵扣费用':'请先选择抵扣费用数据'"  style='width:100%;'>
                       <i slot='suffix' class='input-right'>元</i>
                     </el-input>
                   </el-form-item>
                 </el-col>
-                <el-col :span='10'>
+                <el-col :span='12'>
                   <el-form-item label='最多抵扣费用：' label-width='130px' style='margin-bottom: 17px;'
-                                prop='mostAmount'>
-                    <span>{{ informationData.mostAmount }}</span>
+                                prop='remainingDiscountAmount'>
+                    <span>{{ informationData.remainingDiscountAmount }}</span>
                   </el-form-item>
                 </el-col>
               </el-row>
@@ -294,8 +307,9 @@
           sumNotBudget: '', // 合计不含税预结算费用
           title: '', //
           isInvoicing: 0, // 是否抵扣开票
-          Invoicing: '', // 选择抵扣费用
+          instruction: '', // 选择抵扣费用
           Deductible: '', // 抵扣费用
+          remainingDiscountAmount: 0,// 最高抵扣费用
           IsoilPrice: 1, // 是否启用油价
           remark: '',
         },
@@ -322,7 +336,7 @@
             message: '请选择是否抵扣开票',
             trigger: 'blur',
           },
-          Invoicing: {
+          instruction: {
             required: true,
             message: '请选择抵扣费用数据',
             trigger: 'blur',
@@ -515,15 +529,12 @@
       async _deductionInvoicingCostGetAllByCompanyId(id) {
         const res = await deductionInvoicingCostGetAllByCompanyId(id);
         if (res.status !== 0) return this.$message.error(res.message);
-        this.informationData.mostAmount = res.data;
-        this.$forceUpdate();
-        // this.InvoicingList =res.data.map(item =>{
-        //   return {
-        //     id:item.id,
-        //     deductionNum:item.deduction_num,
-        //     remainingDiscountAmount:item.remaining_discount_mount
-        //   }
-        // });
+        this.informationData.remainingDiscountAmount = res.data[0].remainingDiscountAmount;
+        this.InvoicingList = res.data.map(item => ({
+          id: item.id,
+          deductionNum: item.instruction,
+          remainingDiscountAmount: item.remainingDiscountAmount,
+        }));
       },
       async _customerAdd() {
         const {
@@ -532,7 +543,7 @@
           sumNotIncluded,
           title,
           isInvoicing,
-          Invoicing,
+          instruction,
           Deductible,
           remark,
           IsoilPrice,
@@ -556,13 +567,12 @@
           title,
           isOilPrice: IsoilPrice,
           isDeduct: isInvoicing,
-          deductId: Invoicing.id,
+          deductId: instruction.id,
           deductAmount: Deductible,
           remark,
           type: 9, // 委托商托运费生成对账单结算
           settIds: this.tableData.length > 0 ? settIds : '',
           otherCostIds: this.otherTableData.length > 0 ? otherCostIds : '',
-
           settType: 1,
         };
         // console.log('IsoilPrice',IsoilPrice,obj);
