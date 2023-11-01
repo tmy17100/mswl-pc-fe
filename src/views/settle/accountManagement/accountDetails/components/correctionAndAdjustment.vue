@@ -209,10 +209,10 @@
 </template>
 
 <script>
-import {adjustAccountDetail, adjustAccountSubmit} from '@/service/account';
-import {applicationAreaInfo, customerInfoSelectList} from "@/service/getData";
-import {portManagePageList} from "@/service/basicfile";
-import {getSupplierList} from "@/service/DevOps";
+import { adjustAccountDetail, adjustAccountSubmit } from '@/service/account';
+import { applicationAreaInfo, customerInfoSelectList } from "@/service/getData";
+import { portManagePageList } from "@/service/basicfile";
+import { getSupplierList } from "@/service/DevOps";
 
 export default {
   name: 'CorrectionAndAdjustment',
@@ -245,12 +245,21 @@ export default {
     /**
      * 纠错调账提交
      */
-    async submitClick(){
+    async submitClick() {
       this.submitLoading = true;
+      const params = this.tableData.map(item => {
+        return {
+          ...item,
+          startPlaceId: typeof item.startPlaceId === 'string' ? item.startPlaceId : item.startPlaceId[2],
+          endPlaceId: typeof item.endPlaceId === 'string' ? item.endPlaceId : item.endPlaceId[2],
+          startPlaceId2: typeof item.startPlaceId2 === 'string' ? item.startPlaceId2 : item.startPlaceId2[2],
+          endPlaceId2: typeof item.endPlaceId2 === 'string' ? item.endPlaceId2 : item.endPlaceId2[2],
+        }
+      })
       const {
         status,
         message,
-      } = await adjustAccountSubmit(this.tableData);
+      } = await adjustAccountSubmit(params);
       this.submitLoading = false;
       if (status !== 0) return this.$message.warning(message);
       this.$message.success(message);
@@ -314,7 +323,7 @@ export default {
         status,
         message,
         data,
-      } = await portManagePageList({rows: 9999});
+      } = await portManagePageList({ rows: 9999 });
       if (status !== 0) return this.$message.warning(message);
       this.portOption = data.records;
     },
@@ -330,7 +339,7 @@ export default {
      * 获取供应商
      */
     async getSupplier() {
-      const {status, message, data} = await getSupplierList();
+      const { status, message, data } = await getSupplierList();
       this.pageLoading = false
       if (status !== 0) return this.$message.warning(message);
       this.supplierOption = data;
@@ -344,18 +353,18 @@ export default {
                      }) {
       // data ：需要修改的列数和列的属性 第一列从0开始
       const data = [
-        {columnIndex: 0, value: 'standingBookMonth'},
-        {columnIndex: 1, value: 'consignorId'},
-        {columnIndex: 2, value: 'srYFRate'},
-        {columnIndex: 3, value: 'yfprice'},
-        {columnIndex: 4, value: 'yfcount'},
-        {columnIndex: 5, value: 'srZXRate'},
-        {columnIndex: 6, value: 'zxprice'},
-        {columnIndex: 7, value: 'zxcount'},
-        {columnIndex: 8, value: 'startPlaceId'},
-        {columnIndex: 9, value: 'startPortId'},
-        {columnIndex: 10, value: 'endPlaceId'},
-        {columnIndex: 11, value: 'endPortId'},
+        { columnIndex: 0, value: 'standingBookMonth' },
+        { columnIndex: 1, value: 'consignorId' },
+        { columnIndex: 2, value: 'srYFRate' },
+        { columnIndex: 3, value: 'yfprice' },
+        { columnIndex: 4, value: 'yfcount' },
+        { columnIndex: 5, value: 'srZXRate' },
+        { columnIndex: 6, value: 'zxprice' },
+        { columnIndex: 7, value: 'zxcount' },
+        { columnIndex: 8, value: 'startPlaceId' },
+        { columnIndex: 9, value: 'startPortId' },
+        { columnIndex: 10, value: 'endPlaceId' },
+        { columnIndex: 11, value: 'endPortId' },
       ];
       for (let index = 0; index < data.length; index++) {
         if (columnIndex === data[index].columnIndex) {
