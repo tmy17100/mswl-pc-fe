@@ -71,26 +71,23 @@
               <span>{{ scope.row.settType === 1 ? '合同价' : scope.row.settType === 2 ? '预结算价':'合同/预结算'}}</span>
             </template>
           </el-table-column>
-          <el-table-column prop='taxRate' label='税率' align='center'>
-            <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
-              <span>{{ scope.row.taxRate }}</span>
-            </template>
-          </el-table-column>
           <el-table-column label='合计含税费用' align='center'>
             <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
               <div>
                 <span v-if='scope.row.settType === 1'>{{ scope.row.taxPrice }}</span>
-                <span v-else-if='scope.row.settType === 2'>{{ scope.row.taxSettPrice }}</span>
-                <span v-else>{{scope.row.taxPrice != null && scope.row.taxPrice > 0?scope.row.taxPrice:scope.row.taxSettPrice}}</span>
+<!--                <span v-else-if='scope.row.settType === 2'>{{ scope.row.taxSettPrice }}</span>-->
+<!--                <span v-else>{{scope.row.taxPrice != null && scope.row.taxPrice > 0?scope.row.taxPrice:scope.row.taxSettPrice}}</span>-->
               </div>
             </template>
           </el-table-column>
-          <el-table-column label='合计不含税费用' align='center'>
+          <el-table-column prop='taxSettPrice' label='合计含税预结算费用' align='center'  width="180px"/>
+          <el-table-column prop='settlementPrice' label='合计结算费用' align='center'  width='100'/>
+          <el-table-column prop='otherPrice' label='其他费用' align='center' />
+          <el-table-column prop='oilPrice' label='油价费用' align='center' />
+          <el-table-column prop='deductAmount' label='抵扣费用' align='center' width='150' show-overflow-tooltip />
+          <el-table-column prop='taxRate' label='税率' align='center'>
             <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
-              <div>
-                <span v-if='scope.row.settType === 1'>{{ scope.row.noTaxPrice }}</span>
-                <span v-else>{{ scope.row.noTaxSettPrice }}</span>
-              </div>
+              <span>{{ scope.row.taxRate }}</span>
             </template>
           </el-table-column>
           <el-table-column prop='endDate' label='已开票' align='center'>

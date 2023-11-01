@@ -80,10 +80,12 @@
             </el-tooltip>
           </template>
         </el-table-column>
-        <el-table-column label='结算方式' prop='settType' align='center' :formatter='settTypeFormat' />
+<!--        <el-table-column label='结算方式' prop='settType' align='center' :formatter='settTypeFormat' />-->
         <el-table-column label='税率（%）' prop='taxRate' align='center' />
         <el-table-column label='合计含税费用' prop='taxPrice' align='center' />
-        <el-table-column label='合计不含税费用' prop='noTaxPrice' align='center' />
+        <el-table-column prop='settlementPrice' label='合计结算费用' align='center'  width='100'/>
+        <el-table-column prop='deductAmount' label='抵扣费用' align='center' width='150' show-overflow-tooltip />
+<!--        <el-table-column label='合计不含税费用' prop='noTaxPrice' align='center' />-->
         <el-table-column prop='status' label='状态' align='center'>
           <div slot-scope='scope'>{{ getState(scope.row.status) }}</div>
         </el-table-column>
@@ -94,11 +96,20 @@
             <el-button size='mini' class='searchBtn' type='primary'
                        @click='btnClick("info", scope.row)'>详情
             </el-button>
-            <el-button v-if='scope.row.status === 0' size='mini' type='primary' @click='btnClick("submitReview", scope.row)'>
+            <el-button v-if='scope.row.status === 0 || scope.row.status === -1' size='mini' type='primary' @click='btnClick("submitReview", scope.row)'>
               提交审核
             </el-button>
             <el-button v-if='scope.row.status === 1' size='mini' type='danger' @click='btnClick("cancelReview", scope.row)'>
               取消审核
+            </el-button>
+            <el-button  v-if=' scope.row.status === 2 '
+                        size='mini' type='primary' @click=' fillInInvoice(scope.row.id) '>填写发票
+            </el-button>
+            <el-button v-if='scope.row.status === 3' size='mini' type='primary'
+                       @click='invoiceClick(scope.row.id)'>寄送发票
+            </el-button>
+            <el-button v-if='scope.row.status === 5' v-has="'pc_reckoning_supplier_depository_settlement'" size='mini' type='primary'
+                       @click='invoiceReceived(scope.row.id)'>确认收票
             </el-button>
             <el-button v-if='scope.row.status === 0' size='mini' type='primary'
                        @click='titleChange(scope.row.id)'>更改标题
@@ -125,6 +136,10 @@
     <client-warehouse-statement-info ref='clientWarehouseStatementInfoRef' />
     <!-- 提交审核 -->
     <submit-review  ref='submitReviewRef' :searchBtn="searchBtn"/>
+    <!-- 填写发票 -->
+    <invoice-information ref='invoiceInformation' @getList='getTableData' />
+    <!-- 寄送发票 -->
+    <send-invoice ref='sendInvoiceRef' @success='getTableData' />
   </div>
 </template>
 <script>
@@ -132,12 +147,20 @@ import ClientWarehouseStatementInfo
   from "@/views/settle/client/clientWarehouseStatement/components/info.vue";
 import SubmitReview
   from "@/views/settle/client/clientWarehouseStatement/components/submitReview.vue";
-import {accountDelete, accountList, cancelApplyFor, changeTitle} from "@/service/getData";
+import {
+  accountDelete,
+  accountList,
+  cancelApplyFor,
+  changeTitle,
+  receiveInvoice
+} from "@/service/getData";
 import {getSessionStore} from "@/config/mUtils";
 import {baseUrl} from "@/config/env";
+import invoiceInformation from "@/components/invoiceInformation.vue";
+import SendInvoice from "@/components/sendInvoice.vue";
 
 export default {
-  components: {SubmitReview, ClientWarehouseStatementInfo},
+  components: {SendInvoice, invoiceInformation, SubmitReview, ClientWarehouseStatementInfo},
   data() {
     return {
       pickerOptions: {
@@ -275,6 +298,36 @@ export default {
     //  this.searchBtn();
   },
   methods: {
+    //填写发票
+    fillInInvoice(id){
+      this.$refs.invoiceInformation.openDialog(id)
+      this.searchBtn();
+    },
+    //寄送发票
+    invoiceClick(id){
+      this.$refs.sendInvoiceRef.invoiceOpen(id);
+      this.searchBtn();
+    },
+    //确认收票
+    invoiceReceived(id) {
+      this.$confirm('您确认已经收票么？', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning',
+      })
+        .then(async () => {
+          const {
+            status,
+            message,
+          } = await receiveInvoice(id);
+          if (status !== 0) return this.$message.warning(message);
+          this.$message.success(message);
+          await this.getTableData();
+        })
+        .catch(() => {
+
+        });
+    },
     async titleChange(id) {
       this.$prompt('标题', '更改标题', {
         confirmButtonText: '确定',

@@ -63,6 +63,11 @@
               </el-tooltip>
             </div>
           </el-table-column>
+          <el-table-column label='合计含税费用' prop='taxPrice' align='center' />
+          <el-table-column prop='taxSettPrice' label='合计含税预结算费用' align='center'  width="180px"/>
+          <el-table-column prop='settlementPrice' label='合计结算费用' align='center'  width='100'/>
+          <el-table-column prop='otherPrice' label='其他费用' align='center' />
+          <el-table-column prop='deductAmount' label='抵扣费用' align='center' width='150' show-overflow-tooltip />
           <el-table-column prop='createTime' label='对账单生成时间' align='center' />
           <el-table-column prop='settType' label='结算方式' align='center'>
             <template slot-scope='scope'>{{ scope.row.settType | settTypeFormat }}</template>
@@ -72,19 +77,7 @@
               <span>{{ scope.row.taxRate }}</span>
             </template>
           </el-table-column>
-          <el-table-column label='合计含税费用' align='center'>
-            <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
-              <div v-if='scope.row.childrenType === 100'>
-                <span v-if='scope.row.settType === 1'>{{ scope.row.taxPrice }}</span>
-                <span v-else>{{ scope.row.taxSettPrice }}</span>
-              </div>
-              <div v-else>
-                <span v-if='scope.row.settType === 1'>{{ scope.row.taxPrice }}</span>
-                <span v-else>--</span>
-              </div>
-            </template>
-          </el-table-column>
-          <el-table-column prop='noTaxPrice' label='合计不含税费用' align='center' />
+<!--          <el-table-column prop='noTaxPrice' label='合计不含税费用' align='center' />-->
           <!--          <el-table-column prop='endDate' label='已付款费用' align='center' />-->
           <el-table-column prop='status' label='状态' align='center'>
             <div slot-scope='scope'>{{ getState(scope.row.status) }}</div>

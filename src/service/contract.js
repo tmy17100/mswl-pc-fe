@@ -156,11 +156,11 @@ export const againDiscount = (id) => fetch(`/platform/deductionInvoicingCost/res
 //查询
 export const getPage = (data) => fetch('/platform/oilPriceCost/getPage', data, 'GET');
 //详情
-export const getDetail = (data) => fetch('/platform/oilPriceCost//oilPriceCost/detail', data, 'GET');
+export const getDetail = (id) => fetch('/platform/oilPriceCost/detail', id, 'GET');
 //修改
-export const oilEdit = (id) => fetch(`/platform/oilPriceCost/edit/${id}`, {}, 'POST');
+export const oilEdit = (data)=> fetch(`/platform/oilPriceCost/edit?id=${data.id}&title=${data.title}`, {}, 'POST');
 //删除
-export const oilDelete = (id) => fetch(`/platform/oilPriceCost/delete/${id}`, {}, 'POST');
+export const oilDelete = (data) => fetch('/platform/oilPriceCost/delete', data, 'POST');
 //提交对账-查询
 export const getReconciliationList = (data) => fetch('/platform/oilPriceCost/getReconciliation', data, 'GET');
 //提交对账

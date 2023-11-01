@@ -2,18 +2,19 @@
   <el-dialog title='提交对账' :visible.sync='billDialogVisible' center
              @before-close='dialogBillClose' :close-on-click-modal='false' >
     <div class='nav'>
-      <div class='navContainer'>
+      <div class='navContainer'  style='width: 300px'>
         <p style='width:120px;display:inline-block;text-align:right'>对账单编号：</p>
-        <el-input v-model='billData.number ' size='mini' style='width:160px;' placeholder='请输入对账单编号'/>
+        <el-input v-model='billData.settNo ' size='mini' style='width:160px;' placeholder='请输入对账单编号'/>
       </div>
-      <div class='navContainer'>
+      <div class='navContainer'  style='width: 300px;margin: -29px 0 0 280px '>
         <p style='width:60px;display:inline-block;text-align:right'>标题：</p>
-        <el-input v-model='billData.title' size='mini' style='width:120px' placeholder='请输入标题'/>
+        <el-input v-model='billData.title' size='mini' style='width:200px' placeholder='请输入标题'/>
       </div>
-      <div class='navBtn' style='display: flex;justify-content: flex-end;'>
+      <div class='navBtn'
+           style='display: flex;justify-content: flex-end;margin: -30px 0 10px'>
         <el-button size='small' class='searchBtn' @click='billSearchBtn'>查询</el-button>
         <el-button size='small' class='resetBtn' @click='billResetBtn'>重置</el-button>
-        <el-button size='small' class='submit'  @click='submit'>确认</el-button>
+        <el-button size='small' class='submit' @click='submit'>确认</el-button>
       </div>
     </div>
     <div class="tableContent">
@@ -85,7 +86,11 @@ export default {
     return{
       billDialogVisible: false,
       dialogBillClose: false,
-      billData:{},
+      billData:{
+        settlementId: '', //行数据id
+        title:'',
+        settNo: ''
+      },
       billTable:{
         table: [],
         title: '',
@@ -103,9 +108,10 @@ export default {
     }
   },
   methods: {
-    dialogOpen(id){
+    dialogOpen(row){
       this.billDialogVisible = true
-      this.billData.id = id
+      this.billData.settlementId = row.id
+      this.billData.companyId = row.companyId
       this.billSearch()
     },
     //查询
@@ -113,8 +119,8 @@ export default {
       this.billTableLoad = true
       let obj = {
         companyId: this.billData.companyId,
-        number: this.billData.number,
         title: this.billData.title,
+        settNo: this.billData.settNo,
         page: 1,
         size: 10,
       }
@@ -129,13 +135,13 @@ export default {
     },
     //重置
     billResetBtn(){
-      this.billData.number = ''
+      this.billData.settNo = ''
       this.billData.title = ''
     },
     //确认
     async submit(){
-      const oilId =this.id;
-      const settlementId =this.billData.settlementId;
+      const oilId = this.billData.settlementId
+      const settlementId = this.id
       this.$confirm(`确认选择该对账单？`, '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
@@ -148,6 +154,7 @@ export default {
           } = await mergeReconciliation(oilId,settlementId);
           if (status !== 0) return this.$message.warning(message);
           this.$message.success(message);
+          this.billDialogVisible = false
           this.dialogBillClose();
         });
     },
@@ -168,5 +175,10 @@ export default {
 }
 </script>
 <style scoped lang="scss">
-
+.el-pagination {
+  white-space: nowrap;
+  margin: -22px 43px 10px;
+  color: #303133;
+  font-weight: 700;
+}
 </style>

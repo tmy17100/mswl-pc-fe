@@ -76,6 +76,12 @@
               </el-tooltip>
             </div>
           </el-table-column>
+          <el-table-column prop='taxPrice"' label='合计含税费用' align='center'  width='100'/>
+          <el-table-column prop='taxSettPrice' label='合计含税预结算费用' align='center'  width="180px"/>
+          <el-table-column prop='settlementPrice' label='合计结算费用' align='center'  width='100'/>
+          <el-table-column prop='otherPrice' label='其他费用' align='center' />
+          <el-table-column prop='oilPrice' label='油价费用' align='center' />
+          <el-table-column prop='deductAmount' label='抵扣费用' align='center' width='150' show-overflow-tooltip />
           <el-table-column prop='settType' label='结算方式' align='center'>
             <template slot-scope='scope'>
               <span v-if='scope.row.childrenType === 0'>
