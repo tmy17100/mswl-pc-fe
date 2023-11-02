@@ -78,11 +78,15 @@
           </el-form-item>
         </el-col>
         <el-col :span='12' v-if='dialogTitle === "修改"'>
-          <el-form-item label='委托商数量：' prop='customerTaskNum' >
-            <el-input v-model='form.customerTaskNum' size='mini' type='number' placeholder='请输入作业数量' />
+          <el-form-item label='委托商数量：' prop='customerTaskNum'
+                        :rules="form.customerId?rules.customerTaskNum:[{required: false}]"  >
+            <el-input v-model='form.customerTaskNum' size='mini' type='number' :disabled='form.customerId?false:true'
+                      :placeholder="form.customerId? '请输入委托商数量': '请选择委托商'" />
           </el-form-item>
-          <el-form-item label='供应商数量：' prop='supplierTaskNum' >
-            <el-input v-model='form.supplierTaskNum' size='mini' type='number' placeholder='请输入作业数量' />
+          <el-form-item label='供应商数量：' prop='supplierTaskNum'
+                        :rules="form.supplierId?rules.supplierTaskNum:[{required: false}]" >
+            <el-input v-model='form.supplierTaskNum' size='mini' type='number' :disabled='form.supplierId?false:true'
+                      :placeholder="form.supplierId? '请输入供应商数量': '请选择供应商'" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -106,11 +110,13 @@
             <div style='display: flex'>
               <el-form-item label='委托商数量:'  :prop="'brandAndNums[' + index + '].customerTaskNum'"
                             :rules="isCustomer ? [{ validator: validateCustomer}] :[]" :required="isCustomer">
-                <el-input v-model='item.customerTaskNum' :disabled='form.customerId?false:true'  size='mini' type='number' :placeholder="form.customerId? '请输入委托商数量': '请选择委托商'" style="width: 150px"/>
+                <el-input v-model='item.customerTaskNum' :disabled='form.customerId?false:true'
+                          size='mini' type='number' :placeholder="form.customerId? '请输入委托商数量': '请选择委托商'" style="width: 150px"/>
               </el-form-item>
               <el-form-item label='供应商数量:' :prop="'brandAndNums[' + index + '].supplierTaskNum'"
                             :rules='isSupplier ? [{ validator: validateSupplier}] : []' :required="isSupplier">
-                <el-input v-model='item.supplierTaskNum' :disabled='form.supplierId?false:true' size='mini' type='number' :placeholder="form.supplierId? '请输入供应商数量': '请选择供应商'" style="width: 150px"/>
+                <el-input v-model='item.supplierTaskNum' :disabled='form.supplierId?false:true'
+                          size='mini' type='number' :placeholder="form.supplierId? '请输入供应商数量': '请选择供应商'" style="width: 150px"/>
               </el-form-item>
               <el-form-item label='' :prop='`brandAndNums.${index}.unit`' label-width='10px'
                             :rules='rules.unit'>
@@ -167,17 +173,6 @@
           callback()
         }
       };
-      let validateCustomer = (rule, value, callback) => {
-        if (value === '' && this.isCustomer) {
-          callback(new Error('请输入委托商数量'));
-        }
-      };
-      let validateSupplier = (rule, value, callback) => {
-        if (value === "" && this.isSupplier) {
-          callback(new Error('请输入供应商数量'));
-        }
-      };
-
       return {
         dialogVisible: false,
         dialogTitle: '新增',
@@ -259,12 +254,12 @@
             }
           ],
           supplierTaskNum: [
-            {
-              required: true,
-              message: '请输入供应商数量',
-              trigger: 'blur',
-            }
-            ],
+          {
+          required: true,
+          message: '请输入供应商数量',
+          trigger: 'blur',
+          }
+          ],
           square: [
             {
               required: false,
@@ -306,20 +301,6 @@
       this.defaultForm = JSON.parse(JSON.stringify(this.form));
     },
     methods: {
-      validateCustomer(rule, value, callback) {
-        if (value === '' && this.isCustomer) {
-          callback(new Error('请输入委托商数量'));
-        } else {
-          callback();
-        }
-      },
-      validateSupplier(rule, value, callback) {
-        if (value === '' && this.isSupplier) {
-          callback(new Error('请输入供应商数量'));
-        } else {
-          callback();
-        }
-      },
       customerChange(){
         if(this.form.customerId !== null){
           this.isCustomer = true
@@ -351,7 +332,7 @@
             }
           });
         }
-        if (flag) return this.$message.warning('请选择品牌并输入作业数量后添加品牌！');
+        // if (flag) return this.$message.warning('请选择品牌并输入作业数量后添加品牌！');
         this.form.brandAndNums.push({
           brandId: '',
           customerTaskNum: '',
@@ -448,11 +429,12 @@
         this.dialogVisible = false;
       },
       submit() {
+        debugger
         this.$refs.ruleForm.validate(async (valid) => {
           if (valid) {
             let data;
-            this.form.brandAndNums = []
             if (this.form.id) {
+              this.form.brandAndNums = []
               const brandAndNum = [{
                 brandId: this.form.brandId,
                 customerTaskNum: this.form.customerTaskNum ? String(this.form.customerTaskNum) : '',
@@ -460,6 +442,7 @@
               }];
               this.form.brandAndNums.push(brandAndNum);
               let obj={
+                id: this.form.id,
                 customerId: this.form.customerId,
                 settlementType: this.form.settlementType,
                 nameId: this.form.nameId,
@@ -471,7 +454,9 @@
               }
               data = await portWarehouseCostUpdate(obj);
             } else {
+
               data = await portWarehouseCostAdd(this.form);
+              console.log(this.form)
             }
             if (data.status !== 0) return this.$message.warning(data.message);
             this.$message.success(data.message);
@@ -479,7 +464,50 @@
             this.dialogClose();
           }
         });
-      }
+      },
+      //表单校验
+      validateCustomer(rule, value, callback) {
+        if (value === '' && this.isCustomer) {
+          callback(new Error('请输入委托商数量'));
+        } else {
+          callback();
+        }
+      },
+      validateSupplier(rule, value, callback) {
+        if (value === '' && this.isSupplier) {
+          callback(new Error('请输入供应商数量'));
+        } else {
+          callback();
+        }
+      },
+      // getCustomerRules(fieldName) {
+      //   return this.isCustomer ? [
+      //     {
+      //       validator: (rule, value, callback) => {
+      //         if (value === '' || value === null || value === undefined) {
+      //           callback(new Error('请输入委托商数量'));
+      //         } else {
+      //           callback();
+      //         }
+      //       },
+      //       trigger: 'blur',
+      //     },
+      //   ] : [];
+      // },
+      // getSupplierRules(fieldName) {
+      //   return this.isSupplier ? [
+      //     {
+      //       validator: (rule, value, callback) => {
+      //         if (value === '' || value === null || value === undefined) {
+      //           callback(new Error('请输入供应商数量'));
+      //         } else {
+      //           callback();
+      //         }
+      //       },
+      //       trigger: 'blur',
+      //     },
+      //   ] : [];
+      // },
     },
   };
 </script>
