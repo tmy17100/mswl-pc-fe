@@ -11,6 +11,12 @@
         <el-input v-model='searchForm.title' size='mini' style='width:150px' placeholder='请输入标题' />
       </div>
       <div class='navContainer' style='width: 240px'>
+        <p>结算方式：</p>
+        <el-select v-model='searchForm.settType' filterable size='mini' style='width:150px' placeholder='请选择结算方式'>
+          <el-option v-for='item in typeOption' :key='item.label' :label='item.label' :value='item.value' />
+        </el-select>
+      </div>
+      <div class='navContainer' style='width: 240px'>
         <p style="width: 60px;margin-left: -35px">委托商：</p>
         <el-input v-model='searchForm.companyName' size='mini' style='width:150px'
                   placeholder='请输入委托商' />
@@ -33,7 +39,11 @@
                      :value='item.value' />
         </el-select>
       </div>
-      <div class='navBtn' style="margin-left: -25px">
+      <div class='navContainer' style='width: 240px'>
+        <p style="width: 70px">对账人员：</p>
+        <el-input v-model='searchForm.reconciliator' size='mini' style='width:170px' placeholder='请输入对账人员' />
+      </div>
+      <div class='navBtn' >
         <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
         <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
       </div>
@@ -63,6 +73,7 @@
           <el-table-column label='序号' align='center' width='50px' type='index' />
           <el-table-column prop='settNo' label='对账单编号' align='center' />
           <el-table-column prop='title' label='标题' align='center' />
+          <el-table-column label='结算方式' prop='settType' align='center' width="150" :formatter='settTypeFormat' />
           <el-table-column label='委托商' align='center'>
             <div slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
               {{ scope.row.companyNameNew }}
@@ -75,16 +86,42 @@
               </el-tooltip>
             </div>
           </el-table-column>
+          <el-table-column prop='num' label='数量' align='center'  width="90px"/>
+          <el-table-column prop='settlementPrice' label='运费金额（含税）' align='center'  width="120px"/>
+          <el-table-column prop='oilPrice' label='油价联动金额' align='center'  width="120px"/>
+          <el-table-column prop='otherPrice' label='其他费用金额（含税）' align='center'  width="150px"/>
+          <el-table-column prop='taxPrice' label='合计金额（含税）' align='center'  width="120px"/>
+          <el-table-column prop='taxRate' label='税率（%）' align='center' width="90px">
+            <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
+              <span>{{ scope.row.taxRate }}</span>
+            </template>
+          </el-table-column>
           <el-table-column prop='taxPrice' label='合计含税费用' align='center' />
           <el-table-column prop='taxSettPrice' label='合计含税预结算费用' align='center'  width="180px"/>
           <el-table-column prop='settlementPrice' label='合计结算费用' align='center'  width='100'/>
           <el-table-column prop='otherPrice' label='其他费用' align='center' />
           <el-table-column prop='deductAmount' label='抵扣费用' align='center' width='150' show-overflow-tooltip />
           <el-table-column prop='createTime' label='对账单生成时间' min-width='120' align='center' />
+          <el-table-column prop='invoiceId' label='发票号' width='140' align='center' show-overflow-tooltip />
+          <el-table-column prop='invoiceCreateTime' label='发票时间' width='140' align='center' show-overflow-tooltip />
+          <el-table-column prop='endDate' label='已开票' align='center'>
+            <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
+              <span>
+                {{
+                  scope.row.isBillingType === 0
+                    ? '暂未开票' : scope.row.isBillingType === 1
+                      ? '已开票' : '暂未开票'
+                }}
+              </span>
+            </template>
+          </el-table-column>
+          <el-table-column prop='invoiceTaxPrice' label='发票金额' width='140' align='center' show-overflow-tooltip />
           <el-table-column prop='status' label='状态' align='center'>
             <div slot-scope='scope'>{{ getState(scope.row.status) }}</div>
           </el-table-column>
-          <el-table-column prop='operateRecord.operationName' label='操作人' width='140' align='center' show-overflow-tooltip />
+          <el-table-column prop='reconciliator' label='对账人员' width='140' align='center' show-overflow-tooltip />
+          <el-table-column prop='remark' label='备注' width='140' align='center' show-overflow-tooltip />
+<!--          <el-table-column prop='operateRecord.operationName' label='操作人' width='140' align='center' show-overflow-tooltip />-->
           <el-table-column label='操作' width='460' align='center'>
             <template slot-scope='scope'>
               <div>
@@ -786,6 +823,23 @@
         numIpt: '',
         stateIpt: '',
         timeIpt: ['', ''],
+        typeOption: [
+          {
+            label: '预结算',
+            value: '1',
+          },
+          {
+            label: '合同价补预结算',
+            value: '2',
+          },
+          {
+            label: '合同价结算',
+            value: '3',
+          },{
+            label: '其他',
+            value: '4',
+          },
+        ],
         stateOption: [
           {
             value: '',
@@ -1062,6 +1116,18 @@
       this.uploadUrl = getImport('/platform/customer/account/checkAccountStatement');
     },
     methods: {
+      settTypeFormat(r, c, cellValue) {
+        switch (cellValue) {
+          case 1:
+            return '预结算';
+          case 2:
+            return '合同价补预结算';
+          case 2:
+            return '合同价结算';
+          case 2:
+            return '其他';
+        }
+      },
       async accountList() {
         this.tableLoad = true;
         const res = await accountList(this.searchForm);

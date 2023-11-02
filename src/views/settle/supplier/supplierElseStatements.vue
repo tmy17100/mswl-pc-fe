@@ -8,8 +8,32 @@
         <el-form-item label='标题：'>
           <el-input v-model='searchForm.title' size='mini' placeholder='请输入标题' />
         </el-form-item>
+        <el-form-item label='环节：'>
+          <el-select v-model='searchForm.type' size='mini' filterable placeholder='请选择环节'
+                     value-key='id'>
+            <el-option v-for='item in typeIptOption' :key='item.value' :label='item.label'
+                       :value='item.value' />
+          </el-select>
+        </el-form-item>
+        <el-form-item label='结算方式：'>
+          <el-select v-model='searchForm.settType' size='mini' filterable placeholder='请选择结算方式'
+                     value-key='id'>
+            <el-option v-for='item in settTypeOptions' :key='item.value' :label='item.label'
+                       :value='item.value' />
+          </el-select>
+        </el-form-item>
         <el-form-item label='供应商：'>
           <el-input v-model='searchForm.companyName' size='mini' placeholder='请输入供应商' />
+        </el-form-item>
+        <el-form-item label='状态：'>
+          <el-select v-model='searchForm.status' size='mini' filterable placeholder='请选择状态'
+                     value-key='id'>
+            <el-option v-for='item in statusOptions' :key='item.value' :label='item.label'
+                       :value='item.value' />
+          </el-select>
+        </el-form-item>
+        <el-form-item label='对账人员：'>
+          <el-input v-model='searchForm.reconciliator' size='mini' placeholder='请输入对账人员' />
         </el-form-item>
         <el-form-item label='对账单生成时间：'>
           <el-date-picker
@@ -24,20 +48,6 @@
             end-placeholder='结束日期'
             :picker-options='pickerOptions'>
           </el-date-picker>
-        </el-form-item>
-        <el-form-item label='结算方式：'>
-          <el-select v-model='searchForm.settType' size='mini' filterable placeholder='请选择结算方式'
-                     value-key='id'>
-            <el-option v-for='item in settTypeOptions' :key='item.value' :label='item.label'
-                       :value='item.value' />
-          </el-select>
-        </el-form-item>
-        <el-form-item label='状态：'>
-          <el-select v-model='searchForm.status' size='mini' filterable placeholder='请选择状态'
-                     value-key='id'>
-            <el-option v-for='item in statusOptions' :key='item.value' :label='item.label'
-                       :value='item.value' />
-          </el-select>
         </el-form-item>
         <el-form-item>
           <el-button size='small' style='margin-left: 10px;' class='searchBtn' @click='searchBtn'>
@@ -68,6 +78,8 @@
         <el-table-column type='selection' align='center' min-width='50' />
         <el-table-column label='对账单编号' prop='settNo' align='center' />
         <el-table-column label='标题' prop='title' align='center' />
+        <el-table-column prop='type' label='环节' width='100' align='center'/>
+        <el-table-column label='结算方式' prop='settType' align='center' width="150px" :formatter='settTypeFormat' />
         <el-table-column label='供应商' align='center'>
           <template slot-scope='scope'>
             {{ scope.row.companyNameNew }}
@@ -80,11 +92,19 @@
             </el-tooltip>
           </template>
         </el-table-column>
-<!--        <el-table-column label='结算方式' prop='settType' align='center' :formatter='settTypeFormat' />-->
+        <el-table-column prop='num' label='数量' align='center'  width="90px"/>
+        <el-table-column prop='settlementPrice' label='运费金额（含税）' align='center'  width="120px"/>
+        <el-table-column prop='oilPrice' label='油价联动金额' align='center'  width="120px"/>
+        <el-table-column prop='otherPrice' label='其他费用金额（含税）' align='center'  width="150px"/>
+        <el-table-column prop='taxPrice' label='合计金额（含税）' align='center'  width="120px"/>
         <el-table-column label='税率（%）' prop='taxRate' align='center' />
         <el-table-column label='合计含税费用' prop='taxPrice' align='center' />
         <el-table-column prop='settlementPrice' label='合计结算费用' align='center'  width='100'/>
         <el-table-column prop='deductAmount' label='抵扣费用' align='center' width='150' show-overflow-tooltip />
+        <el-table-column prop='createTime' label='对账单生成时间' align='center' width='200'/>
+        <el-table-column prop='invoiceNo' label='发票号' width='140' align='center' show-overflow-tooltip />
+        <el-table-column prop='invoiceCreateTime' label='发票时间' width='140' align='center' show-overflow-tooltip />
+        <el-table-column prop='invoiceTaxPrice' label='发票金额' width='140' align='center' show-overflow-tooltip />
 <!--        <el-table-column label='合计含税费用' align='center'>-->
 <!--          <template slot-scope='scope'>-->
 <!--            <div>-->
@@ -102,9 +122,7 @@
 <!--          </template>-->
 <!--        </el-table-column>-->
         <el-table-column label='状态' prop='status' align='center' :formatter='statusFormat' />
-        <el-table-column prop='invoiceNo' label='发票号' width='140' align='center' show-overflow-tooltip />
-        <el-table-column prop='operateRecord.operationName' label='操作人' width='140' align='center' show-overflow-tooltip />
-        <el-table-column label='生成时间' prop='createTime' align='center' />
+        <el-table-column prop='reconciliator' label='对账人员' width='140' align='center' show-overflow-tooltip />
         <el-table-column label='操作' width='360' align='center'>
           <template slot-scope='scope'>
             <!--            <el-tooltip placement='bottom' effect='light'>
@@ -220,12 +238,13 @@ export default {
     },
     settDate: ['', ''],
     searchForm: {
-      type: 17,
+      type: '',
       settNo: '',
       title: '',
       companyName: '',
       settType: '',
       status: '',
+      reconciliator: '',
       page: 1,
       rows: 10,
     },
@@ -239,18 +258,47 @@ export default {
       'background': '#E8E8E8',
     },
     total: 0,
-    settTypeOptions: [
+    typeIptOption: [
       {
         value: '',
         label: '全部',
       },
       {
         value: 1,
-        label: '合同价',
+        label: '水路',
       },
       {
         value: 2,
-        label: '预结算价',
+        label: '公路',
+      },
+      {
+        value: 3,
+        label: '提车',
+      },
+      {
+        value: 4,
+        label: '港口',
+      },
+      {
+        value: 5,
+        label: '库房及其他',
+      },
+    ],
+    settTypeOptions: [
+      {
+        label: '预结算',
+        value: '1',
+      },
+      {
+        label: '合同价补预结算',
+        value: '2',
+      },
+      {
+        label: '合同价结算',
+        value: '3',
+      },{
+        label: '其他',
+        value: '4',
       },
     ],
     statusOptions: [
@@ -436,9 +484,13 @@ methods: {
   settTypeFormat(r, c, cellValue) {
     switch (cellValue) {
       case 1:
-        return '合同价';
+        return '预结算';
       case 2:
-        return '预结算价';
+        return '合同价补预结算';
+      case 2:
+        return '合同价结算';
+      case 2:
+        return '其他';
     }
   },
   // 查询

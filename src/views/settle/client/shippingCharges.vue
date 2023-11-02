@@ -17,7 +17,7 @@
       </div>
       <div class='navContainer' style='width: 240px'>
         <p>结算方式：</p>
-        <el-select v-model='searchForm.settType' filterable size='mini' style='width:150px' placeholder='请选择发票方式'>
+        <el-select v-model='searchForm.settType' filterable size='mini' style='width:150px' placeholder='请选择结算方式'>
           <el-option v-for='item in typeOption' :key='item.label' :label='item.label' :value='item.value' />
         </el-select>
       </div>
@@ -34,10 +34,14 @@
           @change='dateChange' type='date' placeholder='结束日期' />
       </div>
       <div class='navContainer' style='width: 240px'>
-        <p>状态：</p>
+        <p >状态：</p>
         <el-select v-model='searchForm.status' filterable size='mini' style='width:150px' placeholder='请选择状态'>
           <el-option v-for='item in stateOption' :key='item.label' :label='item.label' :value='item.value' />
         </el-select>
+      </div>
+      <div class='navContainer' style='width: 240px'>
+        <p>对账人员：</p>
+        <el-input v-model='searchForm.reconciliator' size='mini' style='width:170px' placeholder='请输入对账人员' />
       </div>
       <div class='navBtn'>
         <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
@@ -57,6 +61,7 @@
           <el-table-column type='selection' align='center' width='50px' />
           <el-table-column prop='settNo' label='对账单编号' width='160' align='center' show-overflow-tooltip />
           <el-table-column prop='title' label='标题' align='center' width='150' show-overflow-tooltip />
+          <el-table-column label='结算方式' prop='settType' align='center' width="150" :formatter='settTypeFormat' />
           <el-table-column label='委托商' width='150' align='center' :show-overflow-tooltip='true'>
             <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
               <span>{{ scope.row.companyNameNew }}</span>
@@ -66,9 +71,14 @@
 <!--              </el-tooltip>-->
             </template>
           </el-table-column>
-          <el-table-column label='结算方式' align='center'>
-            <template slot-scope='scope'>
-              <span>{{ scope.row.settType === 1 ? '合同价' : scope.row.settType === 2 ? '预结算价':'合同/预结算'}}</span>
+          <el-table-column prop='num' label='数量' align='center'  width="90px"/>
+          <el-table-column prop='settlementPrice' label='运费金额（含税）' align='center'  width="120px"/>
+          <el-table-column prop='oilPrice' label='油价联动金额' align='center'  width="120px"/>
+          <el-table-column prop='otherPrice' label='其他费用金额（含税）' align='center'  width="150px"/>
+          <el-table-column prop='taxPrice' label='合计金额（含税）' align='center'  width="120px"/>
+          <el-table-column prop='taxRate' label='税率（%）' align='center' width="90px">
+            <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
+              <span>{{ scope.row.taxRate }}</span>
             </template>
           </el-table-column>
           <el-table-column label='合计含税费用' align='center'>
@@ -85,11 +95,9 @@
           <el-table-column prop='otherPrice' label='其他费用' align='center' />
           <el-table-column prop='oilPrice' label='油价费用' align='center' />
           <el-table-column prop='deductAmount' label='抵扣费用' align='center' width='150' show-overflow-tooltip />
-          <el-table-column prop='taxRate' label='税率' align='center'>
-            <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
-              <span>{{ scope.row.taxRate }}</span>
-            </template>
-          </el-table-column>
+          <el-table-column prop='createTime' label='生成时间' width='140' align='center' show-overflow-tooltip />
+          <el-table-column prop='invoiceId' label='发票号' width='140' align='center' show-overflow-tooltip />
+          <el-table-column prop='invoiceCreateTime' label='发票时间' width='140' align='center' show-overflow-tooltip />
           <el-table-column prop='endDate' label='已开票' align='center'>
             <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
               <span>
@@ -101,11 +109,13 @@
               </span>
             </template>
           </el-table-column>
+          <el-table-column prop='invoiceTaxPrice' label='发票金额' width='140' align='center' show-overflow-tooltip />
           <el-table-column prop='status' label='状态' align='center'>
             <div slot-scope='scope'>{{ getState(scope.row.status) }}</div>
           </el-table-column>
-          <el-table-column prop='createTime' label='生成时间' width='140' align='center' show-overflow-tooltip />
-          <el-table-column prop='operateRecord.operationName' label='操作人' width='140' align='center' show-overflow-tooltip />
+          <el-table-column prop='reconciliator' label='对账人员' width='140' align='center' show-overflow-tooltip />
+          <el-table-column prop='remark' label='备注' width='140' align='center' show-overflow-tooltip />
+<!--          <el-table-column prop='operateRecord.operationName' label='操作人' width='140' align='center' show-overflow-tooltip />-->
           <el-table-column label='操作' width='460' align='center' fixed='right'>
             <!-- childrenType 100：子数据 0：父数据-->
             <template slot-scope='scope'>
@@ -1278,13 +1288,21 @@ export default {
       ],
       typeOption: [
         {
-          label: '合同价',
+          label: '预结算',
           value: '1',
         },
         {
-          label: '预结算价',
+          label: '合同价补预结算',
           value: '2',
         },
+        {
+          label: '合同价结算',
+          value: '3',
+        },{
+          label: '其他',
+          value: '4',
+        },
+
       ],
       page: 1,
       size: 10,
@@ -1548,6 +1566,18 @@ export default {
     },
   },
   methods: {
+    settTypeFormat(r, c, cellValue) {
+      switch (cellValue) {
+        case 1:
+          return '预结算';
+        case 2:
+          return '合同价补预结算';
+        case 2:
+          return '合同价结算';
+        case 2:
+          return '其他';
+      }
+    },
     async printInvoice(id) {
       const {
         status,

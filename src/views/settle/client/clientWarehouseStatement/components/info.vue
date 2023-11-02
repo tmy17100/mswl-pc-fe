@@ -1,5 +1,5 @@
 <template>
-  <el-dialog title='详情' :visible.sync='dialogVisible' width='1050px' @close='dialogClose' center top='10vh'>
+  <el-dialog title='详情'  :visible.sync='dialogVisible' width='1050px' @close='dialogClose' center top='10vh'>
     <div class='detail'>
       <el-tabs v-model='activeName'>
         <el-tab-pane label='基础信息' name='first' v-loading='loading'>
@@ -125,10 +125,10 @@
                   </template>
                 </el-table-column>
                 <el-table-column prop='taxRate' label='税率' align='center' />
-                <el-table-column v-if='settlementStyle === 1' prop='taxPrice' label='含税合同价' align='center'
+                <el-table-column v-if='settlement=== 1' prop='taxPrice' label='含税合同价' align='center'
                                  show-overflow-tooltip />
                 <el-table-column v-else prop='taxPrice' label='含税预结算价' align='center' show-overflow-tooltip />
-                <el-table-column v-if='settlementStyle === 1' prop='price' label='不含税合同价' align='center'
+                <el-table-column v-if='settlement=== 1' prop='price' label='不含税合同价' align='center'
                                  show-overflow-tooltip width='120' />
                 <el-table-column v-else prop='price' label='不含税预结算价' align='center'
                                  show-overflow-tooltipwidth='120' />
@@ -173,7 +173,7 @@
         <el-tab-pane label='开票信息' v-if='dialogData.status !== 0 && dialogData.status !== 1' name='fourth'>
           <div class='baseInfo'>
             <div class='operationTable' style='margin-top:0'>
-              <el-table :data='infoInvoice' border script>
+              <el-table :data='invoiceManageList' border script>
                 <el-table-column label='序号' align='center' type='index' />
                 <el-table-column prop='invoiceNo' label='发票号码' align='center' />
                 <el-table-column prop='invoiceCode' label='发票代码' align='center' />
@@ -198,7 +198,7 @@
 
 <script>
 import { formatDateTime } from '@/config/mUtils';
-import { accountDetail, getPageListSCFI, getPageListSOCI } from '@/service/getData';
+import {accountDetail, getPageListSCFI, getPageListSOCI, infoInvoice} from '@/service/getData';
 
 export default {
   name: 'info',
@@ -214,6 +214,7 @@ export default {
       dialogData: [],
       stepData: [],
       operationData: [],
+      invoiceManageList: [], // 发票
       settlementSearchForm: {
         id: '',
         type: 13,
@@ -276,6 +277,7 @@ export default {
       this.loading = false;
       if (status !== 0) return this.$message.warning(message);
       this.dialogData = data;
+      this.invoiceManageList = data.invoiceManageList
       this.settlementSearchForm.id = this.otherSettlementSearchForm.id = id;
       this.dialogData.table1 = [{
         settNo: data.settNo,
