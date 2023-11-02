@@ -193,9 +193,11 @@ export default {
       });
       if (status !== 0) return this.$message.warning(message);
       this.detailData = data;
-      this.detailTable = data.settlementConsignorFreightInfos;
-      this.detailTable = data.settlementSupplierFreightInfos
-      console.log(this.detailData)
+      if(this.detailData.companyType === 0){
+        this.detailTable = data.settlementConsignorFreightInfos;
+      }else {
+        this.detailTable = data.settlementSupplierFreightInfos
+      }
       this.total = data.total;
     },
     // 结算费用条数
