@@ -36,7 +36,7 @@
         <p style="width: 180px;">账单生成时间：</p>
         <el-date-picker
           size='mini'
-          v-model='queryForm.createTime'
+          v-model='createTime'
           value-format='yyyy-MM-dd'
           type='daterange'
           unlink-panels
@@ -93,7 +93,7 @@
               {{ scope.row.type | accountType }}
             </template>
           </el-table-column>
-          <el-table-column label='结算方式' prop='createTime' min-width='120' align='center'
+          <el-table-column label='结算方式' prop='settType' min-width='120' align='center'
                            show-overflow-tooltip>
             <template slot-scope='scope'>
               {{ scope.row.settType === 1 ? '合同价' : '预结算价' }}
@@ -538,13 +538,13 @@ export default {
       reasonVisible: false,
       reasonTitle: '',
       reason: '',
+      createTime: ['', ''],
       queryForm: {
         settNo: '',
         title: '',
         companyNameNew: '',
         type: '',
         settType: '',
-        createTime: ['', ''],
         status: '',
         reconciliator: '',
         page: 1,
@@ -644,8 +644,8 @@ export default {
       this.tableLoad = true;
       const res = await getStatementAuditReexamineList({
         ...this.queryForm,
-        startTime: this.queryForm.createTime[0] ? this.queryForm.createTime[0] : '',
-        endTime: this.queryForm.createTime[1] ? this.queryForm.createTime[1] : '',
+        startTime: this.createTime[0] ? this.createTime[0] : '',
+        endTime: this.createTime[1] ? this.createTime[1] : '',
       });
       this.tableLoad = false;
       if (res.status !== 0) return this.$message.warning(res.message);
@@ -703,13 +703,13 @@ export default {
       this.getStatementAuditList();
     },
     resetBtn() {
+      this.createTime = ['', '']
       this.queryForm = {
         settNo: '',
         title: '',
         companyNameNew: '',
         type: '',
         settType: '',
-        createTime: ['', ''],
         status: '',
         reconciliator: '',
         page: 1,
