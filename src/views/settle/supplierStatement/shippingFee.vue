@@ -76,7 +76,14 @@
               </el-tooltip>
             </div>
           </el-table-column>
-          <el-table-column prop='taxPrice"' label='合计含税费用' align='center'  width='100'/>
+          <el-table-column label='合计含税费用' align='center'>
+            <template slot-scope='scope'>
+              <div>
+                <span>{{ scope.row.taxPrice }}</span>
+<!--                <span v-else>{{ scope.row.taxSettPrice }}</span>-->
+              </div>
+            </template>
+          </el-table-column>
           <el-table-column prop='taxSettPrice' label='合计含税预结算费用' align='center'  width="180px"/>
           <el-table-column prop='settlementPrice' label='合计结算费用' align='center'  width='100'/>
           <el-table-column prop='otherPrice' label='其他费用' align='center' />
@@ -89,22 +96,14 @@
               <span v-else></span>
             </template>
           </el-table-column>
-          <el-table-column label='合计含税费用' align='center'>
-            <template slot-scope='scope'>
-              <div>
-                <span v-if='scope.row.settType === 1'>{{ scope.row.taxPrice }}</span>
-                <span v-else>{{ scope.row.taxSettPrice }}</span>
-              </div>
-            </template>
-          </el-table-column>
-          <el-table-column prop='noTaxPrice' label='合计不含税费用' width='120' align='center'>
-            <template slot-scope='scope'>
-              <div>
-                <span v-if='scope.row.settType === 1'>{{ scope.row.noTaxPrice }}</span>
-                <span v-else>{{ scope.row.noTaxSettPrice }}</span>
-              </div>
-            </template>
-          </el-table-column>
+<!--          <el-table-column prop='noTaxPrice' label='合计不含税费用' width='120' align='center'>-->
+<!--            <template slot-scope='scope'>-->
+<!--              <div>-->
+<!--                <span v-if='scope.row.settType === 1'>{{ scope.row.noTaxPrice }}</span>-->
+<!--                <span v-else>{{ scope.row.noTaxSettPrice }}</span>-->
+<!--              </div>-->
+<!--            </template>-->
+<!--          </el-table-column>-->
           <!--          <el-table-column prop='endDate' label='已付费用' align='center'>
                       <template slot-scope='scope'>
                         &lt;!&ndash; TODO 修改字段 &ndash;&gt;

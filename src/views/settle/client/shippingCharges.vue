@@ -74,7 +74,7 @@
           <el-table-column label='合计含税费用' align='center'>
             <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
               <div>
-                <span v-if='scope.row.settType === 1'>{{ scope.row.taxPrice }}</span>
+                <span >{{ scope.row.taxPrice }}</span>
 <!--                <span v-else-if='scope.row.settType === 2'>{{ scope.row.taxSettPrice }}</span>-->
 <!--                <span v-else>{{scope.row.taxPrice != null && scope.row.taxPrice > 0?scope.row.taxPrice:scope.row.taxSettPrice}}</span>-->
               </div>

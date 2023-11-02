@@ -59,8 +59,8 @@
               <el-row :gutter='24' v-if='informationData.isInvoicing ===1'>
                 <el-col :span='13'>
                   <el-form-item label='选择抵扣费用：' style='margin-bottom: 17px;width:100%'
-                                class='costList' prop='Invoicing'>
-                    <el-select size='mini' filterable v-model='informationData.Invoicing'
+                                class='costList' prop='instruction'>
+                    <el-select size='mini' filterable v-model='informationData.instruction'
                                placeholder='请选择抵扣费用数据' style=' width: 100%;'
                                @change='(value)=>{
                                    this.informationData.Deductible = value.remainingDiscountAmount
@@ -74,7 +74,7 @@
                   <el-form-item label='抵扣费用：' label-width='90px' style='margin-bottom: 17px;'
                                 prop='Deductible'>
                     <el-input size='mini' v-model='informationData.Deductible'
-                              style='width: 128px;'>
+                              style='width: 180px;':disabled="informationData.instruction?false:true" :placeholder="informationData.instruction?'请输入抵扣费用':'请先选择抵扣费用数据'">
                       <i slot='suffix' class='input-right'>元</i>
                     </el-input>
                   </el-form-item>
@@ -306,7 +306,8 @@
           sumNotBudget: '', // 合计不含税预结算费用
           title: '', //
           isInvoicing: 0, // 是否抵扣开票
-          Invoicing: '', // 选择抵扣费用
+          instruction: '', // 选择抵扣费用
+          remainingDiscountAmount: 0,// 最高抵扣费用
           Deductible: '', // 抵扣费用
           remark: '',
         },
@@ -349,7 +350,7 @@
             message: '请选择是否抵扣开票',
             trigger: 'blur',
           },
-          Invoicing: {
+          instruction: {
             required: true,
             message: '请选择抵扣费用数据',
             trigger: 'blur',
@@ -475,7 +476,7 @@
           sumNotIncluded,
           title,
           isInvoicing,
-          Invoicing,
+          instruction,
           Deductible,
           remark,
           Settlement,
@@ -503,16 +504,16 @@
           noTaxSettPrice: sumNotBudget,
           title,
           isDeduct: isInvoicing,
-          deductId: Invoicing.id,
+          deductId: instruction.id,
           deductAmount: Deductible,
           remark,
           type: this.type, // 委托商港口结算
           settIds: this.tableData.length > 0 ? settIds : '',
           otherCostIds: this.otherTableData.length > 0 ? otherCostIds : '',
         };
-        if (isInvoicing === 1) {
-          delete obj.deductAmount;
-        }
+        // if (isInvoicing === 1) {
+        //   delete obj.deductAmount;
+        // }
         const res = await customerAdd(obj);
         if (res.status !== 0) return this.$message.error(res.message);
         this.$message.success(res.message);
@@ -522,11 +523,17 @@
       async _deductionInvoicingCostGetAllByCompanyId(id) {
         const res = await deductionInvoicingCostGetAllByCompanyId(id);
         if (res.status !== 0) return this.$message.error(res.message);
+        this.informationData.remainingDiscountAmount = res.data[0].remainingDiscountAmount;
         this.InvoicingList = res.data.map(item => ({
           id: item.id,
-          deductionNum: item.deduction_num,
-          remainingDiscountAmount: item.remaining_discount_amount,
+          deductionNum: item.instruction,
+          remainingDiscountAmount: item.remainingDiscountAmount,
         }));
+        // this.InvoicingList = res.data.map(item => ({
+        //   id: item.id,
+        //   deductionNum: item.deduction_num,
+        //   remainingDiscountAmount: item.remaining_discount_amount,
+        // }));
       },
       dialogClose() {
         this.activeName = 'information';
