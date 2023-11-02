@@ -250,10 +250,10 @@ export default {
       const params = this.tableData.map(item => {
         return {
           ...item,
-          startPlaceId: typeof item.startPlaceId === 'string' ? item.startPlaceId : item.startPlaceId[2],
-          endPlaceId: typeof item.endPlaceId === 'string' ? item.endPlaceId : item.endPlaceId[2],
-          startPlaceId2: typeof item.startPlaceId2 === 'string' ? item.startPlaceId2 : item.startPlaceId2[2],
-          endPlaceId2: typeof item.endPlaceId2 === 'string' ? item.endPlaceId2 : item.endPlaceId2[2],
+          startPlaceId: item.startPlaceId.length === 2 ? item.startPlaceId[2] : item.startPlaceId,
+          endPlaceId: item.endPlaceId.length === 2 ? item.endPlaceId[2] : item.endPlaceId,
+          startPlaceId2: item.startPlaceId2.length === 2 ? item.startPlaceId2[2] : item.startPlaceId2,
+          endPlaceId2: item.endPlaceId2.length === 2 ? item.endPlaceId2[2] : item.endPlaceId2,
         }
       })
       const {
