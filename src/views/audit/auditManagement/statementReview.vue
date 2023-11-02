@@ -112,33 +112,41 @@
             </div>
           </el-table-column>
           <el-table-column label='数量' prop='num' align='center' show-overflow-tooltip/>
-          <el-table-column label='运费金额（含税）' prop='settlementPrice' align='center' show-overflow-tooltip width='240px'/>
-          <el-table-column label='油价联动金额' prop='oilPrice' align='center' show-overflow-tooltip width='240px'/>
-          <el-table-column label='其他费用金额（含税）' prop='otherPrice' align='center' show-overflow-tooltip width='240px'/>
-          <el-table-column label='合计金额（含税）' prop='taxPrice' align='center' show-overflow-tooltip width='240px'/>
+          <el-table-column label='运费金额（含税）' prop='settlementPrice' align='center'
+                           show-overflow-tooltip width='240px'/>
+          <el-table-column label='油价联动金额' prop='oilPrice' align='center' show-overflow-tooltip
+                           width='240px'/>
+          <el-table-column label='其他费用金额（含税）' prop='otherPrice' align='center'
+                           show-overflow-tooltip width='240px'/>
+          <el-table-column label='合计金额（含税）' prop='taxPrice' align='center'
+                           show-overflow-tooltip width='240px'/>
           <el-table-column label='税率' prop='taxRate' align='center' show-overflow-tooltip/>
-          <el-table-column label='账单生成时间' prop='createTime' align='center' show-overflow-tooltip/>
+          <el-table-column label='账单生成时间' prop='createTime' align='center'
+                           show-overflow-tooltip/>
           <el-table-column label='发票号' prop='invoiceId' align='center' show-overflow-tooltip/>
-          <el-table-column label='发票时间' prop='invoiceCreateTime' align='center' show-overflow-tooltip/>
-          <el-table-column label='发票金额' prop='invoiceTaxPrice' align='center' show-overflow-tooltip/>
+          <el-table-column label='发票时间' prop='invoiceCreateTime' align='center'
+                           show-overflow-tooltip/>
+          <el-table-column label='发票金额' prop='invoiceTaxPrice' align='center'
+                           show-overflow-tooltip/>
           <el-table-column label='税率' prop='invoiceTaxRate' align='center' show-overflow-tooltip/>
           <el-table-column label='状态' prop='status' align='center' show-overflow-tooltip>
             <template slot-scope='scope'>
               {{ scope.row.status | accountStatus }}
             </template>
           </el-table-column>
-          <el-table-column label='对账人员' prop='reconciliator' align='center' show-overflow-tooltip/>
+          <el-table-column label='对账人员' prop='reconciliator' align='center'
+                           show-overflow-tooltip/>
           <el-table-column label='备注' prop='remark' align='center' show-overflow-tooltip/>
-<!--          <el-table-column label='含税费用' min-width='110' align='center' show-overflow-tooltip>
-            <template slot-scope='scope'>
-              {{ scope.row.settType === 1 ? scope.row.taxPrice : scope.row.taxSettPrice }}
-            </template>
-          </el-table-column>
-          <el-table-column label='不含税费用' min-width='110' align='center' show-overflow-tooltip>
-            <template slot-scope='scope'>
-              {{ scope.row.settType === 1 ? scope.row.noTaxPrice : scope.row.noTaxSettPrice }}
-            </template>
-          </el-table-column>-->
+          <!--          <el-table-column label='含税费用' min-width='110' align='center' show-overflow-tooltip>
+                      <template slot-scope='scope'>
+                        {{ scope.row.settType === 1 ? scope.row.taxPrice : scope.row.taxSettPrice }}
+                      </template>
+                    </el-table-column>
+                    <el-table-column label='不含税费用' min-width='110' align='center' show-overflow-tooltip>
+                      <template slot-scope='scope'>
+                        {{ scope.row.settType === 1 ? scope.row.noTaxPrice : scope.row.noTaxSettPrice }}
+                      </template>
+                    </el-table-column>-->
           <el-table-column label='操作' width='205' align='center'>
             <template slot-scope='scope'>
               <div style='align-items:center;padding-left: 10px'>
@@ -634,7 +642,11 @@ export default {
   methods: {
     async getStatementAuditList() {
       this.tableLoad = true;
-      const res = await getStatementAuditReexamineList(this.queryForm);
+      const res = await getStatementAuditReexamineList({
+        ...this.queryForm,
+        startTime: this.queryForm.createTime[0] ? this.queryForm.createTime[0] : '',
+        endTime: this.queryForm.createTime[1] ? this.queryForm.createTime[1] : '',
+      });
       this.tableLoad = false;
       if (res.status !== 0) return this.$message.warning(res.message);
       this.total = res.data.total;
@@ -697,6 +709,9 @@ export default {
         companyNameNew: '',
         type: '',
         settType: '',
+        createTime: ['', ''],
+        status: '',
+        reconciliator: '',
         page: 1,
         rows: 10,
       };
