@@ -11,6 +11,11 @@
             </el-form-item>
           </el-col>
           <el-col :span='12'>
+            <el-form-item label='委托商作业数量：'>
+              <span>{{ form.customerTaskNum |valFormat }}</span>
+            </el-form-item>
+          </el-col>
+          <el-col :span='12'>
             <el-form-item label='结算类型：'>
               <span>{{ form.settlementType |settlementTypeFormat }}</span>
             </el-form-item>
@@ -31,6 +36,11 @@
             </el-form-item>
           </el-col>
           <el-col :span='12'>
+            <el-form-item label='供应商作业数量：'>
+              <span>{{ form.supplierTaskNum |valFormat }}</span>
+            </el-form-item>
+          </el-col>
+          <el-col :span='12'>
             <el-form-item label='作业类型：'>
               <span>{{ form.taskType |valFormat }}</span>
             </el-form-item>
@@ -38,11 +48,6 @@
           <el-col :span='12'>
             <el-form-item label='作业时间：'>
               <span>{{ form.taskTime |valFormat }}</span>
-            </el-form-item>
-          </el-col>
-          <el-col :span='12'>
-            <el-form-item label='作业数量：'>
-              <span>{{ form.taskNum |valFormat }}</span>
             </el-form-item>
           </el-col>
           <el-col :span='12'>
