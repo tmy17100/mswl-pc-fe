@@ -111,7 +111,7 @@ export default {
       tableData:[],
       informationData: {
         company:'', // 公司名称
-        Settlement: 1, // 结算方式
+        setType: 1, // 结算方式
         sumIncluded: '', // 合计含税费用
         sumNotIncluded: '', // 合计不含税费用
         title: '', //
@@ -211,7 +211,7 @@ export default {
         companyId: this.tableData[0].companyId,
         companyNameOld: this.oldCompany,
         companyNameNew: company,
-        settType: this.settlement,
+        setType: this.informationData.setType,
         taxPrice: Number(sumIncluded),
         noTaxPrice: Number(sumNotIncluded),
         otherCostIds: this.tableData.length > 0 ? otherCostIds : '',
