@@ -4,24 +4,24 @@
       <div class='navContainer' style='width: 240px'>
         <p>对账单编号：</p>
         <el-input v-model='queryForm.settNo' size='mini' style='width:150px'
-                  placeholder='请输入对账单编号' />
+                  placeholder='请输入对账单编号'/>
       </div>
       <div class='navContainer' style='width: 240px'>
         <p>对账单标题：</p>
         <el-input v-model='queryForm.title' size='mini' style='width:150px'
-                  placeholder='请输入对账单标题' />
+                  placeholder='请输入对账单标题'/>
       </div>
       <div class='navContainer' style='width: 240px'>
-        <p>公司名称：</p>
+        <p>供应商：</p>
         <el-input v-model='queryForm.companyNameNew' size='mini' style='width:150px'
-                  placeholder='请输入公司名称' />
+                  placeholder='请输入供应商'/>
       </div>
       <div class='navContainer' style='width: 240px'>
-        <p>类型：</p>
+        <p>环节：</p>
         <el-select v-model='queryForm.type' filterable size='mini' style='width:150px'
-                   placeholder='请选择类型'>
+                   placeholder='请选择环节'>
           <el-option v-for='item in typeOption' :key='item.label' :label='item.label'
-                     :value='item.value' />
+                     :value='item.value'/>
         </el-select>
       </div>
       <div class='navContainer' style='width: 240px'>
@@ -29,14 +29,46 @@
         <el-select v-model='queryForm.settType' filterable size='mini' style='width:150px'
                    placeholder='请选择结算方式'>
           <el-option v-for='item in settTypeOption' :key='item.label' :label='item.label'
-                     :value='item.value' />
+                     :value='item.value'/>
         </el-select>
+      </div>
+      <div class='navContainer' style='width: 350px'>
+        <p style="width: 180px;">账单生成时间：</p>
+        <el-date-picker
+          size='mini'
+          v-model='queryForm.createTime'
+          value-format='yyyy-MM-dd'
+          type='daterange'
+          unlink-panels
+          range-separator='-'
+          start-placeholder='开始日期'
+          end-placeholder='结束日期'
+          :picker-options='pickerOptions'>
+        </el-date-picker>
+      </div>
+      <div class='navContainer' style='width: 240px'>
+        <p>状态：</p>
+        <el-select v-model='queryForm.status' filterable size='mini' style='width:150px'
+                   placeholder='请选择状态'>
+          <el-option v-for='item in statusOption' :key='item.label' :label='item.label'
+                     :value='item.value'/>
+        </el-select>
+      </div>
+      <div class='navContainer' style='width: 240px'>
+        <p>对账人员：</p>
+        <el-input v-model='queryForm.reconciliator' size='mini' style='width:150px'
+                  placeholder='请输入对账人员'/>
       </div>
       <div class='navBtn'>
         <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
         <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
       </div>
     </div>
+    <el-row>
+      <el-col :span='24' style='text-align: end;font-size: 14px!important;' class='exportButton'>
+        <span @click='exportData'>导出数据</span>
+      </el-col>
+    </el-row>
     <div class='content'>
       <div class='tableContainer'>
         <el-table
@@ -53,22 +85,10 @@
           }"
           :cell-style="{'color':'#7F7F7F','font-size':'13px','height':'52px',}"
         >
-          <el-table-column label='序号' align='center' width='50px' type='index' />
-          <el-table-column label='对账单编号' prop='settNo' align='center' show-overflow-tooltip />
-          <el-table-column label='标题' prop='title' align='center' show-overflow-tooltip />
-          <el-table-column label='公司名称' align='center' show-overflow-tooltip width='240px'>
-            <div slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
-              {{ scope.row.companyNameNew }}
-              <!-- 判断委托商是否 与原委托商相同  不同则展示         -->
-              <el-tooltip v-if='scope.row.companyNameNew !==scope.row.companyNameOld'
-                          :content='`原结算单位：${scope.row.companyNameOld}`' placement='bottom'
-                          effect='light'>
-                <img v-if='scope.row.companyNameOld' alt=''
-                     :src="require('@/assets/images/warnning.png')" />
-              </el-tooltip>
-            </div>
-          </el-table-column>
-          <el-table-column label='对账单类型' min-width='120' align='center' show-overflow-tooltip>
+          <el-table-column label='序号' align='center' width='50px' type='index'/>
+          <el-table-column label='对账单编号' prop='settNo' align='center' show-overflow-tooltip/>
+          <el-table-column label='标题' prop='title' align='center' show-overflow-tooltip/>
+          <el-table-column label='环节' min-width='120' align='center' show-overflow-tooltip>
             <template slot-scope='scope'>
               {{ scope.row.type | accountType }}
             </template>
@@ -79,8 +99,37 @@
               {{ scope.row.settType === 1 ? '合同价' : '预结算价' }}
             </template>
           </el-table-column>
-          <el-table-column label='税率' prop='taxRate' align='center' show-overflow-tooltip />
-          <el-table-column label='含税费用' min-width='110' align='center' show-overflow-tooltip>
+          <el-table-column label='供应商' align='center' show-overflow-tooltip width='240px'>
+            <div slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
+              {{ scope.row.companyNameNew }}
+              <!-- 判断委托商是否 与原委托商相同  不同则展示         -->
+              <el-tooltip v-if='scope.row.companyNameNew !==scope.row.companyNameOld'
+                          :content='`原结算单位：${scope.row.companyNameOld}`' placement='bottom'
+                          effect='light'>
+                <img v-if='scope.row.companyNameOld' alt=''
+                     :src="require('@/assets/images/warnning.png')"/>
+              </el-tooltip>
+            </div>
+          </el-table-column>
+          <el-table-column label='数量' prop='num' align='center' show-overflow-tooltip/>
+          <el-table-column label='运费金额（含税）' prop='settlementPrice' align='center' show-overflow-tooltip width='240px'/>
+          <el-table-column label='油价联动金额' prop='oilPrice' align='center' show-overflow-tooltip width='240px'/>
+          <el-table-column label='其他费用金额（含税）' prop='otherPrice' align='center' show-overflow-tooltip width='240px'/>
+          <el-table-column label='合计金额（含税）' prop='taxPrice' align='center' show-overflow-tooltip width='240px'/>
+          <el-table-column label='税率' prop='taxRate' align='center' show-overflow-tooltip/>
+          <el-table-column label='账单生成时间' prop='createTime' align='center' show-overflow-tooltip/>
+          <el-table-column label='发票号' prop='invoiceId' align='center' show-overflow-tooltip/>
+          <el-table-column label='发票时间' prop='invoiceCreateTime' align='center' show-overflow-tooltip/>
+          <el-table-column label='发票金额' prop='invoiceTaxPrice' align='center' show-overflow-tooltip/>
+          <el-table-column label='税率' prop='invoiceTaxRate' align='center' show-overflow-tooltip/>
+          <el-table-column label='状态' prop='status' align='center' show-overflow-tooltip>
+            <template slot-scope='scope'>
+              {{ scope.row.status | accountStatus }}
+            </template>
+          </el-table-column>
+          <el-table-column label='对账人员' prop='reconciliator' align='center' show-overflow-tooltip/>
+          <el-table-column label='备注' prop='remark' align='center' show-overflow-tooltip/>
+<!--          <el-table-column label='含税费用' min-width='110' align='center' show-overflow-tooltip>
             <template slot-scope='scope'>
               {{ scope.row.settType === 1 ? scope.row.taxPrice : scope.row.taxSettPrice }}
             </template>
@@ -89,7 +138,7 @@
             <template slot-scope='scope'>
               {{ scope.row.settType === 1 ? scope.row.noTaxPrice : scope.row.noTaxSettPrice }}
             </template>
-          </el-table-column>
+          </el-table-column>-->
           <el-table-column label='操作' width='205' align='center'>
             <template slot-scope='scope'>
               <div style='align-items:center;padding-left: 10px'>
@@ -146,7 +195,7 @@
                       <span style='color: #999;'>原委托商名称：{{ detailData.companyNameNew }}</span>
                     </div>
                     <i class='el-icon-warning'
-                       style='color: red;font-size: 18px;margin-right: 5px;' />
+                       style='color: red;font-size: 18px;margin-right: 5px;'/>
                   </el-tooltip>
                 </div>
                 <div class='baseInfoContentItem'>
@@ -157,27 +206,32 @@
                 <div class='baseInfoContentItem specialItem'>
                   <div class='specialOne'>
                     <span class='span1'>合计含税费用：</span>
-                    <span>{{ (detailData.settType === 1 ? detailData.taxPrice : detailData.taxSettPrice)
-                    || 0 }}元</span>
+                    <span>{{
+                        (detailData.settType === 1 ? detailData.taxPrice : detailData.taxSettPrice)
+                        || 0
+                      }}元</span>
                     <el-tooltip placement='bottom' effect='light'>
                       <div slot='content'>
                         <span style='color: #999;'>
-                          结算费用{{ (detailData.settType === 1 ? detailData.taxPrice : detailData.taxSettPrice) || 0
+                          结算费用{{
+                            (detailData.settType === 1 ? detailData.taxPrice : detailData.taxSettPrice) || 0
                           }}元
-                        </span><br />
+                        </span><br/>
                         <span style='color: #999;'>
                           其他结算费用
-                          {{ (detailData.settType === 1 ? detailData.noTaxPrice : detailData.noTaxSettPrice) || 0
+                          {{
+                            (detailData.settType === 1 ? detailData.noTaxPrice : detailData.noTaxSettPrice) || 0
                           }}元
-                        </span><br />
+                        </span><br/>
                       </div>
                       <i class='el-icon-warning'
-                         style='color: red;font-size: 18px;margin-right: 5px;' />
+                         style='color: red;font-size: 18px;margin-right: 5px;'/>
                     </el-tooltip>
                   </div>
                   <div>
                     <span class='span1'>合计不含税费用：</span>
-                    <span>{{ (detailData.settType === 1 ? detailData.noTaxPrice : detailData.noTaxSettPrice) || 0
+                    <span>{{
+                        (detailData.settType === 1 ? detailData.noTaxPrice : detailData.noTaxSettPrice) || 0
                       }}元</span>
                   </div>
                 </div>
@@ -189,24 +243,24 @@
             </div>
             <div class='operation' v-if='detailData.isDeduct==1'>
               <div class='operationTitle'>
-                <div class='line' />
+                <div class='line'/>
                 <span>抵扣对账单</span>
               </div>
               <div class='operationTable'>
                 <el-table :data='detailData.table1' border>
-                  <el-table-column label='序号' align='center' type='index' />
-                  <el-table-column prop='operateType' label='对账单编号' align='center' />
-                  <el-table-column prop='operationName' label='抵扣费用' align='center' />
+                  <el-table-column label='序号' align='center' type='index'/>
+                  <el-table-column prop='operateType' label='对账单编号' align='center'/>
+                  <el-table-column prop='operationName' label='抵扣费用' align='center'/>
                 </el-table>
               </div>
             </div>
             <div class='baseInfo' v-if='detailData.status==1'>
               <div class='baseInfoTitle'>
-                <div class='line' />
+                <div class='line'/>
                 <span>审核信息</span>
               </div>
               <div>
-                <steps :step-data='stepData' :step-state='stepState' />
+                <steps :step-data='stepData' :step-state='stepState'/>
               </div>
             </div>
           </el-tab-pane>
@@ -219,15 +273,15 @@
                   script
                 >
                   <el-table-column prop='batchNumber' label='批次号' min-width='100' align='center'
-                                   show-overflow-tooltip />
+                                   show-overflow-tooltip/>
                   <el-table-column prop='waybillNo' label='运单号' min-width='120' align='center'
-                                   show-overflow-tooltip />
+                                   show-overflow-tooltip/>
                   <el-table-column prop='frameNumber' label='车架号' min-width='150' align='center'
-                                   show-overflow-tooltip />
+                                   show-overflow-tooltip/>
                   <el-table-column prop='brandName' label='品牌' align='center'
-                                   show-overflow-tooltip />
+                                   show-overflow-tooltip/>
                   <el-table-column prop='modelName' label='型号' align='center'
-                                   show-overflow-tooltip />
+                                   show-overflow-tooltip/>
                   <!--                  <el-table-column prop='departurePlace' label='起始地' min-width='150' align='center'
                                                      show-overflow-tooltip>
                                       <template slot-scope='scope'>
@@ -246,15 +300,16 @@
                                       </template>
                                     </el-table-column>-->
                   <el-table-column prop='standingBookMonth' label='台账月' min-width='100'
-                                   align='center' show-overflow-tooltip />
-                  <el-table-column v-if='settlement === 1' prop='taxContractPrice' label='含税合同价'
-                                   align='center' show-overflow-tooltip />
+                                   align='center' show-overflow-tooltip/>
+                  <el-table-column v-if='settlement === 1' prop='taxContractPrice'
+                                   label='含税合同价'
+                                   align='center' show-overflow-tooltip/>
                   <el-table-column v-else prop='taxPreparePrice' label='含税预结算价' align='center'
-                                   show-overflow-tooltip />
+                                   show-overflow-tooltip/>
                   <el-table-column v-if='settlement === 1' prop='contractPrice' label='不含税合同价'
-                                   align='center' show-overflow-tooltip />
+                                   align='center' show-overflow-tooltip/>
                   <el-table-column v-else prop='preparePrice' label='不含税预结算价' align='center'
-                                   show-overflow-tooltip />
+                                   show-overflow-tooltip/>
                 </el-table>
               </div>
               <div class='paginationContainer'
@@ -281,15 +336,15 @@
                   border
                   script
                 >
-                  <el-table-column label='序号' align='center' type='index' />
-                  <el-table-column prop='type' label='费用编号' align='center' />
-                  <el-table-column prop='remark2' label='费用类型' align='center' />
-                  <el-table-column prop='batch' label='费用说明' align='center' />
-                  <el-table-column prop='price' label='费用时间' align='center' />
-                  <el-table-column prop='remark' label='税率(%)' align='center' />
-                  <el-table-column prop='remark' label='含税价' align='center' />
-                  <el-table-column prop='remark' label='不含税价' align='center' />
-                  <el-table-column prop='remark' label='说明' align='center' />
+                  <el-table-column label='序号' align='center' type='index'/>
+                  <el-table-column prop='type' label='费用编号' align='center'/>
+                  <el-table-column prop='remark2' label='费用类型' align='center'/>
+                  <el-table-column prop='batch' label='费用说明' align='center'/>
+                  <el-table-column prop='price' label='费用时间' align='center'/>
+                  <el-table-column prop='remark' label='税率(%)' align='center'/>
+                  <el-table-column prop='remark' label='含税价' align='center'/>
+                  <el-table-column prop='remark' label='不含税价' align='center'/>
+                  <el-table-column prop='remark' label='说明' align='center'/>
                 </el-table>
               </div>
               <div class='paginationContainer'
@@ -338,14 +393,14 @@
                   border
                   script
                 >
-                  <el-table-column label='序号' align='center' type='index' />
-                  <el-table-column prop='type' label='发票号码' align='center' />
-                  <el-table-column prop='remark2' label='发票金额' align='center' />
-                  <el-table-column prop='batch' label='发票日期' align='center' />
-                  <el-table-column prop='rate' label='发票类型' align='center' />
-                  <el-table-column prop='price' label='发票税率' align='center' />
-                  <el-table-column prop='price2' label='核销期限' align='center' />
-                  <el-table-column prop='remark' label='创建日期' align='center' />
+                  <el-table-column label='序号' align='center' type='index'/>
+                  <el-table-column prop='type' label='发票号码' align='center'/>
+                  <el-table-column prop='remark2' label='发票金额' align='center'/>
+                  <el-table-column prop='batch' label='发票日期' align='center'/>
+                  <el-table-column prop='rate' label='发票类型' align='center'/>
+                  <el-table-column prop='price' label='发票税率' align='center'/>
+                  <el-table-column prop='price2' label='核销期限' align='center'/>
+                  <el-table-column prop='remark' label='创建日期' align='center'/>
                 </el-table>
               </div>
             </div>
@@ -382,904 +437,928 @@
 </template>
 
 <script>
-  import steps from '@/components/steps.vue';
-  import { formatDateTime } from '@/config/mUtils';
-  import {
-    getStatementAuditList,
-    AccountDetail,
-    accountDelete,
-    getStatementAuditInfo,
-    getPageListSCFI,
-    getPageListSOCI,
-    postStatementAudit,
-    getStatementAuditReexamineList, reexamineSubmit,
-  } from '@/service/getData';
+import steps from '@/components/steps.vue';
+import { formatDateTime, getSessionStore } from '@/config/mUtils';
+import {
+  getStatementAuditList,
+  AccountDetail,
+  accountDelete,
+  getStatementAuditInfo,
+  getPageListSCFI,
+  getPageListSOCI,
+  postStatementAudit,
+  getStatementAuditReexamineList, reexamineSubmit,
+} from '@/service/getData';
+import { baseUrl } from "@/config/env";
 
-  export default {
-    components: {
-      steps,
+export default {
+  components: {
+    steps,
+  },
+  data() {
+    return {
+      pickerOptions: {
+        shortcuts: [{
+          text: '最近一周',
+          onClick(picker) {
+            const end = new Date();
+            const start = new Date();
+            start.setTime(start.getTime() - 3600 * 1000 * 24 * 7);
+            picker.$emit('pick', [start, end]);
+          },
+        }, {
+          text: '最近一个月',
+          onClick(picker) {
+            const end = new Date();
+            const start = new Date();
+            start.setTime(start.getTime() - 3600 * 1000 * 24 * 30);
+            picker.$emit('pick', [start, end]);
+          },
+        }, {
+          text: '最近三个月',
+          onClick(picker) {
+            const end = new Date();
+            const start = new Date();
+            start.setTime(start.getTime() - 3600 * 1000 * 24 * 90);
+            picker.$emit('pick', [start, end]);
+          },
+        }],
+      },
+      activeName: 'first',
+      settTypeOption: [
+        { value: '', label: '全部', },
+        { value: 1, label: '合同价', },
+        { value: 2, label: '预结算价', },
+      ],
+      statusOption: [
+        { value: '', label: '全部', },
+        { value: 10, label: '未审核', },
+        { value: 11, label: '已审核', },
+      ],
+      typeOption: [
+        { label: '全部', value: '', },
+        { label: '委托商运费', value: 1, },
+        { label: '委托商港口费', value: 2, },
+        { label: '公路供应商托运费', value: 4, },
+        { label: '水路供应商运费', value: 5, },
+        { label: '港口供应商操作费', value: 6, },
+        { label: '港口供应商燃油费', value: 7, },
+        { label: '港口堆存费', value: 8, },
+        { label: '提车费', value: 9, },
+        { label: '委托商托运费对账单', value: 13, },
+        { label: '供应商商托运费对账单', value: 14, },
+      ],
+      total: 0,
+      tableLoad: false,
+      TableData: [],
+      detailDialogVisible: false,
+      detailDialogWidth: '1050px',
+      detailTable: [],
+      detailTotal: 0,
+      detailSize: 10,
+      detailPage: 1,
+      detailTable2: [],
+      detailTable3: [],
+      detailTotal3: 0,
+      detailSize3: 10,
+      detailPage3: 1,
+      detailData: {},
+      stepData: [],
+      basicId: 0,
+      basicType: 0,
+      settlement: 1,// 结算方式 1：合同价 2：预结算价
+      reasonVisible: false,
+      reasonTitle: '',
+      reason: '',
+      queryForm: {
+        settNo: '',
+        title: '',
+        companyNameNew: '',
+        type: '',
+        settType: '',
+        createTime: ['', ''],
+        status: '',
+        reconciliator: '',
+        page: 1,
+        rows: 10,
+      },
+    };
+  },
+  watch: {
+    activeName(val) {
+      if (val === 'second') {
+        this.getPageListSCFI();
+      } else if (val === 'third') {
+        this.getPageListSOCI();
+      }
     },
-    data() {
-      return {
-        activeName: 'first',
-        settTypeOption: [
-          {
-            value: '',
-            label: '全部',
-          },
-          {
-            value: 1,
-            label: '合同价',
-          },
-          {
-            value: 2,
-            label: '预结算价',
-          },
-        ],
-        typeOption: [
-          {
-            label: '全部',
-            value: '',
-          },
-          {
-            label: '委托商运费',
-            value: 1,
-          },
-          {
-            label: '委托商港口费',
-            value: 2,
-          },
-          {
-            label: '公路供应商托运费',
-            value: 4,
-          },
-          {
-            label: '水路供应商运费',
-            value: 5,
-          },
-          {
-            label: '港口供应商操作费',
-            value: 6,
-          },
-          {
-            label: '港口供应商燃油费',
-            value: 7,
-          },
-          {
-            label: '港口堆存费',
-            value: 8,
-          },
-          {
-            label: '提车费',
-            value: 9,
-          },
-          {
-            label: '委托商托运费对账单',
-            value: 13,
-          },
-          {
-            label: '供应商商托运费对账单',
-            value: 14,
-          },
-        ],
-        total: 0,
-        tableLoad: false,
-        TableData: [],
-        detailDialogVisible: false,
-        detailDialogWidth: '1050px',
-        detailTable: [],
-        detailTotal: 0,
-        detailSize: 10,
-        detailPage: 1,
-        detailTable2: [],
-        detailTable3: [],
-        detailTotal3: 0,
-        detailSize3: 10,
-        detailPage3: 1,
-        detailData: {},
-        stepData: [],
-        basicId: 0,
-        basicType: 0,
-        settlement: 1,// 结算方式 1：合同价 2：预结算价
-        reasonVisible: false,
-        reasonTitle: '',
-        reason: '',
-        queryForm: {
-          settNo: '',
-          title: '',
-          companyNameNew: '',
-          type: '',
-          settType: '',
-          status: 10,
-          page: 1,
-          rows: 10,
-        },
+  },
+  filters: {
+    accountType(value) {
+      let returnStr = '';
+      switch (value) {
+        case 1:
+          returnStr = '委托商运费';
+          break;
+        case 2:
+          returnStr = '委托商港口费';
+          break;
+        case 4:
+          returnStr = '公路供应商托运费';
+          break;
+        case 5:
+          returnStr = '水路供应商运费';
+          break;
+        case 6:
+          returnStr = '港口供应商操作费';
+          break;
+        case 7:
+          returnStr = '港口供应商燃油费';
+          break;
+        case 8:
+          returnStr = '港口堆存费';
+          break;
+        case 9:
+          returnStr = '提车费';
+          break;
+        case 13:
+          returnStr = '委托商托运费对账单';
+          break;
+        case 14:
+          returnStr = '供应商托运费对账单';
+          break;
+        default:
+          returnStr = '--';
+          break;
+      }
+      return returnStr;
+    },
+    accountStatus(value) {
+      let returnStr = '';
+      switch (value) {
+        case 10:
+          returnStr = '未审核';
+          break;
+        case 11:
+          returnStr = '已审核';
+          break;
+        default:
+          returnStr = '--';
+          break;
+      }
+      return returnStr;
+    },
+  },
+  computed: {
+    stepState() {
+      return function (state) {
+        switch (state) {
+          case '':
+            return 'wait';
+          case 'success':
+            return 'success';
+          case 'failure':
+            return 'error';
+        }
       };
     },
-    watch: {
-      activeName(val) {
-        if (val === 'second') {
-          this.getPageListSCFI();
-        } else if (val === 'third') {
-          this.getPageListSOCI();
-        }
-      },
+    getTime() {
+      return function (time) {
+        return formatDateTime(time, 'yyyy年mm月dd日 hh:ii:ss');
+      };
     },
-    filters: {
-      accountType(value) {
-        let returnStr = '';
-        switch (value) {
-          case 1:
-            returnStr = '委托商运费';
-            break;
-          case 2:
-            returnStr = '委托商港口费';
-            break;
-          case 4:
-            returnStr = '公路供应商托运费';
-            break;
-          case 5:
-            returnStr = '水路供应商运费';
-            break;
-          case 6:
-            returnStr = '港口供应商操作费';
-            break;
-          case 7:
-            returnStr = '港口供应商燃油费';
-            break;
-          case 8:
-            returnStr = '港口堆存费';
-            break;
-          case 9:
-            returnStr = '提车费';
-            break;
-          case 13:
-            returnStr = '委托商托运费对账单';
-            break;
-          case 14:
-            returnStr = '供应商托运费对账单';
-            break;
-          default:
-            returnStr = '--';
-            break;
-        }
-        return returnStr;
-      },
+  },
+  mounted() {
+    this.getStatementAuditList();
+  },
+  methods: {
+    async getStatementAuditList() {
+      this.tableLoad = true;
+      const res = await getStatementAuditReexamineList(this.queryForm);
+      this.tableLoad = false;
+      if (res.status !== 0) return this.$message.warning(res.message);
+      this.total = res.data.total;
+      this.TableData = res.data.records;
+      console.log(this.TableData, '表单数据');
     },
-    computed: {
-      stepState() {
-        return function(state) {
-          switch (state) {
-            case '':
-              return 'wait';
-            case 'success':
-              return 'success';
-            case 'failure':
-              return 'error';
-          }
-        };
-      },
-      getTime() {
-        return function(time) {
-          return formatDateTime(time, 'yyyy年mm月dd日 hh:ii:ss');
-        };
-      },
-    },
-    mounted() {
+    // 主页面条数
+    contractSizeChange(sizes) {
+      this.queryForm.rows = sizes;
       this.getStatementAuditList();
     },
-    methods: {
-      async getStatementAuditList() {
-        this.tableLoad = true;
-        const res = await getStatementAuditReexamineList(this.queryForm);
-        this.tableLoad = false;
-        if (res.status !== 0) return this.$message.warning(res.message);
-        this.total = res.data.total;
-        this.TableData = res.data.records;
-        console.log(this.TableData, '表单数据');
-      },
-      // 主页面条数
-      contractSizeChange(sizes) {
-        this.queryForm.rows = sizes;
-        this.getStatementAuditList();
-      },
-      // 主页面页数
-      contractCurrentChange(page) {
-        this.queryForm.page = page;
-        this.getStatementAuditList();
-      },
-      detailClose() {
-        this.detailDialogVisible = false;
-        this.activeName = 'first';
-      },
-      async detailClick(id, type) {
-        this.basicType = type;
-        const {
-          status,
-          data,
-          message,
-        } = await getStatementAuditInfo(id);
-
-        if (status === 0) {
-          this.basicId = id;
-          this.detailDialogVisible = true;
-          this.settlement = data.settType;
-          this.detailData = data;
-          if (data.auditRecordList) {
-            this.stepData = [];
-            // 审核信息数据
-            data.auditRecordList.forEach(res => {
-              const str = this.strFormat(res.status);
-              const state = res.status == 3 ? 'failure' : res.status == 2 ? 'success' : '';
-              this.stepData.push({
-                title: res.auditorName + str,
-                time: res.createTime,
-                state,
-                remark: res.opinion,
-              });
-            });
-          }
-        } else {
-          this.$message.warning(message);
-        }
-      },
-      searchBtn() {
-        this.queryForm.page = 1;
-        this.getStatementAuditList();
-      },
-      resetBtn() {
-        this.queryForm = {
-          settNo: '',
-          title: '',
-          companyNameNew: '',
-          type: '',
-          settType: '',
-          page: 1,
-          rows: 10,
-        };
-      },
-      // 结算费用条数
-      detailSizeChange(size) {
-        this.detailSize = size;
-        this.getPageListSCFI();
-      },
-      // 结算费用页数
-      detailCurrentChange(page) {
-        this.detailPage = page;
-        this.getPageListSCFI();
-      },
-      // 其他结算费用条数
-      detail3SizeChange(size) {
-        this.detailSize3 = size;
-        this.getPageListSOCI();
-      },
-      // 其他结算费用页数
-      detail3CurrentChange(page) {
-        this.detailPage3 = page;
-        this.getPageListSOCI();
-      },
-      async getPageListSCFI() {
-        const {
-          status,
-          message,
-          data: {
-            records,
-            total,
-          },
-        } = await getPageListSCFI({
-          id: this.basicId,
-          page: this.detailPage,
-          rows: this.detailSize,
-          type: this.basicType,
-        });
-        if (status === 0) {
-          this.detailTable = records;
-          this.detailTotal = total;
-        } else {
-          this.$message.warning(message);
-        }
-      },
-      async getPageListSOCI() {
-        const {
-          status,
-          message,
-          data: {
-            records,
-            total,
-          },
-        } = await getPageListSOCI({
-          id: this.basicId,
-          page: this.detailPage3,
-          rows: this.detailSize3,
-        });
-        if (status === 0) {
-          this.detailTable3 = records;
-          this.detailTotal3 = total;
-        } else {
-          this.$message.warning(message);
-        }
-      },
-      // 格式化审核信息状态
-      strFormat(val) {
-        let returnStr = '';
-        switch (val) {
-          case 0:
-            returnStr = ' 重新发起';
-            break;
-          case 1:
-            returnStr = ' 发起';
-            break;
-          case 2:
-            returnStr = ' 同意';
-            break;
-          case 3:
-            returnStr = ' 拒绝';
-            break;
-          case 4:
-            returnStr = ' 取消审核';
-            break;
-          default:
-            returnStr = '';
-            break;
-        }
-        return returnStr;
-      },
-      auditClick(id, type) {
-        this.$confirm(`确认${type ? '同意' : '拒绝'}当前审核吗`, '提示', {
-          confirmButtonText: '确定',
-          cancelButtonText: '取消',
-          type: 'warning',
-        })
-          .then(() => {
-            this.basicId = id;
-            this.reason = '';
-            type ? this.reasonTitle = '同意原因' : this.reasonTitle = '拒绝原因';
-            this.reasonVisible = true;
-          })
-          .catch(() => {
-          });
-      },
-      async reasonClick() {
-        this.reason = this.reason.trim();
-        if (!this.reason) return this.$message.warning(this.reasonTitle === '同意原因' ? '请填写同意原因！' : '请填写拒绝原因!');
-        const {
-          status,
-          message,
-        } = await reexamineSubmit({
-          id: this.basicId,
-          auditOpinion: this.reason,
-          reviewResult: this.reasonTitle === '同意原因' ? 'AGREE' : 'REFUSE',
-        });
-        if (status !== 0) return this.$message.error(message);
-        this.$message.success(message);
-        this.reasonVisible = false;
-        await this.getStatementAuditList();
-      },
+    // 主页面页数
+    contractCurrentChange(page) {
+      this.queryForm.page = page;
+      this.getStatementAuditList();
     },
-  };
+    detailClose() {
+      this.detailDialogVisible = false;
+      this.activeName = 'first';
+    },
+    async detailClick(id, type) {
+      this.basicType = type;
+      const {
+        status,
+        data,
+        message,
+      } = await getStatementAuditInfo(id);
+
+      if (status === 0) {
+        this.basicId = id;
+        this.detailDialogVisible = true;
+        this.settlement = data.settType;
+        this.detailData = data;
+        if (data.auditRecordList) {
+          this.stepData = [];
+          // 审核信息数据
+          data.auditRecordList.forEach(res => {
+            const str = this.strFormat(res.status);
+            const state = res.status == 3 ? 'failure' : res.status == 2 ? 'success' : '';
+            this.stepData.push({
+              title: res.auditorName + str,
+              time: res.createTime,
+              state,
+              remark: res.opinion,
+            });
+          });
+        }
+      } else {
+        this.$message.warning(message);
+      }
+    },
+    searchBtn() {
+      this.queryForm.page = 1;
+      this.getStatementAuditList();
+    },
+    resetBtn() {
+      this.queryForm = {
+        settNo: '',
+        title: '',
+        companyNameNew: '',
+        type: '',
+        settType: '',
+        page: 1,
+        rows: 10,
+      };
+    },
+    // 导出数据
+    exportData() {
+      let token = getSessionStore('token');
+      const exportParams = {
+        type: this.queryForm.type,
+        settType: this.queryForm.settType,
+        settNo: this.queryForm.settNo,
+        title: this.queryForm.title,
+        companyName: this.queryForm.companyNameNew,
+        // startTime: this.queryForm.createTime[0] ? this.queryForm.createTime[0] : '',
+        // endTime: this.queryForm.createTime[1] ? this.queryForm.createTime[1] : '',
+        status: this.queryForm.status,
+        // reconciliator: this.queryForm.reconciliator,
+      };
+      window.exportExcel(baseUrl + `/platform/customer/accountPrice/export?access_token=${token}`, exportParams, '对账单复核');
+    },
+    // 结算费用条数
+    detailSizeChange(size) {
+      this.detailSize = size;
+      this.getPageListSCFI();
+    },
+    // 结算费用页数
+    detailCurrentChange(page) {
+      this.detailPage = page;
+      this.getPageListSCFI();
+    },
+    // 其他结算费用条数
+    detail3SizeChange(size) {
+      this.detailSize3 = size;
+      this.getPageListSOCI();
+    },
+    // 其他结算费用页数
+    detail3CurrentChange(page) {
+      this.detailPage3 = page;
+      this.getPageListSOCI();
+    },
+    async getPageListSCFI() {
+      const {
+        status,
+        message,
+        data: {
+          records,
+          total,
+        },
+      } = await getPageListSCFI({
+        id: this.basicId,
+        page: this.detailPage,
+        rows: this.detailSize,
+        type: this.basicType,
+      });
+      if (status === 0) {
+        this.detailTable = records;
+        this.detailTotal = total;
+      } else {
+        this.$message.warning(message);
+      }
+    },
+    async getPageListSOCI() {
+      const {
+        status,
+        message,
+        data: {
+          records,
+          total,
+        },
+      } = await getPageListSOCI({
+        id: this.basicId,
+        page: this.detailPage3,
+        rows: this.detailSize3,
+      });
+      if (status === 0) {
+        this.detailTable3 = records;
+        this.detailTotal3 = total;
+      } else {
+        this.$message.warning(message);
+      }
+    },
+    // 格式化审核信息状态
+    strFormat(val) {
+      let returnStr = '';
+      switch (val) {
+        case 0:
+          returnStr = ' 重新发起';
+          break;
+        case 1:
+          returnStr = ' 发起';
+          break;
+        case 2:
+          returnStr = ' 同意';
+          break;
+        case 3:
+          returnStr = ' 拒绝';
+          break;
+        case 4:
+          returnStr = ' 取消审核';
+          break;
+        default:
+          returnStr = '';
+          break;
+      }
+      return returnStr;
+    },
+    auditClick(id, type) {
+      this.$confirm(`确认${type ? '同意' : '拒绝'}当前审核吗`, '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning',
+      })
+        .then(() => {
+          this.basicId = id;
+          this.reason = '';
+          type ? this.reasonTitle = '同意原因' : this.reasonTitle = '拒绝原因';
+          this.reasonVisible = true;
+        })
+        .catch(() => {
+        });
+    },
+    async reasonClick() {
+      this.reason = this.reason.trim();
+      if (!this.reason) return this.$message.warning(this.reasonTitle === '同意原因' ? '请填写同意原因！' : '请填写拒绝原因!');
+      const {
+        status,
+        message,
+      } = await reexamineSubmit({
+        id: this.basicId,
+        auditOpinion: this.reason,
+        reviewResult: this.reasonTitle === '同意原因' ? 'AGREE' : 'REFUSE',
+      });
+      if (status !== 0) return this.$message.error(message);
+      this.$message.success(message);
+      this.reasonVisible = false;
+      await this.getStatementAuditList();
+    },
+  },
+};
 </script>
 
 <style lang='scss' scoped>
-  .mainContainer {
+.mainContainer {
+  width: 100%;
+  padding: 20px 15px 0 25px;
+  background-color: #fff;
+
+  .line {
+    width: 12px;
+    height: 32px;
+    background-color: rgba(51, 84, 131, 100);
+    margin-right: 10px;
+  }
+
+  .line + span {
+    font-size: 16px;
+    color: rgba(51, 84, 131, 100);
+    font-weight: 600;
+  }
+
+  .nav {
     width: 100%;
-    padding: 20px 15px 0 25px;
-    background-color: #fff;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
 
-    .line {
-      width: 12px;
-      height: 32px;
-      background-color: rgba(51, 84, 131, 100);
-      margin-right: 10px;
+    .navContainer p {
+      display: inline-block;
+      width: 90px;
+      text-align: right;
     }
 
-    .line + span {
-      font-size: 16px;
-      color: rgba(51, 84, 131, 100);
-      font-weight: 600;
-    }
-
-    .nav {
-      width: 100%;
+    &Container {
+      width: 200px;
       display: flex;
       align-items: center;
-      flex-wrap: wrap;
+      margin-right: 5px;
+      margin-bottom: 5px;
 
-      .navContainer p {
-        display: inline-block;
-        width: 90px;
-        text-align: right;
+      p {
+        font-size: 14px;
+        color: rgba(16, 16, 16, 100);
       }
+    }
 
-      &Container {
-        width: 200px;
-        display: flex;
-        align-items: center;
-        margin-right: 5px;
-        margin-bottom: 5px;
+    &Btn {
+      display: flex;
+      align-items: center;
+      margin-bottom: 5px;
+    }
 
-        p {
-          font-size: 14px;
-          color: rgba(16, 16, 16, 100);
-        }
+    ::v-deep {
+      label.el-form-item__label {
+        font-weight: 500;
+        color: #101010;
       }
+    }
+  }
 
-      &Btn {
-        display: flex;
-        align-items: center;
-        margin-bottom: 5px;
-      }
+  .content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .tableContainer {
+      margin-top: 15px;
+      margin-bottom: 25px;
+      width: 100%;
 
       ::v-deep {
-        label.el-form-item__label {
-          font-weight: 500;
-          color: #101010;
+        .el-table__expand-icon:after {
+          content: '';
+        }
+
+        .el-table__expand-icon > i {
+          /*display: none;*/
+        }
+
+        .el-table__expand-column {
+          border-right: none;
+        }
+
+        body .el-table th.gutter {
+          display: table-cell !important;
+        }
+
+        .el-badge__content {
+          top: 4px !important;
+          right: 1px !important;
+        }
+
+        .el-badge__content {
+          background-color: #F56C6C !important;
+        }
+
+        .el-table .cell {
+          padding: 0;
+        }
+
+        .el-table th {
+          padding: 0;
+        }
+
+        .el-table td {
+          padding: 0;
         }
       }
     }
 
-    .content {
+    .paginationContainer {
+      margin-right: auto;
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+
+      span {
+        font-size: 13px;
+      }
+    }
+  }
+
+  .carContainer {
+    width: 100%;
+    padding: 15px 40px 10px 20px;
+    max-height: 75vh;
+    overflow: auto;
+
+    &Title {
       display: flex;
       flex-direction: column;
-      align-items: center;
 
-      .tableContainer {
-        margin-top: 15px;
-        margin-bottom: 25px;
-        width: 100%;
-
-        ::v-deep {
-          .el-table__expand-icon:after {
-            content: '';
-          }
-
-          .el-table__expand-icon > i {
-            /*display: none;*/
-          }
-
-          .el-table__expand-column {
-            border-right: none;
-          }
-
-          body .el-table th.gutter {
-            display: table-cell !important;
-          }
-
-          .el-badge__content {
-            top: 4px !important;
-            right: 1px !important;
-          }
-
-          .el-badge__content {
-            background-color: #F56C6C !important;
-          }
-
-          .el-table .cell {
-            padding: 0;
-          }
-
-          .el-table th {
-            padding: 0;
-          }
-
-          .el-table td {
-            padding: 0;
-          }
-        }
+      span {
+        color: #101010;
+        font-weight: 700;
+        margin-bottom: 5px;
       }
 
-      .paginationContainer {
-        margin-right: auto;
+      &Content {
+        width: 100%;
+        padding-left: 15px;
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
-        margin-bottom: 20px;
+        margin-bottom: 10px;
 
-        span {
-          font-size: 13px;
+        &Item {
+          height: 25px;
+          padding: 0 5px;
+          background-color: #a4adb3;
+          color: #fff;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-right: 10px;
+          margin-bottom: 5px;
+
+          i {
+            color: #000;
+            font-size: 17px;
+            cursor: pointer;
+          }
+
+          p {
+            cursor: pointer;
+          }
         }
       }
     }
 
-    .carContainer {
+    .btnContainer {
       width: 100%;
-      padding: 15px 40px 10px 20px;
-      max-height: 75vh;
-      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 30px 0 10px 0;
+
+      button {
+        margin: 0 15px;
+      }
+    }
+  }
+
+  .detail {
+    width: 100%;
+    padding: 10px 0 20px 20px;
+    max-height: 80vh;
+    overflow: auto;
+
+    ::v-deep {
+      .el-table td, .el-table th {
+        padding: 0;
+      }
+
+      .cell {
+        font-size: 10px;
+        padding: 0;
+      }
+    }
+
+    .baseInfo {
+      display: flex;
+      flex-direction: column;
 
       &Title {
         display: flex;
-        flex-direction: column;
+        align-items: flex-end;
 
-        span {
-          color: #101010;
+        p {
           font-weight: 700;
-          margin-bottom: 5px;
-        }
-
-        &Content {
-          width: 100%;
-          padding-left: 15px;
-          display: flex;
-          flex-wrap: wrap;
-          align-items: center;
-          margin-bottom: 10px;
-
-          &Item {
-            height: 25px;
-            padding: 0 5px;
-            background-color: #a4adb3;
-            color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-right: 10px;
-            margin-bottom: 5px;
-
-            i {
-              color: #000;
-              font-size: 17px;
-              cursor: pointer;
-            }
-
-            p {
-              cursor: pointer;
-            }
-          }
+          font-size: 14px;
+          color: rgba(51, 136, 255, 1);
+          margin-left: 10px;
         }
       }
 
-      .btnContainer {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin: 30px 0 10px 0;
-
-        button {
-          margin: 0 15px;
-        }
-      }
-    }
-
-    .detail {
-      width: 100%;
-      padding: 10px 0 20px 20px;
-      max-height: 80vh;
-      overflow: auto;
-
-      ::v-deep {
-        .el-table td, .el-table th {
-          padding: 0;
-        }
-
-        .cell {
-          font-size: 10px;
-          padding: 0;
-        }
-      }
-
-      .baseInfo {
+      &Content {
         display: flex;
         flex-direction: column;
+        justify-content: space-between;
+        padding: 20px 23px 0 23px;
 
-        &Title {
-          display: flex;
-          align-items: flex-end;
+        &Item {
+          margin-bottom: 20px;
 
-          p {
-            font-weight: 700;
-            font-size: 14px;
-            color: rgba(51, 136, 255, 1);
-            margin-left: 10px;
-          }
-        }
-
-        &Content {
-          display: flex;
-          flex-direction: column;
-          justify-content: space-between;
-          padding: 20px 23px 0 23px;
-
-          &Item {
-            margin-bottom: 20px;
-
-            .imgContainer {
-              display: flex;
-              align-items: center;
-            }
-
-            .span1 {
-              font-weight: 700;
-            }
-
-            span {
-              font-size: 14px;
-            }
-
-            .specialOne {
-              width: 50%;
-            }
-          }
-
-          .specialItem {
-            display: flex;
-          }
-        }
-      }
-
-      .operation {
-        display: flex;
-        flex-direction: column;
-
-        ::v-deep {
-          .el-table .ui-warning-row {
-            background-color: #fef0f0 !important;
-          }
-
-          .el-table--enable-row-hover .el-table__body tr.ui-warning-row:hover > td {
-            background-color: #fef0f0 !important;
-          }
-
-          .el-table .ui-warning-row .cell {
-            color: red;
-          }
-        }
-
-        &Title {
-          display: flex;
-          align-items: flex-end;
-
-          p {
-            font-weight: 700;
-            font-size: 14px;
-            color: rgba(51, 136, 255, 1);
-            margin-left: 10px;
-          }
-        }
-
-        &Table {
-          width: 100%;
-          margin-top: 10px;
-          padding: 0 20px;
-
-          &Nav {
-            width: 100%;
+          .imgContainer {
             display: flex;
             align-items: center;
-            justify-content: flex-end;
+          }
 
-            span {
-              color: rgba(51, 136, 255, 1);
-              text-decoration: underline;
-              margin-right: 10px;
+          .span1 {
+            font-weight: 700;
+          }
 
-              &:hover {
-                cursor: pointer;
-              }
-            }
+          span {
+            font-size: 14px;
+          }
+
+          .specialOne {
+            width: 50%;
           }
         }
-      }
-    }
 
-    .reasonContainer {
-      width: 100%;
-      padding: 20px 30px;
-
-      ::v-deep {
-        .el-textarea__inner {
-          min-height: 100px !important;
+        .specialItem {
+          display: flex;
         }
       }
-
-      .reasonBtn {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-      }
     }
 
-    .addCost {
+    .operation {
       display: flex;
       flex-direction: column;
-      padding: 10px 40px 10px 10px;
-      max-height: 75vh;
-      overflow: auto;
 
-      &Nav {
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-      }
+      ::v-deep {
+        .el-table .ui-warning-row {
+          background-color: #fef0f0 !important;
+        }
 
-      &Table {
-        margin-top: 30px;
-        margin-bottom: 25px;
-        width: 100%;
+        .el-table--enable-row-hover .el-table__body tr.ui-warning-row:hover > td {
+          background-color: #fef0f0 !important;
+        }
 
-        ::v-deep {
-          .el-table__expand-icon:after {
-            content: '';
-          }
-
-          .el-table__expand-icon > i {
-            display: none;
-          }
-
-          .el-table__expand-column {
-            border-right: none;
-          }
-
-          body .el-table th.gutter {
-            display: table-cell !important;
-          }
-
-          .el-table__header .el-table-column--selection .cell .el-checkbox:after {
-            color: rgb(127, 127, 127);
-            content: "全选";
-            font-size: 12px;
-            font-weight: 700;
-            //margin-left: 2px;
-          }
-
-          .el-table__header .el-table-column--selection .cell .el-checkbox {
-            margin-left: 8px;
-          }
-
-          .el-checkbox {
-            margin-left: 16px;
-          }
-
-          .el-table .cell {
-            padding: 0;
-          }
-
-          .el-table th {
-            padding: 0;
-          }
-
-          .el-table td {
-            padding: 0;
-          }
+        .el-table .ui-warning-row .cell {
+          color: red;
         }
       }
 
-      .paginationContainer {
-        margin-right: auto;
+      &Title {
         display: flex;
-        align-items: center;
-        margin-bottom: 20px;
+        align-items: flex-end;
 
-        span {
-          font-size: 13px;
+        p {
+          font-weight: 700;
+          font-size: 14px;
+          color: rgba(51, 136, 255, 1);
+          margin-left: 10px;
         }
       }
-    }
-
-    .depart {
-      width: 100%;
-      padding: 10px 40px 10px 10px;
-      max-height: 75vh;
-      overflow: auto;
 
       &Table {
-        margin-bottom: 25px;
         width: 100%;
+        margin-top: 10px;
+        padding: 0 20px;
 
-        .tableAddBtnContainer {
-          border: 1px solid #EBEEF5;;
-          border-top-style: none;
+        &Nav {
           width: 100%;
-          height: 35px;
           display: flex;
           align-items: center;
-          padding-left: 15px;
+          justify-content: flex-end;
 
-          .AddContainer {
-            display: flex;
-            align-items: center;
+          span {
+            color: rgba(51, 136, 255, 1);
+            text-decoration: underline;
+            margin-right: 10px;
 
             &:hover {
               cursor: pointer;
             }
           }
-
-          img {
-            object-fit: cover;
-            margin-right: 5px;
-          }
-
-          p {
-            font-size: 13px;
-            color: #F59A23;
-            font-family: 'Arial Normal', 'Arial', sans-serif;
-          }
-        }
-
-        ::v-deep {
-          .el-table .cell {
-            padding: 0;
-          }
-
-          .el-table th {
-            padding: 0;
-          }
-
-          .el-table td {
-            padding: 0;
-          }
         }
       }
+    }
+  }
 
-      .specialItem {
-        ::v-deep {
-          .el-form-item__content {
-            margin-left: 0 !important;
+  .reasonContainer {
+    width: 100%;
+    padding: 20px 30px;
+
+    ::v-deep {
+      .el-textarea__inner {
+        min-height: 100px !important;
+      }
+    }
+
+    .reasonBtn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+  }
+
+  .addCost {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 40px 10px 10px;
+    max-height: 75vh;
+    overflow: auto;
+
+    &Nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    &Table {
+      margin-top: 30px;
+      margin-bottom: 25px;
+      width: 100%;
+
+      ::v-deep {
+        .el-table__expand-icon:after {
+          content: '';
+        }
+
+        .el-table__expand-icon > i {
+          display: none;
+        }
+
+        .el-table__expand-column {
+          border-right: none;
+        }
+
+        body .el-table th.gutter {
+          display: table-cell !important;
+        }
+
+        .el-table__header .el-table-column--selection .cell .el-checkbox:after {
+          color: rgb(127, 127, 127);
+          content: "全选";
+          font-size: 12px;
+          font-weight: 700;
+          //margin-left: 2px;
+        }
+
+        .el-table__header .el-table-column--selection .cell .el-checkbox {
+          margin-left: 8px;
+        }
+
+        .el-checkbox {
+          margin-left: 16px;
+        }
+
+        .el-table .cell {
+          padding: 0;
+        }
+
+        .el-table th {
+          padding: 0;
+        }
+
+        .el-table td {
+          padding: 0;
+        }
+      }
+    }
+
+    .paginationContainer {
+      margin-right: auto;
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+
+      span {
+        font-size: 13px;
+      }
+    }
+  }
+
+  .depart {
+    width: 100%;
+    padding: 10px 40px 10px 10px;
+    max-height: 75vh;
+    overflow: auto;
+
+    &Table {
+      margin-bottom: 25px;
+      width: 100%;
+
+      .tableAddBtnContainer {
+        border: 1px solid #EBEEF5;;
+        border-top-style: none;
+        width: 100%;
+        height: 35px;
+        display: flex;
+        align-items: center;
+        padding-left: 15px;
+
+        .AddContainer {
+          display: flex;
+          align-items: center;
+
+          &:hover {
+            cursor: pointer;
           }
+        }
+
+        img {
+          object-fit: cover;
+          margin-right: 5px;
+        }
+
+        p {
+          font-size: 13px;
+          color: #F59A23;
+          font-family: 'Arial Normal', 'Arial', sans-serif;
         }
       }
 
       ::v-deep {
-        .el-form-item__label {
-          font-weight: 700;
-        }
-
-        .el-form-item {
-          margin-bottom: 13px;
-        }
-
-        .el-form-item__label {
+        .el-table .cell {
           padding: 0;
         }
 
-        .el-form-item__content {
-          position: relative;
+        .el-table th {
+          padding: 0;
+        }
+
+        .el-table td {
+          padding: 0;
         }
       }
+    }
 
-      .btnContainer {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin: 30px 0 10px 0;
-
-        button {
-          margin: 0 15px;
+    .specialItem {
+      ::v-deep {
+        .el-form-item__content {
+          margin-left: 0 !important;
         }
       }
     }
 
     ::v-deep {
-      .el-table th > .cell {
-        font-weight: 700 !important;
+      .el-form-item__label {
+        font-weight: 700;
+      }
+
+      .el-form-item {
+        margin-bottom: 13px;
+      }
+
+      .el-form-item__label {
+        padding: 0;
+      }
+
+      .el-form-item__content {
+        position: relative;
+      }
+    }
+
+    .btnContainer {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 30px 0 10px 0;
+
+      button {
+        margin: 0 15px;
       }
     }
   }
 
   ::v-deep {
-    .el-dialog__header {
-      padding: 9px 20px 9px;
-      background: #335483;
-    }
-
-    .el-dialog__title {
-      line-height: 24px;
-      font-size: 14px;
-      color: #FFFFFF;
-    }
-
-    .el-dialog__headerbtn {
-      top: 9px;
-    }
-
-    .el-dialog__headerbtn .el-dialog__close {
-      color: #fff;
-      font-size: 25px;
-    }
-
-    .el-dialog__body {
-      padding: 0;
+    .el-table th > .cell {
+      font-weight: 700 !important;
     }
   }
+}
+
+::v-deep {
+  .el-dialog__header {
+    padding: 9px 20px 9px;
+    background: #335483;
+  }
+
+  .el-dialog__title {
+    line-height: 24px;
+    font-size: 14px;
+    color: #FFFFFF;
+  }
+
+  .el-dialog__headerbtn {
+    top: 9px;
+  }
+
+  .el-dialog__headerbtn .el-dialog__close {
+    color: #fff;
+    font-size: 25px;
+  }
+
+  .el-dialog__body {
+    padding: 0;
+  }
+}
 </style>
