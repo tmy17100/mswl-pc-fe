@@ -18,7 +18,7 @@
       </div>
       <div class='navContainer' style='width: 240px'>
         <p>环节：</p>
-        <el-select v-model='type' filterable size='mini' style='width:150px' placeholder='请选择环节'>
+        <el-select v-model='link' filterable size='mini' style='width:150px' placeholder='请选择环节'>
           <el-option v-for='item in typeIptOption' :key='item.label' :label='item.label' :value='item.value' />
         </el-select>
       </div>
@@ -69,15 +69,13 @@
           <el-table-column type='selection' align='center' width='50px' />
           <el-table-column prop='settNo' label='对账单编号' width='160px' align='center' />
           <el-table-column prop='title' label='标题' width='110px' align='center' show-overflow-tooltip />
-          <el-table-column prop='type' label='环节' width='100' align='center'/>
-          <el-table-column prop='settType' label='结算方式' align='center' width="150px">
-            <template slot-scope='scope'>
-              <span v-if='scope.row.childrenType === 0'>
-                {{ scope.row.settType | settTypeFormat }}</span>
-              <span v-else></span>
-            </template>
+          <el-table-column prop='type' label='环节' width='130' align='center'>
+            <template slot-scope='scope'>{{ scope.row.type | typeFormat }}</template>
           </el-table-column>
-          <el-table-column label='供应商' width='150px' align='center'>
+          <el-table-column prop='settType' label='结算方式' align='center' width="150px">
+            <template slot-scope='scope'>{{ scope.row.settType | settTypeFormat }}</template>
+          </el-table-column>
+          <el-table-column label='供应商'  align='center' show-overflow-tooltip width="140">
             <div slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
               {{ scope.row.companyNameNew }}
               <!--  判断与 原结算单位 是否相同  相同不显示 -->
@@ -1060,7 +1058,7 @@ export default {
       titleIpt: '',
       companyNameNew: '',
       numIpt: '',
-      type: '',
+      link: '',
       typeIpt: '',
       stateIpt: '',
       reconciliator: '',
@@ -1072,23 +1070,51 @@ export default {
         },
         {
           value: 1,
-          label: '水路',
+          label: '委托商运费',
         },
         {
           value: 2,
-          label: '公路',
+          label: '委托商港口费',
         },
         {
           value: 3,
-          label: '提车',
+          label: '暂无',
         },
         {
           value: 4,
-          label: '港口',
+          label: '公路供应商托运费',
         },
         {
           value: 5,
-          label: '库房及其他',
+          label: '水路供应商运费',
+        },
+        {
+          value: 6,
+          label: '港口供应商操作费',
+        },
+        {
+          value: 7,
+          label: '港口供应商燃油费',
+        },
+        {
+          value: 8,
+          label: '港口堆存费',
+        },
+        {
+          value: 9,
+          label: '提车费',
+        },
+        {
+          value: 13,
+          label: '港口库房委托商结算',
+        },
+        {
+          value: 14,
+          label: '港口库房供应商结算(库房)',
+        },
+        {
+          value: 15,
+          label: '港口库房供应商结算(港口)',
         },
       ],
       stateOption: [
@@ -1131,19 +1157,16 @@ export default {
       ],
       typeOption: [
         {
-          label: '预结算',
+          label: '合同价',
           value: '1',
         },
         {
-          label: '合同价补预结算',
+          label: '预结算价',
           value: '2',
         },
         {
-          label: '合同价结算',
+          label: '合并价格',
           value: '3',
-        },{
-          label: '其他',
-          value: '4',
         },
       ],
       page: 1,
@@ -1408,16 +1431,43 @@ export default {
           return '比例';
       }
     },
-      settTypeFormat(r, c, cellValue) {
-        switch (cellValue) {
+    typeFormat(value) {
+      switch (value) {
+        case 1:
+          return '委托商运费';
+        case 2:
+          return '委托商港口费';
+        case 3:
+          return '暂无';
+        case 4:
+          return '公路供应商托运费';
+        case 5:
+          return '水路供应商运费';
+        case 6:
+          return '港口供应商操作费';
+        case 7:
+          return '港口供应商燃油费';
+        case 8:
+          return '港口堆存费';
+        case 9:
+          return '提车费';
+        case 13:
+          return '港口库房委商结算';
+        case 14:
+          return '港口库房供应商结算(库房)';
+        case 15:
+          return '港口库房供应商结算(港口)';
+      }
+    },
+      settTypeFormat(value) {
+        switch (value) {
           case 1:
-            return '预结算';
+            return '合同价';
           case 2:
-            return '合同价补预结算';
-          case 2:
-            return '合同价结算';
-          case 2:
-            return '其他';
+            return '预结算价';
+          case 3:
+            return '合并价格';
+
         }
       },
     isReconciliationFormat(value) {
@@ -1834,8 +1884,11 @@ export default {
       this.titleIpt = '';
       this.companyNameNew = '';
       this.typeIpt = '';
+      this.type = '';
+      this.reconciliator = '';
       this.stateIpt = '';
       this.timeIpt = ['', ''];
+      this.searchBtn()
     },
     async auditClick(id) {
       this.basicId = id;

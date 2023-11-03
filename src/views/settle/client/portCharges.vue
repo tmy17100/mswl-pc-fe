@@ -10,12 +10,7 @@
         <p style="width: 50px">标题：</p>
         <el-input v-model='searchForm.title' size='mini' style='width:150px' placeholder='请输入标题' />
       </div>
-      <div class='navContainer' style='width: 240px'>
-        <p>结算方式：</p>
-        <el-select v-model='searchForm.settType' filterable size='mini' style='width:150px' placeholder='请选择结算方式'>
-          <el-option v-for='item in typeOption' :key='item.label' :label='item.label' :value='item.value' />
-        </el-select>
-      </div>
+
       <div class='navContainer' style='width: 240px'>
         <p style="width: 60px;margin-left: -35px">委托商：</p>
         <el-input v-model='searchForm.companyName' size='mini' style='width:150px'
@@ -37,6 +32,12 @@
                    placeholder='请选择状态'>
           <el-option v-for='item in stateOption' :key='item.label' :label='item.label'
                      :value='item.value' />
+        </el-select>
+      </div>
+      <div class='navContainer' style='width: 240px'>
+        <p>结算方式：</p>
+        <el-select v-model='searchForm.settType' filterable size='mini' style='width:150px' placeholder='请选择结算方式'>
+          <el-option v-for='item in typeOption' :key='item.label' :label='item.label' :value='item.value' />
         </el-select>
       </div>
       <div class='navContainer' style='width: 240px'>
@@ -74,7 +75,7 @@
           <el-table-column prop='settNo' label='对账单编号' align='center' />
           <el-table-column prop='title' label='标题' align='center' />
           <el-table-column label='结算方式' prop='settType' align='center' width="150" :formatter='settTypeFormat' />
-          <el-table-column label='委托商' align='center'>
+          <el-table-column label='委托商' align='center' show-overflow-tooltip width="150">
             <div slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
               {{ scope.row.companyNameNew }}
               <!-- 判断委托商是否 与原委托商相同  不同则展示         -->
@@ -825,19 +826,16 @@
         timeIpt: ['', ''],
         typeOption: [
           {
-            label: '预结算',
+            label: '合同价',
             value: '1',
           },
           {
-            label: '合同价补预结算',
+            label: '预结算价',
             value: '2',
           },
           {
-            label: '合同价结算',
+            label: '合并价格',
             value: '3',
-          },{
-            label: '其他',
-            value: '4',
           },
         ],
         stateOption: [
@@ -1003,6 +1001,7 @@
           settNo: '',
           title: '',
           companyName: '',
+          reconciliator: '',
           startTime: '',
           endTime: '',
           status: '',
@@ -1119,13 +1118,11 @@
       settTypeFormat(r, c, cellValue) {
         switch (cellValue) {
           case 1:
-            return '预结算';
+            return '合同价';
           case 2:
-            return '合同价补预结算';
-          case 2:
-            return '合同价结算';
-          case 2:
-            return '其他';
+            return '预结算价';
+          case 3:
+            return '合并价格';
         }
       },
       async accountList() {
@@ -1515,6 +1512,7 @@
       },
       resetBtn() {
         this.searchForm = JSON.parse(JSON.stringify(this.defaultSearchForm));
+        this.searchBtn()
       },
       async auditClick(id) {
         this.auditDataSelectedValue = JSON.parse(JSON.stringify(this.defaultAuditDataSelectedValue));

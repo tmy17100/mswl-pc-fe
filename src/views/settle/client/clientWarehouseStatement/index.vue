@@ -69,10 +69,10 @@
         :reserve-selection='true'
         @selection-change='selectionDataChange'>
         <el-table-column type='selection' align='center' min-width='50' />
-        <el-table-column label='对账单编号' prop='settNo' align='center' />
+        <el-table-column label='对账单编号' prop='settNo' align='center' width="140"/>
         <el-table-column label='标题' prop='title' align='center' />
-        <el-table-column label='结算方式' prop='settType' align='center' width="150" :formatter='settTypeFormat' />
-        <el-table-column label='委托商' align='center'>
+        <el-table-column label='结算方式' prop='settType' align='center' width="130" :formatter='settTypeFormat' />
+        <el-table-column label='委托商' align='center' show-overflow-tooltip width="150">
           <template slot-scope='scope'>
             {{ scope.row.companyNameNew }}
             <!-- 判断委托商是否 与原委托商相同  不同则展示         -->
@@ -85,16 +85,16 @@
           </template>
         </el-table-column>
         <el-table-column prop='num' label='数量' align='center'  width="90px"/>
-        <el-table-column prop='settlementPrice' label='运费金额（含税）' align='center'  width="120px"/>
+        <el-table-column prop='settlementPrice' label='运费金额（含税）' align='center'  width="140px"/>
         <el-table-column prop='oilPrice' label='油价联动金额' align='center'  width="120px"/>
-        <el-table-column prop='otherPrice' label='其他费用金额（含税）' align='center'  width="150px"/>
-        <el-table-column prop='taxPrice' label='合计金额（含税）' align='center'  width="120px"/>
+        <el-table-column prop='otherPrice' label='其他费用金额（含税）' align='center'  width="160px"/>
+        <el-table-column prop='taxPrice' label='合计金额（含税）' align='center'  width="130px"/>
         <el-table-column prop='taxRate' label='税率（%）' align='center' width="90px">
           <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
             <span>{{ scope.row.taxRate }}</span>
           </template>
         </el-table-column>
-        <el-table-column label='合计含税费用' prop='taxPrice' align='center' />
+        <el-table-column label='合计含税费用' prop='taxPrice' align='center' width="140"/>
         <el-table-column prop='taxSettPrice' label='合计含税预结算费用' align='center'  width="180px"/>
         <el-table-column prop='settlementPrice' label='合计结算费用' align='center'  width='100'/>
         <el-table-column prop='otherPrice' label='其他费用' align='center' />
@@ -207,6 +207,7 @@
           settNo: '',
           title: '',
           companyName: '',
+          reconciliator: '',
           settType: '',
           status: '',
           page: 1,
@@ -224,19 +225,16 @@
         total: 0,
         settTypeOptions: [
           {
-            label: '预结算',
+            label: '合同价',
             value: '1',
           },
           {
-            label: '合同价补预结算',
+            label: '预结算价',
             value: '2',
           },
           {
-            label: '合同价结算',
+            label: '合并价格',
             value: '3',
-          },{
-            label: '其他',
-            value: '4',
           },
         ],
         statusOptions: [
@@ -385,6 +383,8 @@
             return '合同价';
           case 2:
             return '预结算价';
+          case 3:
+            return '合并价格';
         }
       },
       // 查询
@@ -396,6 +396,7 @@
       resetBtn() {
         this.searchForm = JSON.parse(JSON.stringify(this.defaultSearchForm));
         this.settDate = ['', ''];
+        this.searchBtn()
       },
       // 获取表格数据
       async getTableData() {

@@ -62,11 +62,13 @@
           <el-table-column type='selection' align='center' width='50px' />
           <el-table-column prop='settNo' label='对账单编号' align='center' />
           <el-table-column prop='title' label='标题' align='center' />
-          <el-table-column prop='type' label='环节' width='100' align='center'/>
+          <el-table-column prop='type' label='环节' width='130' align='center'>
+            <template slot-scope='scope'>{{ scope.row.type | typeFormat }}</template>
+          </el-table-column>-
           <el-table-column prop='settType' label='结算方式' align='center' width="150px">
             <template slot-scope='scope'>{{ scope.row.settType | settTypeFormat }}</template>
           </el-table-column>
-          <el-table-column label='供应商' align='center'>
+          <el-table-column label='供应商' align='center' show-overflow-tooltip width="140">
             <div slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
               {{ scope.row.companyNameNew }}
               <!--  判断与 原供应商 是否相同  相同不显示 -->
@@ -811,40 +813,65 @@ export default {
         },
         {
           value: 1,
-          label: '水路',
+          label: '委托商运费',
         },
         {
           value: 2,
-          label: '公路',
+          label: '委托商港口费',
         },
         {
           value: 3,
-          label: '提车',
+          label: '暂无',
         },
         {
           value: 4,
-          label: '港口',
+          label: '公路供应商托运费',
         },
         {
           value: 5,
-          label: '库房及其他',
+          label: '水路供应商运费',
+        },
+        {
+          value: 6,
+          label: '港口供应商操作费',
+        },
+        {
+          value: 7,
+          label: '港口供应商燃油费',
+        },
+        {
+          value: 8,
+          label: '港口堆存费',
+        },
+        {
+          value: 9,
+          label: '提车费',
+        },
+        {
+          value: 13,
+          label: '港口库房委托商结算',
+        },
+        {
+          value: 14,
+          label: '港口库房供应商结算(库房)',
+        },
+        {
+          value: 15,
+          label: '港口库房供应商结算(港口)',
         },
       ],
       typeOption: [
         {
-          label: '预结算',
+          label: '合同价',
           value: '1',
         },
         {
-          label: '合同价补预结算',
+          label: '预结算价',
           value: '2',
         },
         {
-          label: '合同价结算',
+          label: '合并价格',
           value: '3',
-        },{
-          label: '其他',
-          value: '4',
         },
       ],
       page: 1,
@@ -1045,13 +1072,39 @@ export default {
     settTypeFormat(value) {
       switch (value) {
         case 1:
-          return '预结算';
+          return '合同价';
         case 2:
-          return '合同价补预结算';
+          return '预结算价';
+        case 3:
+          return '合并价格';
+      }
+    },
+    typeFormat(value) {
+      switch (value) {
+        case 1:
+          return '委托商运费';
         case 2:
-          return '合同价结算';
-        case 2:
-          return '其他';
+          return '委托商港口费';
+        case 3:
+          return '暂无';
+        case 4:
+          return '公路供应商托运费';
+        case 5:
+          return '水路供应商运费';
+        case 6:
+          return '港口供应商操作费';
+        case 7:
+          return '港口供应商燃油费';
+        case 8:
+          return '港口堆存费';
+        case 9:
+          return '提车费';
+        case 13:
+          return '港口库房委托商结算';
+        case 14:
+          return '港口库房供应商结算(库房)';
+        case 15:
+          return '港口库房供应商结算(港口)';
       }
     },
   },
@@ -1601,8 +1654,12 @@ export default {
       this.entrustIpt = '';
       this.titleIpt = '';
       this.numIpt = '';
+      this.typeIpt = '';
+      this.type = '';
+      this.reconciliator = '';
       this.stateIpt = '';
       this.timeIpt = ['', ''];
+      this.searchBtn()
     },
     auditClick(id) {
       this.basicId = id;

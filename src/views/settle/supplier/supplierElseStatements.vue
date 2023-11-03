@@ -76,11 +76,13 @@
         :reserve-selection='true'
         @selection-change='selectionDataChange'>
         <el-table-column type='selection' align='center' min-width='50' />
-        <el-table-column label='对账单编号' prop='settNo' align='center' />
+        <el-table-column label='对账单编号' prop='settNo' align='center' width="140"/>
         <el-table-column label='标题' prop='title' align='center' />
-        <el-table-column prop='type' label='环节' width='100' align='center'/>
-        <el-table-column label='结算方式' prop='settType' align='center' width="150px" :formatter='settTypeFormat' />
-        <el-table-column label='供应商' align='center'>
+        <el-table-column prop='type' label='环节' width='140' align='center'>
+          <template slot-scope='scope'>{{ scope.row.type | typeFormat }}</template>
+        </el-table-column>
+        <el-table-column label='结算方式' prop='settType' align='center' width="110px" :formatter='settTypeFormat' />
+        <el-table-column label='供应商' align='center' show-overflow-tooltip width="140">
           <template slot-scope='scope'>
             {{ scope.row.companyNameNew }}
             <!-- 判断委托商是否 与原委托商相同  不同则展示         -->
@@ -93,12 +95,12 @@
           </template>
         </el-table-column>
         <el-table-column prop='num' label='数量' align='center'  width="90px"/>
-        <el-table-column prop='settlementPrice' label='运费金额（含税）' align='center'  width="120px"/>
+        <el-table-column prop='settlementPrice' label='运费金额（含税）' align='center'  width="140px"/>
         <el-table-column prop='oilPrice' label='油价联动金额' align='center'  width="120px"/>
-        <el-table-column prop='otherPrice' label='其他费用金额（含税）' align='center'  width="150px"/>
-        <el-table-column prop='taxPrice' label='合计金额（含税）' align='center'  width="120px"/>
-        <el-table-column label='税率（%）' prop='taxRate' align='center' />
-        <el-table-column label='合计含税费用' prop='taxPrice' align='center' />
+        <el-table-column prop='otherPrice' label='其他费用金额（含税）' align='center'  width="160px"/>
+        <el-table-column prop='taxPrice' label='合计金额（含税）' align='center'  width="130px"/>
+        <el-table-column label='税率（%）' prop='taxRate' align='center' width="90"/>
+        <el-table-column label='合计含税费用' prop='taxPrice' align='center' width="140"/>
         <el-table-column prop='settlementPrice' label='合计结算费用' align='center'  width='100'/>
         <el-table-column prop='deductAmount' label='抵扣费用' align='center' width='150' show-overflow-tooltip />
         <el-table-column prop='createTime' label='对账单生成时间' align='center' width='200'/>
@@ -265,40 +267,65 @@ export default {
       },
       {
         value: 1,
-        label: '水路',
+        label: '委托商运费',
       },
       {
         value: 2,
-        label: '公路',
+        label: '委托商港口费',
       },
       {
         value: 3,
-        label: '提车',
+        label: '暂无',
       },
       {
         value: 4,
-        label: '港口',
+        label: '公路供应商托运费',
       },
       {
         value: 5,
-        label: '库房及其他',
+        label: '水路供应商运费',
+      },
+      {
+        value: 6,
+        label: '港口供应商操作费',
+      },
+      {
+        value: 7,
+        label: '港口供应商燃油费',
+      },
+      {
+        value: 8,
+        label: '港口堆存费',
+      },
+      {
+        value: 9,
+        label: '提车费',
+      },
+      {
+        value: 13,
+        label: '港口库房委托商结算',
+      },
+      {
+        value: 14,
+        label: '港口库房供应商结算(库房)',
+      },
+      {
+        value: 15,
+        label: '港口库房供应商结算(港口)',
       },
     ],
     settTypeOptions: [
       {
-        label: '预结算',
+        label: '合同价',
         value: '1',
       },
       {
-        label: '合同价补预结算',
+        label: '预结算价',
         value: '2',
       },
       {
-        label: '合同价结算',
+        label: '合并价格',
         value: '3',
-      },{
-        label: '其他',
-        value: '4',
       },
     ],
     statusOptions: [
@@ -342,6 +369,36 @@ export default {
     settlement: '',
     checkTableData: [], // 列表选中数据
   };
+},
+filters:{
+  typeFormat(value) {
+    switch (value) {
+      case 1:
+        return '委托商运费';
+      case 2:
+        return '委托商港口费';
+      case 3:
+        return '暂无';
+      case 4:
+        return '公路供应商托运费';
+      case 5:
+        return '水路供应商运费';
+      case 6:
+        return '港口供应商操作费';
+      case 7:
+        return '港口供应商燃油费';
+      case 8:
+        return '港口堆存费';
+      case 9:
+        return '提车费';
+      case 13:
+        return '港口库房委托商结算';
+      case 14:
+        return '港口库房供应商结算(库房)';
+      case 15:
+        return '港口库房供应商结算(港口)';
+    }
+  },
 },
 mounted() {
   this.defaultSearchForm = JSON.parse(JSON.stringify(this.searchForm));
@@ -484,13 +541,11 @@ methods: {
   settTypeFormat(r, c, cellValue) {
     switch (cellValue) {
       case 1:
-        return '预结算';
+        return '合同价';
       case 2:
-        return '合同价补预结算';
-      case 2:
-        return '合同价结算';
-      case 2:
-        return '其他';
+        return '预结算价';
+      case 3:
+        return '合并价格';
     }
   },
   // 查询
@@ -502,6 +557,7 @@ methods: {
   resetBtn() {
     this.searchForm = JSON.parse(JSON.stringify(this.defaultSearchForm));
     this.settDate = ['', ''];
+    this.searchBtn()
   },
   // 获取表格数据
   async getTableData() {

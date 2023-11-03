@@ -59,7 +59,7 @@
           stripe :header-cell-style='headerCellStyle' :cell-style='cellStyle' :expand-row-keys='expands'
           @selection-change='selectionDataChange'>
           <el-table-column type='selection' align='center' width='50px' />
-          <el-table-column prop='settNo' label='对账单编号' width='160' align='center' show-overflow-tooltip />
+          <el-table-column prop='settNo' label='对账单编号' width='170' align='center' show-overflow-tooltip />
           <el-table-column prop='title' label='标题' align='center' width='150' show-overflow-tooltip />
           <el-table-column label='结算方式' prop='settType' align='center' width="150" :formatter='settTypeFormat' />
           <el-table-column label='委托商' width='150' align='center' :show-overflow-tooltip='true'>
@@ -1237,6 +1237,7 @@ export default {
         settNo: '',
         title: '',
         companyName: '',
+        reconciliator: '',
         startTime: '',
         endTime: '',
         settType: '',
@@ -1288,21 +1289,17 @@ export default {
       ],
       typeOption: [
         {
-          label: '预结算',
+          label: '合同价',
           value: '1',
         },
         {
-          label: '合同价补预结算',
+          label: '预结算价',
           value: '2',
         },
         {
-          label: '合同价结算',
+          label: '合并价格',
           value: '3',
-        },{
-          label: '其他',
-          value: '4',
         },
-
       ],
       page: 1,
       size: 10,
@@ -1569,13 +1566,11 @@ export default {
     settTypeFormat(r, c, cellValue) {
       switch (cellValue) {
         case 1:
-          return '预结算';
+          return '合同价';
         case 2:
-          return '合同价补预结算';
-        case 2:
-          return '合同价结算';
-        case 2:
-          return '其他';
+          return '预结算价';
+        case 3:
+          return '合并价格';
       }
     },
     async printInvoice(id) {
@@ -1605,7 +1600,6 @@ export default {
     async accountList() {
       this.tableLoad = true;
       const res = await accountList(this.searchForm);
-      console.log(this.searchForm)
       this.tableLoad = false;
       if (res.status !== 0) return this.$message.warning(res.methods);
       this.total = res.data.total;
@@ -2094,6 +2088,14 @@ export default {
       return row.id;
     },
     resetBtn() {
+      this.searchForm.settNo = '';
+      this.searchForm.startTime = '';
+      this.searchForm.endTime = '';
+      this.searchForm.settType = '';
+      this.searchForm.companyName = '';
+      this.searchForm.status = '';
+      this.searchForm.reconciliator = '';
+      this.searchBtn()
     },
     async auditClick(id) {
       this.auditDataSelectedValue = JSON.parse(JSON.stringify(this.defaultAuditDataSelectedValue));
