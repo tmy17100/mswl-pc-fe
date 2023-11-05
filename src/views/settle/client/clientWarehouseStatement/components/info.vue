@@ -61,7 +61,7 @@
               </div>
               <div class='baseInfoContentItem'>
                 <span class='span1'>台账月汇总金额：</span>
-                <span>{{ detailData.statistics }}</span>
+                <span>{{ dialogData.statistics }}</span>
               </div>
             </div>
           </div>
@@ -204,9 +204,6 @@ export default {
   name: 'info',
   data() {
     return {
-      detailData:{
-        statistics:''
-      },
       loading: false,
       dialogVisible: false,
       settlement: 1,

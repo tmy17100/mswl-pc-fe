@@ -30,7 +30,7 @@
           <el-table-column prop='srYFRate' label='收入运费税率' align='center' min-width='100px'>
             <template slot-scope='scope'>
               <el-input-number
-                v-if="scope.row.srYFRate"
+                v-if="scope.row.srYFRate>=0"
                 size='mini'
                 v-model='scope.row.srYFRate'
                 :controls="false"
@@ -41,7 +41,7 @@
           <el-table-column prop='yfprice' label='收入总运费' align='center' min-width='100px'>
             <template slot-scope='scope'>
               <el-input-number
-                v-if="scope.row.yfprice"
+                v-if="scope.row.yfprice>=0"
                 size='mini'
                 v-model='scope.row.yfprice'
                 :controls="false"
@@ -125,7 +125,7 @@
           <el-table-column prop='zcRate' label='支出税率' align='center' min-width='100px'>
             <template slot-scope='scope'>
               <el-input-number
-                v-if="scope.row.zcRate"
+                v-if="scope.row.zcRate>=0"
                 size='mini'
                 v-model='scope.row.zcRate'
                 :controls="false"
@@ -136,7 +136,7 @@
           <el-table-column prop='zcPrice' label='支出总金额' align='center' min-width='100px'>
             <template slot-scope='scope'>
               <el-input-number
-                v-if="scope.row.zcPrice"
+                v-if="scope.row.zcPrice>=0"
                 size='mini'
                 v-model='scope.row.zcPrice'
                 :controls="false"
@@ -209,10 +209,10 @@
 </template>
 
 <script>
-import { adjustAccountDetail, adjustAccountSubmit } from '@/service/account';
-import { applicationAreaInfo, customerInfoSelectList } from "@/service/getData";
-import { portManagePageList } from "@/service/basicfile";
-import { getSupplierList } from "@/service/DevOps";
+import {adjustAccountDetail, adjustAccountSubmit} from '@/service/account';
+import {applicationAreaInfo, customerInfoSelectList} from "@/service/getData";
+import {portManagePageList} from "@/service/basicfile";
+import {getSupplierList} from "@/service/DevOps";
 
 export default {
   name: 'CorrectionAndAdjustment',
@@ -248,12 +248,13 @@ export default {
     async submitClick() {
       this.submitLoading = true;
       const params = this.tableData.map(item => {
+        console.log(item);
         return {
           ...item,
-          startPlaceId: item.startPlaceId.length === 2 ? item.startPlaceId[2] : item.startPlaceId,
-          endPlaceId: item.endPlaceId.length === 2 ? item.endPlaceId[2] : item.endPlaceId,
-          startPlaceId2: item.startPlaceId2.length === 2 ? item.startPlaceId2[2] : item.startPlaceId2,
-          endPlaceId2: item.endPlaceId2.length === 2 ? item.endPlaceId2[2] : item.endPlaceId2,
+          startPlaceId: item.startPlaceId && item.startPlaceId.length === 3 ? item.startPlaceId[2] : item.startPlaceId,
+          endPlaceId: item.endPlaceId && item.endPlaceId.length === 3 ? item.endPlaceId[2] : item.endPlaceId,
+          startPlaceId2: item.startPlaceId2 && item.startPlaceId2.length === 3 ? item.startPlaceId2[2] : item.startPlaceId2,
+          endPlaceId2: item.endPlaceId2 && item.endPlaceId2.length === 3 ? item.endPlaceId2[2] : item.endPlaceId2,
         }
       })
       const {
@@ -323,7 +324,7 @@ export default {
         status,
         message,
         data,
-      } = await portManagePageList({ rows: 9999 });
+      } = await portManagePageList({rows: 9999});
       if (status !== 0) return this.$message.warning(message);
       this.portOption = data.records;
     },
@@ -339,7 +340,7 @@ export default {
      * 获取供应商
      */
     async getSupplier() {
-      const { status, message, data } = await getSupplierList();
+      const {status, message, data} = await getSupplierList();
       this.pageLoading = false
       if (status !== 0) return this.$message.warning(message);
       this.supplierOption = data;
@@ -353,18 +354,18 @@ export default {
                      }) {
       // data ：需要修改的列数和列的属性 第一列从0开始
       const data = [
-        { columnIndex: 0, value: 'standingBookMonth' },
-        { columnIndex: 1, value: 'consignorId' },
-        { columnIndex: 2, value: 'srYFRate' },
-        { columnIndex: 3, value: 'yfprice' },
-        { columnIndex: 4, value: 'yfcount' },
-        { columnIndex: 5, value: 'srZXRate' },
-        { columnIndex: 6, value: 'zxprice' },
-        { columnIndex: 7, value: 'zxcount' },
-        { columnIndex: 8, value: 'startPlaceId' },
-        { columnIndex: 9, value: 'startPortId' },
-        { columnIndex: 10, value: 'endPlaceId' },
-        { columnIndex: 11, value: 'endPortId' },
+        {columnIndex: 0, value: 'standingBookMonth'},
+        {columnIndex: 1, value: 'consignorId'},
+        {columnIndex: 2, value: 'srYFRate'},
+        {columnIndex: 3, value: 'yfprice'},
+        {columnIndex: 4, value: 'yfcount'},
+        {columnIndex: 5, value: 'srZXRate'},
+        {columnIndex: 6, value: 'zxprice'},
+        {columnIndex: 7, value: 'zxcount'},
+        {columnIndex: 8, value: 'startPlaceId'},
+        {columnIndex: 9, value: 'startPortId'},
+        {columnIndex: 10, value: 'endPlaceId'},
+        {columnIndex: 11, value: 'endPortId'},
       ];
       for (let index = 0; index < data.length; index++) {
         if (columnIndex === data[index].columnIndex) {
