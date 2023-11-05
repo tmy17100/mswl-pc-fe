@@ -70,7 +70,7 @@
         @selection-change='selectionDataChange'>
         <el-table-column type='selection' align='center' min-width='50' />
         <el-table-column label='对账单编号' prop='settNo' align='center' width="140"/>
-        <el-table-column label='标题' prop='title' align='center' />
+        <el-table-column label='标题' prop='title' align='center' show-overflow-tooltip/>
         <el-table-column label='结算方式' prop='settType' align='center' width="110px" :formatter='settTypeFormat' />
         <el-table-column label='委托商' align='center' show-overflow-tooltip width="150">
           <template slot-scope='scope'>
@@ -155,7 +155,7 @@
       </div>
     </div>
     <!-- 详情 -->
-    <client-warehouse-statement-info ref='clientWarehouseStatementInfoRef' />
+    <client-else-statement-info ref='clientElseStatementInfoRef' />
     <!-- 提交审核 -->
     <submit-review  ref='submitReviewRef' :searchBtn="searchBtn"/>
     <!-- 填写发票 -->
@@ -165,8 +165,7 @@
   </div>
 </template>
 <script>
-import ClientWarehouseStatementInfo
-  from "@/views/settle/client/clientWarehouseStatement/components/info.vue";
+import clientElseStatementInfo from '@/views/settle/client/clientElseStatements/components/cilentElseStatementsInfo.vue'
 import SubmitReview
   from "@/views/settle/client/clientWarehouseStatement/components/submitReview.vue";
 import {
@@ -182,7 +181,7 @@ import invoiceInformation from "@/components/invoiceInformation.vue";
 import SendInvoice from "@/components/sendInvoice.vue";
 
 export default {
-  components: {SendInvoice, invoiceInformation, SubmitReview, ClientWarehouseStatementInfo},
+  components: {SendInvoice, invoiceInformation, SubmitReview, clientElseStatementInfo},
   data() {
     return {
       pickerOptions: {
@@ -432,7 +431,7 @@ export default {
       switch (str) {
         case 'info':
           console.log(row.id);
-          this.$refs.clientWarehouseStatementInfoRef.dialogOpen(row.id);
+          this.$refs.clientElseStatementInfoRef.dialogOpen(row.id);
           break;
         case 'submitReview':
           this.$refs.submitReviewRef.dialogOpen(row.id);
