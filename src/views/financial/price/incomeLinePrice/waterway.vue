@@ -2,11 +2,13 @@
   <div class="consignSettle">
     <div class="tabs">
       <div @click="typeFun(0)" class="left" :class="{ active: planType === 0 }">公路</div>
-      <div @click="typeFun(1)" class="right" :class="{ active: planType === 1 }">水路</div>
+      <div @click="typeFun(1)" class="center" :class="{ active: planType === 1 }">水路</div>
+      <div @click="typeFun(2)" class="right" :class="{ active: planType === 2 }">港口作业费拦截</div>
     </div>
     <div class="componentsContainer">
-      <highWay v-show="planType == 0" ref="highWay" />
-      <water v-show="planType == 1" ref="water" />
+      <highWay v-show="planType === 0" ref="highWay" />
+      <water v-show="planType === 1" ref="water" />
+      <port-work v-show="planType === 2"/>
     </div>
   </div>
 </template>
@@ -14,8 +16,9 @@
 <script>
   import highWay from "@/views/financial/price/incomeLinePrice/highWayPrice";
   import water from '@/views/financial/price/incomeLinePrice/waterPrice';
+  import PortWork from "@/views/financial/price/incomeLinePrice/portWork.vue";
   export default {
-    components: { highWay, water },
+    components: {PortWork, highWay, water },
     data() {
       return {
         planType: 0,
@@ -69,7 +72,7 @@
         border-bottom-left-radius: 10px;
       }
       .right {
-        /*width: 160px;*/
+        width: 240px;
         border-top-right-radius: 10px;
         border-bottom-right-radius: 10px;
       }
