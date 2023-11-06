@@ -124,16 +124,16 @@ export default {
     },
     // 获取表格数据
     async getTableData() {
-      // this.tableLoading = true;
-      // const {
-      //   data,
-      //   status,
-      //   message,
-      // } = await supplierInfoTransition(this.searchForm);
-      // this.tableLoading = false;
-      // if (status !== 0) return this.$message.warning(message);
-      this.tableData = [{}];
-      // this.total = data.total;
+      this.tableLoading = true;
+      const {
+        data,
+        status,
+        message,
+      } = await supplierInfoTransition(this.searchForm);
+      this.tableLoading = false;
+      if (status !== 0) return this.$message.warning(message);
+      this.tableData = data.records;
+      this.total = data.total;
     },
     contractSizeChange(row) {
       this.searchForm.rows = row;
