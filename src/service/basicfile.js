@@ -569,5 +569,5 @@ export const supplierHandoverPriceRefresh = data => fetch('/platform/settlement/
 
 // 供应商管理
 export const supplierInfoTransition = data => fetch('/platform/supplierInfoTransition/pageList', data, 'GET');
-export const getSupplierMasterDate = data => fetch('/platform/inspur/getSupplierMasterDate', data, 'POST');
+export const getSupplierMasterDate = data => fetch(`/platform/inspur/getSupplierMasterDate?type=${data.type}`, data, 'POST');
 export const supplierSynchronize = data => fetch('/platform/supplierInfoTransition/perfect', data, 'POST');

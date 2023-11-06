@@ -36,7 +36,7 @@
           <el-table-column prop='createTime' label='同步时间' align='center'/>
           <el-table-column prop='status' label='是否完善' align='center'>
             <template slot-scope='scope'>
-              <span>{{ scope.row.status == 0 ? '未完善' : '已完善cc' }}</span>
+              <span>{{ scope.row.status == 0 ? '未完善' : '已完善' }}</span>
             </template>
           </el-table-column>
           <el-table-column label='操作' width='150px' align='center'>
@@ -64,7 +64,7 @@
 </template>
 
 <script>
-import { supplierInfoTransition, supplierSynchronize } from '@/service/basicfile';
+import { supplierInfoTransition, getSupplierMasterDate } from '@/service/basicfile';
 import Complete from "@/views/basicfile/carriers/components/complete.vue";
 
 export default {
@@ -106,7 +106,7 @@ export default {
      */
     async synchronize() {
       this.pageLoading = true
-      const { status, message } = await supplierSynchronize({ type: 2 })
+      const { status, message } = await getSupplierMasterDate({ type: 2 })
       this.pageLoading = false
       if (status !== 0) return this.$message.warning(message);
       this.$message.success(message);

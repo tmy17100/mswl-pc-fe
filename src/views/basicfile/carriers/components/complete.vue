@@ -8,10 +8,10 @@
             <el-col>
               <el-form-item label='供应商类型：' prop='suppliesTypes' style='margin-top: 15px'>
                 <el-checkbox-group v-model="formData.suppliesTypes">
-                  <el-checkbox label="1">公路供应商</el-checkbox>
-                  <el-checkbox label="2">水路供应商</el-checkbox>
-                  <el-checkbox label="3">港口</el-checkbox>
-                  <el-checkbox label="4">其他</el-checkbox>
+                  <el-checkbox :label="1">公路供应商</el-checkbox>
+                  <el-checkbox :label="2">水路供应商</el-checkbox>
+                  <el-checkbox :label="3">港口</el-checkbox>
+                  <el-checkbox :label="4">其他</el-checkbox>
                 </el-checkbox-group>
               </el-form-item>
             </el-col>
@@ -209,7 +209,7 @@
 </template>
 
 <script>
-import { getSupplierMasterDate } from "@/service/basicfile";
+import { supplierSynchronize } from "@/service/basicfile";
 import divBorder from '@/components/divBorder';
 import { getSessionStore } from "@/config/mUtils";
 
@@ -375,11 +375,12 @@ export default {
           const {
             status,
             message,
-          } = await getSupplierMasterDate({ ...this.form, leader, leaderPhone, leaderPosition });
+          } = await supplierSynchronize({ ...this.formData, leader, leaderPhone, leaderPosition });
           this.submitLoading = false;
           if (status !== 0) return this.$message.warning(message);
           this.$message.success(message);
           this.dialogClose();
+          this.$emit('completeSuccess')
         }
       });
     },
