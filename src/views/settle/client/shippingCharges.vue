@@ -150,6 +150,12 @@
                   <el-button v-if=' scope.row.status === 0 ' size='mini' type='primary'
                     @click=' titleChange(scope.row.id) '>更改标题
                   </el-button>
+                  <el-button v-if=' scope.row.status >= 2 ' size='mini' type='primary'
+                             @click='dataPush(scope.row.id) '>推送
+                  </el-button>
+                  <el-button v-if=' scope.row.isSend === 1 ' size='mini' type='primary'
+                             @click='cancelPush(scope.row.id) '>取消推送
+                  </el-button>
                   <!--                  <el-button v-if='scope.row.status === 2' size='mini' type='primary'
                                                :loading='invoicingLoading' @click='submitBillingClick(scope.row.id)'>
                                       提交开票
@@ -1164,7 +1170,7 @@ import {
   getInfoInvoice,
   oilPriceLinkageQuery,
   changeTitle,
-  oilPriceLinkQueryByRsi,
+  oilPriceLinkQueryByRsi, cancellation, dataPush,
 } from '@/service/getData';
 import AddShippingInvoice from './components/addShippingInvoice';
 import { getImport } from '@/service/getIP';
@@ -2371,6 +2377,32 @@ export default {
       // this.invoicingLoading = false;
       // if (status !== 0) return this.$message.warning(message);
       this.$refs.submitBillingRef.invoicingOpen({ id: 1 });
+    },
+    cancelPush(id) {
+      this.$confirm('确定要取消推送当前数据吗？', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning',
+      }).then(async () => {
+        const { status, message, } = await cancellation({ id });
+        if (status !== 0) return this.$message.warning(message);
+        this.$message.success(message);
+        await this.accountList();
+      }).catch(() => {
+      });
+    },
+    dataPush(id) {
+      this.$confirm('确定要推送当前数据吗？', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning',
+      }).then(async () => {
+        const { status, message, } = await dataPush({ id });
+        if (status !== 0) return this.$message.warning(message);
+        this.$message.success(message);
+        await this.accountList();
+      }).catch(() => {
+      });
     },
     async titleChange(id) {
       this.$prompt('标题', '更改标题', {

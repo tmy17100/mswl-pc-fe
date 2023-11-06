@@ -134,6 +134,12 @@
             <el-button v-if='scope.row.status === 0' size='mini' type='primary'
                        @click='titleChange(scope.row.id)'>更改标题
             </el-button>
+            <el-button v-if=' scope.row.status >= 2 ' size='mini' type='primary'
+                       @click='dataPush(scope.row.id) '>推送
+            </el-button>
+            <el-button v-if=' scope.row.isSend === 1 ' size='mini' type='primary'
+                       @click='cancelPush(scope.row.id) '>取消推送
+            </el-button>
             <el-button size='mini' type='info' @click='btnClick("delete", scope.row)'>删除
             </el-button>
           </template>
@@ -162,7 +168,14 @@
 <script>
   import ClientWarehouseStatementInfo from './components/info';
   import SubmitReview from './components/submitReview';
-  import { accountDelete, accountList, cancelApplyFor, changeTitle , accountDetail} from '@/service/getData';
+  import {
+    accountDelete,
+    accountList,
+    cancelApplyFor,
+    changeTitle,
+    accountDetail,
+    cancellation, dataPush
+  } from '@/service/getData';
   import {formatDateTime, getSessionStore} from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
 
@@ -312,6 +325,32 @@
     //  this.searchBtn();
     },
     methods: {
+      cancelPush(id) {
+        this.$confirm('确定要取消推送当前数据吗？', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning',
+        }).then(async () => {
+          const { status, message, } = await cancellation({ id });
+          if (status !== 0) return this.$message.warning(message);
+          this.$message.success(message);
+          await this.getTableData();
+        }).catch(() => {
+        });
+      },
+      dataPush(id) {
+        this.$confirm('确定要推送当前数据吗？', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning',
+        }).then(async () => {
+          const { status, message, } = await dataPush({ id });
+          if (status !== 0) return this.$message.warning(message);
+          this.$message.success(message);
+          await this.getTableData();
+        }).catch(() => {
+        });
+      },
       async titleChange(id) {
         this.$prompt('标题', '更改标题', {
           confirmButtonText: '确定',
@@ -328,7 +367,7 @@
             });
             if (status !== 0) return this.$message.warning(message);
             this.$message.success(message);
-            await this.accountList();
+            await this.getTableData();
           })
           .catch(() => {
             this.$message({

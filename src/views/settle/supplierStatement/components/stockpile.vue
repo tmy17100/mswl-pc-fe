@@ -143,6 +143,12 @@
                 <el-button v-if='scope.row.status === 2 && portSettlementFlag' size='mini' type='primary'
                   @click='fillInInvoice(scope.row.id)'>填写发票
                 </el-button>
+                <el-button v-if=' scope.row.status >= 2 ' size='mini' type='primary'
+                           @click='dataPush(scope.row.id) '>推送
+                </el-button>
+                <el-button v-if=' scope.row.isSend === 1 ' size='mini' type='primary'
+                           @click='cancelPush(scope.row.id) '>取消推送
+                </el-button>
               </div>
             </template>
           </el-table-column>
@@ -736,7 +742,7 @@ import {
   accountDelete,
   accountDetail,
   accountList,
-  cancelApplyFor, changeTitle,
+  cancelApplyFor, cancellation, changeTitle, dataPush,
   delOther, getInfoInvoice,
   getPageListSCFI,
   getPageListSOCI,
@@ -1930,6 +1936,32 @@ export default {
     },
     fillInInvoice(id) {
       this.$refs.invoiceInformation.openDialog(id);
+    },
+    cancelPush(id) {
+      this.$confirm('确定要取消推送当前数据吗？', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning',
+      }).then(async () => {
+        const { status, message, } = await cancellation({ id });
+        if (status !== 0) return this.$message.warning(message);
+        this.$message.success(message);
+        await this.accountList();
+      }).catch(() => {
+      });
+    },
+    dataPush(id) {
+      this.$confirm('确定要推送当前数据吗？', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning',
+      }).then(async () => {
+        const { status, message, } = await dataPush({ id });
+        if (status !== 0) return this.$message.warning(message);
+        this.$message.success(message);
+        await this.accountList();
+      }).catch(() => {
+      });
     },
     // 导出数据
     exportData() {

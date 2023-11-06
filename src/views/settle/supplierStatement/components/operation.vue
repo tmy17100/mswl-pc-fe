@@ -153,6 +153,12 @@
                   <el-button v-if='scope.row.status === 0' size='mini' type='primary'
                     @click='titleChange(scope.row.id)'>更改标题
                   </el-button>
+                  <el-button v-if=' scope.row.status >= 2 ' size='mini' type='primary'
+                             @click='dataPush(scope.row.id) '>推送
+                  </el-button>
+                  <el-button v-if=' scope.row.isSend === 1 ' size='mini' type='primary'
+                             @click='cancelPush(scope.row.id) '>取消推送
+                  </el-button>
                   <!--                  <el-button v-if='scope.row.status === 2' size='mini' type='primary'-->
                   <!--                             @click='addContractPrice(scope.row.id)'>添加合同价-->
                   <!--                  </el-button>-->
@@ -881,7 +887,7 @@ import {
   getPageListSOCI,
   submitAuditInvoice,
   cancelApplyFor,
-  getInfoInvoice, receiveInvoice, changeTitle, delOther,
+  getInfoInvoice, receiveInvoice, changeTitle, delOther, cancellation, dataPush,
 } from '@/service/getData';
 import $ from 'jquery';
 import { getImport } from '@/service/getIP';
@@ -2052,6 +2058,32 @@ export default {
     },
     fillInInvoice(id) {
       this.$refs.invoiceInformation.openDialog(id);
+    },
+    cancelPush(id) {
+      this.$confirm('确定要取消推送当前数据吗？', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning',
+      }).then(async () => {
+        const { status, message, } = await cancellation({ id });
+        if (status !== 0) return this.$message.warning(message);
+        this.$message.success(message);
+        await this.accountList();
+      }).catch(() => {
+      });
+    },
+    dataPush(id) {
+      this.$confirm('确定要推送当前数据吗？', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning',
+      }).then(async () => {
+        const { status, message, } = await dataPush({ id });
+        if (status !== 0) return this.$message.warning(message);
+        this.$message.success(message);
+        await this.accountList();
+      }).catch(() => {
+      });
     },
     addContractPrice(id) {
       this.$refs.addContractPrice.openDialog(id, 6);

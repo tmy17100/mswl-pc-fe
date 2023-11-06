@@ -131,6 +131,10 @@ export const stockpileRefreshSettlement = data => fetch('/platform/finance/stock
 /**
  * 委托商对账单
  */
+// 推送
+export const dataPush = data => fetch('/platform/price/consignorLine/push', data, 'POST');
+// 取消推送
+export const cancellation = data => fetch('/platform/price/consignorLine/cancellation', data, 'POST');
 // 对账单分页
 export const accountList = data => fetch('/platform/customer/account/list', data, 'GET');
 // 对账单-油价联动分页
