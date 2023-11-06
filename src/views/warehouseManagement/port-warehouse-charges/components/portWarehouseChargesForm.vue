@@ -429,7 +429,6 @@
         this.dialogVisible = false;
       },
       submit() {
-        debugger
         this.$refs.ruleForm.validate(async (valid) => {
           if (valid) {
             let data;
