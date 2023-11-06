@@ -95,6 +95,7 @@
           </el-table-column>
           <el-table-column prop='consignorName' align='center' label='委托商名称' width='130px'
                            show-overflow-tooltip/>
+          <el-table-column prop='accountNum' align='center' label='对账单编号' width='130px' show-overflow-tooltip/>
           <el-table-column prop='batchNumber' align='center' label='批次号' width='130px'
                            show-overflow-tooltip/>
           <el-table-column prop='waybillNo' align='center' label='运单编号' width='130px'
