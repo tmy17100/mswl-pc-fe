@@ -297,6 +297,7 @@ export default {
         {value:2,label:'已通过'},
         {value:3,label:'已拒绝'},
         {value:4,label:'已取消'},
+        {value:5,label:'待完善'},
       ],
       operationOption:[
         {value:'',label:'全部',},

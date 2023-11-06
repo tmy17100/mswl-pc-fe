@@ -1,5 +1,5 @@
 <template>
-  <div class='mainContainer' v-loading='importLoading'>
+  <div class='mainContainer' v-loading='pageLoading'>
     <div class='nav'>
       <div class='navContainer' style='width: 210px'>
         <p>委托商：</p>
@@ -32,6 +32,7 @@
         <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
         <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
         <el-button size='small' type='primary' @click='addBtn'>新增</el-button>
+        <el-button size='small' type='primary' @click='synchronize'>同步</el-button>
       </div>
     </div>
     <div class='content'>
@@ -836,7 +837,7 @@
     endCooperation,
     customerAdd, customerEdit,
     customerTypeInfoChange,
-    customerTypeBasicInfoUpdate, dropDownData,
+    customerTypeBasicInfoUpdate, dropDownData, supplierSynchronize,
   } from '@/service/basicfile';
   import { baseUrl, baseImgUrl } from '@/config/env';
   import webMap from '@/components/map';
@@ -877,7 +878,7 @@
         // }
       };
       return {
-        importLoading: false,
+        pageLoading: false,
         btnLoading: false,
         mapVisible: false,
         mapVisible2: false,
@@ -909,6 +910,10 @@
           {
             value: 2,
             label: '已退出',
+          },
+          {
+            value: 3,
+            label: '待完善',
           },
         ],
         tableLoad: false,
@@ -1347,7 +1352,7 @@
       // },
       // 批量导入
       planOnSuccess(res) {
-        this.importLoading = false;
+        this.pageLoading = false;
         // if (res.status !== 0) return this.$message.error(res.message);
         // this.$message.success(res.message);
         // this.TableDatas = res.data;
@@ -1365,7 +1370,7 @@
         // console.log(file);
         if (file.name.split('.')[1] == 'xls' || file.name.split('.')[1] == 'xlsx') {
           this.uploadData1.mFile = file.name;
-          this.importLoading = true;
+          this.pageLoading = true;
         } else {
           this.$message.error('请选择excel文件导入！！！');
           return false;
@@ -1386,6 +1391,16 @@
             document.body.appendChild(link);
             link.click();
           });
+      },
+      /**
+       * 同步
+       */
+      async synchronize() {
+        this.pageLoading = true
+        const { status, message } = await supplierSynchronize({ type: 1 })
+        this.pageLoading = false
+        if (status !== 0) return this.$message.warning(message);
+        this.$message.success(message);
       },
       async addBtn() {
         this.dialogVisible = true;

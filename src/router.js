@@ -28,6 +28,7 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
     driver = r => require.ensure([], () => r(require('./views/basicfile/carriers/driver.vue')), 'driver'),
     ship = r => require.ensure([], () => r(require('./views/basicfile/carriers/ship.vue')), 'ship'),
     port = r => require.ensure([], () => r(require('./views/basicfile/carriers/port.vue')), 'port'),
+    supplierManagement = r => require.ensure([], () => r(require('./views/basicfile/carriers/supplierManagement.vue')), 'supplierManagement'),
     warehouse1 = r => require.ensure([], () => r(require('./views/basicfile/warehouse/warehouse.vue')), 'warehouse'),
     floor = r => require.ensure([], () => r(require('./views/basicfile/warehouse/floor.vue')), 'floor'),
     location = r => require.ensure([], () => r(require('./views/basicfile/warehouse/location.vue')), 'location'),
@@ -387,6 +388,12 @@ export default new Router({
                             'path': '/basicfile/port',
                             'name': 'port',
                             'component': port
+                        },
+                        // 供应商管理
+                        {
+                            'path': '/basicfile/supplierManagement',
+                            'name': 'supplierManagement',
+                            'component': supplierManagement
                         },
                         // 仓库管理
                         {

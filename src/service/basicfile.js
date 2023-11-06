@@ -566,3 +566,8 @@ export const portOperatePriceRefreshRenovate = data => fetch('/platform/settleme
 export const priceRefreshRenovate = data => fetch('/platform/finance/stockpile/priceReshRenovate', data, 'POST');
 // 委托商结算管理-提车费
 export const supplierHandoverPriceRefresh = data => fetch('/platform/settlement/supplierHandover/priceReshRenovate', data, 'POST');
+
+// 供应商管理
+export const supplierInfoTransition = data => fetch('/platform/supplierInfoTransition/pageList', data, 'GET');
+export const getSupplierMasterDate = data => fetch('/platform/inspur/getSupplierMasterDate', data, 'POST');
+export const supplierSynchronize = data => fetch('/platform/supplierInfoTransition/perfect', data, 'POST');
