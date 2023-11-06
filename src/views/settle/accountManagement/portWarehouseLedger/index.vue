@@ -85,6 +85,11 @@
                            min-width='100px' />
           <el-table-column prop='consignorPriceDifference' label='差价' align='center'
                            min-width='100px' />
+          <el-table-column prop='isAdjust' label='是否提交收入调账' align='center' min-width='100px'>
+            <template slot-scope='scope'>
+              {{ scope.row.isAdjust ? '是' : '否' }}
+            </template>
+          </el-table-column>
           <el-table-column prop='supplierName' label='供应商' align='center' min-width='180px' />
           <el-table-column prop='workType' label='作业类型' align='center' min-width='100px' />
           <el-table-column prop='taskDate' label='作业时间' align='center' min-width='100px' />
@@ -97,14 +102,14 @@
                            min-width='100px' />
           <el-table-column prop='supplierPriceDifference' label='差价' align='center'
                            min-width='100px' />
+          <el-table-column prop='isAdjust' label='是否提交支出调账' align='center' min-width='100px'>
+            <template slot-scope='scope'>
+              {{ scope.row.isAdjust ? '是' : '否' }}
+            </template>
+          </el-table-column>
           <el-table-column prop='isAccount' label='是否生成台账' align='center' min-width='100px'>
             <template slot-scope='scope'>
               {{ scope.row.isAccount ? '是' : '否' }}
-            </template>
-          </el-table-column>
-          <el-table-column prop='isAdjust' label='是否提交调账' align='center' min-width='100px'>
-            <template slot-scope='scope'>
-              {{ scope.row.isAdjust ? '是' : '否' }}
             </template>
           </el-table-column>
         </el-table>

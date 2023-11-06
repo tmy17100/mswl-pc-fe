@@ -78,9 +78,9 @@
           <el-menu-item-group v-has="'pc_income_price_consignor_port'">
             <el-menu-item index='/financial/highway'>运输线路价格设置</el-menu-item>
           </el-menu-item-group>
-          <el-menu-item-group v-has="'pc_income_price_consignor_car'">
-            <el-menu-item index='/financial/entrustprice'>港口作业单价设置</el-menu-item>
-          </el-menu-item-group>
+<!--          <el-menu-item-group v-has="'pc_income_price_consignor_car'">-->
+<!--            <el-menu-item index='/financial/entrustprice'>港口作业单价设置</el-menu-item>-->
+<!--          </el-menu-item-group>-->
           <el-menu-item-group v-has="'pc_income_consignor_special'">
             <el-menu-item index='/financial/consignorSpecialPrice'>特殊情况价格设置</el-menu-item>
           </el-menu-item-group>
@@ -101,9 +101,9 @@
           <el-menu-item-group v-has="'pc_pay_price_supplier_freight'">
             <el-menu-item index='/financial/waterway'>运输线路价格设置</el-menu-item>
           </el-menu-item-group>
-          <el-menu-item-group v-has="'pc_pay_price_supplier_port_task_intercept'">
-            <el-menu-item index='/financial/portWork'>港口作业费拦截</el-menu-item>
-          </el-menu-item-group>
+<!--          <el-menu-item-group v-has="'pc_pay_price_supplier_port_task_intercept'">-->
+<!--            <el-menu-item index='/financial/portWork'>港口作业费拦截</el-menu-item>-->
+<!--          </el-menu-item-group>-->
           <el-menu-item-group v-has="'pc_pay_price_supplier_port'">
             <el-menu-item index='/financial/port'>港口装卸费</el-menu-item>
           </el-menu-item-group>

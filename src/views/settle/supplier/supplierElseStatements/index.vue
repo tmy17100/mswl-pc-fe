@@ -77,7 +77,7 @@
         @selection-change='selectionDataChange'>
         <el-table-column type='selection' align='center' min-width='50' />
         <el-table-column label='对账单编号' prop='settNo' align='center' width="140"/>
-        <el-table-column label='标题' prop='title' align='center' />
+        <el-table-column label='标题' prop='title' align='center' show-overflow-tooltip/>
         <el-table-column prop='type' label='环节' width='140' align='center'>
           <template slot-scope='scope'>{{ scope.row.type | typeFormat }}</template>
         </el-table-column>
@@ -181,7 +181,7 @@
       </div>
     </div>
     <!-- 详情 -->
-    <supplier-warehouse-statement-info ref='supplierWarehouseStatementInfoInfo' />
+    <supplier-else-statement-info ref='SupplierElseStatementInfo' />
     <!-- 提交审核 -->
     <submit-review ref='submitReviewRef' />
     <!-- 填写发票 -->
@@ -191,8 +191,7 @@
   </div>
 </template>
 <script>
-import SupplierWarehouseStatementInfo
-  from "@/views/settle/supplier/supplier-warehouse-statement/components/info.vue";
+import SupplierElseStatementInfo from '@/views/settle/supplier/supplierElseStatements/components/supplierElseStatements.vue'
 import invoiceInformation from "@/components/invoiceInformation.vue";
 import SendInvoice from "@/components/sendInvoice.vue";
 import SubmitReview
@@ -208,7 +207,7 @@ import {
 import {getSessionStore} from "@/config/mUtils";
 
 export default {
-  components: {SubmitReview, SendInvoice, invoiceInformation, SupplierWarehouseStatementInfo},
+  components: {SubmitReview, SendInvoice, invoiceInformation, SupplierElseStatementInfo},
   data() {
   return {
     pickerOptions: {
@@ -566,7 +565,7 @@ methods: {
   btnClick(str, row) {
     switch (str) {
       case 'info':
-        this.$refs.supplierWarehouseStatementInfoInfo.dialogOpen(row.id);
+        this.$refs.SupplierElseStatementInfo.dialogOpen(row.id);
         break;
       case 'submitReview':
         this.submitReview(row.id);

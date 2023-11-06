@@ -1,6 +1,10 @@
 <template>
   <div class='price-highway' v-loading='importLoading'>
-    <div class='nav'>
+    <div class='tabs'>
+      <div @click='typeFun(0)' class='left' :class='{ active: priceType === 0 }'>运输线路价格</div>
+      <div @click='typeFun(1)' class='right' :class='{ active: priceType === 1 }'>港口作业单价</div>
+    </div>
+    <div class='nav' v-if="priceType === 0">
       <el-form :model='form' label-width='80px' :inline='true' class='demo-form-inline flex1'>
         <el-form-item label='合同名称:'>
           <el-input placeholder='请输入合同名称' size='mini' v-model='form.contractName'></el-input>
@@ -45,7 +49,7 @@
         </el-form-item>
       </el-form>
     </div>
-    <div class='content'>
+    <div class='content' v-if="priceType === 0">
       <div class='tableContainer'>
         <div style='display: flex;justify-content: flex-end;'>
           <span class='el-icon-download el-icon--right'
@@ -446,6 +450,8 @@
       </div>
     </el-dialog>
     <changePrice @success="searchBtn" ref="changePriceRef"/>
+    <!--港口作业单价设置-->
+    <entrust v-if="priceType === 1" ref="entrustRef"/>
   </div>
 </template>
 
@@ -466,10 +472,12 @@
   import divBorder from '@/components/divBorder';
   import { baseUrl } from '@/config/env';
   import changePrice from "@/components/changePrice";
+  import Entrust from "@/views/financial/price/entrust.vue";
 
 
   export default {
     components: {
+      Entrust,
       add,
       divBorder,
       changePrice,
@@ -477,6 +485,7 @@
     data() {
       return {
         importLoading: false,
+        priceType: 0, //0:运输线路价格设置 1:港口作业单价设置
         form: {
           customerName: '',// 供应商名称
           contractName: '',  // 运输方式
@@ -620,6 +629,15 @@
       this.uploadUrl = getImport('/platform/price/consignorLine/batchLinePrice');
     },
     methods: {
+      // 运输线路价格设置/港口作业单价设置 切换
+      typeFun(val) {
+        this.priceType = val;
+        this.$nextTick(() => {
+          // this.searchBtn();
+          this.TableDatas = [];
+          this.total = 0;
+        });
+      },
       async batchEnable() {
         if (this.checkTableData === null || this.checkTableData.length === 0) return this.$message.warning('请选择数据后启用！');
         this.$confirm('确认要批量启用线路价格吗？', '提示', {
@@ -985,7 +1003,7 @@
     height: 100%;
     /*overflow: auto;*/
     .nav {
-      /*width:100%;*/
+      width:100%;
       display: flex;
       /*align-items: center;*/
       /*height:30px;*/
@@ -1025,6 +1043,45 @@
           height: 28px;
           line-height: 28px;
         }
+      }
+    }
+    .tabs {
+      float: left;
+      margin-left: 20px;
+      margin-top: 2px;
+      display: flex;
+      justify-content: space-between;
+      width: 239px;
+      margin-bottom: 20px;
+
+      div {
+        //background: #ccc;
+        width: 120px;
+        height: 30px;
+        line-height: 30px;
+        color: #48599E;
+        text-align: center;
+        font-size: 13px;
+        cursor: pointer;
+        border: 1px solid #48599E;
+        font-weight: 700;
+        transition: all .3s;
+      }
+
+      .left {
+        border-top-left-radius: 10px;
+        border-bottom-left-radius: 10px;
+      }
+
+      .right {
+        /*width: 160px;*/
+        border-top-right-radius: 10px;
+        border-bottom-right-radius: 10px;
+      }
+
+      .active {
+        background: #48599E;
+        color: #fff;
       }
     }
 

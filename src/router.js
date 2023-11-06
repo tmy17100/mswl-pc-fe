@@ -57,7 +57,7 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
     portSettle = r => require.ensure([], () => r(require('./views/settle/supplier/portSettle.vue')), 'portSettle'),
     fuelCost = r => require.ensure([], () => r(require('./views/settle/supplier/components/electrify.vue')), 'fuelCost'),
     storeroom = r => require.ensure([], () => r(require('./views/settle/supplier/storeroom.vue')), 'storeroom'),
-    supplierElseStatements = r => require.ensure([], () => r(require('./views/settle/supplier/supplierElseStatements.vue')), 'supplierElseStatements'),
+    supplierElseStatements = r => require.ensure([], () => r(require('./views/settle/supplier/supplierElseStatements/index.vue')), 'supplierElseStatements'),
 
     shippingCharges = r => require.ensure([], () => r(require('./views/settle/client/shippingCharges.vue')), 'shippingCharges'),
     // shippingCharges = r => require.ensure([], () => r(require('./views/settle/client/newShippingCharges.vue')), 'shippingCharges'),
@@ -203,7 +203,7 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
     supplierPortWarehouseSettlement = r => require.ensure([], () => r(require('./views/settle/supplier/supplier-port-warehouse-settlement/index')), 'supplierPortWarehouseSettlement'),
     portWarehouseLedger = r => require.ensure([], () => r(require('./views/settle/accountManagement/portWarehouseLedger/index')), 'portWarehouseLedger'),
     clientWarehouseStatement = r => require.ensure([], () => r(require('./views/settle/client/clientWarehouseStatement/index')), 'clientWarehouseStatement'),
-    clientElseStatements = r => require.ensure([], () => r(require('./views/settle/client/clientElseStatements.vue')), 'clientElseStatements'),
+    clientElseStatements = r => require.ensure([], () => r(require('./views/settle/client/clientElseStatements/index.vue')), 'clientElseStatements'),
 
 
     supplierWarehouseStatement = r => require.ensure([], () => r(require('./views/settle/supplier/supplier-warehouse-statement/index')), 'supplierWarehouseStatement'),

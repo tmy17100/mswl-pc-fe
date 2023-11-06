@@ -1429,7 +1429,7 @@ export default {
     },
     //修改
     async modify(row) {
-      this.dialogTitle = '修改其他发票';
+      this.dialogTitle = '修改其他费用';
       this.dialogVisible = true;
       this.formLoading = true;
       let res = await selectListBySourceId(row.id);
