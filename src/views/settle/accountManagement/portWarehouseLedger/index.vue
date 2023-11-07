@@ -180,6 +180,7 @@
     mounted() {
       this.defaultSearchForm = JSON.parse(JSON.stringify(this.searchForm));
     //  this.searchBtn();
+      this.getTaskType();
     },
     methods: {
       async getTaskType() {
@@ -190,6 +191,7 @@
         } = await getTaskType();
         if (status !== 0) return this.$message.warning(message);
         this.taskTypeOptions = [...data['warehouseWork'], ...data['portWork']];
+        console.log(this.taskTypeOptions)
       },
       settlementTypeFormat(r, c, cellValue) {
         switch (cellValue) {
