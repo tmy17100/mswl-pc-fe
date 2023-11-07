@@ -267,20 +267,20 @@
               trigger: 'blur',
             },
           ],
-          number:  [
-            {
-              required: true,
-              message: '请输入数量',
-              trigger: 'blur',
-            },
-          ],
-          unit:  [
-            {
-              required: true,
-              message: '请选择单位',
-              trigger: 'blur',
-            },
-          ],
+          // number:  [
+          //   {
+          //     required: true,
+          //     message: '请输入数量',
+          //     trigger: 'blur',
+          //   },
+          // ],
+          // unit:  [
+          //   {
+          //     required: true,
+          //     message: '请选择单位',
+          //     trigger: 'blur',
+          //   },
+          // ],
           remark: [
             {
               required: true,
