@@ -38,7 +38,7 @@
                      @click='btnClick("add")'>新增
           </el-button>
           <el-button size='small' type='primary' @click='btnClick("batchSubmit")'>提交</el-button>
-          <el-button size='small' type='primary' @click='btnClick("batchReceipt")'>确认收单</el-button>
+          <el-button size='small' v-has="'pc_supplier_receipt_manage_confirm'" type='primary' @click='btnClick("batchReceipt")'>确认收单</el-button>
         </el-form-item>
       </el-form>
     </div>
