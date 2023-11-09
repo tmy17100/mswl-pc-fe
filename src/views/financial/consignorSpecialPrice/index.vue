@@ -1,5 +1,5 @@
 <template>
-  <div class='massLoss-list'>
+  <div class='massLoss-list' v-loading='importLoading'>
     <div class='nav'>
       <el-form :model='searchForm' label-width='110px' :inline='true'
                class='demo-form-inline flex1'>
@@ -32,7 +32,13 @@
                           value-format='yyyy-MM-dd' @change='dateChange' type='date'
                           placeholder='结束日期' />
         </el-form-item>
-
+        <el-form-item label='是否导入：'>
+          <el-select v-model='searchForm.isImport' clearable filterable size='mini'
+                     placeholder='请选择状态'>
+            <el-option :label='"匹配"' :value='0' />
+            <el-option :label='"导入"' :value='1' />
+          </el-select>
+        </el-form-item>
         <el-form-item>
           <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
           <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
@@ -42,7 +48,12 @@
     </div>
     <el-row>
       <el-col :span='24' style='text-align: end;font-size: 14px!important;' class='exportButton'>
-        <span @click='exportData'>导出数据</span>
+        <div style='display: flex;justify-content: flex-end;'>
+          <span @click='download'>模板下载</span>
+          <batch-import :uploadUrl='uploadUrl' @importSuccess='searchBtn'
+                        @triggerLoading='importLoading = !importLoading'/>
+          <span @click='exportData'>导出数据</span>
+        </div>
       </el-col>
     </el-row>
     <div class='content'>
@@ -122,10 +133,11 @@
   import { getSpecialPage } from '@/service/financial';
   import { getSessionStore } from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
+  import BatchImport from '@/components/batchImport';
 
   export default {
     name: 'consignorSpecialPrice',
-    components: { ConsignorAddSettlement },
+    components: { ConsignorAddSettlement,BatchImport },
     data() {
       return {
         searchForm: {
@@ -137,6 +149,7 @@
           modelName: '',
           startDateExport: '',
           endDateExport: '',
+          isImport: 0,
           page: 1,
           rows: 10,
         },
@@ -151,6 +164,8 @@
         },
         total: 0,
         selectTable: [],
+        uploadUrl: '/platform/sys/customerSpecialPrice/importExcel',
+        importLoading: false,
       };
     },
     mounted() {
@@ -161,7 +176,7 @@
       // 导出数据
       exportData() {
         let token = getSessionStore('token');
-        window.location.href = `${baseUrl}/platform/special/settlement/childCvExport?access_token=${token}&consignorName=${this.searchForm.consignorName}&batchNumber=${this.searchForm.batchNumber}&waybillNo=${this.searchForm.waybillNo}&frameNumber=${this.searchForm.frameNumber}&brandName=${this.searchForm.brandName}&modelName=${this.searchForm.modelName}&startDateExport=${this.searchForm.startDateExport}&endDateExport=${this.searchForm.endDateExport}`;
+        window.location.href = `${baseUrl}/platform/special/settlement/childCvExport?access_token=${token}&consignorName=${this.searchForm.consignorName}&batchNumber=${this.searchForm.batchNumber}&waybillNo=${this.searchForm.waybillNo}&frameNumber=${this.searchForm.frameNumber}&brandName=${this.searchForm.brandName}&modelName=${this.searchForm.modelName}&startDateExport=${this.searchForm.startDateExport}&endDateExport=${this.searchForm.endDateExport}&isImport=${this.searchForm.isImport}`;
       },
       dateChange(val) {
         if (this.searchForm.startDateExport && this.searchForm.endDateExport && (this.searchForm.endDateExport <= this.searchForm.startDateExport)) {
@@ -234,6 +249,10 @@
       },
       handleSelectionChange(val) {
         this.selectTable = val;
+      },
+      //模板下载
+      download() {
+        window.location.href = '/file/委托商特殊结算导入模板.xlsx';
       },
     },
   };
