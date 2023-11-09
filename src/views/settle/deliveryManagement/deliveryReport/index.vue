@@ -9,44 +9,44 @@
           <el-input v-model='searchForm.brandName' size='mini' placeholder='请输入品牌'/>
         </el-form-item>
         <el-form-item label='计划时间：'>
-<!--          <el-date-picker
-            size='mini'
-            v-model='planDate'
-            value-format='yyyy-MM-dd'
-            type='date'
-            unlink-panels
-            range-separator='至'
-            start-placeholder='开始日期'
-            end-placeholder='结束日期'
-            :picker-options='pickerOptions'>
-          </el-date-picker>-->
+          <!--          <el-date-picker
+                      size='mini'
+                      v-model='planDate'
+                      value-format='yyyy-MM-dd'
+                      type='date'
+                      unlink-panels
+                      range-separator='至'
+                      start-placeholder='开始日期'
+                      end-placeholder='结束日期'
+                      :picker-options='pickerOptions'>
+                    </el-date-picker>-->
           <el-date-picker v-model='searchForm.startPlanTime' size='mini' style='width:150px'
                           value-format='yyyy-MM-dd' @change='datePlanChange' type='date'
-                          placeholder='开始日期' />
+                          placeholder='开始日期'/>
           <span style='display:inline-block;width:15px;text-align:center;font-size:18px'>-</span>
           <el-date-picker v-model='searchForm.endPlanTime' size='mini' style='width:150px'
                           value-format='yyyy-MM-dd' @change='datePlanChange' type='date'
-                          placeholder='结束日期' />
+                          placeholder='结束日期'/>
         </el-form-item>
         <el-form-item label='交车时间：'>
-<!--          <el-date-picker
-            size='mini'
-            v-model='deliveryDate'
-            value-format='yyyy-MM-dd'
-            type='daterange'
-            unlink-panels
-            range-separator='至'
-            start-placeholder='开始日期'
-            end-placeholder='结束日期'
-            :picker-options='pickerOptions'>
-          </el-date-picker>-->
+          <!--          <el-date-picker
+                      size='mini'
+                      v-model='deliveryDate'
+                      value-format='yyyy-MM-dd'
+                      type='daterange'
+                      unlink-panels
+                      range-separator='至'
+                      start-placeholder='开始日期'
+                      end-placeholder='结束日期'
+                      :picker-options='pickerOptions'>
+                    </el-date-picker>-->
           <el-date-picker v-model='searchForm.startTime' size='mini' style='width:150px'
                           value-format='yyyy-MM-dd' @change='dateChange' type='date'
-                          placeholder='开始日期' />
+                          placeholder='开始日期'/>
           <span style='display:inline-block;width:15px;text-align:center;font-size:18px'>-</span>
           <el-date-picker v-model='searchForm.endTime' size='mini' style='width:150px'
                           value-format='yyyy-MM-dd' @change='dateChange' type='date'
-                          placeholder='结束日期' />
+                          placeholder='结束日期'/>
         </el-form-item>
         <el-form-item>
           <el-button size='small' style='margin-left: 10px;' class='searchBtn' @click='searchBtn'>
@@ -73,9 +73,9 @@
         <el-table-column type='selection' align='center' min-width='50'/>
         <el-table-column label='委托商' prop='consignorName' align='center'/>
         <el-table-column label='品牌' prop='brandName' align='center'/>
-<!--        <el-table-column label='交单编号' prop='brandName' align='center'/>
-        <el-table-column label='交单日期' prop='brandName' align='center'/>
-        <el-table-column label='交单人' prop='operationName' align='center'/>-->
+        <!--        <el-table-column label='交单编号' prop='brandName' align='center'/>
+                <el-table-column label='交单日期' prop='brandName' align='center'/>
+                <el-table-column label='交单人' prop='operationName' align='center'/>-->
         <el-table-column label='应交单数量' align='center'>
           <template slot-scope='scope'>
             <div style='color: #0aabf6' class='pointer' @click='btnClick("allInfo", scope.row)'>
@@ -113,10 +113,10 @@
 
 <script>
 import DeliveryReportInfo from './components/info';
-import {getSessionStore} from '@/config/mUtils';
-import {baseUrl} from '@/config/env';
-import {deleteContract} from '@/service/contract';
-import {receiptReportList} from '@/service/receipt';
+import { getSessionStore } from '@/config/mUtils';
+import { baseUrl } from '@/config/env';
+import { deleteContract } from '@/service/contract';
+import { receiptReportList } from '@/service/receipt';
 
 export default {
   name: 'deliveryReport',
@@ -236,7 +236,13 @@ export default {
         status,
         message,
         data,
-      } = await receiptReportList(this.searchForm);
+      } = await receiptReportList({
+        ...this.searchForm,
+        startTime: this.searchForm.startTime||'',
+        endTime: this.searchForm.endTime||'',
+        startPlanTime: this.searchForm.startPlanTime||'',
+        endPlanTime: this.searchForm.endPlanTime||'',
+      });
       this.tableLoading = false;
       if (status !== 0) return this.$message.warning(message);
       this.tableData = data.records;
