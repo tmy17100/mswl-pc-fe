@@ -45,6 +45,7 @@
           :header-cell-style='headerCellStyle'>
           <el-table-column label='批次号' prop='batchNumber' align='center' width='160' />
           <el-table-column label='运单号' prop='waybillNo' align='center' width='180' />
+          <el-table-column label='交单编号' prop='number' align='center' width='180' />
           <el-table-column label='车架号' prop='frameNumber' align='center' width='180' />
           <el-table-column label='品牌' prop='brandName' align='center' />
           <el-table-column label='型号' prop='modelName' align='center' />
@@ -57,6 +58,8 @@
           <el-table-column label='台账月' prop='settlementDate' align='center' />
           <el-table-column label='计划日期' prop='planDate' align='center' width='120' />
           <el-table-column label='交车日期' prop='deliveryDate' align='center' width='120' />
+          <el-table-column label='交车日期' prop='surrenderDate' align='center' width='120' />
+          <el-table-column label='交单人' prop='surrenderName' align='center' width='120' />
         </el-table>
         <el-pagination
           background

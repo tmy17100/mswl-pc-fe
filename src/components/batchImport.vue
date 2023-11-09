@@ -19,6 +19,7 @@
       :visible.sync='dialogVisible'
       width='400px'
       top='35vh'
+      append-to-body
       :close-on-click-modal='false'>
       <div style='max-height: 40vh;text-align: left;' v-html='message'></div>
       <div slot='footer' class='dialog-footer'>
@@ -77,6 +78,7 @@ export default {
     planOnSuccess(res) {
       this.$emit('triggerLoading');
       this.message = res.message || '导入成功';
+      this.dialogVisible = true
       // this.$alert(res.message || '导入成功', '提示', {
       //   confirmButtonText: '关闭',
       //   callback: async () => {

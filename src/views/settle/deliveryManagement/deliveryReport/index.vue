@@ -9,20 +9,27 @@
           <el-input v-model='searchForm.brandName' size='mini' placeholder='请输入品牌'/>
         </el-form-item>
         <el-form-item label='计划时间：'>
-          <el-date-picker
+<!--          <el-date-picker
             size='mini'
             v-model='planDate'
             value-format='yyyy-MM-dd'
-            type='daterange'
+            type='date'
             unlink-panels
             range-separator='至'
             start-placeholder='开始日期'
             end-placeholder='结束日期'
             :picker-options='pickerOptions'>
-          </el-date-picker>
+          </el-date-picker>-->
+          <el-date-picker v-model='searchForm.startPlanTime' size='mini' style='width:150px'
+                          value-format='yyyy-MM-dd' @change='datePlanChange' type='date'
+                          placeholder='开始日期' />
+          <span style='display:inline-block;width:15px;text-align:center;font-size:18px'>-</span>
+          <el-date-picker v-model='searchForm.endPlanTime' size='mini' style='width:150px'
+                          value-format='yyyy-MM-dd' @change='datePlanChange' type='date'
+                          placeholder='结束日期' />
         </el-form-item>
         <el-form-item label='交车时间：'>
-          <el-date-picker
+<!--          <el-date-picker
             size='mini'
             v-model='deliveryDate'
             value-format='yyyy-MM-dd'
@@ -32,7 +39,14 @@
             start-placeholder='开始日期'
             end-placeholder='结束日期'
             :picker-options='pickerOptions'>
-          </el-date-picker>
+          </el-date-picker>-->
+          <el-date-picker v-model='searchForm.startTime' size='mini' style='width:150px'
+                          value-format='yyyy-MM-dd' @change='dateChange' type='date'
+                          placeholder='开始日期' />
+          <span style='display:inline-block;width:15px;text-align:center;font-size:18px'>-</span>
+          <el-date-picker v-model='searchForm.endTime' size='mini' style='width:150px'
+                          value-format='yyyy-MM-dd' @change='dateChange' type='date'
+                          placeholder='结束日期' />
         </el-form-item>
         <el-form-item>
           <el-button size='small' style='margin-left: 10px;' class='searchBtn' @click='searchBtn'>
@@ -138,11 +152,15 @@ export default {
           },
         }],
       },
-      planDate: ['', ''],
-      deliveryDate: ['', ''],
+      // planDate: ['', ''],
+      // deliveryDate: ['', ''],
       searchForm: {
         consignorName: '',
         brandName: '',
+        startTime: '',
+        endTime: '',
+        startPlanTime: '',
+        endPlanTime: '',
         page: 1,
         rows: 10,
       },
@@ -163,25 +181,38 @@ export default {
     this.searchBtn();
   },
   methods: {
+    // 结束时间
+    datePlanChange(val) {
+      if (this.searchForm.endPlanTime && this.searchForm.startPlanTime && this.compareDate(this.searchForm.startPlanTime, this.searchForm.endPlanTime)) {
+        if (val == this.searchForm.endPlanTime) this.searchForm.endPlanTime = '';
+        if (val == this.searchForm.startPlanTime) this.searchForm.startPlanTime = '';
+        this.$forceUpdate();
+        return this.$message.warning('结束日期必须大于开始日期！');
+      }
+    },
+    // 结束时间
+    dateChange(val) {
+      if (this.searchForm.endTime && this.searchForm.startTime && this.compareDate(this.searchForm.startTime, this.searchForm.endTime)) {
+        if (val == this.searchForm.endTime) this.searchForm.endTime = '';
+        if (val == this.searchForm.startTime) this.searchForm.startTime = '';
+        this.$forceUpdate();
+        return this.$message.warning('结束日期必须大于开始日期！');
+      }
+    },
+    compareDate(d1, d2) {
+      return ((new Date(d1.replace(/-/g, '\/'))) > (new Date(d2.replace(/-/g, '\/'))));
+    },
     btnClick(str, row) {
       switch (str) {
         case 'allInfo':
           this.$refs.deliveryReportInfoRef.dialogOpen(row, {
             ...this.searchForm,
-            startTime: this.deliveryDate[0] ? this.deliveryDate[0] : '',
-            endTime: this.deliveryDate[1] ? this.deliveryDate[1] : '',
-            startPlanTime: this.planDate[0] ? this.planDate[0] : '',
-            endPlanTime: this.planDate[1] ? this.planDate[1] : '',
             status: 0,
           });
           break;
         case 'undeliveredInfo':
           this.$refs.deliveryReportInfoRef.dialogOpen(row, {
             ...this.searchForm,
-            startTime: this.deliveryDate[0] ? this.deliveryDate[0] : '',
-            endTime: this.deliveryDate[1] ? this.deliveryDate[1] : '',
-            startPlanTime: this.planDate[0] ? this.planDate[0] : '',
-            endPlanTime: this.planDate[1] ? this.planDate[1] : '',
             status: 1,
           });
           break;
@@ -205,13 +236,7 @@ export default {
         status,
         message,
         data,
-      } = await receiptReportList({
-        ...this.searchForm,
-        startTime: this.deliveryDate[0] ? this.deliveryDate[0] : '',
-        endTime: this.deliveryDate[1] ? this.deliveryDate[1] : '',
-        startPlanTime: this.planDate[0] ? this.planDate[0] : '',
-        endPlanTime: this.planDate[1] ? this.planDate[1] : '',
-      });
+      } = await receiptReportList(this.searchForm);
       this.tableLoading = false;
       if (status !== 0) return this.$message.warning(message);
       this.tableData = data.records;
@@ -229,7 +254,7 @@ export default {
     // 导出数据
     exportData() {
       let token = getSessionStore('token');
-      window.location.href = `${baseUrl}/platform/receiptManage/exportReceiptReport?access_token=${token}&consignorName=${this.searchForm.consignorName}&brandName=${this.searchForm.brandName}&startTime=${this.deliveryDate[0] ? this.deliveryDate[0] : ''}&endTime=${this.deliveryDate[1] ? this.deliveryDate[1] : ''}&startPlanTime=${this.planDate[0] ? this.planDate[0] : ''}&endPlanTime=${this.planDate[1] ? this.planDate[1] : ''}`;
+      window.location.href = `${baseUrl}/platform/receiptManage/exportReceiptReport?access_token=${token}&consignorName=${this.searchForm.consignorName}&brandName=${this.searchForm.brandName}&startTime=${this.searchForm.startTime ? this.searchForm.startTime : ''}&endTime=${this.searchForm.endTime ? this.searchForm.endTime : ''}&startPlanTime=${this.searchForm.startPlanTime ? this.searchForm.startPlanTime : ''}&endPlanTime=${this.searchForm.endPlanTime ? this.searchForm.endPlanTime : ''}`;
     },
   },
 };
