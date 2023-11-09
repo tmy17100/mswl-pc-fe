@@ -119,7 +119,7 @@
           <el-table-column label='操作' width='460' align='center' fixed='right'>
             <!-- childrenType 100：子数据 0：父数据-->
             <template slot-scope='scope'>
-              <div v-if='scope.row.childrenType === 100'>
+              <div>
                 <div style='display:flex;align-items:center;padding-left: 10px;justify-content: center;'>
                   <el-tooltip placement='bottom' v-if='scope.row.show' effect='light'>
                     <div slot='content'>
@@ -168,56 +168,56 @@
                   <!--                  </el-button>-->
                 </div>
               </div>
-              <div v-else>
-                <div style='display:flex;align-items:center;padding-left: 10px;justify-content: center'
-                  v-if=' searchForm.type === 10 || scope.row.settType === 1 || scope.row.settType === 3'>
-                  <el-tooltip placement='bottom' v-if=' scope.row.show ' effect='light'>
-                    <div slot='content'>
-                      <span style='color: rgb(16, 16, 16);font-weight: 700;'>提示</span><br />
-                      <span>预结算超出合同价，已记录到
-                        <span style='color: rgb(58, 98, 215);
-                          text-decoration: underline;
-                          cursor: pointer;' @click=" $router.push('/settle/exceedContract'); ">
-                          补结算管理
-                        </span>
-                        页面中，下次结算可以选择是否抵消当前超出费用！
-                      </span>
-                    </div>
-                    <i class='el-icon-warning' style='color: red;font-size: 18px;margin-right: 5px;' />
-                  </el-tooltip>
-                  <el-button v-if=' !scope.row.status ' size='mini' class='searchBtn' type='primary'
-                    @click=' changeClick(scope.row.id) '>核对对账单
-                  </el-button>
-                  <el-button size='mini' class='searchBtn' type='primary' @click=' detailClick(scope.row.id) '>详情
-                  </el-button>
-                  <el-button v-if=' !scope.row.status ' size='mini' type='primary'
-                    @click=' auditClick(scope.row.id) '>提交审核
-                  </el-button>
-                  <el-button v-if=' scope.row.status === 1 ' size='mini' type='danger'
-                    @click=' disableClick(scope.row.id) '>取消审核
-                  </el-button>
-                  <!--                  <el-button v-if='scope.row.status===1' size='mini' class='yellow-bg'
-                                               type='primary'>
-                                      添加对账单
-                                    </el-button>-->
-                  <el-button v-if=' scope.row.status === 3 ' size='mini' type='primary'
-                    @click=' invoiceClick(scope.row.id) '>寄送发票
-                  </el-button>
-                  <el-button v-if=' !scope.row.status ' size='mini' type='info' @click=' deleteClick(scope.row.id) '>删除
-                  </el-button>
-                  <el-button v-if=' scope.row.status === 0 ' size='mini' type='primary'
-                    @click=' titleChange(scope.row.id) '>更改标题
-                  </el-button>
-                  <!--                  <el-button v-if='scope.row.status === 2' size='mini' type='primary'
-                                               :loading='invoicingLoading'
-                                               @click='submitBillingClick(scope.row.id)'>
-                                      提交开票
-                                    </el-button>-->
-                  <!--                  <el-button v-if='scope.row.status === 2' size='mini' type='primary'
-                                               @click='fillInInvoice(scope.row.id)'>填写发票
-                                    </el-button>-->
-                </div>
-                <span v-else>--</span>
+              <div>
+<!--                <div style='display:flex;align-items:center;padding-left: 10px;justify-content: center'-->
+<!--                  v-if=' searchForm.type === 10 || scope.row.settType === 1 || scope.row.settType === 3'>-->
+<!--                  <el-tooltip placement='bottom' v-if=' scope.row.show ' effect='light'>-->
+<!--                    <div slot='content'>-->
+<!--                      <span style='color: rgb(16, 16, 16);font-weight: 700;'>提示</span><br />-->
+<!--                      <span>预结算超出合同价，已记录到-->
+<!--                        <span style='color: rgb(58, 98, 215);-->
+<!--                          text-decoration: underline;-->
+<!--                          cursor: pointer;' @click=" $router.push('/settle/exceedContract'); ">-->
+<!--                          补结算管理-->
+<!--                        </span>-->
+<!--                        页面中，下次结算可以选择是否抵消当前超出费用！-->
+<!--                      </span>-->
+<!--                    </div>-->
+<!--                    <i class='el-icon-warning' style='color: red;font-size: 18px;margin-right: 5px;' />-->
+<!--                  </el-tooltip>-->
+<!--                  <el-button v-if=' !scope.row.status ' size='mini' class='searchBtn' type='primary'-->
+<!--                    @click=' changeClick(scope.row.id) '>核对对账单-->
+<!--                  </el-button>-->
+<!--                  <el-button size='mini' class='searchBtn' type='primary' @click=' detailClick(scope.row.id) '>详情-->
+<!--                  </el-button>-->
+<!--                  <el-button v-if=' !scope.row.status ' size='mini' type='primary'-->
+<!--                    @click=' auditClick(scope.row.id) '>提交审核-->
+<!--                  </el-button>-->
+<!--                  <el-button v-if=' scope.row.status === 1 ' size='mini' type='danger'-->
+<!--                    @click=' disableClick(scope.row.id) '>取消审核-->
+<!--                  </el-button>-->
+<!--                  &lt;!&ndash;                  <el-button v-if='scope.row.status===1' size='mini' class='yellow-bg'-->
+<!--                                               type='primary'>-->
+<!--                                      添加对账单-->
+<!--                                    </el-button>&ndash;&gt;-->
+<!--                  <el-button v-if=' scope.row.status === 3 ' size='mini' type='primary'-->
+<!--                    @click=' invoiceClick(scope.row.id) '>寄送发票-->
+<!--                  </el-button>-->
+<!--                  <el-button v-if=' !scope.row.status ' size='mini' type='info' @click=' deleteClick(scope.row.id) '>删除-->
+<!--                  </el-button>-->
+<!--                  <el-button v-if=' scope.row.status === 0 ' size='mini' type='primary'-->
+<!--                    @click=' titleChange(scope.row.id) '>更改标题-->
+<!--                  </el-button>-->
+<!--                  &lt;!&ndash;                  <el-button v-if='scope.row.status === 2' size='mini' type='primary'-->
+<!--                                               :loading='invoicingLoading'-->
+<!--                                               @click='submitBillingClick(scope.row.id)'>-->
+<!--                                      提交开票-->
+<!--                                    </el-button>&ndash;&gt;-->
+<!--                  &lt;!&ndash;                  <el-button v-if='scope.row.status === 2' size='mini' type='primary'-->
+<!--                                               @click='fillInInvoice(scope.row.id)'>填写发票-->
+<!--                                    </el-button>&ndash;&gt;-->
+<!--                </div>-->
+<!--                <span>&#45;&#45;</span>-->
               </div>
             </template>
           </el-table-column>
@@ -2112,7 +2112,6 @@ export default {
       } = await getInvoiceInfo(id);
       if (status !== 0) return this.$message.error(message);
       this.auditData = data;
-      this.basicId = id;
       this.purchaserId = data.purchaserId;
       this.auditVisible = true;
       this.$nextTick(() => {
