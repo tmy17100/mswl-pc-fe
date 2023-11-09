@@ -45,7 +45,7 @@
                           value-format='yyyy-MM-dd' @change='dateChange2' type='date'
                           placeholder='结束日期'/>
         </el-form-item>
-        <el-form-item label='航次结束时间：'>
+        <el-form-item label='航次结束时间：' label-width='110px'>
           <el-date-picker v-model='form.endTime[0]' size='mini' style='width:150px'
                           value-format='yyyy-MM-dd' @change='dateChange3' type='date'
                           placeholder='开始日期'/>
@@ -269,6 +269,7 @@
         </el-table>
       </div>
     </el-dialog>
+    <oil-price-import  ref="oilPriceImport"/>
   </div>
 </template>
 

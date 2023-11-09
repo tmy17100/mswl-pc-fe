@@ -34,7 +34,8 @@
     <div class='content'>
       <div class='tableContainer'>
         <div style='display: flex;justify-content: flex-end;'>
-          <span class='el-icon-download el-icon--right table-btn' @click='download'>模板下载</span>
+          <span  style='cursor:pointer;font-size: 16px;margin-right: 10px;color: rgba(51, 136, 255, 1);display: flex;align-items: center;'
+                class='el-icon-download el-icon--right table-btn' @click='download'>模板下载</span>
           <span style='cursor: pointer'>
             <el-upload ref='upload' class='upload-demo' style='color: rgba(51, 136, 255, 1);' :action='uploadUrl'
               :auto-upload='true' :show-file-list='false' :data='uploadData' :on-success='planOnSuccess'
@@ -42,7 +43,9 @@
               <i class='el-icon-upload el-icon--right'>批量导入</i>
             </el-upload>
           </span>
-          <span @click='exportData' class='el-icon--right table-btn'>导出数据</span>
+          <span @click='exportData'
+                style='cursor:pointer;font-size: 16px;color: rgba(51, 136, 255, 1); line-height: 21px;margin-left: 10px;'
+                class='el-icon--right table-btn'>导出数据</span>
         </div>
         <el-table ref='tableRef' v-loading='tableLoad' :data='TableData' style='width: 100%' border stripe
           :header-cell-style="{ color: '#3B3B3B', 'font-size': '13px', 'height': '48px', background: '#E8E8E8' }"
@@ -445,7 +448,7 @@ export default {
       rules: {
         name: [{
           required: true,
-          message: '请选择委托商',
+          message: '请选择供应商',
           trigger: 'change',
         }],
         line: [{

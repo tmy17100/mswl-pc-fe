@@ -587,6 +587,7 @@ export default {
       if (status !== 0) return this.$message.warning(message);
       this.$message.success(message);
     },
+
     // 修改台账月 -- 打开弹窗
     // ledgerRevise() {
     //   if (!this.checkTableDataProps.length || this.checkTableDataProps.length == 0) return this.$message.error('请选择至少一条数据！');
@@ -794,6 +795,11 @@ export default {
 
       .el-form-item__content {
         line-height: 30px;
+      }
+    }
+    .ml10 {
+      ::v-deep  .upload-demo{
+        margin: -32px 400px;
       }
     }
   }
