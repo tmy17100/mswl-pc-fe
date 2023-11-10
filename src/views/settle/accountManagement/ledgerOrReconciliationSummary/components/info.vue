@@ -82,7 +82,7 @@
 </template>
 
 <script>
-  import { getSummaryPageList } from '@/service/account';
+import {getAccountCollectDetail, getSummaryPageList} from '@/service/account';
   import { getSessionStore } from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
 
@@ -195,12 +195,12 @@
         ];
         for (let index = 0; index < data.length; index++) {
           if (columnIndex === data[index].columnIndex) {
-            const _row = this.filterData(this.tableData, data[index].value)[rowIndex];
-            const _col = _row > 0 ? 1 : 0;
-            return {
-              rowspan: _row,
-              colspan: _col,
-            };
+              const _row = this.filterData(this.tableData, data[index].value)[rowIndex];
+              const _col = _row > 0 ? 1 : 0;
+              return {
+                rowspan: _row,
+                colspan: _col,
+              };
           }
         }
       },
@@ -212,8 +212,12 @@
           if (index === 0) {
             spanOneArr.push(1);
           } else {
+            if (item['consignorName'] !== arr[index - 1]['consignorName']) {
+              spanOneArr.push(1);
+              concatOne = index;
+            }
             // name 修改
-            if (item[value] === arr[index - 1][value]) {
+           else if (item[value] === arr[index - 1][value]) {
               spanOneArr[concatOne] += 1;
               spanOneArr.push(0);
             } else {
@@ -234,7 +238,7 @@
             records,
             total,
           },
-        } = await getSummaryPageList(this.searchForm);
+        } = await getAccountCollectDetail(this.searchForm);
         if (status !== 0) return this.$message.warning(message);
         this.tableLoading = false;
         this.tableData = records;
@@ -260,7 +264,7 @@
           submitType,
           summaryId
         } = this.searchForm;
-        window.location.href = `${baseUrl}/platform/settlement/accountCollect/countExportXls?access_token=${token}&submitType=0&standingBookMonth=${standingBookMonth}&consignorName=${consignorName}&supplierName=${supplierName}&actualSbm=${actualSbm}&submitType=${submitType}&summaryId=${summaryId}`;
+        window.location.href = `${baseUrl}/platform/settlement/portAndWarehouse/accountCollect/export?access_token=${token}&submitType=0&standingBookMonth=${standingBookMonth}&consignorName=${consignorName}&supplierName=${supplierName}&actualSbm=${actualSbm}&submitType=${submitType}&summaryId=${summaryId}`;
       },
     },
   };

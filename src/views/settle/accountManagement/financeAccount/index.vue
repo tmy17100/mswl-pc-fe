@@ -105,6 +105,7 @@
         searchForm: {
           // year: new Date(),
           standingBookMonth: '',
+          summaryId: '',
           consignorName: '',
           supplierName: '',
           submitType: 0,
@@ -218,7 +219,7 @@
           },
           {
             columnIndex: 7,
-            value: 'taxPrice',
+            value: 'srRate',
           },
           {
             columnIndex: 8,
@@ -235,26 +236,27 @@
         ];
         for (let index = 0; index < data.length; index++) {
           if (columnIndex === data[index].columnIndex) {
-            const _row = this.filterData(this.tableData, data[index].value)[rowIndex];
-            const _col = _row > 0 ? 1 : 0;
-            return {
-              rowspan: _row,
-              colspan: _col,
-            };
+              const _row = this.filterData(this.tableData, data[index].value)[rowIndex];
+              const _col = _row > 0 ? 1 : 0;
+              return {
+                rowspan: _row,
+                colspan: _col,
+              };
           }
         }
       },
       // 根据是否有相同数据返回一个如[2,0,3,0,0]格式的数组(公共的)
-      filterData(arr, value) {
-        console.log(arr, value);
+      filterData(arr, value, consignorNameIndex) {
         let spanOneArr = [];
         let concatOne = 0;
         arr.forEach((item, index) => {
           if (index === 0) {
             spanOneArr.push(1);
           } else {
-            // name 修改
-            if (item[value] === arr[index - 1][value]) {
+            if (item['consignorName'] !== arr[index - 1]['consignorName']) {
+              spanOneArr.push(1);
+              concatOne = index;
+            } else if (item[value] === arr[index - 1][value]) {
               spanOneArr[concatOne] += 1;
               spanOneArr.push(0);
             } else {

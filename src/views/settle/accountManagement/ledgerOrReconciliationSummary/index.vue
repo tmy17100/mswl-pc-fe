@@ -83,8 +83,8 @@
       <div class='dialogContent'>
         <el-form :model='from' label-width='110px' :inline='true' :rules='rules'
                  class='demo-form-inline flex1' ref="form">
-          <el-form-item label='台账编号：' prop="ledgerNumber">
-            <el-input v-model='from.ledgerNumber' size='mini' placeholder='请输入台账编号' />
+          <el-form-item label='台账标题：' prop="title">
+            <el-input v-model='from.title' size='mini' placeholder='请输入台账标题'  style="width: 350px"/>
           </el-form-item>
         </el-form>
       </div>
@@ -164,12 +164,12 @@ import {editTheLedgerCode, pageSbmCountList} from '@/service/account';
         dialogTitle: '',
         buttonLoading: false,
         from: {
-          ledgerNumber: '',
+          title: '',
           id: '',
         },
         rules:{
-          ledgerNumber:[
-            { required: true, message: '请输入台账编号', trigger: 'blur' } ,
+          title:[
+            { required: true, message: '请输入台账标题', trigger: 'blur' } ,
             ]
         }
 
@@ -195,9 +195,9 @@ import {editTheLedgerCode, pageSbmCountList} from '@/service/account';
             break;
           case 'edit':
             this.dialogVisible = true;
-            this.dialogTitle = '编辑台账号';
+            this.dialogTitle = '编辑台账标题';
             this.from = {
-              ledgerNumber: row.ledgerNumber,
+              title: row.title,
               id: row.id,
             };
             break;
@@ -252,6 +252,7 @@ import {editTheLedgerCode, pageSbmCountList} from '@/service/account';
               status,
               message,
             } = await editTheLedgerCode(this.from);
+            console.log(this.from)
             if (status !== 0) return this.$message.warning(message);
             this.$message.success(message);
             this.buttonLoading = false;

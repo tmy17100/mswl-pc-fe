@@ -22,9 +22,12 @@ export const
     // 台账管理 台账明细 刷新结算
     refreshAccountList = data => fetch('/platform/settlement/account/addSettlementAccount', data, 'POST'),
     // 台账管理 财务台账/财务调账
-    getPageList = data => fetch('/platform/settlement/accountCollect/pageList', data, 'GET'),
+    getPageList = data => fetch('/platform/settlement/portAndWarehouse/accountCollect/getAccountCollectConsignor', data, 'GET'),
     // 台账管理 汇总表 财务台账/财务调账
     getSummaryPageList = data => fetch('/platform/settlement/accountCollect/pageCountList', data, 'GET'),
+    // 台账管理 台账明细 查询
+    getAccountCollectDetail = data => fetch('/platform/settlement/portAndWarehouse/accountCollect/getAccountCollectDetail', data, 'GET'),
+
     // 台账管理 台账汇总
     pageSbmCountList = data => fetch('/platform/settlement/accountCollect/summary/summaryQuery', data, 'GET'),
     // 台账管理 台账汇总 编辑台账编码
