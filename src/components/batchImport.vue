@@ -32,7 +32,7 @@
 </template>
 
 <script>
-import { getImport } from '@/service/getIP';
+import {getImport} from '@/service/getIP';
 
 export default {
   name: 'batchImport',
@@ -67,7 +67,8 @@ export default {
       dialogVisible: false,
       message: '',
       uploadUrlNew: getImport(this.uploadUrl),
-      loading: false
+      loading: false,
+      result: {}
     };
   },
   methods: {
@@ -77,6 +78,7 @@ export default {
      */
     planOnSuccess(res) {
       this.$emit('triggerLoading');
+      this.result = res;
       this.message = res.message || '导入成功';
       this.dialogVisible = true
       // this.$alert(res.message || '导入成功', '提示', {
@@ -89,7 +91,8 @@ export default {
     dialogClose() {
       this.dialogVisible = false;
       this.message = '';
-      this.$emit('importSuccess');
+      this.$emit('importSuccess', this.result.data || this.result);
+      this.result = {}
     },
     beforeUpload(file) {
       // console.log(file)
