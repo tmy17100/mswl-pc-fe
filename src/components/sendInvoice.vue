@@ -72,6 +72,7 @@
           courierNumber: '',
           sendTime: '',
           remake: '',
+          reconciliator: ''
         },
         rules: {
           courierNumber: [
@@ -114,7 +115,9 @@
             const {
               status,
               message,
-            } = await sendInvoice(this.invoiceData);
+            } = await sendInvoice({
+              ...this.invoiceData
+            });
             this.buttonLoading = false;
             if (status !== 0) return this.$message.warning(message);
             this.$message.success(message);
@@ -123,8 +126,9 @@
           }
         });
       },
-      invoiceOpen(id) {
+      invoiceOpen(id,reconciliator) {
         this.invoiceData.basicId = id;
+        this.invoiceData.reconciliator = reconciliator
         this.invoiceVisible = true;
       },
       invoiceClose() {

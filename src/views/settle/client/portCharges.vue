@@ -138,7 +138,7 @@
                            @click='auditClick(scope.row.id)'>提交审核
                 </el-button>
                 <el-button v-if='scope.row.status === 1' size='mini' type='danger'
-                           @click='disableClick(scope.row.id)'>取消审核
+                           @click='disableClick(scope.row.id,scope.row.reconciliator)'>取消审核
                 </el-button>
                 <el-button v-if='scope.row.status === 3' size='mini' type='primary'
                            @click='invoiceClick(scope.row.id)'>寄送发票
@@ -149,7 +149,7 @@
                 </el-button>
                 <el-button v-if='scope.row.status === 0 ||scope.row.status === -1' size='mini'
                            type='info'
-                           @click='deleteClick(scope.row.id)'>删除
+                           @click='deleteClick(scope.row.id,scope.row.reconciliator)'>删除
                 </el-button>
                 <!--                <el-button v-if='scope.row.status === 2' size='mini' type='primary'
                                            :loading='invoicingLoading' @click='submitBillingClick(scope.row.id)'>
@@ -1382,7 +1382,7 @@
           }
         }
       },
-      deleteClick(id) {
+      deleteClick(id,reconciliator) {
         this.$confirm('确认删除当前对账单吗？', '提示', {
           confirmButtonText: '确定',
           cancelButtonText: '取消',
@@ -1392,7 +1392,7 @@
             const {
               status,
               message,
-            } = await accountDelete(id);
+            } = await accountDelete(id, reconciliator);
             if (status === 0) {
               this.$message.success(message);
               this.searchBtn();
@@ -1417,7 +1417,7 @@
           this.expands.remove(row.id);
         }
       },
-      disableClick(id) {
+      disableClick(id,reconciliator) {
         this.$confirm('确认要取消审核申请吗？', '提示', {
           confirmButtonText: '确定',
           cancelButtonText: '取消',
@@ -1427,7 +1427,7 @@
             const {
               status,
               message,
-            } = await cancelApplyFor(id);
+            } = await cancelApplyFor(id,reconciliator);
             if (status !== 0) return this.$message.warning(message);
             this.$message.success(message);
             await this.accountList();
@@ -1474,6 +1474,7 @@
             } = await changeTitle({
               id,
               title: value,
+              reconciliator: this.TableDatas[0].reconciliator
             });
             if (status !== 0) return this.$message.warning(message);
             this.$message.success(message);
@@ -1546,6 +1547,7 @@
               isDetailedList: this.isSalesList,
               type: 2,
               ...this.auditDataSelectedValue,
+              reconciliator: this.TableDatas[0].reconciliator
             });
             if (status === 0) {
               this.$message.success(message);

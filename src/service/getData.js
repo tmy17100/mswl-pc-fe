@@ -132,7 +132,7 @@ export const stockpileRefreshSettlement = data => fetch('/platform/finance/stock
  * 委托商对账单
  */
 // 推送
-export const dataPush = data => fetch('/platform/price/consignorLine/push', data, 'POST');
+export const dataPush = (id,reconciliator) => fetch(`/platform/price/consignorLine/push?id=${id}&reconciliator=${reconciliator}`, {}, 'POST');
 // 取消推送
 export const cancellation = data => fetch('/platform/price/consignorLine/cancellation', data, 'POST');
 // 对账单分页
@@ -146,7 +146,7 @@ export const addOilPriceLinkage = data => fetch('/platform/settlement/oilPrice/l
 // 对账单-标题修改
 export const changeTitle = data => fetch('/platform/customer/account/changeTitle', data, 'POST');
 // 删除对账单
-export const accountDelete = id => fetch(`/platform/customer/account/delete/${id}`, {}, 'POST');
+export const accountDelete = (id,reconciliator) => fetch(`/platform/customer/account/delete/${id}?${reconciliator}`, {}, 'POST');
 // 对账单详情
 export const accountDetail = id => fetch(`/platform/customer/account/detail/${id}`, {}, 'GET');
 
@@ -228,7 +228,7 @@ export const getFinancePageList = data => fetch('/platform/customer/account/fina
 export const updateAndDeleteAmount = data => fetch('/platform/customer/account/updateAndDeleteAmount', data, 'POST');
 
 // 对账单 核对对账单 通用 取消审核
-export const cancelApplyFor = id => fetch(`/platform/customer/account/cancelApplyFor/${id}`, {}, 'POST');
+export const cancelApplyFor = (id,reconciliator) => fetch(`/platform/customer/account/cancelApplyFor/${id}?${reconciliator}`, {}, 'POST');
 
 // 对账单 核对对账单 通用 提交审核
 export const submitAudit = data => fetch(`/platform/customer/account/submitAudit`, data, 'POST');
@@ -259,7 +259,7 @@ export const addInvoicing = data => fetch('/platform/invoice/manage/Supplementar
 // 寄送发票
 export const sendInvoice = data => fetch('/platform/invoice/manage/sendInvoice', data, 'POST');
 // 已收发票
-export const receiveInvoice = id => fetch(`/platform/invoice/manage/receiveInvoice/${id}`, {}, 'POST');
+export const receiveInvoice = (id,reconciliator) => fetch(`/platform/invoice/manage/receiveInvoice/${id}?reconciliator=${reconciliator}`, {}, 'POST');
 
 // 缓存错误信息记录表
 export const cahcacheDataPage = data => fetch('/platform/maintain/cahcacheDataPage', data, 'POST');

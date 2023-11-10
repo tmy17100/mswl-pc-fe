@@ -37,6 +37,7 @@
         form: {
           id: '',
           fallbackCode: '',
+          reconciliator: ''
         },
         rules: {
           fallbackCode: [{
@@ -51,9 +52,10 @@
       this.defaultForm = JSON.parse(JSON.stringify(this.form));
     },
     methods: {
-      dialogOpen(id) {
+      dialogOpen(id,reconciliator) {
         this.form = JSON.parse(JSON.stringify(this.defaultForm));
         this.form.id = id;
+        this.form.reconciliator = reconciliator
         this.dialogVisible = true;
       },
       dialogClose() {

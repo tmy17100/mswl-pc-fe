@@ -117,7 +117,7 @@
                   @click='auditClick(scope.row.id)'>提交审核
                 </el-button>
                 <el-button v-if='scope.row.status === 1' size='mini' type='danger'
-                  @click='disableClick(scope.row.id)'>取消审核
+                  @click='disableClick(scope.row.id,scope.row.reconciliator)'>取消审核
                 </el-button>
                 <!--                <el-button v-if='scope.row.status===1' size='mini' class='yellow-bg' type='primary'>
                                   添加对账单
@@ -129,7 +129,7 @@
                   @click='invoiceReceived(scope.row.id)'>确认收票
                 </el-button>
                 <el-button v-if='scope.row.status === 5 && settlementFlag' size='mini' type='danger'
-                  @click='invoiceReturn(scope.row.id)'>退回
+                  @click='invoiceReturn(scope.row.id,scope.row.reconciliator)'>退回
                 </el-button>
                 <el-button v-if='scope.row.status === 0' size='mini' type='primary'
                   @click='titleChange(scope.row.id)'>更改标题
@@ -138,13 +138,13 @@
                   @click='collectionClick(scope.row.id)'>催收开票
                 </el-button>
                 <el-button v-if='scope.row.status === 0 || scope.row.status === -1' size='mini' type='info'
-                  @click='deleteClick(scope.row.id)'>删除
+                  @click='deleteClick(scope.row.id,scope.row.reconciliator)'>删除
                 </el-button>
                 <el-button v-if='scope.row.status === 2 && portSettlementFlag' size='mini' type='primary'
                   @click='fillInInvoice(scope.row.id)'>填写发票
                 </el-button>
                 <el-button v-if=' scope.row.status >= 2 ' size='mini' type='primary'
-                           @click='dataPush(scope.row.id) '>推送
+                           @click='dataPush(scope.row.id,scope.row.reconciliator) '>推送
                 </el-button>
                 <el-button v-if=' scope.row.isSend === 1 ' size='mini' type='primary'
                            @click='cancelPush(scope.row.id) '>取消推送
@@ -1482,14 +1482,14 @@ export default {
         }
       }
     },
-    deleteClick(id) {
+    deleteClick(id,reconciliator) {
       this.$confirm('确认删除当前对账单吗？', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning',
       })
         .then(async () => {
-          const res = await accountDelete(id);
+          const res = await accountDelete(id, reconciliator);
           if (res.status === 0) {
             this.$message.success(res.message);
             this.searchBtn();
@@ -1525,7 +1525,7 @@ export default {
         this.expands.remove(row.id);
       }
     },
-    disableClick(id) {
+    disableClick(id,reconciliator) {
       this.$confirm('确认要取消审核申请吗？', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
@@ -1535,7 +1535,7 @@ export default {
           const {
             status,
             message,
-          } = await cancelApplyFor(id);
+          } = await cancelApplyFor(id,reconciliator);
           if (status !== 0) return this.$message.warning(message);
           this.$message.success(message);
           await this.accountList();
@@ -1607,8 +1607,8 @@ export default {
 
         });
     },
-    invoiceReturn(id) {
-      this.$refs.statementReturnedRef.dialogOpen(id);
+    invoiceReturn(id,reconciliator) {
+      this.$refs.statementReturnedRef.dialogOpen(id,reconciliator);
     },
     async titleChange(id) {
       this.$prompt('标题', '更改标题', {
@@ -1623,6 +1623,7 @@ export default {
           } = await changeTitle({
             id,
             title: value,
+            reconciliator: this.TableDatas[0].reconciliator
           });
           if (status !== 0) return this.$message.warning(message);
           this.$message.success(message);
@@ -1682,6 +1683,7 @@ export default {
             id: this.basicId,
             isDetailedList: this.isSalesList,
             type: 8,
+            reconciliator: this.TableDatas[0].reconciliator
           });
           if (status !== 0) this.$message.warning(message);
           this.$message.success(message);
@@ -1950,13 +1952,13 @@ export default {
       }).catch(() => {
       });
     },
-    dataPush(id) {
+    dataPush(id,reconciliator) {
       this.$confirm('确定要推送当前数据吗？', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning',
       }).then(async () => {
-        const { status, message, } = await dataPush({ id });
+        const { status, message, } = await dataPush(id,reconciliator);
         if (status !== 0) return this.$message.warning(message);
         this.$message.success(message);
         await this.accountList();

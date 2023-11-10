@@ -141,6 +141,7 @@
             price: '', // 不含税金额
             taxRate: '', // 税率
             remark: '', // 备注
+            reconciliator: ''
           }],
         },
         formData: {
@@ -151,6 +152,7 @@
           price: '', // 不含税金额
           taxRate: '', // 税率
           remark: '', // 备注
+          reconciliator: ''
         },
         rules: {
           invoiceNo: [{
@@ -193,9 +195,10 @@
     },
     methods: {
       // 打开弹出框
-      openDialog(id) {
+      openDialog(id,reconciliator) {
         this.dialogVisible = true;
         this.basicId = id;
+        this.formData.reconciliator = reconciliator
       },
       // 关闭弹出框
       dialogClose() {

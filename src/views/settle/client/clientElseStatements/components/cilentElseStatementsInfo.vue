@@ -273,7 +273,10 @@ export default {
         status,
         data,
         message,
-      } = await accountDetail(id);
+      } = await accountDetail({
+        id,
+        reconciliator: this.tableData[0].reconciliator
+      });
       this.loading = false;
       if (status !== 0) return this.$message.warning(message);
       this.dialogData = data;

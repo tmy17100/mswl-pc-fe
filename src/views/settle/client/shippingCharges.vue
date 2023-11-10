@@ -139,19 +139,19 @@
                     @click=' auditClick(scope.row.id) '>提交审核
                   </el-button>
                   <el-button v-if=' scope.row.status === 1 ' size='mini' type='danger'
-                    @click=' disableClick(scope.row.id) '>取消审核
+                    @click=' disableClick(scope.row.id,scope.row.reconciliator) '>取消审核
                   </el-button>
                   <el-button v-if=' scope.row.status === 3 ' size='mini' type='primary'
                     @click=' invoiceClick(scope.row.id) '>寄送发票
                   </el-button>
                   <el-button v-if=' scope.row.status === 0 || scope.row.status === -1 ' size='mini' type='info'
-                    @click=' deleteClick(scope.row.id) '>删除
+                    @click=' deleteClick(scope.row.id,scope.row.reconciliator) '>删除
                   </el-button>
                   <el-button v-if=' scope.row.status === 0 ' size='mini' type='primary'
                     @click=' titleChange(scope.row.id) '>更改标题
                   </el-button>
                   <el-button v-if=' scope.row.status >= 2 ' size='mini' type='primary'
-                             @click='dataPush(scope.row.id) '>推送
+                             @click='dataPush(scope.row.id,scope.row.reconciliator) '>推送
                   </el-button>
                   <el-button v-if=' scope.row.isSend === 1 ' size='mini' type='primary'
                              @click='cancelPush(scope.row.id) '>取消推送
@@ -168,7 +168,7 @@
                   <!--                  </el-button>-->
                 </div>
               </div>
-              <div>
+<!--              <div>-->
 <!--                <div style='display:flex;align-items:center;padding-left: 10px;justify-content: center'-->
 <!--                  v-if=' searchForm.type === 10 || scope.row.settType === 1 || scope.row.settType === 3'>-->
 <!--                  <el-tooltip placement='bottom' v-if=' scope.row.show ' effect='light'>-->
@@ -218,7 +218,7 @@
 <!--                                    </el-button>&ndash;&gt;-->
 <!--                </div>-->
 <!--                <span>&#45;&#45;</span>-->
-              </div>
+<!--              </div>-->
             </template>
           </el-table-column>
         </el-table>
@@ -1915,7 +1915,7 @@ export default {
         }
       }
     },
-    deleteClick(id) {
+    deleteClick(id,reconciliator) {
       this.$confirm('确认删除当前对账单吗？', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
@@ -1925,7 +1925,7 @@ export default {
           const {
             status,
             message,
-          } = await accountDelete(id);
+          } = await accountDelete(id,reconciliator);
           if (status === 0) {
             this.$message.success(message);
             this.searchBtn();
@@ -1986,7 +1986,7 @@ export default {
         this.expands.remove(row.id);
       }
     },
-    disableClick(id) {
+    disableClick(id,reconciliator) {
       this.$confirm('确认要取消审核申请吗？', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
@@ -1996,7 +1996,7 @@ export default {
           const {
             status,
             message,
-          } = await cancelApplyFor(id);
+          } = await cancelApplyFor(id,reconciliator);
           if (status !== 0) return this.$message.warning(message);
           this.$message.success(message);
           await this.accountList();
@@ -2134,6 +2134,7 @@ export default {
             id: this.basicId,
             isDetailedList: this.isSalesList,
             type: this.searchForm.type,
+            reconciliator: this.TableDatas[0].reconciliator,
             ...this.auditDataSelectedValue,
           });
           this.submitLoading = false;
@@ -2390,13 +2391,13 @@ export default {
       }).catch(() => {
       });
     },
-    dataPush(id) {
+    dataPush(id,reconciliator) {
       this.$confirm('确定要推送当前数据吗？', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning',
       }).then(async () => {
-        const { status, message, } = await dataPush({ id });
+        const { status, message, } = await dataPush(id,reconciliator);
         if (status !== 0) return this.$message.warning(message);
         this.$message.success(message);
         await this.accountList();
@@ -2416,6 +2417,7 @@ export default {
           } = await changeTitle({
             id,
             title: value,
+            reconciliator: this.TableDatas[0].reconciliator
           });
           if (status !== 0) return this.$message.warning(message);
           this.$message.success(message);

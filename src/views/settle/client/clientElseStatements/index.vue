@@ -137,7 +137,7 @@
                        @click='titleChange(scope.row.id)'>更改标题
             </el-button>
             <el-button v-if=' scope.row.status >= 2 ' size='mini' type='primary'
-                       @click='dataPush(scope.row.id) '>推送
+                       @click='dataPush(scope.row.id,scope.row.reconciliator) '>推送
             </el-button>
             <el-button v-if=' scope.row.isSend === 1 ' size='mini' type='primary'
                        @click='cancelPush(scope.row.id) '>取消推送
@@ -343,13 +343,13 @@ export default {
       }).catch(() => {
       });
     },
-    dataPush(id) {
+    dataPush(id,reconciliator) {
       this.$confirm('确定要推送当前数据吗？', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning',
       }).then(async () => {
-        const { status, message, } = await dataPush({ id });
+        const { status, message, } = await dataPush( id,reconciliator);
         if (status !== 0) return this.$message.warning(message);
         this.$message.success(message);
         await this.getTableData();
@@ -369,6 +369,7 @@ export default {
           } = await changeTitle({
             id,
             title: value,
+            reconciliator: this.tableData[0].reconciliator
           });
           if (status !== 0) return this.$message.warning(message);
           this.$message.success(message);
@@ -469,14 +470,14 @@ export default {
           this.$refs.submitReviewRef.dialogOpen(row.id);
           break;
         case 'cancelReview':
-          this.cancelReview(row.id);
+          this.cancelReview(row.id,row.reconciliator);
           break;
         case 'delete':
-          this.deleteData(row.id);
+          this.deleteData(row.id,row.reconciliator);
           break;
       }
     },
-    cancelReview(id) {
+    cancelReview(id,reconciliator) {
       this.$confirm('确认要取消审核申请吗？', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
@@ -486,7 +487,7 @@ export default {
           const {
             status,
             message,
-          } = await cancelApplyFor(id);
+          } = await cancelApplyFor(id,reconciliator);
           if (status !== 0) return this.$message.warning(message);
           this.$message.success(message);
           await this.getTableData();
@@ -496,7 +497,7 @@ export default {
      * 删除
      * @param id 当前选中数据 id
      */
-    deleteData(id) {
+    deleteData(id,reconciliator) {
       this.$confirm('确认删除当前对账单吗？', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
@@ -506,7 +507,7 @@ export default {
           const {
             status,
             message,
-          } = await accountDelete(id);
+          } = await accountDelete(id,reconciliator);
           if (status !== 0) return this.$message.warning(message);
           this.$message.success(message);
           this.searchBtn();

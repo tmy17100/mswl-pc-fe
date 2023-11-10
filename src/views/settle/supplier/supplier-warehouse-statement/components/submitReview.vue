@@ -247,8 +247,9 @@
       },
     },
     methods: {
-      dialogOpen(id) {
+      dialogOpen(id,reconciliator) {
         this.auditVisible = true;
+        this.auditData.reconciliator = reconciliator
         this.getDetail(id);
       },
       async getDetail(id) {
@@ -329,6 +330,7 @@
               id: this.basicId,
               isDetailedList: this.isSalesList,
               type: this.searchForm.type,
+              reconciliator: this.auditData.reconciliator
             });
             if (status === 0) {
               this.$message.success(message);

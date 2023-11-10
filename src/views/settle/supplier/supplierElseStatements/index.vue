@@ -163,13 +163,13 @@
                        @click='invoiceReceived(scope.row.id)'>确认收票
             </el-button>
             <el-button v-if=' scope.row.status >= 2 ' size='mini' type='primary'
-                       @click='dataPush(scope.row.id) '>推送
+                       @click='dataPush(scope.row.id,scope.row.reconciliator) '>推送
             </el-button>
             <el-button v-if=' scope.row.isSend === 1 ' size='mini' type='primary'
                        @click='cancelPush(scope.row.id) '>取消推送
             </el-button>
-            <!--            <el-button size='mini' type='info' @click='btnClick("delete", scope.row)'>删除
-                        </el-button>-->
+            <el-button size='mini' type='info' @click='btnClick("delete", scope.row)'>删除
+            </el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -423,6 +423,7 @@ methods: {
         } = await changeTitle({
           id,
           title: value,
+          reconciliator: this.tableData[0].reconciliator
         });
         if (status !== 0) return this.$message.warning(message);
         this.$message.success(message);
@@ -473,13 +474,13 @@ methods: {
     }).catch(() => {
     });
   },
-  dataPush(id) {
+  dataPush(id,reconciliator) {
     this.$confirm('确定要推送当前数据吗？', '提示', {
       confirmButtonText: '确定',
       cancelButtonText: '取消',
       type: 'warning',
     }).then(async () => {
-      const { status, message, } = await dataPush({ id });
+      const { status, message, } = await dataPush( id,reconciliator );
       if (status !== 0) return this.$message.warning(message);
       this.$message.success(message);
       await this.accountList();
@@ -603,10 +604,10 @@ methods: {
         this.submitReview(row.id);
         break;
       case 'cancelReview':
-        this.cancelReview(row.id);
+        this.cancelReview(row.id,row.reconciliator);
         break;
       case 'delete':
-        this.deleteData(row.id);
+        this.deleteData(row.id,row.reconciliator);
         break;
     }
   },
@@ -623,14 +624,15 @@ methods: {
         } = await submitAudit({
           isDetailedList: 0,
           id,
-          type: 14
+          type: 14,
+          reconciliator: this.tableData[0].reconciliator
         });
         if (status !== 0) return this.$message.warning(message);
         this.$message.success(message);
         await this.getTableData();
       });
   },
-  cancelReview(id) {
+  cancelReview(id,reconciliator) {
     this.$confirm('确认要取消审核申请吗？', '提示', {
       confirmButtonText: '确定',
       cancelButtonText: '取消',
@@ -640,7 +642,7 @@ methods: {
         const {
           status,
           message,
-        } = await cancelApplyFor(id);
+        } = await cancelApplyFor(id,reconciliator);
         if (status !== 0) return this.$message.warning(message);
         this.$message.success(message);
         await this.getTableData();
@@ -650,7 +652,7 @@ methods: {
    * 删除
    * @param id 当前选中数据 id
    */
-  deleteData(id) {
+  deleteData(id,reconciliator) {
     this.$confirm('确认删除当前数据？', '提示', {
       confirmButtonText: '确定',
       cancelButtonText: '取消',
@@ -660,7 +662,7 @@ methods: {
         const {
           status,
           message,
-        } = await accountDelete(id);
+        } = await accountDelete(id, reconciliato);
         if (status !== 0) return this.$message.warning(message);
         this.$message.success(message);
         this.searchBtn();
