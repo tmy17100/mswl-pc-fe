@@ -137,7 +137,7 @@
     methods: {
       //模板下载
       download() {
-        window.location.href = '/file/交单模板.xlsx';
+        window.location.href = '/file/结算部交单模板.xlsx';
       },
       importSuccess(res) {
         this.result = `成功导入${res.total}辆委托车`;
