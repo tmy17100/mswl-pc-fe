@@ -120,6 +120,8 @@
             <span slot-scope='scope'>{{ scope.row.isStatement === 1 ? '是' : '否' }}</span>
           </el-table-column>
           <el-table-column prop='title' label='对账单标题' align='center'/>
+          <el-table-column prop='createBy' label='录入人' align='center'/>
+          <el-table-column prop='standingBookMonthNo' label='台账生成编号' align='center'/>
           <el-table-column label='操作' width='530' align='center'>
             <template slot-scope='scope'>
               <el-button size='mini' type='primary' @click='detailClick(scope.row.id)'>详情

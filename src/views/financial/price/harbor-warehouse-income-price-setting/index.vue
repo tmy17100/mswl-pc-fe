@@ -79,7 +79,7 @@
               size='mini' class='yellow-bg' @click='btnClick("perfectPrice", scope.row)'>
               完善价格
             </el-button>
-            <el-button size='mini' v-if='scope.row.status !== 1' class='resetBtn'
+            <el-button size='mini' class='resetBtn'
                        @click='btnClick("delete", scope.row)'>删除
             </el-button>
             <el-button size='mini' v-if='scope.row.status === 0' class='searchBtn'

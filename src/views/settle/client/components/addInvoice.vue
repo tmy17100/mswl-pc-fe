@@ -47,7 +47,7 @@
           <el-col :span='12'>
             <el-form-item label='数量：' prop='number' label-width='150px'>
               <el-input
-                v-model.number='invoiceData.number'
+                v-model.number='invoiceData.numberStr'
                 type='textarea'
                 autosize />
             </el-form-item>

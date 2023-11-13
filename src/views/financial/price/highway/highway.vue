@@ -182,7 +182,7 @@
                   v-if="scope.row.status==1&&(scope.row.isPerfectPrice!=1||!scope.row.estimatePrice||scope.row.estimatePrice=='')"
                   size='mini' class='yellow-bg' type='danger' @click='complete(scope.row)'>完善价格
                 </el-button>
-                <el-button v-if='scope.row.status === 0 || scope.row.status === 2' size='mini'
+                <el-button  size='mini'
                            type='info'
                            @click='deleteClick(scope.row.id)'>删除
                 </el-button>

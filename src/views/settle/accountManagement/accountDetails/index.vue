@@ -20,7 +20,7 @@
                     placeholder='请输入供应商名称'></el-input>
         </el-form-item>
         <el-form-item label='台账月：'>
-          <el-input v-model='searchForm.standingBookMonth' size='mini' placeholder='请输入台账月'/>
+          <el-input v-model='searchForm.standingBookMonthStr' size='mini' placeholder='请输入台账月'/>
         </el-form-item>
         <el-form-item label='品牌：'>
           <el-input v-model='searchForm.brandName' size='mini' placeholder='请输入品牌'/>
@@ -286,7 +286,7 @@ export default {
         frameNumber: '',
         consignorName: '',
         supplierName: '',
-        standingBookMonth: '',
+        standingBookMonthStr: '',
         isAccount: '',
         isAdjust: '',
         brandName: '',
