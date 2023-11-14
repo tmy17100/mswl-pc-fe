@@ -1,22 +1,17 @@
 <template>
   <div class="mainContainer">
     <div class="tabs">
-      <div @click="typeFun(4)" class="left" :class="{ active: planType === 4 }">
-        公路
-      </div>
-      <div @click="typeFun(5)" :class="{ active: planType === 5 }">水路</div>
-      <div
-        style="width: 150px"
-        @click="typeFun(11)"
-        :class="{ active: planType === 11 }">
-        水路（资源车）
-      </div>
-      <div
-        @click="typeFun(1)"
-        class="right"
-        :class="{ active: planType === 1 }">
-        提车费
-      </div>
+      <div @click="typeFun(4)" class="left" :class="{ active: planType === 4 }">公路</div>
+      <div @click="typeFun(5)" style="width: 80px" :class="{ active: planType === 5 }">水路</div>
+<!--      <div-->
+<!--        style="width: 150px"-->
+<!--        @click="typeFun(11)"-->
+<!--        :class="{ active: planType === 11 }">-->
+<!--        水路（资源车）-->
+<!--      </div>-->
+      <div @click="typeFun(1)" style="width: 80px" :class="{ active: planType === 1 }"> 提车费</div>
+      <div @click="typeFun(7)" style="width: 140px" :class="{ active: planType === 7 }">公路补结算对账单</div>
+      <div @click="typeFun(8)" style="width: 140px" class="right" :class="{ active: planType === 8 }">水路补结算对账单</div>
     </div>
 
     <div class="nav" v-if="planType === 4 || planType === 5 || planType === 11">
@@ -1894,6 +1889,10 @@
     <statement-returned ref="statementReturnedRef" @success="accountList" />
     <!-- 提车费 -->
     <warehouse-fee v-if="planType === 1" />
+    <!-- 公路补结算对账单 -->
+    <shipping-fee-reimbursement-statement v-if="planType === 7"/>
+    <!-- 水路补结算对账单 -->
+    <shipping-fee-water-reimbursement-statement v-if="planType === 8"/>
   </div>
 </template>
 
@@ -1929,9 +1928,15 @@ import AddContractPrice from '@/components/addContractPrice';
 import SendInvoice from '@/components/sendInvoice';
 import StatementReturned from '@/components/statementReturned';
 import WarehouseFee from '@/views/settle/supplierStatement/warehouseFee.vue';
+import ShippingFeeReimbursementStatement
+  from "@/views/settle/supplierStatement/components/shippingFeeReimbursementStatement.vue";
+import ShippingFeeWaterReimbursementStatement
+  from "@/views/settle/supplierStatement/components/shippingFeeWaterReimbursementStatement.vue";
 
 export default {
   components: {
+    ShippingFeeWaterReimbursementStatement,
+    ShippingFeeReimbursementStatement,
     WarehouseFee,
     StatementReturned,
     SendInvoice,
@@ -3243,7 +3248,7 @@ export default {
     margin-top: 2px;
     display: flex;
     justify-content: space-between;
-    width: 360px;
+    width: 500px;
     margin-bottom: 20px;
 
     div {

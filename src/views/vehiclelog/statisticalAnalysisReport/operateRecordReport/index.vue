@@ -1,12 +1,12 @@
 <template>
   <div class="operate-list">
     <div class="nav">
-      <el-form :inline="true" :model="operateForm" class="operate-form-inline">
+      <el-form :inline="true" :model="searchForm" class="operate-form-inline">
         <el-form-item label="操作人:">
-          <el-input v-model="searchForm.empNm" size='mini' placeholder="单行输入"></el-input>
+          <el-input v-model="searchForm.empNm" size='mini' placeholder="请输入操作人"></el-input>
         </el-form-item>
         <el-form-item label="操作类型:">
-          <el-input v-model="searchForm.operateType" size='mini' placeholder="单行输入"></el-input>
+          <el-input v-model="searchForm.operateType" size='mini' placeholder="请输入操作类型"></el-input>
         </el-form-item>
         <el-form-item>
           <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
@@ -45,7 +45,7 @@
 </template>
 
 <script>
-import {operateRecordReport} from '@/service/vehiclelog';
+// import {operateRecordReport} from '@/service/vehiclelog';
 import { baseUrl } from '@/config/env';
 export default {
   name: "index.vue",

@@ -2,9 +2,10 @@
   <div class='portSettle'>
     <div class='tabs' v-if='!flag'>
       <div @click='typeFun(0)' class='left' :class='{ active: planType === 0 }'>操作费</div>
-      <div @click='typeFun(1)' :class='{ active: planType === 1 }'>燃油费</div>
-      <div @click='typeFun(2)' :class='{ active: planType === 2 }'>堆存费</div>
-      <div @click='typeFun(3)' class='right' :class='{ active: planType === 3 }'>过驳费（资源车）</div>
+      <div @click='typeFun(1)' class="center" :class='{ active: planType === 1 }'>燃油费</div>
+      <div @click='typeFun(2)' class="center" :class='{ active: planType === 2 }'>堆存费</div>
+      <div @click='typeFun(3)'  :class='{ active: planType === 3 }'>过驳费（资源车）</div>
+      <div @click='typeFun(25)' class='right' :class='{ active: planType === 25 }'>操作费补结算对账单</div>
     </div>
     <div class='tabs' v-else>
       <div @click='typeFun(0)' style='border-radius: 10px' :class='{ active: planType === 0 }'>操作费
@@ -12,9 +13,11 @@
     </div>
     <div class='componentsContainer'>
       <operation v-if='planType === 0' ref='operation' />
-      <electrify v-else-if='planType === 1' ref='electrify' />
-      <stockpile v-else-if='planType === 2' ref='stockpile' />
-      <refute-resources-car v-else ref='refuteResourcesCar' />
+      <electrify v-if='planType === 1' ref='electrify' />
+      <stockpile v-if='planType === 2' ref='stockpile' />
+      <refute-resources-car v-if='planType === 3' ref='refuteResourcesCar' />
+      <!-- 操作费补结算对账单 -->
+      <operation-reimbursement-statement v-if="planType === 25"/>
     </div>
   </div>
 </template>
@@ -25,9 +28,12 @@
   import stockpile from '@/views/settle/supplierStatement/components/stockpile.vue';
   import RefuteResourcesCar from '@/views/settle/supplierStatement/components/refuteResourcesCar';
   import { getSessionStore } from '@/config/mUtils';
+  import OperationReimbursementStatement
+    from "@/views/settle/supplierStatement/components/operationReimbursementStatement.vue";
 
   export default {
     components: {
+      OperationReimbursementStatement,
       RefuteResourcesCar,
       operation,
       electrify,
@@ -103,11 +109,16 @@
       .left {
         border-top-left-radius: 10px;
         border-bottom-left-radius: 10px;
+        width: 90px;
+      }
+      .center{
+        width: 90px;
       }
 
       .right {
         border-top-right-radius: 10px;
         border-bottom-right-radius: 10px;
+        width: 150px;
       }
 
       .active {

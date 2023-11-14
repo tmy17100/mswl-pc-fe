@@ -89,10 +89,10 @@
               <span>{{ scope.row.taxRate }}</span>
             </template>
           </el-table-column>
-          <el-table-column label='合计含税费用' prop='taxPrice' align='center' />
-          <el-table-column prop='taxSettPrice' label='合计含税预结算费用' align='center'  width="180px"/>
-          <el-table-column prop='settlementPrice' label='合计结算费用' align='center'  width='100'/>
-          <el-table-column prop='otherPrice' label='其他费用' align='center' />
+<!--          <el-table-column label='合计含税费用' prop='taxPrice' align='center' />-->
+<!--          <el-table-column prop='taxSettPrice' label='合计含税预结算费用' align='center'  width="180px"/>-->
+<!--          <el-table-column prop='settlementPrice' label='合计结算费用' align='center'  width='100'/>-->
+<!--          <el-table-column prop='otherPrice' label='其他费用' align='center' />-->
           <el-table-column prop='deductAmount' label='抵扣费用' align='center' width='150' show-overflow-tooltip />
           <el-table-column prop='createTime' label='对账单生成时间' align='center' width='200'/>
           <el-table-column prop='invoiceNo' label='发票号' width='140' align='center' show-overflow-tooltip />

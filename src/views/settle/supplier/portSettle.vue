@@ -10,11 +10,17 @@
       <div @click='typeFun(0)' style='border-radius: 10px' :class='{ active: planType === 0 }'>操作费
       </div>
     </div>-->
+    <div class='tabs'>
+      <div @click='typeFun(0)' class="left"  :class='{ active: planType === 0}'>港口费用结算</div>
+      <div @click='typeFun(5)' class="right" :class='{ active: planType === 5 }'>港口费用补结算</div>
+    </div>
     <div class='componentsContainer'>
       <operation v-if='planType === 0' ref='operation' />
       <electrify v-else-if='planType === 1' ref='electrify' />
       <stockpile v-else-if='planType === 2' />
       <refute-resources-car v-else-if='planType === 3' />
+      <!--  港口费用补结算   -->
+      <port-supplementary v-if="planType === 5"/>
     </div>
   </div>
 </template>
@@ -25,9 +31,11 @@
   import stockpile from '@/views/settle/supplier/components/stockpile.vue';
   import RefuteResourcesCar from '@/views/settle/supplier/components/refuteResourcesCar';
   import { getSessionStore } from '@/config/mUtils';
+  import PortSupplementary from "@/views/settle/supplier/components/portSupplementary.vue";
 
   export default {
     components: {
+      PortSupplementary,
       RefuteResourcesCar,
       operation,
       electrify,
@@ -105,6 +113,7 @@
       .right {
         border-top-right-radius: 10px;
         border-bottom-right-radius: 10px;
+        margin-right: 250px;
       }
 
       .active {

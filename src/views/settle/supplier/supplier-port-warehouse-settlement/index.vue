@@ -1,6 +1,10 @@
 <template>
   <div class='mainContainer'>
-    <div class='nav'>
+    <div class='tabs'>
+      <div @click='typeFun(0)' class='left' :class='{ active: type === 0 }'>库场及其他结算</div>
+      <div @click='typeFun(6)'  class='right' :class='{ active: type === 6 }'>库场及其他补结算</div>
+    </div>
+    <div class='nav' v-if="type === 0">
       <el-form :model='searchForm' label-width='130px' :inline='true'>
         <el-form-item label='供应商：'>
           <el-input v-model='searchForm.supplierName' size='mini' placeholder='请输入供应商' />
@@ -42,7 +46,7 @@
         </el-form-item>
       </el-form>
     </div>
-    <el-row>
+    <el-row v-if="type === 0">
       <el-col :span='24' style='text-align: end;font-size: 14px!important;' class='exportButton'>
         <div style='display: flex;justify-content: flex-end;'>
           <span @click='download'>模板下载</span>
@@ -51,7 +55,7 @@
         </div>
       </el-col>
     </el-row>
-    <div class='content'>
+    <div class='content' v-if="type === 0">
       <el-table
         ref='registerTable'
         row-key='id'
@@ -68,7 +72,7 @@
         <el-table-column label='供应商' prop='supplierName' align='center' />
         <el-table-column label='结算类型' prop='settlementType' align='center'
                          :formatter='settlementTypeFormat' />
-        <el-table-column label='港口/库房名称' prop='name' align='center' />
+        <el-table-column label='港口/库房名称' prop='name' align='center' width="130"/>
         <el-table-column label='台账月' prop='standingBookMonth' align='center' />
         <el-table-column label='作业时间' prop='taskDate' align='center' />
         <el-table-column label='品牌' prop='brand' align='center' />
@@ -79,7 +83,7 @@
         <el-table-column label='税率（%）' prop='taxRate' align='center' />
         <el-table-column label='含税金额' prop='taxPrice' align='center' />
         <el-table-column label='不含税金额' prop='price' align='center' />
-        <el-table-column label='是否生成对账单' prop='isReconciliation' align='center'
+        <el-table-column label='是否生成对账单' prop='isReconciliation' align='center' width="150"
                          :formatter='isReconciliationFormat' />
       </el-table>
       <div class='paginationContainer'>
@@ -100,6 +104,8 @@
     <generate-statement ref='generateStatementRef' @clearSelectedData='clearSelectedData' />
     <!-- 修改台账月 -->
     <modify-ledger-month ref='modifyLedgerMonthRef' @clearSelectedData='clearSelectedData' />
+    <!-- 库场及其他补结算 -->
+    <supplier-supplementary-settlement  v-if="type === 6"/>
   </div>
 </template>
 
@@ -115,6 +121,7 @@
   import { getSessionStore } from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
   import BatchImport from '@/components/batchImport';
+  import supplierSupplementarySettlement from './components/supplierSupplementarySettlement.vue'
 
   export default {
     name: 'supplierPortWarehouseSettlement',
@@ -122,9 +129,11 @@
       ModifyLedgerMonth,
       GenerateStatement,
       BatchImport,
+      supplierSupplementarySettlement
     },
     data() {
       return {
+        type: 0,
         searchForm: {
           supplierName: '',
           name: '',
@@ -233,6 +242,13 @@
       },
       download() {
         window.location.href = '/file/港口库房供应商结算导入模板.xlsx';
+      },
+      //库场及其他结算/库场及其他补结算切换
+      typeFun(val) {
+        this.type = val;
+        this.$nextTick(() => {
+          this.total = 0;
+        });
       },
       // 查询
       searchBtn() {
@@ -358,8 +374,48 @@
   .mainContainer {
     width: 100%;
     padding: 20px 15px 0 15px;
-    background-color: #fff;
+    //background-color: #fff;
+    height: 0;
+    .tabs {
+      float: left;
+      margin-left: 20px;
+      margin-top: 2px;
+      display: flex;
+      justify-content: space-between;
+      width: 339px;
+      margin-bottom: 20px;
 
+      div {
+        //background: #ccc;
+        width: 120px;
+        height: 30px;
+        line-height: 30px;
+        color: #48599E;
+        text-align: center;
+        font-size: 13px;
+        cursor: pointer;
+        border: 1px solid #48599E;
+        font-weight: 700;
+        transition: all .3s;
+      }
+
+      .left {
+        border-top-left-radius: 10px;
+        border-bottom-left-radius: 10px;
+      }
+
+      .right {
+        /*width: 160px;*/
+        border-top-right-radius: 10px;
+        border-bottom-right-radius: 10px;
+        margin-right: 100px;
+      }
+
+      .active {
+        background: #48599E;
+        color: #fff;
+      }
+    }
     .nav {
       width: 100%;
       display: flex;

@@ -317,12 +317,12 @@ export default {
     },
     // 是否确认删除
     disableClick(id){
-      this.$confirm('确定要禁用当前数据吗？', '提示', {
+      this.$confirm('确定要删除当前数据吗？', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning'
       }).then(async () => {
-        this.invoicingDeletes(id);
+        await this.invoicingDeletes(id);
       }).catch(() => {});
     },
     // 重新提交

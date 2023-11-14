@@ -2,8 +2,10 @@
   <div class='mainContainer'>
     <div class='tabs'>
       <div @click='typeFun(1)' class='left' :class='{ active: searchForm.type === 1 }'>常规车</div>
-      <div @click='typeFun(10)' class='center' :class='{ active: searchForm.type === 10 }'>资源车</div>
-      <div @click='typeFun(2)' class='right' :class='{ active: searchForm.type === 2 }'>港口费用</div>
+      <div @click='typeFun(10)' style="width: 100px" :class='{ active: searchForm.type === 10 }'>资源车</div>
+      <div @click='typeFun(2)' style="width: 100px" :class='{ active: searchForm.type === 2 }'>港口费用</div>
+      <div @click='typeFun(21)' style="width: 200px" :class='{ active: searchForm.type === 21 }'>常规车补结算对账单</div>
+      <div @click='typeFun(22)'style="width: 200px" class='right' :class='{ active: searchForm.type === 22 }'>资源车补结算对账单</div>
     </div>
 
     <div class='nav' v-if="searchForm.type == 1 || searchForm.type == 10">
@@ -1143,6 +1145,10 @@
     <submit-billing ref='submitBillingRef' @submitBilling=' submitBilling ' />
     <!-- 港口费用对账单 -->
     <port-charges v-if="searchForm.type == 2" ref='portChargesRef' />
+    <!-- 常规车补结算对账单 -->
+    <conventional-car-reimbursement-statement v-if="searchForm.type === 21"/>
+    <!-- 资源车补结算对账单 -->
+    <regular-car-reimbursement-statement v-if="searchForm.type === 22"/>
   </div>
 </template>
 
@@ -1183,9 +1189,15 @@ import { incomeSubmitInvoiceAdd } from '@/service/financial';
 import SubmitBilling from '@/components/submitBilling';
 import {push} from "echarts/lib/component/dataZoom/history";
 import PortCharges from "@/views/settle/client/portCharges.vue";
+import ConventionalCarReimbursementStatement
+  from "@/views/settle/client/components/conventional-car-reimbursement-statement.vue";
+import RegularCarReimbursementStatement
+  from "@/views/settle/client/components/regularCarReimbursementStatement.vue";
 
 export default {
   components: {
+    RegularCarReimbursementStatement,
+    ConventionalCarReimbursementStatement,
     PortCharges,
     SubmitBilling,
     AddOilPriceLinkageForm,
@@ -2448,7 +2460,7 @@ export default {
 .mainContainer {
   width: 100%;
   padding: 20px 15px 0 25px;
-  background-color: #fff;
+  //background-color: #fff;
 
   .tabs {
     float: left;
@@ -2456,7 +2468,7 @@ export default {
     margin-top: 2px;
     display: flex;
     justify-content: space-between;
-    width: 239px;
+    width: 450px;
     margin-bottom: 20px;
 
     div {
@@ -2476,6 +2488,8 @@ export default {
     .left {
       border-top-left-radius: 10px;
       border-bottom-left-radius: 10px;
+      width: 100px;
+      margin-left: 16px;
     }
 
     .right {

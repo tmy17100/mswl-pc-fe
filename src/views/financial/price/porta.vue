@@ -69,7 +69,7 @@
           <el-table-column prop='status' label='状态' align='center'>
             <div slot-scope='scope'>{{ getState(scope.row.status) }}</div>
           </el-table-column>
-          <el-table-column label='操作' width='270' align='center'>
+          <el-table-column label='操作' width='360' align='center'>
             <template slot-scope='scope'>
               <div style='display:flex;align-items:center;padding-left: 10px'>
                 <el-button size='mini' class='searchBtn' type='primary'
@@ -87,6 +87,7 @@
                 <el-button v-if='scope.row.status==0 || scope.row.status==2' size='mini' type='info'
                            @click='deleteClick(scope.row.id)'>删除
                 </el-button>
+                <el-button size='mini' class='yellow-bg' type='danger' @click='recordBtn(scope.row)'>补录合同</el-button>
               </div>
             </template>
           </el-table-column>
@@ -278,6 +279,33 @@
             </div>
           </div>
         </div>
+        <div class='operation'>
+          <div class='operationTitle'>
+            <div class='line' />
+            <span>补录合同</span>
+          </div>
+          <div class='operationTable'>
+            <el-table :data='companyData.contractData' border
+                      :header-cell-style="{background:'#E8E8E8',color:'#3B3B3B',height:'35px'}">
+              <el-table-column type='index' label='序号' width='50' align='center'></el-table-column>
+              <el-table-column property='codeNumber' label='合同编号' min-width='150' align='center' />
+              <el-table-column property='contractName' label='合同名称' min-width='150' align='center' />
+              <el-table-column property='typeName' label='合同类型' min-width='100' align='center' />
+              <el-table-column property='rate' label='税率' min-width='150' align='center' />
+              <el-table-column property='' label='含税合同价' min-width='150' align='center' />
+              <el-table-column property='' label='不含税合同价' min-width='150' align='center' />
+              <el-table-column property='startDate' label='开始日期' min-width='100' :formatter='getDate'
+                               align='center' />
+              <el-table-column property='endDate' label='结束日期' min-width='100' :formatter='getDate'
+                               align='center' />
+              <el-table-column width='200px' label='操作' align='center' fixed='right'>
+                <template slot-scope='scope'>
+                  <el-button type='danger' size='small' @click='deleteTableClick(scope.row.id)'>删除</el-button>
+                </template>
+              </el-table-column>
+            </el-table>
+          </div>
+        </div>
         <!--        <div class="operation">-->
         <!--          <div class="operationTitle">-->
         <!--            <div class="line"/>-->
@@ -312,6 +340,7 @@
         </div>
       </div>
     </el-dialog>
+    <port-add-contract ref="portAddContractRef"/>
   </div>
 </template>
 
@@ -329,13 +358,16 @@
     getCarSerieList,
     portConfigureDetail, deletePortConfigure,
     getTypeInfo,
-    contractPageList, enablePortConfigure,
+    contractPageList, enablePortConfigure, getContractInfo, deleteContractInfo,
   } from '@/service/financial';
   import { supplierPublicSelectPort } from '@/service/vehiclelog';
+  import PortAddContract
+    from "@/views/financial/price/port-warehouse-expenditure-price-setting/components/portAddContract.vue";
   // import {supplierPortOtherdetail} from "../../../service/financial";
 
   export default {
     components: {
+      PortAddContract,
       steps,
       divBorder,
     },
@@ -595,6 +627,30 @@
       await this._supplierPublicSelectPort();
     },
     methods: {
+      //补录合同
+      recordBtn(row){
+        this.$refs.portAddContractRef.dialogOpen(row)
+      },
+      //详情-补录合同-删除
+      deleteTableClick(id){
+        this.$confirm('确认删除当前合同吗？', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning',
+        })
+          .then(async () => {
+            const res = await deleteContractInfo(id);
+            if (res.status === 0) {
+              this.$message.success(res.message);
+              await this.detailClick()
+            } else {
+              this.$message.error(res.message);
+            }
+          })
+          .catch(() => {
+          });
+        this.companyData.contractData.splice(index, 1);
+      },
       async batchEnable() {
         if (this.checkTableData === null || this.checkTableData.length === 0) return this.$message.warning('请选择数据后启用！');
         this.$confirm('确认启用当前选中港口装卸费吗？', '提示', {
@@ -917,7 +973,6 @@
       },
       // 详情
       async detailClick(id) {
-        debugger;
         const res = await supplierPortOtherdetail(id);
         this.supplier_name = res.data.portName;
         this.company = res.data.unit;
@@ -931,6 +986,9 @@
           modelLists: res.data.carModelList,
           operateRecordList: res.data.operateRecordList,
         };
+        const res1 = await getContractInfo(id);
+        if (res1.status !== 0) return this.$message.error(res1.message);
+        this.companyData.contractData = res1.data;
         this.detailDialogVisible = true;
       },
       // 修改

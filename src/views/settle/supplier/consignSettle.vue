@@ -3,7 +3,9 @@
     <div class='tabs'>
       <div @click='typeFun(0)' class='left' :class='{ active: planType === 0 }'>公路</div>
       <div @click='typeFun(1)' :class='{ active: planType === 1 }'>水路</div>
-      <div @click='typeFun(2)' class='right' :class='{ active: planType === 2  }'>水路（资源车）</div>
+<!--      <div @click='typeFun(2)' style="width: 180px"  :class='{ active: planType === 2  }'>水路（资源车）</div>-->
+      <div @click='typeFun(3)'  :class='{ active: planType === 3 }'>公路补结算</div>
+      <div @click='typeFun(4)' class="right" :class='{ active: planType === 4 }'>水路补结算</div>
     </div>
     <div class='componentsContainer'>
       <!-- 公路 -->
@@ -12,6 +14,10 @@
       <water v-else-if='planType === 1' ref='waterRef' />
       <!-- 水路（资源车） -->
       <water-resources-car v-else-if='planType === 2' ref='waterResourcesCarRef' />
+      <!--公路补结算-->
+      <high-way-supplementary-settlement v-if="planType === 3"/>
+      <!--水路补结算-->
+      <water-way-supplementary-settlement v-if="planType === 4"/>
     </div>
   </div>
 </template>
@@ -20,9 +26,15 @@
   import highWay from '@/views/settle/supplier/components/highWay';
   import water from '@/views/settle/supplier/components/water';
   import waterResourcesCar from '@/views/settle/supplier/components/waterResourcesCar';
+  import HighWaySupplementarySettlement
+    from "@/views/settle/supplier/components/highWaySupplementarySettlement.vue";
+  import WaterWaySupplementarySettlement
+    from "@/views/settle/supplier/components/waterWaySupplementarySettlement.vue";
 
   export default {
     components: {
+      WaterWaySupplementarySettlement,
+      HighWaySupplementarySettlement,
       highWay,
       water,
       waterResourcesCar,
@@ -69,7 +81,7 @@
       margin-top: 2px;
       display: flex;
       justify-content: space-between;
-      width: 360px;
+      width: 460px;
       margin-bottom: 20px;
 
       div {

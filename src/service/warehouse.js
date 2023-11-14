@@ -3,7 +3,7 @@ import fetch from '@/config/fetch';
 export const
     getSupplier = (data) => fetch('/platform/warehouseManagement/getSupplier', data, 'GET'),
     getName = (data) => fetch('/platform/portWarehouseCost/getName', data, 'GET'),
-    getSupplierById = (data) => fetch(`/platform/portWarehouseCost/getSupplier`, data, 'GET'),
+    getSupplierById = (data) => fetch('/platform/portWarehouseCost/getSupplier', data, 'GET'),
     getTaskType = (data) => fetch('/platform/portWarehouseCost/getTaskType', data, 'GET'),
     // 基础档案-库房管理-START
     warehouseManagementList = (data) => fetch('/platform/warehouseManagement/getPage', data, 'GET'),
@@ -43,11 +43,19 @@ export const
     clientPortWarehouseSettlementRefresh = (data) => fetch('/platform/settlement/consignorPortAndWarehouse/addSettlementFreight', data, 'GET'),
     clientPortWarehouseSettlementUpdateBatchStandingBookMonth = (data) => fetch('/platform/settlement/consignorPortAndWarehouse/updateBatchStandingBookMonth', data, 'GET'),
     // 结算管理-委托商结算管理-港口库房结算-END
+    // 结算管理-委托商结算管理-港口库房补结算-START
+    clientPortWarehouseSettlementPage = (data) => fetch('/platform/settlement/consignorPortAndWarehouse/add/pageList', data, 'GET'),
+    clientPortWarehouseSettlementAdd = (data) => fetch('/platform/settlement/consignorPortAndWarehouse/add/addSettlementFreight', data, 'GET'),
+    clientUpdateBatchStandingBookMonth = (data) => fetch('/platform/settlement/consignorPortAndWarehouse/add/updateBatchStandingBookMonth', data, 'GET'),
+    // 结算管理-委托商结算管理-港口库房补结算-END
     // 结算管理-供应商结算管理-港口库房结算-START
     supplierPortWarehouseSettlementList = (data) => fetch('/platform/settlement/supplierPortAndWarehouse/pageList', data, 'GET'),
     supplierPortWarehouseSettlementRefresh = (data) => fetch('/platform/settlement/supplierPortAndWarehouse/addSettlementFreight', data, 'GET'),
     supplierPortWarehouseSettlementUpdateBatchStandingBookMonth = (data) => fetch('/platform/settlement/supplierPortAndWarehouse/updateBatchStandingBookMonth', data, 'GET'),
     // 结算管理-供应商结算管理-港口库房结算-END
+    // 结算管理-供应商结算管理-港口库房补结算-START
+    supplierPortWarehouseSettlementPageList = (data) => fetch('/platform/settlement/supplierPortAndWarehouse/add/pageList', data, 'GET'),
+    // 结算管理-供应商结算管理-港口库房补结算-END
     // 结算管理-台账管理-港口库房台账-START
     portWarehouseLedgerList = (data) => fetch('/platform/settlement/portAndWarehouse/getPage', data, 'GET'),
     portWarehouseLedgerRefresh = (data) => fetch('/platform/settlement/portAndWarehouse/flashStandingBook', data, 'GET'),

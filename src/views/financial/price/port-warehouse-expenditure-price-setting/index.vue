@@ -78,10 +78,13 @@
                        @click='btnClick("edit",scope.row)'>修改
             </el-button>
             <el-button
-              v-if="scope.row.status==1&&(scope.row.isPerfectPrice!=1||!scope.row.estimatePrice||scope.row.estimatePrice=='')"
-              size='mini' class='yellow-bg' @click='btnClick("perfectPrice",scope.row)'>
-              完善价格
+              size='mini' class='yellow-bg' type='danger' @click='recordBtn(scope.row)'>补录合同
             </el-button>
+<!--            <el-button-->
+<!--              v-if="scope.row.status==1&&(scope.row.isPerfectPrice!=1||!scope.row.estimatePrice||scope.row.estimatePrice=='')"-->
+<!--              size='mini' class='yellow-bg' @click='btnClick("perfectPrice",scope.row)'>-->
+<!--              完善价格-->
+<!--            </el-button>-->
             <el-button size='mini'  class='resetBtn'
                        @click='btnClick("delete",scope.row)'>删除
             </el-button>
@@ -133,6 +136,7 @@
     portWarehouseSupplierPriceSettingDelete, portWarehouseSupplierPriceSettingEnableOrDisabled,
     portWarehouseSupplierPriceSettingList,
   } from '@/service/warehouse';
+  import {getContractPageList} from "@/service/financial";
 
   export default {
     name: 'portWarehouseExpenditurePriceSetting',
@@ -259,6 +263,70 @@
         if (status !== 0) return this.$message.warning(message);
         this.tableData = data.records;
         this.total = data.total;
+      },
+      // 补录合同
+      recordBtn(row) {
+        this.condition.priceInfoId = row.id
+        this.companyId = row.customerId
+        this.condition.contractId = row.contractId
+        this.condition.rate = row.taxRate,
+          this.contractPrice = row.contractPrice
+        this.preparePrice = row.preparePrice
+        this.getContractPage()
+      },
+      //查询
+      async getContractPage() {
+        let obj = {
+          id: this.condition.priceInfoId,
+          companyId: this.companyId ? this.companyId: '',
+          rate: this.condition.rate,
+          contractPrice: this.contractPrice ? this.contractPrice : '',
+          preparePrice:  this.preparePrice ? this.preparePrice : '',
+          page: this.page,
+          row: this.row,
+        };
+        this.contractLoad = true;
+        let res = await getContractPageList(obj);
+        this.contractLoad = false;
+        if (res.status !== 0) {
+          this.$message.error(res.message)
+          this.contractVisible = false
+        } else {
+          this.contractVisible = true
+          this.contractTableData = res.data.records;
+          this.total = res.data.total
+        }
+      },
+      async contractConfirm(){
+        if (!this.condition.price || this.condition.price === '') {
+          return this.$message.warning('请输入不含税金额！');
+        }
+        if (!this.condition.taxPrice || this.condition.taxPrice === '') {
+          return this.$message.warning('请输入含税金额！');
+        }
+        if (!this.selectContract.id || this.selectContract.id === '') {
+          return this.$message.warning('请选择合同！');
+        }
+        this.selectContract = '';
+        let obj = {
+          type: 3,
+          rate: this.condition.rate,
+          taxPrice: this.condition.taxPrice,
+          price: this.condition.price,
+          priceInfoId: this.condition.priceInfoId,
+          contractId: this.condition.contractId,
+          startDate: this.contractTableData[0].startDate? this.contractTableData[0].startDate : '',
+          endDate: this.contractTableData[0].endDate ? this.contractTableData[0].endDate : ''
+        };
+        const res = await addContract(obj)
+        if(res.status !== 0)return this.$message.error((res.message))
+        this.$message.success(res.message);
+        this.contractVisible = false
+      },
+      cancel(){
+        this.condition.price = ''
+        this.condition.taxPrice = ''
+        this.contractVisible = false
       },
       /**
        * 按钮点击

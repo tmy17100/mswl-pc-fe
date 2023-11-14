@@ -1,11 +1,13 @@
 <template>
   <div class='mainContainer' v-loading='importLoading'>
     <div class='tabs'>
-      <div @click='typeFun(0)' class='left' :class='{ active: carType === 0 }'>常规车</div>
-      <div @click='typeFun(1)' class='right' :class='{ active: carType === 1 }'>资源车</div>
+      <div @click='typeFun(0)' style="width: 200px" class='left' :class='{ active: carType === 0 }'>常规车</div>
+      <div @click='typeFun(1)' style="width: 200px" class='center' :class='{ active: carType === 1 }'>资源车</div>
+      <div @click='typeFun(2)' style="width: 350px" class='center' :class='{ active: carType === 2 }'>常规车补结算</div>
+      <div @click='typeFun(7)' style="width: 350px" class='right' :class='{ active: carType === 7 }'>资源车补结算</div>
     </div>
 
-    <div class='nav'>
+    <div class='nav' v-if="carType === 0 || carType === 1">
       <div class='navContainer' style='width: 230px'>
         <p>委托商：</p>
         <el-input v-model='entrustIpt' size='mini' style='width:150px' placeholder='请输入委托商'/>
@@ -92,14 +94,14 @@
       </el-col>
     </el-row>
     <div class='content'>
-      <check-table v-if='carType === 0' :columnOne='columnOne' :dataOne='dataOne'
+      <check-table v-if='carType === 0 ' :columnOne='columnOne' :dataOne='dataOne'
                    :columnTwo='columnTwo'
                    :field='tableField' :childFiled='childName' @checkChange='checkChang'
                    @exportData='exportData' ref='checkTable' @getList='searchBtn'>
         <!-- v-if="!loadTable" -->
         <!-- ref="del"  调用子组件方法 -->
       </check-table>
-      <div class='tableContainer' v-else>
+      <div class='tableContainer' v-if="carType === 1" >
         <el-table v-loading='tableLoading' :data='dataOne' style='width: 100%' border stripe
                   ref='multipleTable'
                   @select='handleCurrentChange' @select-all='handleCurrentChange'
@@ -161,7 +163,7 @@
               {{ scope.row.isReconciliation | tableValueFormat('isReconciliation') }}
             </template>
           </el-table-column>
-          <el-table-column prop='taxPreparePrice' label='对账单标题' width='180px' align='center'
+          <el-table-column prop='title' label='对账单标题' width='180px' align='center'
                            show-overflow-tooltip>
             <template slot-scope='scope'>
               {{ scope.row.title ? scope.row.title : '--' }}
@@ -169,7 +171,7 @@
           </el-table-column>
         </el-table>
       </div>
-      <div class='paginationContainer'>
+      <div class='paginationContainer' v-if="carType === 1">
         <span>共{{ total }}条</span>
         <el-pagination background :page-sizes='[10, 20, 30, 40]'
                        layout='sizes,prev, pager, next,jumper' :total='total'
@@ -250,6 +252,10 @@
         </el-table>
       </div>
     </el-dialog>
+    <!-- 常规车补结算 -->
+    <conventional-car v-if="carType === 2"/>
+    <!-- 资源车补结算 -->
+    <resource-vehicle v-if="carType === 7"/>
   </div>
 </template>
 
@@ -269,9 +275,13 @@ import {
 import {formatDateTime, getSessionStore} from '@/config/mUtils';
 import {baseUrl} from '@/config/env';
 import ImportStatement from '@/views/settle/entrust/components/import-statement';
+import ConventionalCar from "@/views/settle/entrust/components/conventionalCar.vue";
+import ResourceVehicle from "@/views/settle/entrust/components/resourceVehicle.vue";
 
 export default {
   components: {
+    ResourceVehicle,
+    ConventionalCar,
     oilImport,
     checkTable,
     consignorAccount,
@@ -1038,6 +1048,7 @@ export default {
           break;
       }
     },
+
     download() {
       window.location.href = '/file/委托商托运费导入模板（资源车）.xlsx';
     },
@@ -1052,15 +1063,14 @@ export default {
 .mainContainer {
   width: 100%;
   padding: 20px 15px 0 25px;
-  background-color: #fff;
-
+  margin-top: 25px;
   .tabs {
     float: left;
     margin-left: 20px;
     margin-top: 2px;
     display: flex;
     justify-content: space-between;
-    width: 239px;
+    width: 339px;
     margin-bottom: 20px;
 
     div {

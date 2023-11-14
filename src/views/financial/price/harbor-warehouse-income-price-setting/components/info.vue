@@ -76,7 +76,33 @@
           </el-col>
         </el-row>
       </div-border>
-
+      <div-border label='补录合同' class='p20'>
+        <el-table
+          ref='registerTable'
+          row-key='id'
+          :data='form.contractData'
+          style='width: 100%'
+          border
+          :header-cell-style='headerCellStyle'
+        >
+          <el-table-column type='index' label='序号' width='50' align='center'></el-table-column>
+          <el-table-column property='codeNumber' label='合同编号' min-width='150' align='center' />
+          <el-table-column property='contractName' label='合同名称' min-width='150' align='center' />
+          <el-table-column property='typeName' label='合同类型' min-width='100' align='center' />
+          <el-table-column prop='supplementaryContract.rate' label='税率' min-width='150' align='center' />
+          <el-table-column prop='supplementaryContract.taxContractPrice' label='含税合同价' min-width='150' align='center' />
+          <el-table-column prop='supplementaryContract.contractPrice' label='不含税合同价' min-width='150' align='center' />
+          <el-table-column property='startDate' label='开始日期' min-width='100' :formatter='getDate'
+                           align='center' />
+          <el-table-column property='endDate' label='结束日期' min-width='100' :formatter='getDate'
+                           align='center' />
+          <el-table-column width='200px' label='操作' align='center' fixed='right'>
+            <template slot-scope='scope'>
+              <el-button type='danger' size='small' @click='deleteTableClick(scope.row.id)'>删除</el-button>
+            </template>
+          </el-table-column>
+        </el-table>
+      </div-border>
       <div-border label='操作记录' class='p20'>
         <el-table
           ref='registerTable'
@@ -104,6 +130,7 @@
 <script>
   import divBorder from '@/components/divBorder.vue';
   import { portWarehouseConsignorPriceSettingDetail } from '@/service/warehouse';
+  import {deleteContractInfo, getContractInfo} from "@/service/financial";
 
   export default {
     name: 'harborWarehouseIncomePriceSettingInfo',
@@ -155,6 +182,38 @@
         this.formLoading = false;
         if (status !== 0) return this.$message.warning(message);
         this.form = data;
+       let res1 = await getContractInfo(id);
+        this.formLoading = false;
+        if (res1.status !== 0) return this.$message.warning(res1.message);
+        this.form.contractData = res1.data
+      },
+      //详情-补录合同-删除
+      deleteTableClick(id){
+        this.$confirm('确认删除当前合同吗？', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning',
+        })
+          .then(async () => {
+            const res = await deleteContractInfo(id);
+            if (res.status === 0) {
+              this.$message.success(res.message);
+              await this.detailClick()
+            } else {
+              this.$message.error(res.message);
+            }
+          })
+          .catch(() => {
+          });
+        this.form.contractData.splice(index, 1);
+      },
+      // 时间长度处理
+      getDate(row, column, cellValue) {
+        if (cellValue) {
+          return cellValue.substring(0, 10);
+        } else {
+          return '';
+        }
       },
     },
   };

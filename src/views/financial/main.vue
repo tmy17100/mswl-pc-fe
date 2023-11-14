@@ -107,9 +107,9 @@
           <el-menu-item-group v-has="'pc_pay_price_supplier_port'">
             <el-menu-item index='/financial/port'>港口装卸费</el-menu-item>
           </el-menu-item-group>
-          <el-menu-item-group v-has="'pc_pay_price_supplier_port_other'">
-            <el-menu-item index='/financial/porta'>港口其它费</el-menu-item>
-          </el-menu-item-group>
+<!--          <el-menu-item-group v-has="'pc_pay_price_supplier_port_other'">-->
+<!--            <el-menu-item index='/financial/porta'>港口其它费</el-menu-item>-->
+<!--          </el-menu-item-group>-->
           <el-menu-item-group v-has="'pc_pay_price_port_stockpile'">
             <el-menu-item index='/financial/stockpiledPrice'>港口堆存费</el-menu-item>
           </el-menu-item-group>

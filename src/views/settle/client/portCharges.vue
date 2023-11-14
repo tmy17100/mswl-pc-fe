@@ -97,10 +97,10 @@
               <span>{{ scope.row.taxRate }}</span>
             </template>
           </el-table-column>
-          <el-table-column prop='taxPrice' label='合计含税费用' align='center' />
-          <el-table-column prop='taxSettPrice' label='合计含税预结算费用' align='center'  width="180px"/>
-          <el-table-column prop='settlementPrice' label='合计结算费用' align='center'  width='100'/>
-          <el-table-column prop='otherPrice' label='其他费用' align='center' />
+<!--          <el-table-column prop='taxPrice' label='合计含税费用' align='center' />-->
+<!--          <el-table-column prop='taxSettPrice' label='合计含税预结算费用' align='center'  width="180px"/>-->
+<!--          <el-table-column prop='settlementPrice' label='合计结算费用' align='center'  width='100'/>-->
+<!--          <el-table-column prop='otherPrice' label='其他费用' align='center' />-->
           <el-table-column prop='deductAmount' label='抵扣费用' align='center' width='150' show-overflow-tooltip />
           <el-table-column prop='createTime' label='对账单生成时间' min-width='120' align='center' />
           <el-table-column prop='invoiceId' label='发票号' width='140' align='center' show-overflow-tooltip />
@@ -1832,8 +1832,8 @@
   .mainContainer {
     width: 100%;
     padding: 20px 15px 0 25px;
-    margin-top: 30px;
-    background-color: rgb(244, 247, 251);
+    //margin-top: 30px;
+    //background-color: rgb(244, 247, 251);
 
     .line {
       width: 12px;

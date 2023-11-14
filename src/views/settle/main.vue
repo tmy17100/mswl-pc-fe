@@ -196,6 +196,23 @@
             </el-menu-item>
           </el-menu-item-group>
         </el-submenu>
+        <el-submenu index='/settle/settlementAnalysisStatement' v-has="'pc_receipt_manage'">
+          <template slot='title'>
+            <i class='el-icon-s-tools' style='color:#335483' />
+            <span>结算统计分析报表</span>
+          </template>
+          <el-menu-item-group>
+            <el-menu-item index='/settle/settlementAnalysisStatement/settlementProgress'>
+              结算进度统计表
+            </el-menu-item>
+            <el-menu-item index='/settle/settlementAnalysisStatement/IncomeStatistics'>
+              收入台账与开票
+            </el-menu-item>
+            <el-menu-item index='/settle/settlementAnalysisStatement/revenueSegmentation'>
+              收入分段统计表
+            </el-menu-item>
+          </el-menu-item-group>
+        </el-submenu>
       </el-menu>
     </div>
     <div class='content2' :style="`width:${isHidden?'100%':'calc(100% - 221px)'}`"

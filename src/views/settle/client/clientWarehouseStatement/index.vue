@@ -1,6 +1,10 @@
 <template>
   <div class='mainContainer'>
-    <div class='nav'>
+    <div class='tabs'>
+      <div @click='typeFun(13)' class='left' :class='{ active: searchForm.type === 13 }'>港口库房</div>
+      <div @click='typeFun(2)'  class='right' :class='{ active: searchForm.type === 2 }'>港口库房补结算对账单</div>
+    </div>
+    <div class='nav' v-if="searchForm.type === 13">
       <el-form :model='searchForm'  :inline='true'>
         <el-form-item label='对账单编号：' label-width='100px'>
           <el-input v-model='searchForm.settNo' size='mini' placeholder='请输入对账单编号' />
@@ -50,12 +54,12 @@
         </el-form-item>
       </el-form>
     </div>
-    <el-row>
+    <el-row v-if="searchForm.type === 13">
       <el-col :span='24' style='text-align: end;font-size: 14px!important;' class='exportButton'>
         <span @click='exportData'>导出数据</span>
       </el-col>
     </el-row>
-    <div class='content'>
+    <div class='content' v-if="searchForm.type === 13">
       <el-table
         ref='listTable'
         row-key='id'
@@ -162,6 +166,8 @@
     <client-warehouse-statement-info ref='clientWarehouseStatementInfoRef' />
     <!-- 提交审核 -->
     <submit-review  ref='submitReviewRef' :searchBtn="searchBtn"/>
+    <!-- 港口库房补结算对账单 -->
+    <client-warehouse-reimbursement-statement v-if="searchForm.type === 2"/>
   </div>
 </template>
 
@@ -178,12 +184,15 @@
   } from '@/service/getData';
   import {formatDateTime, getSessionStore} from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
+  import clientWarehouseReimbursementStatement
+    from "@/views/settle/client/clientWarehouseStatement/components/clientWarehouseReimbursementStatement.vue";
 
   export default {
     name: 'clientWarehouseStatement',
     components: {
       SubmitReview,
       ClientWarehouseStatementInfo,
+      clientWarehouseReimbursementStatement
     },
     data() {
       return {
@@ -427,6 +436,11 @@
             return '合并价格';
         }
       },
+      // 港口库房/港口库房补结算对账单 切换
+      typeFun(val) {
+        this.searchForm.type = val;
+        //  this.searchBtn();
+      },
       // 查询
       searchBtn() {
         this.searchForm.page = 1;
@@ -526,7 +540,49 @@
   .mainContainer {
     width: 100%;
     padding: 20px 15px 0 15px;
-    background-color: #fff;
+
+    .tabs {
+      float: left;
+      margin-left: 20px;
+      margin-top: 2px;
+      display: flex;
+      justify-content: space-between;
+      width: 260px;
+      margin-bottom: 20px;
+
+      div {
+        //background: #ccc;
+        width: 120px;
+        height: 30px;
+        line-height: 30px;
+        color: #48599E;
+        text-align: center;
+        font-size: 13px;
+        cursor: pointer;
+        border: 1px solid #48599E;
+        font-weight: 700;
+        transition: all .3s;
+      }
+
+      .left {
+        border-top-left-radius: 10px;
+        border-bottom-left-radius: 10px;
+        width: 100px;
+      }
+
+      .right {
+        /*width: 160px;*/
+        border-top-right-radius: 10px;
+        border-bottom-right-radius: 10px;
+        margin-right: 20px;
+        width: 140px;
+      }
+
+      .active {
+        background: #48599E;
+        color: #fff;
+      }
+    }
 
     .nav {
       width: 100%;

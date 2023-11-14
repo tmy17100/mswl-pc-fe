@@ -1,6 +1,10 @@
 <template>
   <div class='mainContainer'>
-    <div class='nav'>
+    <div class='tabs'>
+      <div @click='typeFun(14)' class='left' :class='{ active: searchForm.type === 14 }'>港口库房</div>
+      <div @click='typeFun(27)'  class='right' :class='{ active: searchForm.type === 27 }'>港口库房补结算对账单</div>
+    </div>
+    <div class='nav' v-if="searchForm.type === 14">
       <el-form :model='searchForm' label-width='130px' :inline='true'>
         <el-form-item label='对账单编号：'>
           <el-input v-model='searchForm.settNo' size='mini' placeholder='请输入对账单编号' />
@@ -57,12 +61,12 @@
         </el-form-item>
       </el-form>
     </div>
-    <el-row>
+    <el-row  v-if="searchForm.type === 14">
       <el-col :span='24' style='text-align: end;font-size: 14px!important;' class='exportButton'>
         <span @click='exportData'>导出数据</span>
       </el-col>
     </el-row>
-    <div class='content'>
+    <div class='content'  v-if="searchForm.type === 14">
       <el-table
         ref='listTable'
         row-key='id'
@@ -100,10 +104,10 @@
         <el-table-column prop='otherPrice' label='其他费用金额（含税）' align='center'  width="160px"/>
         <el-table-column prop='taxPrice' label='合计金额（含税）' align='center'  width="130px"/>
         <el-table-column label='税率（%）' prop='taxRate' align='center' width="90"/>
-        <el-table-column label='合计含税费用' prop='taxPrice' align='center' width="130px"/>
-        <el-table-column prop='taxSettPrice' label='合计含税预结算费用' align='center'  width="180px"/>
-        <el-table-column prop='settlementPrice' label='合计结算费用' align='center'  width='100'/>
-        <el-table-column prop='otherPrice' label='其他费用' align='center' />
+<!--        <el-table-column label='合计含税费用' prop='taxPrice' align='center' width="130px"/>-->
+<!--        <el-table-column prop='taxSettPrice' label='合计含税预结算费用' align='center'  width="180px"/>-->
+<!--        <el-table-column prop='settlementPrice' label='合计结算费用' align='center'  width='100'/>-->
+<!--        <el-table-column prop='otherPrice' label='其他费用' align='center' />-->
         <el-table-column prop='deductAmount' label='抵扣费用' align='center' width='150' show-overflow-tooltip />
         <el-table-column prop='createTime' label='对账单生成时间' align='center' width='200'/>
         <el-table-column prop='invoiceNo' label='发票号' width='140' align='center' show-overflow-tooltip />
@@ -198,6 +202,8 @@
     <invoice-information ref='invoiceInformation' @getList='accountList' />
     <!-- 寄送发票 -->
     <send-invoice ref='sendInvoiceRef' @success='accountList' />
+    <!-- 港口库房补结算对账单 -->
+    <supplier-warehouse-reimbursement-statement v-if="searchForm.type === 27"/>
   </div>
 </template>
 
@@ -217,6 +223,8 @@
   import { baseUrl } from '@/config/env';
   import invoiceInformation from "@/components/invoiceInformation";
   import SendInvoice from '@/components/sendInvoice';
+  import supplierWarehouseReimbursementStatement
+    from "@/views/settle/supplier/supplier-warehouse-statement/components/supplier-warehouse-reimbursement-statement.vue";
 
   export default {
     name: 'supplierWarehouseStatement',
@@ -225,6 +233,7 @@
       SubmitReview,
       SupplierWarehouseStatementInfo,
       SendInvoice,
+      supplierWarehouseReimbursementStatement
     },
     data() {
       return {
@@ -257,7 +266,7 @@
         },
         settDate: ['', ''],
         searchForm: {
-          type: '',
+          type: 14,
           settNo: '',
           title: '',
           companyName: '',
@@ -589,6 +598,11 @@
             return '合并价格';
         }
       },
+      // 港口库房/港口库房补结算对账单 切换
+      typeFun(val) {
+        this.searchForm.type = val;
+        //  this.searchBtn();
+      },
       // 查询
       searchBtn() {
         this.searchForm.page = 1;
@@ -695,8 +709,49 @@
   .mainContainer {
     width: 100%;
     padding: 20px 15px 0 15px;
-    background-color: #fff;
 
+    .tabs {
+      float: left;
+      margin-left: 20px;
+      margin-top: 2px;
+      display: flex;
+      justify-content: space-between;
+      width: 260px;
+      margin-bottom: 20px;
+
+      div {
+        //background: #ccc;
+        width: 120px;
+        height: 30px;
+        line-height: 30px;
+        color: #48599E;
+        text-align: center;
+        font-size: 13px;
+        cursor: pointer;
+        border: 1px solid #48599E;
+        font-weight: 700;
+        transition: all .3s;
+      }
+
+      .left {
+        border-top-left-radius: 10px;
+        border-bottom-left-radius: 10px;
+        width: 100px;
+      }
+
+      .right {
+        /*width: 160px;*/
+        border-top-right-radius: 10px;
+        border-bottom-right-radius: 10px;
+        margin-right: 20px;
+        width: 140px;
+      }
+
+      .active {
+        background: #48599E;
+        color: #fff;
+      }
+    }
     .nav {
       width: 100%;
       display: flex;

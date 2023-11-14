@@ -115,7 +115,7 @@
           </el-table-column>
         </el-table>
       </div>
-      <div class='paginationContainer' style='margin-top: 20px'>
+      <div class='paginationContainer' style='margin-top: 20px' >
         <el-pagination
           background
           :page-sizes='[10, 20, 30, 40]'
@@ -216,7 +216,6 @@ import {
 import {formatTime, getSessionStore} from '@/config/mUtils';
 import {baseUrl} from '@/config/env';
 import ImportStatement from '@/views/settle/entrust/components/import-statement';
-import {consignOrPortPriceRefresh} from '@/service/basicfile';
 
 export default {
   components: {
@@ -829,7 +828,6 @@ export default {
       }
     }
   }
-
   ::v-deep .el-table__header .has-gutter tr .el-table-column--selection .cell .el-checkbox::after {
     color: #606266;
     content: "全选";

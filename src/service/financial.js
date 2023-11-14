@@ -120,7 +120,14 @@ export const lineConsignorLineList = (data) => fetch('/platform/price/consignorL
 export const lineConfigSelectOpt = (data) => fetch('/platform/sys/lineConfig/selectOpt', data, 'GET');
 // 合同 —— 分页
 export const contractPageList = (data) => fetch('/platform/contractAffairs/pageSelectList', data, 'GET');
-//
+//详情-补录合同查询
+export const getContractInfo = (id) => fetch(`/platform/supplementary/contract/query?id=${id}`, {}, 'GET');
+//详情-补录合同-查询
+export const getContractPageList = (data) => fetch('/platform/supplementary/contract/getPage', data, 'GET');
+//详情-补录合同-新增
+export const addContract = (data) => fetch('/platform/supplementary/contract/add', data, 'POST');
+//详情-补录合同-删除
+export const deleteContractInfo = (data) => fetch('/platform/supplementary/contract/delete', data, 'POST');
 export const lineConfigStop = (data) => fetch('/platform/price/consignorLine/statusSettings', data, 'POST');
 // 收入线路价格设置详情
 export const lineConfigDetail = (data) => fetch(`/platform/price/consignorLine/detail/${data} `, {}, 'GET');

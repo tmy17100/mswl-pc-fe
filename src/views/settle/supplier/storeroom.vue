@@ -1,6 +1,6 @@
 <template>
   <div class='stockpile' v-loading='importLoading'>
-    <div class='nav'>
+    <div class='nav' >
       <el-form :model='form' label-width='130px' :inline='true' class='demo-form-inline flex1'>
         <el-form-item label='供应商：'>
           <el-input v-model='form.supplierName' size='mini' placeholder='请输入供应商名称'/>
@@ -1079,6 +1079,46 @@ export default {
   padding: 20px 15px 0 25px;
   height: 100%;
 
+  .tabs {
+    float: left;
+    margin-left: 20px;
+    margin-top: 2px;
+    display: flex;
+    justify-content: space-between;
+    width: 460px;
+    margin-bottom: 20px;
+
+    div {
+      //background: #ccc;
+      width: 120px;
+      height: 30px;
+      line-height: 30px;
+      color: #48599E;
+      text-align: center;
+      font-size: 13px;
+      cursor: pointer;
+      border: 1px solid #48599E;
+      font-weight: 700;
+      transition: all .3s;
+    }
+
+    .left {
+      border-top-left-radius: 10px;
+      border-bottom-left-radius: 10px;
+    }
+
+    .right {
+      /*width: 160px;*/
+      border-top-right-radius: 10px;
+      border-bottom-right-radius: 10px;
+      margin-right: 250px;
+    }
+
+    .active {
+      background: #48599E;
+      color: #fff;
+    }
+  }
   .exportButton {
     span {
       color: rgba(51, 136, 255, 1);

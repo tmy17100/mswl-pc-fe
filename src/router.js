@@ -214,6 +214,11 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
     settlementDelivery = r => require.ensure([], () => r(require('./views/settle/deliveryManagement/settlementDelivery/index')), 'settlementDelivery'),
     deliveryReport = r => require.ensure([], () => r(require('./views/settle/deliveryManagement/deliveryReport/index')), 'deliveryReport'),
     // 回单 END
+    //结算统计分析报表 START
+    settlementProgress = r => require.ensure([], () => r(require('./views/settle/settlementAnalysisStatement/settlementProgress.vue')), 'settlementProgress'),
+    IncomeStatistics = r => require.ensure([], () => r(require('./views/settle/settlementAnalysisStatement/IncomeStatistics.vue')), 'IncomeStatistics'),
+    revenueSegmentation = r => require.ensure([], () => r(require('./views/settle/settlementAnalysisStatement/revenueSegmentation.vue')), 'revenueSegmentation'),
+    //结算统计分析报表 END
 
     // 收款/付款
     statistics = r => require.ensure([], () => r(require('./views/financial/report/statistics/index')), 'statistics'),
@@ -1056,6 +1061,24 @@ export default new Router({
                             'path': '/settle/deliveryReport',
                             'name': 'deliveryReport',
                             'component': deliveryReport
+                        },
+                        // 结算进度统计表
+                        {
+                            'path': '/settle/settlementAnalysisStatement/settlementProgress',
+                            'name': 'settlementProgress',
+                            'component': settlementProgress
+                        },
+                        // 收入台账与开票
+                        {
+                            'path': '/settle/settlementAnalysisStatement/IncomeStatistics',
+                            'name': 'IncomeStatistics',
+                            'component': IncomeStatistics
+                        },
+                        // 收入分段统计表
+                        {
+                            'path': '/settle/settlementAnalysisStatement/revenueSegmentation',
+                            'name': 'revenueSegmentation',
+                            'component': revenueSegmentation
                         }
                     ]
                 },

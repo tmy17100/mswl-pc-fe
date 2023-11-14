@@ -64,12 +64,17 @@ export const getResourceVehiclePageList = data => fetch('/platform/settlement/su
 export const refreshSupplierResourcesCar = data => fetch('/platform/settlement/supplierLine/addSupplierResourcesCar', data, 'POST');
 // 水路-资源车-修改台账月
 export const updateStandingBookMonth = data => fetch('/platform/settlement/supplierLine/updateStandingBookMonth', data, 'POST');
+// 补结算首页分页查询
+export const supplierLinePage = data => fetch('/platform/settlement/supplierLine/add/pageList', data, 'POST');
+
 /**
  * 供应商
  * 港口费用结算
  */
 // 操作费分页查询
 export const supplierPortOperationPageList = data => fetch('/platform/settlement/supplierPortOperation/pageList', data, 'POST');
+// 操作费补结算分页查询
+export const supplierPortOperationPage = data => fetch('/platform/settlement/supplierPortOperation/add/pageList', data, 'POST');
 /**
  * 供应商
  * 提车费结算
