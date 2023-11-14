@@ -292,7 +292,7 @@
       </div>
       <div class='paginationContainer'>
         <span>共{{ total }}条</span>
-        <el-pagination background :page-sizes='[10, 20, 50, 100, 200]' layout='sizes,prev, pager, next,jumper'
+        <el-pagination background :page-sizes='[50, 100, 200, 400, 800, 1000]' layout='sizes,prev, pager, next,jumper'
           :total='total' :current-page.sync='page' @size-change='contractSizeChange'
           @current-change='contractCurrentChange' @prev-click='contractCurrentChange'
           @next-click='contractCurrentChange' />

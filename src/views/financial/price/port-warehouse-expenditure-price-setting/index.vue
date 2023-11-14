@@ -15,6 +15,13 @@
         <el-form-item label='港口/库房名称：'>
           <el-input v-model='searchForm.name' size='mini' placeholder='请输入港口/库房名称' />
         </el-form-item>
+        <el-form-item label='结算方式：'>
+          <el-select v-model='searchForm.contractType' size='mini' filterable style='width:100%'
+                     placeholder='请选择结算类型' value-key='id'>
+            <el-option v-for='item in contractTypeOptions' :key='item.value' :label='item.label'
+                       :value='item.value' />
+          </el-select>
+        </el-form-item>
         <el-form-item>
           <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
           <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
@@ -177,6 +184,7 @@
           }],
         },
         searchForm: {
+          contractType: '',
           page: 1,
           rows: 10,
         },
@@ -198,6 +206,20 @@
           {
             value: 0,
             label: '库房',
+          },
+        ],
+        contractTypeOptions: [
+          {
+            value: 0,
+            label: '合同价',
+          },
+          {
+            value: 1,
+            label: '预结算价格',
+          },
+          {
+            value: 2,
+            label: '只有预估算价',
           },
         ],
         selectedData: [],
@@ -413,7 +435,7 @@
       // 导出数据
       exportData() {
         let token = getSessionStore('token');
-        window.location.href = `${baseUrl}/platform/price/supplier/portAndWarehouse/priceExport?access_token=${token}&supplierName=${this.searchForm.supplierName || ''}&settlementType=${this.searchForm.settlementType || ''}&name=${this.searchForm.name || ''}`;
+        window.location.href = `${baseUrl}/platform/price/supplier/portAndWarehouse/priceExport?access_token=${token}&supplierName=${this.searchForm.supplierName || ''}&settlementType=${this.searchForm.settlementType || ''}&name=${this.searchForm.name || ''}&contractType=${this.searchForm.contractType || ''}`;
       },
       selectionChange(selectionRow) {
         this.selectedData = selectionRow;

@@ -25,6 +25,14 @@
             <el-option label='已失效' value='2'></el-option>
           </el-select>
         </el-form-item>
+        <el-form-item label='结算方式:'>
+          <el-select v-model='form.type' filterable size='mini' placeholder='请选择结算方式'>
+            <el-option label='全部' value=''></el-option>
+            <el-option label='合同' value='0'></el-option>
+            <el-option label='预结算' value='1'></el-option>
+            <el-option label='预估' value='2'></el-option>
+          </el-select>
+        </el-form-item>
 
         <el-form-item>
           <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
@@ -545,6 +553,7 @@
           startAddressName: '',
           endAddressName: '',
           status: '',
+          type: '',
           page: 1,
           rows: 10,
         },
@@ -1082,8 +1091,9 @@
           startAddressName,
           endAddressName,
           status,
+          type,
         } = this.form;
-        window.location.href = `${baseUrl}/platform/price/highwayLine/highWayLinePriceExport?access_token=${token}&highwayName=${highwayName}&contractName=${contractName}&contractCode=${contractCode}&startAddressName=${startAddressName}&endAddressName=${endAddressName}&status=${status}`;
+        window.location.href = `${baseUrl}/platform/price/highwayLine/highWayLinePriceExport?access_token=${token}&highwayName=${highwayName}&contractName=${contractName}&contractCode=${contractCode}&startAddressName=${startAddressName}&endAddressName=${endAddressName}&status=${status}&type=${type}`;
       },
     },
   };

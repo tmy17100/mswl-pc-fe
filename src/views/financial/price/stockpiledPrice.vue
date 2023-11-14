@@ -24,6 +24,15 @@
                      :value='item.value' />
         </el-select>
       </div>
+      <div class='navContainer' style='width: 230px'>
+        <p>类型：</p>
+        <el-select v-model='condition.contractType' size='mini' filterable style='width:150px'
+                   placeholder='请选择类型'>
+          <el-option v-for='item in contractTypeOption' :key='item.label' :label='item.label'
+                     :value='item.value' />
+        </el-select>
+                  
+      </div>
       <div class='navBtn'>
         <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
         <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
@@ -578,6 +587,7 @@
           portName: '', // 港口名称
           // startTime: '', // 有效起始
           status: '', // 状态
+          contractType: '',  // 类型
         },
         stateOption: [
           {
@@ -595,6 +605,24 @@
           {
             value: 2,
             label: '已失效',
+          },
+        ],
+        contractTypeOption: [
+          {
+            value: '',
+            label: '全部',
+          },
+          {
+            value: 0,
+            label: '固定',
+          },
+          {
+            value: 1,
+            label: '阶梯',
+          },
+          {
+            value: -1,
+            label: '无',
           },
         ],
         page: 1,  // 当前页
@@ -806,6 +834,7 @@
             portName: this.condition.portName,
             // startTime:this.condition.startTime,
             status: this.condition.status,
+            contractType: this.condition.contractType,
             rows: this.size,
             page: this.page,
           },
@@ -853,6 +882,7 @@
         this.condition = {
           portName: '',
           status: '',
+          contractType: '',
         }
       },
       // 更改每页条数
@@ -1121,7 +1151,7 @@
       //导出数据
       exportData() {
         let token = getSessionStore('token');
-        window.location.href = `${baseUrl}/platform/price/port/stockpile/export?access_token=${token}&portName=${this.condition.portName}&state=${this.condition.state}`;
+        window.location.href = `${baseUrl}/platform/price/port/stockpile/export?access_token=${token}&portName=${this.condition.portName}&state=${this.condition.state}&contractType=${this.condition.contractType}`;
       },
     },
   };
