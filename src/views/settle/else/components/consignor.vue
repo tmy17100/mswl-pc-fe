@@ -42,7 +42,7 @@
           </el-table-column>
           <el-table-column label='操作' width='530' align='center'>
             <template slot-scope='scope'>
-              <el-button size='mini' type='primary' @click='detailClick(scope.row.id)'>详情
+              <el-button size='mini' type='primary' @click='detailClick(scope.row.id,scope.row.companyType)'>详情
               </el-button>
               <el-button  v-if='scope.row.title === null & scope.row.isReconciliation == null' type="warning"  size="mini"
                          @click='addBtn( scope.row,0)'>添加标题
@@ -178,8 +178,8 @@ export default {
       this.expensepaging();
     },
     //详情
-    detailClick(id){
-      this.$refs.oilDetails.dialogOpen(id)
+    detailClick(id,companyType){
+      this.$refs.oilDetails.dialogOpen(id,companyType)
     },
     // 添加
     addBtn(row){
