@@ -139,7 +139,7 @@ export const discountPagination = (data) => fetch('/platform/deductionInvoicingC
 // 折扣发票 -- 新增
 export const newInvoice = (data) => fetch('/platform/deductionInvoicingCost/add', data, 'POST');
 // 折扣开票 -- 删除
-export const invoicingDelete = (id) => fetch(`/platform/deductionInvoicingCost/delete/${id}`, {}, 'POST');
+export const invoicingDelete = (id) => fetch(`/platform/deductionInvoicingCost//delete/${id}`, {}, 'POST');
 // 折扣开票 -- 修改
 export const invoicingModification = (data) => fetch(`/platform/deductionInvoicingCost/update`, data, 'POST');
 // 折扣开票 -- 查看详情
@@ -155,6 +155,8 @@ export const againDiscount = (id) => fetch(`/platform/deductionInvoicingCost/res
  */
 //查询
 export const getPage = (data) => fetch('/platform/oilPriceCost/getPage', data, 'GET');
+//分页查询
+export const getPageList = (id) => fetch('/platform/oilPriceCost/getPageSet', id, 'GET');
 //详情
 export const getDetail = (id) => fetch('/platform/oilPriceCost/detail', id, 'GET');
 //修改

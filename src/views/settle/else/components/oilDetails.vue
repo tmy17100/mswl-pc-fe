@@ -134,7 +134,7 @@
   </el-dialog>
 </template>
 <script>
-import {getDetail} from "@/service/contract";
+import {getDetail, getPageList} from "@/service/contract";
 import {getPageId} from "@/service/DevOps";
 
 export default {
@@ -178,10 +178,20 @@ export default {
       }
     },
   },
+  watch: {
+    activeName(val) {
+      if (val === 'first') {
+        this.getPageId();
+      } else if (val === 'second') {
+        this.getPageList();
+      }
+    },
+  },
   methods: {
     dialogOpen(id) {
       this.detailDialogVisible = true;
       this.getPageId(id)
+      this.getPageList(id)
     },
     async getPageId(id) {
       const {
@@ -193,11 +203,21 @@ export default {
       });
       if (status !== 0) return this.$message.warning(message);
       this.detailData = data;
-      if(this.detailData.companyType === 0){
-        this.detailTable = data.settlementConsignorFreightInfos;
-      }else {
-        this.detailTable = data.settlementSupplierFreightInfos
-      }
+      this.total = data.total;
+    },
+    async getPageList(id) {
+      const {
+        status,
+        message,
+        data,
+      } = await getPageList({
+        id,
+        type: this.detailData.companyType,
+        page: this.searchForm.page,
+        rows: this.searchForm.rows
+      });
+      if (status !== 0) return this.$message.warning(message);
+      this.detailTable = data;
       this.total = data.total;
     },
     // 结算费用条数
