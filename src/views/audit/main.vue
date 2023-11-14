@@ -65,6 +65,9 @@
           <el-menu-item-group v-has='"pc_reexamine_account_recon"'>
             <el-menu-item index='/audit/statementReview'>对账单复核</el-menu-item>
           </el-menu-item-group>
+          <el-menu-item-group v-has='"pc_auditor_child_update"'>
+            <el-menu-item index='/audit/dataModification'>数据修改审核</el-menu-item>
+          </el-menu-item-group>
         </el-submenu>
         <el-submenu index='/audit/financialAudit' v-has="'pc_auditor_manage'">
           <template slot='title' v-has="'pc_auditor_settlement'">
@@ -284,7 +287,8 @@
     .content2 > .massLoss-list, .content2 > .logisticsConfig,
     .content2 > .finance-income, .content2 > .price-highway,
     .content2 > .main, .content2 > .supplierTrain,
-    .content2 > .otherFees, .content2 > .mainContainer {
+    .content2 > .otherFees, .content2 > .mainContainer,
+    .content2 > .data-modification {
       height: calc(100% - 30px);
       overflow-y: auto;
     }

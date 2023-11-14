@@ -1,6 +1,13 @@
 import fetch from '@/config/fetch';
 
 /**
+ * 数据修改审核
+ */
+export const dataModificationList = data => fetch('/platform/tranportChildUpdate/audit/page', data, 'GET');
+export const dataModificationDetailList = data => fetch('/platform/tranportChildUpdate/audit/detail', data, 'GET');
+export const dataModificationAgreeOrRefuse = data => fetch('/platform/tranportChildUpdate/audit/agreeOrRefuse', data, 'POST');
+
+/**
  * 审核人员管理
  */
 export const auditTypeSelectList = data => fetch('/platform/sys/auditType/selectList', data, 'POST');

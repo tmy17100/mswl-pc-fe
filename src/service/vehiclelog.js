@@ -1,5 +1,9 @@
 import fetch from '@/config/fetch';
 
+
+// 提交修改数据申请
+export const commit = (data) => fetch('/platform/transportChild/update/commit', data, 'POST');
+
 /**
  * 预报计划
  */

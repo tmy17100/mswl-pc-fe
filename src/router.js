@@ -176,6 +176,7 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
     deductCost = r => require.ensure([], () => r(require('./views/audit/auditManagement/deduct.vue')), 'deductCost'),
     accountStatement = r => require.ensure([], () => r(require('./views/audit/auditManagement/accountStatement.vue')), 'accountStatement'),
     statementReview = r => require.ensure([], () => r(require('./views/audit/auditManagement/statementReview.vue')), 'statementReview'),
+    dataModification = r => require.ensure([], () => r(require('./views/audit/auditManagement/dataModification.vue')), 'dataModification'),
 
 
     income = r => require.ensure([], () => r(require('./views/statistical/financialStatements/income.vue')), 'income'),
@@ -1485,6 +1486,14 @@ export default new Router({
                             'component': statementReview,
                             'meta': {
                                 'title': '对账单复核'
+                            }
+                        },
+                        {
+                            'path': '/audit/dataModification',
+                            'name': 'dataModification',
+                            'component': dataModification,
+                            'meta': {
+                                'title': '数据修改审核'
                             }
                         },
                         // 财务审核-整车结算
