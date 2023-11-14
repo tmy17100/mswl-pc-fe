@@ -301,7 +301,7 @@
                                    align='center' />
                   <el-table-column width='200px' label='操作' align='center' fixed='right'>
                     <template slot-scope='scope'>
-                      <el-button type='danger' size='small' @click='deleteTableClick(scope.row.id)'>删除</el-button>
+                      <el-button type='danger' size='small' @click='deleteTableClick(scope.row)'>删除</el-button>
                     </template>
                   </el-table-column>
                 </el-table>
@@ -508,7 +508,7 @@
           background
           :page-sizes='[10, 20, 30, 40]'
           layout='total, sizes, prev, pager, next, jumper'
-          :total='total'
+          :total='contractTotal'
           @size-change='addContractSizeChange'
           @current-change='addContractCurrentChange'
           :current-page.sync='page'
@@ -602,6 +602,7 @@
         page: 1,
         rows: 10,
         row: 10,
+        contractTotal: 0,
         conditionTotal: 0,
         contractLoad: false,
         contractData: [],
@@ -773,24 +774,23 @@
         this.detailDialogVisible = true;
       },
       //详情-补录合同-删除
-      deleteTableClick(id){
+      deleteTableClick(row){
         this.$confirm('确认删除当前合同吗？', '提示', {
           confirmButtonText: '确定',
           cancelButtonText: '取消',
           type: 'warning',
         })
           .then(async () => {
-            const res = await deleteContractInfo(id);
-            if (res.status === 0) {
-              this.$message.success(res.message);
-              await this.detailClick()
-            } else {
-              this.$message.error(res.message);
+            let obj = {
+              priceInfoId: row.supplementaryContract.priceInfoId,
+              contractId: row.supplementaryContract.contractId,
+              type: 3,
             }
+            const res = await deleteContractInfo(obj);
+            if (res.status !== 0) return this.$message.error(res.message);
+            this.$message.success(res.message);
+            this.detailDialogVisible = false;
           })
-          .catch(() => {
-          });
-        this.detailData.contractData.splice(index, 1);
       },
       async changeClick(id, type) {
         this.editType = type;
@@ -849,18 +849,20 @@
       },
       // 补录合同
        recordBtn(row) {
-         this.condition.priceInfoId = row.id
+         this.condition.id = row.id
          this.companyId = row.customerId
-         this.condition.contractId = row.contractId
          this.condition.rate = row.taxRate,
          this.contractPrice = row.contractPrice
          this.preparePrice = row.preparePrice
+         this.startDate = row.startDate
+         this.endDate = row.endDate
+         this.selectContract = '';
          this.getContractPage()
       },
       //查询
       async getContractPage() {
         let obj = {
-          id: this.condition.priceInfoId,
+          id: this.condition.id,
           companyId: this.companyId ? this.companyId: '',
           rate: this.condition.rate,
           contractPrice: this.contractPrice ? this.contractPrice : '',
@@ -877,7 +879,7 @@
         } else {
           this.contractVisible = true
           this.contractTableData = res.data.records;
-          this.total = res.data.total
+          this.contractTotal = res.data.total
         }
       },
      async contractConfirm(){
@@ -890,16 +892,15 @@
         if (!this.selectContract.id || this.selectContract.id === '') {
           return this.$message.warning('请选择合同！');
         }
-       this.selectContract = '';
         let obj = {
           type: 3,
           rate: this.condition.rate,
           taxPrice: this.condition.taxPrice,
           price: this.condition.price,
-          priceInfoId: this.condition.priceInfoId,
-          contractId: this.condition.contractId,
-          startDate: this.contractTableData[0].startDate? this.contractTableData[0].startDate : '',
-          endDate: this.contractTableData[0].endDate ? this.contractTableData[0].endDate : ''
+          priceInfoId: this.condition.id,
+          contractId: this.selectContract.id,
+          startDate: this.startDate,
+          endDate: this.endDate
         };
         const res = await addContract(obj)
        if(res.status !== 0)return this.$message.error((res.message))
@@ -944,11 +945,11 @@
         }
       },
       addContractSizeChange(rows) {
-        this.condition.row = rows;
+        this.row = rows;
         this.getContractPage();
       },
       addContractCurrentChange(page) {
-        this.condition.page = page;
+        this.page = page;
         this.getContractPage();
       },
       //修改金额-打开对话框

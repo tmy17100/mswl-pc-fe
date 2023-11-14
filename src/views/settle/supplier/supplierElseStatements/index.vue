@@ -100,8 +100,8 @@
         <el-table-column prop='otherPrice' label='其他费用金额（含税）' align='center'  width="160px"/>
         <el-table-column prop='taxPrice' label='合计金额（含税）' align='center'  width="130px"/>
         <el-table-column label='税率（%）' prop='taxRate' align='center' width="90"/>
-        <el-table-column label='合计含税费用' prop='taxPrice' align='center' width="140"/>
-        <el-table-column prop='settlementPrice' label='合计结算费用' align='center'  width='100'/>
+<!--        <el-table-column label='合计含税费用' prop='taxPrice' align='center' width="140"/>-->
+<!--        <el-table-column prop='settlementPrice' label='合计结算费用' align='center'  width='100'/>-->
         <el-table-column prop='deductAmount' label='抵扣费用' align='center' width='150' show-overflow-tooltip />
         <el-table-column prop='createTime' label='对账单生成时间' align='center' width='200'/>
         <el-table-column prop='invoiceNo' label='发票号' width='140' align='center' show-overflow-tooltip />
@@ -245,7 +245,7 @@ export default {
     },
     settDate: ['', ''],
     searchForm: {
-      type: '',
+      type: 17,
       settNo: '',
       title: '',
       companyName: '',
@@ -686,7 +686,6 @@ methods: {
 .mainContainer {
   width: 100%;
   padding: 20px 15px 0 15px;
-  background-color: #fff;
 
   .nav {
     width: 100%;

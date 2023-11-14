@@ -395,7 +395,7 @@
                   <el-button
                     type="danger"
                     size="small"
-                    @click="deleteTableClick(scope.row.id)"
+                    @click="deleteTableClick(scope.row)"
                     >删除</el-button
                   >
                 </template>
@@ -1974,18 +1974,20 @@ export default {
     },
     // 补录合同
     recordBtn(row) {
-      this.condition.priceInfoId = row.id;
+      this.condition.id = row.id;
       this.portName = row.portName;
-      this.condition.contractId = row.contractId;
       this.condition.rate = row.taxRate;
       this.contractPrice = row.contractPrice;
       this.preparePrice = row.preparePrice;
+      this.startDate = row.startDate
+      this.endDate = row.endDate
+      this.selectContract = '';
       this.getContractPage();
     },
     //查询
     async getContractPage() {
       let obj = {
-        id: this.condition.priceInfoId,
+        id: this.condition.id,
         portName: this.portName ? this.portName : '',
         contractPrice: this.contractPrice ? this.contractPrice : '',
         preparePrice: this.preparePrice ? this.preparePrice : '',
@@ -2014,20 +2016,15 @@ export default {
       if (!this.selectContract.id || this.selectContract.id === '') {
         return this.$message.warning('请选择合同！');
       }
-      this.selectContract = '';
       let obj = {
         type: 5,
         rate: this.condition.rate,
         taxPrice: this.condition.taxPrice,
         price: this.condition.price,
-        priceInfoId: this.condition.priceInfoId,
-        contractId: this.condition.contractId,
-        startDate: this.contractTableData[0].startDate
-          ? this.contractTableData[0].startDate
-          : '',
-        endDate: this.contractTableData[0].endDate
-          ? this.contractTableData[0].endDate
-          : '',
+        priceInfoId: this.condition.id,
+        contractId: this.selectContract.id,
+        startDate: this.startDate,
+        endDate: this.endDate
       };
       const res = await addContract(obj);
       if (res.status !== 0) return this.$message.error(res.message);
@@ -2177,23 +2174,23 @@ export default {
       this.contractTypeIpt = '';
     },
     //详情-补录合同-删除
-    deleteTableClick(id) {
+    deleteTableClick(row) {
       this.$confirm('确认删除当前合同吗？', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning',
       })
         .then(async () => {
-          const res = await deleteContractInfo(id);
-          if (res.status === 0) {
-            this.$message.success(res.message);
-            await this.detailClick();
-          } else {
-            this.$message.error(res.message);
+          let obj = {
+            priceInfoId: row.supplementaryContract.priceInfoId,
+            contractId: row.supplementaryContract.contractId,
+            type: 5,
           }
+          const res = await deleteContractInfo(obj);
+          if (res.status !== 0) return this.$message.error(res.message);
+          this.$message.success(res.message);
+          this.detailDialogVisible = false;
         })
-        .catch(() => {});
-      this.detailData.contractData.splice(index, 1);
     },
     // 时间长度处理
     getDate(row, column, cellValue) {

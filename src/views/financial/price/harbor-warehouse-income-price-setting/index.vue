@@ -368,7 +368,7 @@
       // 导出数据
       exportData() {
         let token = getSessionStore('token');
-        window.location.href = `${baseUrl}/platform/price/consignor/portAndWarehouse/priceExport?access_token=${token}&customerName=${this.searchForm.customerName || ''}&settlementType=${this.searchForm.settlementType || ''}&name=${this.searchForm.name || ''}`;
+        window.location.href = `${baseUrl}/platform/price/consignor/portAndWarehouse/priceExport?access_token=${token}&customerName=${this.searchForm.customerName || ''}&settlementType=${this.searchForm.settlementType || ''}&name=${this.searchForm.name || ''}&contractType=${this.searchForm.contractType}`;
       },
       selectionChange(selectionRow) {
         this.selectedData = selectionRow;

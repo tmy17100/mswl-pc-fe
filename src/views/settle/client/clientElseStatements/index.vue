@@ -185,7 +185,6 @@ import {getSessionStore} from "@/config/mUtils";
 import {baseUrl} from "@/config/env";
 import invoiceInformation from "@/components/invoiceInformation.vue";
 import SendInvoice from "@/components/sendInvoice.vue";
-
 export default {
   components: {SendInvoice, invoiceInformation, SubmitReview, clientElseStatementInfo},
   data() {
@@ -531,7 +530,6 @@ export default {
 .mainContainer {
   width: 100%;
   padding: 20px 15px 0 15px;
-  background-color: #fff;
 
   .nav {
     width: 100%;

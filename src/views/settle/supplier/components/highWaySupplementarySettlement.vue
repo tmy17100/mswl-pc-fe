@@ -55,7 +55,6 @@
           <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
           <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
           <el-button size='small' type='primary' @click='addBtn'>生成对账单</el-button>
-          <!--          <el-button size='small' type='primary' @click='ledgerRevise'>修改台账月</el-button>-->
         </el-form-item>
       </el-form>
     </div>
@@ -64,7 +63,7 @@
         <span @click='download' class='pointer'>模板下载</span>
         <span style='cursor: pointer;display: inline-block;'>
         <import-statement @getList='_supplierLinePageList(0)'
-                          @changeImportLoading='changeImportLoading' :type='4'/>
+                          @changeImportLoading='changeImportLoading' :type='23'/>
         </span>
         <span @click='exportData'>导出数据</span>
       </el-col>
@@ -127,10 +126,7 @@
           </el-table-column>
           <el-table-column prop='taxRate' label='税率(%)' align='center'/>
           <el-table-column prop='taxContractPrice' label='含税合同价' align='center'/>
-          <el-table-column prop='contractPrice' label='不含税合同价' align='center'/>
           <el-table-column prop='taxPreparePrice' label='含税预结算价' align='center'/>
-          <el-table-column prop='preparePrice' label='不含税预结算价' width='110' align='center'/>
-          <el-table-column prop='oilPrice' label='油价联动金额' width='100' align='center'/>
           <el-table-column prop='isReconciliation' label='生成对账单' align='center'>
             <template slot-scope='scope'>{{ scope.row.isReconciliation |isReconciliationFormat }}
             </template>
@@ -169,63 +165,6 @@
         <template slot='label3'>其他费用</template>
       </accountAddState>
     </el-dialog>
-    <!-- 修改台账月 -->
-<!--    <el-dialog title='修改台账月' :visible.sync='ledgerVisible' width='750px' center-->
-<!--               @close='ledgerClose'>-->
-<!--      <div class='ledger'>-->
-<!--        <div class='leader-input'>-->
-<!--          <span>请输入台账月：</span>-->
-<!--          <el-input style='display:inline-block' size='small' type='text' v-model='ledger'/>-->
-<!--          <div style='display:inline-block;width:calc(100% - 300px);text-align:right'>-->
-<!--            <el-button size='small' class='searchBtn' @click='ledgerChange'>确 定</el-button>-->
-<!--            <el-button size='small' class='resetBtn' @click='ledgerClose'>取 消</el-button>-->
-<!--          </div>-->
-<!--        </div>-->
-<!--        <el-table-->
-<!--          v-loading='ledgerLoad'-->
-<!--          :data='ledgerData'-->
-<!--          style='width: 100%'-->
-<!--          border-->
-<!--          :header-cell-style="{background:'#E8E8E8',color:'#3B3B3B'}"-->
-<!--        >-->
-<!--          <el-table-column prop='batchNumber' label='批次号' min-width='150' show-overflow-tooltip-->
-<!--                           align='center'/>-->
-<!--          <el-table-column prop='waybillNo' label='运单号' min-width='150' show-overflow-tooltip-->
-<!--                           align='center'/>-->
-<!--          <el-table-column prop='frameNumber' label='车架号' min-width='150' show-overflow-tooltip-->
-<!--                           align='center'/>-->
-<!--          <el-table-column prop='brandName' label='品牌' min-width='100' show-overflow-tooltip-->
-<!--                           align='center'/>-->
-<!--          <el-table-column prop='modelName' label='型号' min-width='100' show-overflow-tooltip-->
-<!--                           align='center'/>-->
-
-<!--          <el-table-column width='160' label='起始地' align='center' show-overflow-tooltip>-->
-<!--            <template slot-scope='scope'>-->
-<!--              {{ scope.row.startType == 0 ? scope.row.startName : scope.row.startPortName }}-->
-<!--            </template>-->
-<!--          </el-table-column>-->
-<!--          <el-table-column width='160' label='交车地' align='center' show-overflow-tooltip>-->
-<!--            <template slot-scope='scope'>-->
-<!--              {{-->
-<!--                scope.row.deliveryType == 0 ? scope.row.deliveryName : scope.row.deliveryPortName-->
-<!--              }}-->
-<!--            </template>-->
-<!--          </el-table-column>-->
-<!--          &lt;!&ndash;          <el-table-column prop="departurePlace" label="起始地" min-width="150" show-overflow-tooltip&ndash;&gt;-->
-<!--          &lt;!&ndash;                           align="center"/>&ndash;&gt;-->
-<!--          &lt;!&ndash;          <el-table-column prop="arrivePlace" label="交车地" min-width="150" show-overflow-tooltip&ndash;&gt;-->
-<!--          &lt;!&ndash;                           align="center"/>&ndash;&gt;-->
-<!--          <el-table-column prop='standingBookMonth' label='台账月' min-width='120'-->
-<!--                           show-overflow-tooltip align='center'/>-->
-<!--          <el-table-column label='操作' width='60px' align='center'>-->
-<!--            <template slot-scope='scope'>-->
-<!--              <i class='el-icon-error' style='font-size: 20px;'-->
-<!--                 @click='delLedger(scope.$index)'></i>-->
-<!--            </template>-->
-<!--          </el-table-column>-->
-<!--        </el-table>-->
-<!--      </div>-->
-<!--    </el-dialog>-->
   </div>
 </template>
 
@@ -376,7 +315,7 @@ export default {
         isReconciliation: this.form.isRecon,
         title:this.form.title,
       }
-      window.exportExcel(`${baseUrl}/platform/settlement/supplierLine/exportXls?access_token=${token}`, exportParams, '供应商公路托运费结算');
+      window.exportExcel(`${baseUrl}/platform/settlement/supplierLine/add/exportXls?access_token=${token}`, exportParams, '供应商公路托运费补结算');
 
     },
     // 分页查询
@@ -437,67 +376,21 @@ export default {
         });
       }
       if (supplierFlag) return this.$message.warning('只能选择同一家供应商数据！');
-      if (taxFlag) return this.$message.warning('部分数据税率不相等！');
       if (reconciliationFlag) return this.$message.warning('部分数据已生成对账单！');
-
-      this.$confirm('请选择结算方式', '提示', {
-        confirmButtonText: '合同价',
-        cancelButtonText: '预结算',
-        distinguishCancelAndClose: true,
-        type: 'warning',
-      })
-        .then(() => {
           let type = false;
           this.checkTableDataProps.forEach((item) => {
             if (!item.taxContractPrice || item.taxContractPrice == '' || !item.contractPrice || item.contractPrice == '') {
               type = true;
             }
           });
-          if (type) {
-            this.$message.warning('操作失败，部分数据未拥有预结算价！');
-            return;
-          }
-          this.settlement = 1;
           // 生成对账单弹窗显示
+          this.settlement === 1
           this.addFlag = true;
           this.$nextTick(() => {
             this.$refs.accountAddState.init(this.checkTableDataProps);
           });
           // 判断是否是导入生成对账单
           this.importShow = false;
-        })
-        .catch((action) => {
-          console.log(111, action);
-          if (action == 'close') return;
-          let type = false;
-          let state = false;
-          this.checkTableDataProps.forEach((item) => {
-            if (item.taxContractPrice && item.taxContractPrice != '' && item.contractPrice && item.contractPrice != '') {
-              type = true;
-            }
-          });
-          if (type) {
-            this.$message.warning('部分数据只能使用合同价！');
-            return;
-          }
-          this.checkTableDataProps.forEach((item) => {
-            if (!item.taxPreparePrice || item.taxPreparePrice == '' || !item.preparePrice || item.preparePrice == '') {
-              state = true;
-            }
-          });
-          if (state) {
-            this.$message.warning('操作失败，部分数据未拥有预结算价！');
-            return;
-          }
-          this.settlement = 2;
-          // 生成对账单弹窗显示
-          this.addFlag = true;
-          this.$nextTick(() => {
-            this.$refs.accountAddState.init(this.checkTableDataProps);
-          });
-          // 判断是否是导入生成对账单
-          this.importShow = false;
-        });
     },
     // 查询
     searchBtn() {
@@ -538,44 +431,6 @@ export default {
         return this.$message.warning('结束日期必须大于开始日期！');
       }
     },
-    // 修改台账月 -- 打开弹窗
-    // ledgerRevise() {
-    //   if (!this.checkTableDataProps.length || this.checkTableDataProps.length == 0) return this.$message.error('请选择至少一条数据！');
-    //   if (this.checkTableDataProps.length > 100) return this.$message.error('最多选择100条数据！');
-    //   this.ledgerData = this.checkTableDataProps;
-    //   this.ledgerVisible = true;
-    // },
-    // 修改台账月 -- 删除
-    delLedger(index) {
-      this.ledgerData.splice(index, 1);
-    },
-    // 修改台账月 -- 确认
-    async ledgerChange() {
-      const params = {
-        standingBookMonth: this.ledger,
-        freightList: [],
-      };
-      this.ledgerData.forEach((res) => {
-        params.freightList.push({id: res.id});
-      });
-      await updateStandingBook(params)
-        .then((res) => {
-          if (res.status === 0) {
-            this.$message.success(res.message);
-            this.ledgerVisible = false;
-            this.searchBtn();
-          } else {
-            this.$message.error(res.message);
-          }
-        });
-    },
-    // 修改台账月 -- 取消(关闭弹窗)
-    ledgerClose() {
-      this.ledger = '';
-      this.ledgerData = [];
-      this.ledgerVisible = false;
-    },
-
     getSummaries(param) {
       const {
         columns,
@@ -595,12 +450,12 @@ export default {
       return sums;
     },
     // 导入
-    importClick(index, row) {
-      if (this.checkList.length < 3) return this.$message.warning('至少选择三个条件');
-      this.visible = false;
-      this.importShow = true;
-      this.addFlag = true;
-    },
+    // importClick(index, row) {
+    //   if (this.checkList.length < 3) return this.$message.warning('至少选择三个条件');
+    //   this.visible = false;
+    //   this.importShow = true;
+    //   this.addFlag = true;
+    // },
     tableRowClassName({row}) {
       if (row.remark === '价格异常') return 'ui-warning-row';
       return '';
@@ -654,9 +509,6 @@ export default {
     },
     download() {
       window.location.href = '/file/供应商导入模板（含结算方式）.xlsx';
-    },
-    OilDownload() {
-      window.location.href = '/file/油价联动模板.xlsx';
     },
     changeImportLoading(flag) {
       this.importLoading = flag;

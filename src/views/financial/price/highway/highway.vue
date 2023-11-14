@@ -31,7 +31,7 @@
         <el-form-item label='结算方式:'>
           <el-select v-model='form.type' filterable size='mini' placeholder='请选择结算方式'>
             <el-option label='全部' value=''></el-option>
-            <el-option label='合同' value='0'></el-option>
+            <el-option label='合同 ' value='0'></el-option>
             <el-option label='预结算' value='1'></el-option>
             <el-option label='预估' value='2'></el-option>
           </el-select>
@@ -343,7 +343,7 @@
                                align='center' />
               <el-table-column width='200px' label='操作' align='center' fixed='right'>
                 <template slot-scope='scope'>
-                  <el-button type='danger' size='small' @click='deleteTableClick(scope.row.id)'>删除</el-button>
+                  <el-button type='danger' size='small' @click='deleteTableClick(scope.row)'>删除</el-button>
                 </template>
               </el-table-column>
             </el-table>
@@ -527,7 +527,7 @@
             background
             :page-sizes='[10, 20, 30, 40]'
             layout='total, sizes, prev, pager, next, jumper'
-            :total='total'
+            :total='contractTotal'
             @size-change='addContractSizeChange'
             @current-change='addContractCurrentChange'
             :current-page.sync='page'
@@ -587,7 +587,6 @@
           customerCarName: '',//交车地
           transportType: '',
           status: '',
-          type: '',
           page: 1,
           rows: 10,
         },
@@ -670,6 +669,7 @@
           price:'',
           taxPrice: '',
         },
+        contractTotal: 0,
         contractLoad: false,
         //总数据条数
         total: 0,
@@ -677,6 +677,7 @@
         page: 1,
         //每页显示多少条数据
         row: 10,
+
       };
 
     },
@@ -869,24 +870,23 @@
         this.detailDialogVisible = true
       },
       //详情-补录合同-删除
-      deleteTableClick(id){
+      deleteTableClick(row){
         this.$confirm('确认删除当前合同吗？', '提示', {
           confirmButtonText: '确定',
           cancelButtonText: '取消',
           type: 'warning',
         })
           .then(async () => {
-            const res = await deleteContractInfo(id);
-            if (res.status === 0) {
-              this.$message.success(res.message);
-              await this.detailClick()
-            } else {
-              this.$message.error(res.message);
+            let obj = {
+              priceInfoId: row.supplementaryContract.priceInfoId,
+              contractId: row.supplementaryContract.contractId,
+              type: 1,
             }
+            const res = await deleteContractInfo(obj);
+            if (res.status !== 0) return this.$message.error(res.message);
+            this.$message.success(res.message);
+            this.detailDialogVisible = false
           })
-          .catch(() => {
-          });
-        this.detailData.contractData.splice(index, 1);
       },
       // 修改
       async changeClick(id, type) {
@@ -969,24 +969,25 @@
        *  补录合同
        */
       recordBtn(row) {
-        this.condition.priceInfoId = row.id
+        this.condition.id = row.id
         this.companyId = row.customerId
-        this.condition.contractId = row.contractId
         this.condition.rate = row.taxRate,
         this.contractPrice = row.contractPrice
         this.preparePrice = row.preparePrice
+        this.startDate = row.startDate
+        this.endDate = row.endDate
         this.selectContract = '';
         this.getContractPage()
       },
       //查询
       async getContractPage() {
         let obj = {
-          id: this.condition.priceInfoId,
+          id: this.condition.id,
           companyId: this.companyId,
           contractPrice: this.contractPrice ? this.contractPrice : '',
           preparePrice:  this.preparePrice ? this.preparePrice : '',
-          page: this.page,
-          row: this.row,
+          page: this.condition.page,
+          row: this.condition.row,
         };
         this.contractLoad = true;
         let res = await getContractPageList(obj);
@@ -1015,10 +1016,10 @@
           rate: this.condition.rate,
           taxPrice: this.condition.taxPrice,
           price: this.condition.price,
-          priceInfoId: this.condition.priceInfoId,
-          contractId: this.condition.contractId,
-          startDate: this.contractTableData[0].startDate? this.contractTableData[0].startDate : '',
-          endDate: this.contractTableData[0].endDate ? this.contractTableData[0].endDate : ''
+          priceInfoId: this.condition.id,
+          contractId: this.selectContract.id,
+          startDate: this.startDate,
+          endDate: this.endDate
         };
         const res = await addContract(obj)
         if(res.status !== 0)return this.$message.error((res.message))
@@ -1031,11 +1032,11 @@
         this.contractVisible = false
       },
       addContractSizeChange(rows) {
-        this.condition.row = rows;
+        this.row = rows;
         this.getContractPage();
       },
       addContractCurrentChange(page) {
-        this.condition.page = page;
+        this.page = page;
         this.getContractPage();
       },
       /**
@@ -1188,8 +1189,9 @@
           customerCarName,
           transportType,
           status,
+          type
         } = this.form;
-        window.location.href = `${baseUrl}/platform/price/consignorLine/linePriceExport?access_token=${token}&customerName=${customerName}&contractName=${contractName}&contractCode=${contractCode}&startAddressName=${startAddressName}&endAddressName=${endAddressName}&customerCarName=${customerCarName}&transportType=${transportType}&status=${status}`;
+        window.location.href = `${baseUrl}/platform/price/consignorLine/linePriceExport?access_token=${token}&customerName=${customerName}&contractName=${contractName}&contractCode=${contractCode}&startAddressName=${startAddressName}&endAddressName=${endAddressName}&customerCarName=${customerCarName}&transportType=${transportType}&status=${status}&type=${type}`;
       },
     },
   };

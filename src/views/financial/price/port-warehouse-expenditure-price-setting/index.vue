@@ -143,7 +143,7 @@
     portWarehouseSupplierPriceSettingDelete, portWarehouseSupplierPriceSettingEnableOrDisabled,
     portWarehouseSupplierPriceSettingList,
   } from '@/service/warehouse';
-  import {getContractPageList} from "@/service/financial";
+  import {addContract, getContractPageList} from "@/service/financial";
 
   export default {
     name: 'portWarehouseExpenditurePriceSetting',
@@ -290,16 +290,19 @@
       recordBtn(row) {
         this.condition.priceInfoId = row.id
         this.companyId = row.customerId
-        this.condition.contractId = row.contractId
-        this.condition.rate = row.taxRate,
-          this.contractPrice = row.contractPrice
+        this.condition.rate = row.taxRate
+        this.contractPrice = row.contractPrice
         this.preparePrice = row.preparePrice
+        this.startDate = row.startDate
+        this.endDate = row.endDate
+        this.selectContract = '';
+
         this.getContractPage()
       },
       //查询
       async getContractPage() {
         let obj = {
-          id: this.condition.priceInfoId,
+          id: this.condition.id,
           companyId: this.companyId ? this.companyId: '',
           rate: this.condition.rate,
           contractPrice: this.contractPrice ? this.contractPrice : '',
@@ -329,14 +332,13 @@
         if (!this.selectContract.id || this.selectContract.id === '') {
           return this.$message.warning('请选择合同！');
         }
-        this.selectContract = '';
         let obj = {
           type: 3,
           rate: this.condition.rate,
           taxPrice: this.condition.taxPrice,
           price: this.condition.price,
-          priceInfoId: this.condition.priceInfoId,
-          contractId: this.condition.contractId,
+          priceInfoId: this.condition.id,
+          contractId: this.selectContract.id,
           startDate: this.contractTableData[0].startDate? this.contractTableData[0].startDate : '',
           endDate: this.contractTableData[0].endDate ? this.contractTableData[0].endDate : ''
         };

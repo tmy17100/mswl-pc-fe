@@ -79,7 +79,7 @@
           <el-table-column label='状态' align='center'>
             <div slot-scope='scope'>{{ getState(scope.row.status) }}</div>
           </el-table-column>
-          <el-table-column label='操作' width='270' align='center'>
+          <el-table-column label='操作' width='360' align='center'>
             <template slot-scope='scope'>
               <div style='display:flex;align-items:center;padding-left: 10px'>
                 <el-button size='mini' class='searchBtn' type='primary' @click='detailClick(scope.row.id)'>详情
@@ -166,6 +166,33 @@
                 单价：{{ detailData.unloadPrice ? (detailData.unloadPrice + '元') : '无' }}
               </span>
             </div>
+          </div>
+        </div>
+        <div class='operation'>
+          <div class='operationTitle'>
+            <div class='line' />
+            <span>补录合同</span>
+          </div>
+          <div class='operationTable'>
+            <el-table :data='detailData.contractData' border
+                      :header-cell-style="{ color: '#3B3B3B', fontsize: '12px', height: '40px', background: '#E8E8E8' }">
+              <el-table-column type='index' label='序号' width='50' align='center'></el-table-column>
+              <el-table-column property='codeNumber' label='合同编号' min-width='150' align='center' />
+              <el-table-column property='contractName' label='合同名称' min-width='150' align='center' />
+              <el-table-column property='typeName' label='合同类型' min-width='100' align='center' />
+              <el-table-column property='rate' label='税率' min-width='150' align='center' />
+              <el-table-column property='taxContractPrice' label='含税合同价' min-width='150' align='center' />
+              <el-table-column property='contractPrice' label='不含税合同价' min-width='150' align='center' />
+              <el-table-column property='startDate' label='开始日期' min-width='100' :formatter='getDate'
+                               align='center' />
+              <el-table-column property='endDate' label='结束日期' min-width='100' :formatter='getDate'
+                               align='center' />
+              <el-table-column width='200px' label='操作' align='center' fixed='right'>
+                <template slot-scope='scope'>
+                  <el-button type='danger' size='small' @click='deleteTableClick(scope.row.id)'>删除</el-button>
+                </template>
+              </el-table-column>
+            </el-table>
           </div>
         </div>
         <div class='operation'>
@@ -390,6 +417,56 @@
         </div>
       </div>
     </el-dialog>
+    <!--补录合同-->
+    <el-dialog title='补录合同' :visible.sync='contractVisible' :close-on-click-modal='false'
+               append-to-body width='910px' @close="cancel">
+      <div-border label='价格设置'>
+        <div class='nav' style="margin-top: 10px">
+          <div class='navContainer' style="width: 300px">
+            <p style="width: 100px">不含税金额：</p>
+            <el-input v-model='condition.price' size='mini' style='width:150px'
+                      placeholder='请输入不含税金额' />
+          </div>
+          <div class='navContainer'>
+            <p>含税金额：</p>
+            <el-input v-model='condition.taxPrice' size='mini' style='width:150px'
+                      placeholder='请输入含税金额' />
+          </div>
+          <div class='navBtn' style="width: 200px;margin: -30px 555px 15px">
+            <el-button size='small' class='searchBtn' @click='contractConfirm'>确定</el-button>
+            <el-button size='small' class='resetBtn' @click='cancel'>取消</el-button>
+          </div>
+        </div>
+      </div-border>
+      <div-border label='选择合同'>
+        <el-table :data='contractTableData' highlight-current-row border ref='contractTable'
+                  @current-change='contractChange' v-loading='contractLoad' style="margin-top: 10px"
+                  :header-cell-style="{color:'#3B3B3B','font-weight':'700','padding':'0px','font-size':'13px',height:'35px',background:'#E8E8E8',}"
+                  :cell-style="{ color:'#7F7F7F','font-size':'13px' }">
+          <el-table-column type='index' width='50' />
+          <el-table-column property='codeNumber' label='合同编号' min-width='150' align='center' />
+          <el-table-column property='contractName' label='合同名称' min-width='150' align='center' />
+          <el-table-column property='typeName' label='合同类型' min-width='100' align='center' />
+          <el-table-column property='companyName' label='签约单位' min-width='150' align='center' />
+          <el-table-column property='startDate' label='开始日期' min-width='100' :formatter='getDate'
+                           align='center' />
+          <el-table-column property='endDate' label='结束日期' min-width='100' :formatter='getDate'
+                           align='center' />
+        </el-table>
+        <div style='margin-top: 20px'>
+          <el-pagination
+            background
+            :page-sizes='[10, 20, 30, 40]'
+            layout='total, sizes, prev, pager, next, jumper'
+            :total='total'
+            @size-change='addContractSizeChange'
+            @current-change='addContractCurrentChange'
+            :current-page.sync='page'
+            :page-size='row'
+          />
+        </div>
+      </div-border>
+    </el-dialog>
   </div>
 </template>
 
@@ -399,14 +476,20 @@ import { formatDateTime, getSessionStore } from '@/config/mUtils';
 import divBorder from '@/components/divBorder';
 import cascader from '@/components/cascader';
 import {
-  addConsignorOther, consignorOtherList, reviseConsignorOther,
-  getCarSerieList, getCarSerDetail, changeEnableDisable, deleteConsignorOther,
+  addConsignorOther,
+  consignorOtherList,
+  reviseConsignorOther,
+  getCarSerieList,
+  getCarSerDetail,
+  changeEnableDisable,
+  deleteConsignorOther,
+  getContractInfo,
+  deleteContractInfo, getContractPageList, addContract,
 } from '@/service/financial';
 import { customerInfoSelectList } from '@/service/basicfile';
 import { publicSelectLine } from '@/service/vehiclelog';
 import { baseUrl } from '@/config/env';
 import { getImport } from '@/service/getIP';
-
 export default {
   components: {
     steps,
@@ -446,9 +529,27 @@ export default {
           label: '已失效',
         },
       ],
-      page: 1,
-      size: 10,
+      contractVisible: false,
+      contractTableData: [],
+      condition: {
+        price:'',
+        taxPrice: '',
+      },
+      contractLoad: false,
+      //总数据条数
       total: 0,
+      //当前页数
+      page: 1,
+      //每页显示多少条数据
+      row: 10,
+      selectContract: {
+        id: '',
+        codeNumber: '',
+        companyName: '',
+        startDate: '',
+        endDate: '',
+      },
+      size: 10,
       tableLoad: false,
       TableDatas: [],
       detailDialogVisible: false,
@@ -844,6 +945,77 @@ export default {
     carClose() {
       this.carVisible = false;
     },
+    /**
+     *  补录合同
+     */
+    recordBtn(row) {
+      this.condition.id = row.id
+      this.companyId = row.customerId
+      this.contractPrice = row.contractPrice
+      this.preparePrice = row.preparePrice
+      this.getContractPage()
+    },
+    //查询
+    async getContractPage() {
+      let obj = {
+        id: this.condition.id,
+        companyId: this.condition.companyId,
+        contractPrice: this.condition.contractPrice ? this.condition.contractPrice : '',
+        preparePrice:  this.condition.preparePrice ? this.condition.preparePrice : '',
+        page: this.page,
+        row: this.row,
+      };
+      this.contractLoad = true;
+      let res = await getContractPageList(obj);
+      this.contractLoad = false;
+      if (res.status !== 0) {
+        this.$message.error(res.message)
+        this.contractVisible = false
+      } else {
+        this.contractVisible = true
+      }
+      this.contractTableData = res.data.records;
+      this.total = res.data.total
+    },
+    async contractConfirm(){
+      if (!this.condition.price || this.condition.price === '') {
+        return this.$message.warning('请输入不含税金额！');
+      }
+      if (!this.condition.taxPrice || this.condition.taxPrice === '') {
+        return this.$message.warning('请输入含税金额！');
+      }
+      if (!this.selectContract.id || this.selectContract.id === '') {
+        return this.$message.warning('请选择合同！');
+      }
+      this.selectContract = '';
+      let obj = {
+        type: 2,
+        ...this.condition,
+        startDate: this.contractTableData[0].startDate? this.contractTableData[0].startDate : '',
+        endDate: this.contractTableData[0].endDate ? this.contractTableData[0].endDate : ''
+      };
+      const res = await addContract(obj)
+      if(res.status !== 0)return this.$message.error((res.message))
+      this.$message.success(res.message);
+      this.contractVisible = false
+    },
+    cancel(){
+      this.condition.price = ''
+      this.condition.taxPrice = ''
+      this.contractVisible = false
+    },
+    addContractSizeChange(rows) {
+      this.condition.row = rows;
+      this.getContractPage();
+    },
+    addContractCurrentChange(page) {
+      this.condition.page = page;
+      this.getContractPage();
+    },
+    // 合同编号 —— 选中数据
+    contractChange(val) {
+      this.selectContract = val;
+    },
     // 删除
     deleteClick(row) {
       this.$confirm('确认删除当前港口作业单价设置吗？', '提示', {
@@ -865,6 +1037,9 @@ export default {
       const res = await getCarSerDetail(id);
       if (res.status !== 0) return this.$message.error(res.message);
       this.detailData = res.data;
+      const res1 = await getContractInfo(id);
+      if (res1.status !== 0) return this.$message.error(res1.message);
+      this.detailData.contractData = res1.data;
       this.detailDialogVisible = true;
     },
     // 修改
@@ -975,7 +1150,34 @@ export default {
       this.$refs.ruleForm.validateField(['model'], () => {
       });
     },
-
+    //详情-补录合同-删除
+    deleteTableClick(id){
+      this.$confirm('确认删除当前合同吗？', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning',
+      })
+        .then(async () => {
+          const res = await deleteContractInfo(id);
+          if (res.status === 0) {
+            this.$message.success(res.message);
+            await this.detailClick()
+          } else {
+            this.$message.error(res.message);
+          }
+        })
+        .catch(() => {
+        });
+      this.detailData.contractData.splice(index, 1);
+    },
+    // 时间长度处理
+    getDate(row, column, cellValue) {
+      if (cellValue) {
+        return cellValue.substring(0, 10);
+      } else {
+        return '';
+      }
+    },
     //导出数据
     exportData() {
       let token = getSessionStore('token');
@@ -1376,6 +1578,16 @@ export default {
   .el-form-item__error {
     margin-top: -3px;
     padding-top: 0px;
+  }
+}
+.navContainer {
+  display: inline-block;
+  width: 230px;
+  text-align: center;
+
+  p {
+    display: inline-block;
+    width: 70px;
   }
 }
 </style>

@@ -65,12 +65,6 @@
           <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
           <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
           <el-button size='small' type='primary' @click='addBtn'>生成对账单</el-button>
-          <!--          <el-button size='small' type='primary' @click='ledgerRevise'>修改台账月</el-button>-->
-          <!--          <el-button size='small' type='primary' @click='download(true)'>码头模板</el-button>-->
-          <!--          <operation-batch-import class='ml10'-->
-          <!--                                  :uploadUrl='"/platform/settlement/supplierPortOperation/exportWithImport"'-->
-          <!--                                  :uploadText='"转换模板"' :is-button='true' :button-size='"small"'-->
-          <!--                                  @triggerLoading='importLoading = !importLoading'/>-->
         </el-form-item>
 
       </el-form>
@@ -80,7 +74,7 @@
         <span @click='download(false)' class='pointer'>模板下载</span>
         <span style='cursor: pointer;display: inline-block;'>
         <import-statement @getList='_supplierPortOperationPageList'
-                          @changeImportLoading='changeImportLoading' :type='6'/>
+                          @changeImportLoading='changeImportLoading' :type='25'/>
         </span>
         <span @click='exportData'>导出数据</span>
       </el-col>
@@ -130,22 +124,13 @@
             <template slot-scope='scope'>{{ scope.row.workDate|formatTime }}</template>
           </el-table-column>
           <el-table-column prop='standingBookMonth' label='台账月' align='center' width='100'
-                           show-overflow-tooltip>
-            <!-- <template slot-scope="scope">
-              <el-input size="mini" v-model="scope.row.sss" :disabled="scope.row.isReconciliation ===1 ?true : false"></el-input>
-            </template> -->
-          </el-table-column>
+                           show-overflow-tooltip/>
           <el-table-column prop='brandName' label='品牌' align='center'/>
           <el-table-column prop='modelName' label='型号' align='center'/>
           <el-table-column prop='taxRate' label='税率(%)' align='center'/>
           <el-table-column prop='taxContractPrice' label='含税合同价' align='center'/>
-          <!--          <el-table-column prop='contractPrice' label='不含税合同价' align='center'/>-->
-          <!--          <el-table-column prop="prepareType" label="预结算方式" align="center">-->
-          <!--            <template slot-scope="scope">{{scope.row.prepareType |prepareTypeFormat}}</template>-->
-          <!--          </el-table-column>-->
           <el-table-column prop='taxPreparePrice' label='含税预结算价' align='center'/>
           <el-table-column prop='difPrice' label='差价' align='center' show-overflow-tooltip/>
-          <!--          <el-table-column prop='preparePrice' label='不含税预结算价' align='center'/>-->
           <el-table-column prop='isReconciliation' label='生成对账单' align='center' width='90px'>
             <template slot-scope='scope'>{{ scope.row.isReconciliation|isReconciliationFormat }}
             </template>
@@ -187,57 +172,6 @@
                 :otherDateProps='JSON.parse(JSON.stringify(otherTableData))'
                 :consignor-id='consignorId'></otherAdd>
     </el-dialog>
-
-    <!-- 修改台账月 -->
-    <!--    <el-dialog title='修改台账月' :visible.sync='ledgerVisible' width='1100px' center-->
-    <!--               @close='ledgerClose'>-->
-    <!--      <div class='ledger'>-->
-    <!--        <div class='leader-input'>-->
-    <!--          <span>请输入台账月：</span>-->
-    <!--          <el-input size='small' type='text' v-model='ledger' style='display:inline-block'/>-->
-    <!--          <div style='display:inline-block;width:calc(100% - 300px);text-align:right'>-->
-    <!--            <el-button size='small' class='searchBtn' @click='ledgerChange'>确 定</el-button>-->
-    <!--            <el-button size='small' class='resetBtn' @click='ledgerClose'>取 消</el-button>-->
-    <!--          </div>-->
-    <!--        </div>-->
-    <!--        <el-table-->
-    <!--          v-loading='ledgerLoad'-->
-    <!--          :data='ledgerData'-->
-    <!--          style='width: 100%'-->
-    <!--          border-->
-    <!--          :header-cell-style="{background:'#E8E8E8',color:'#3B3B3B'}"-->
-    <!--        >-->
-    <!--          <el-table-column prop='supplierName' label='供应商名称' min-width='100'-->
-    <!--                           show-overflow-tooltip-->
-    <!--                           align='center'/>-->
-    <!--          <el-table-column prop='portName' label='港口名称' min-width='100' show-overflow-tooltip-->
-    <!--                           align='center'/>-->
-    <!--          <el-table-column prop='batchNumber' label='批次号' min-width='150' show-overflow-tooltip-->
-    <!--                           align='center'/>-->
-    <!--          <el-table-column prop='waybillNo' label='运单编号' min-width='150' show-overflow-tooltip-->
-    <!--                           align='center'/>-->
-    <!--          <el-table-column prop='frameNumber' label='车架号' min-width='180' show-overflow-tooltip-->
-    <!--                           align='center'/>-->
-    <!--          <el-table-column prop='frameNumber' label='作业类型' min-width='150' show-overflow-tooltip-->
-    <!--                           align='center'>-->
-    <!--            <template slot-scope='scope'>{{ scope.row.workType|workTypeFormat }}</template>-->
-    <!--          </el-table-column>-->
-    <!--          <el-table-column prop='standingBookMonth' label='台账月' min-width='100'-->
-    <!--                           show-overflow-tooltip-->
-    <!--                           align='center'/>-->
-    <!--          <el-table-column prop='brandName' label='品牌' min-width='100' show-overflow-tooltip-->
-    <!--                           align='center'/>-->
-    <!--          <el-table-column prop='modelName' label='型号' min-width='120'-->
-    <!--                           show-overflow-tooltip align='center'/>-->
-    <!--          <el-table-column label='操作' align='center'>-->
-    <!--            <template slot-scope='scope'>-->
-    <!--              <i class='el-icon-error' style='font-size: 20px;'-->
-    <!--                 @click='delLedger(scope.$index)'></i>-->
-    <!--            </template>-->
-    <!--          </el-table-column>-->
-    <!--        </el-table>-->
-    <!--      </div>-->
-    <!--    </el-dialog>-->
   </div>
 </template>
 
@@ -516,7 +450,7 @@ export default {
         startDate: this.operationDate ? this.operationDate[0] : '',
         endDate: this.operationDate ? this.operationDate[1] : '',
       }
-      window.exportExcel(`${baseUrl}/platform/settlement/supplierPortOperation/exportXls?access_token=${token}`, exportParams, '供应商港口操作费结算');
+      window.exportExcel(`${baseUrl}/platform/settlement/supplierPortOperation/add/exportXls?access_token=${token}`, exportParams, '供应商港口操作费补结算');
     },
     async _supplierPortOperationPageList() {
       this.tableLoad = true;
@@ -616,23 +550,14 @@ export default {
         });
       }
       if (supplierFlag) return this.$message.warning('只能选择同一家供应商数据！');
-      if (taxFlag) return this.$message.warning('部分数据税率不相等！');
       if (reconciliationFlag) return this.$message.warning('部分数据已生成对账单！');
 
-      this.$confirm('请选择结算方式', '提示', {
-        confirmButtonText: '合同价',
-        cancelButtonText: '预结算',
-        distinguishCancelAndClose: true,
-        type: 'warning',
-      })
-        .then(() => {
           let type = false;
           this.checkTableData.forEach((item) => {
             if (!item.taxContractPrice || item.taxContractPrice == '' || !item.contractPrice || item.contractPrice == '') {
               type = true;
             }
           });
-          if (type) return this.$message.warning('操作失败，部分数据未拥有预结算价！');
           this.settlement = 1;
           // 生成对账单弹窗显示
           this.addFlag = true;
@@ -642,33 +567,6 @@ export default {
           // 判断是否是导入生成对账单
           this.importShow = false;
           this.informationData.supplier = this.TableDatas[0].portName;
-        })
-        .catch((action) => {
-          if (action == 'close') return;
-          let type = false;
-          let state = false;
-          this.checkTableData.forEach((item) => {
-            if (item.taxContractPrice && item.taxContractPrice != '' && item.contractPrice && item.contractPrice != '') {
-              type = true;
-            }
-          });
-          if (type) return this.$message.warning('部分数据只能使用合同价！');
-          this.checkTableData.forEach((item) => {
-            if (!item.taxPreparePrice || item.taxPreparePrice == '' || !item.preparePrice || item.preparePrice == '') {
-              state = true;
-            }
-          });
-          if (state) return this.$message.warning('操作失败，部分数据未拥有预结算价！');
-          this.settlement = 2;
-          // 生成对账单弹窗显示
-          this.addFlag = true;
-          this.$nextTick(() => {
-            this.$refs.accountState.init(this.checkTableData);
-          });
-          // 判断是否是导入生成对账单
-          this.importShow = false;
-          this.informationData.supplier = this.TableDatas[0].portName;
-        });
     },
     searchBtn() {
       this.form.page = 1;

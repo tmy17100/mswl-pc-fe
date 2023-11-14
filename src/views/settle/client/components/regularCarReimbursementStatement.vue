@@ -56,38 +56,11 @@
           <el-table-column prop='settNo' label='对账单编号' width='170' align='center' show-overflow-tooltip />
           <el-table-column prop='title' label='标题' align='center' width='150' show-overflow-tooltip />
           <el-table-column label='结算方式' prop='settType' align='center' width="150" :formatter='settTypeFormat' />
-          <el-table-column label='委托商' width='150' align='center' :show-overflow-tooltip='true'>
-            <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
-              <span>{{ scope.row.companyNameNew }}</span>
-              <!--              <span v-else></span>-->
-              <!--              <el-tooltip :content='`原结算单位：${scope.row.companyNameOld}`' placement='bottom' effect='light'><img-->
-              <!--                  v-if='scope.row.tip' alt='' :src="require('@/assets/images/warnning.png')" />-->
-              <!--              </el-tooltip>-->
-            </template>
-          </el-table-column>
-          <el-table-column prop='num' label='数量' align='center'  width="90px"/>
-          <el-table-column prop='settlementPrice' label='运费金额（含税）' align='center'  width="120px"/>
-          <el-table-column prop='oilPrice' label='油价联动金额' align='center'  width="120px"/>
-          <el-table-column prop='otherPrice' label='其他费用金额（含税）' align='center'  width="150px"/>
-          <el-table-column prop='taxPrice' label='合计金额（含税）' align='center'  width="120px"/>
-          <el-table-column prop='taxRate' label='税率（%）' align='center' width="90px">
-            <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
-              <span>{{ scope.row.taxRate }}</span>
-            </template>
-          </el-table-column>
-          <el-table-column label='合计含税费用' align='center'>
-            <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
-              <div>
-                <span >{{ scope.row.taxPrice }}</span>
-                <!--                <span v-else-if='scope.row.settType === 2'>{{ scope.row.taxSettPrice }}</span>-->
-                <!--                <span v-else>{{scope.row.taxPrice != null && scope.row.taxPrice > 0?scope.row.taxPrice:scope.row.taxSettPrice}}</span>-->
-              </div>
-            </template>
-          </el-table-column>
-          <el-table-column prop='taxSettPrice' label='合计含税预结算费用' align='center'  width="180px"/>
-          <el-table-column prop='settlementPrice' label='合计结算费用' align='center'  width='100'/>
-          <el-table-column prop='otherPrice' label='其他费用' align='center' />
-          <el-table-column prop='oilPrice' label='油价费用' align='center' />
+          <el-table-column prop="companyNameNew" label='委托商' width='150' align='center' :show-overflow-tooltip='true'/>
+          <el-table-column prop='taxRate' label='税率（%）' align='center' width="90px"/>
+          <el-table-column prop='taxPrice' label='差价' align='center' width="90px"/>
+          <el-table-column prop='settlementPrice' label='合同价' align='center' width="90px"/>
+          <el-table-column prop='taxSettPrice' label='预结算价' align='center' width="90px"/>
           <el-table-column prop='createTime' label='生成时间' width='140' align='center' show-overflow-tooltip />
           <el-table-column prop='invoiceId' label='发票号' width='140' align='center' show-overflow-tooltip />
           <el-table-column prop='invoiceCreateTime' label='发票时间' width='140' align='center' show-overflow-tooltip />
@@ -102,7 +75,6 @@
               </span>
             </template>
           </el-table-column>
-          <el-table-column prop='invoiceTaxPrice' label='发票金额' width='140' align='center' show-overflow-tooltip />
           <el-table-column prop='status' label='状态' align='center'>
             <div slot-scope='scope'>{{ getState(scope.row.status) }}</div>
           </el-table-column>

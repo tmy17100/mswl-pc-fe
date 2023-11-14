@@ -83,18 +83,20 @@ export default {
   },
   methods: {
     dialogOpen(row) {
-      this.condition.priceInfoId = row.id
-      this.condition.contractId = row.contractId
+      this.condition.id = row.id
       this.companyId = row.customerId
       this.condition.rate = row.taxRate
       this.contractPrice = row.contractPrice
       this.preparePrice = row.preparePrice
+      this.startDate = row.startDate
+      this.endDate = row.endDate
+      this.selectContract = '';
       this.getContractPageList()
     },
     //查询
     async getContractPageList() {
       let obj = {
-        id: this.condition.priceInfoId,
+        id: this.condition.id,
         companyId: this.companyId,
         rate: this.condition.rate,
         contractPrice: this.contractPrice ? this.contractPrice : '',
@@ -125,16 +127,15 @@ export default {
       if (!this.selectContract.id || this.selectContract.id === '') {
         return this.$message.warning('请选择合同！');
       }
-      this.selectContract = '';
       let obj = {
         type: 2,
         rate: this.condition.rate,
         taxPrice: this.condition.taxPrice,
         price: this.condition.price,
-        priceInfoId: this.condition.priceInfoId,
-        contractId: this.condition.contractId,
-        startDate: this.contractTableData[0].startDate? this.contractTableData[0].startDate : '',
-        endDate: this.contractTableData[0].endDate ? this.contractTableData[0].endDate : ''
+        priceInfoId: this.condition.id,
+        contractId: this.selectContract.id,
+        startDate: this.startDate,
+        endDate: this.endDate
       };
       const res = await addContract(obj)
       if(res.status !== 0)return this.$message.error((res.message))

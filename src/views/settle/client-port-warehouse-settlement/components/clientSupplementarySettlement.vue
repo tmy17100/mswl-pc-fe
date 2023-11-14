@@ -1,5 +1,5 @@
 <template>
-  <div class='mainContainer'>
+  <div class='mainContainer' v-loading="importLoading">
     <div class='nav'>
       <el-form :model='searchForm' label-width='130px' :inline='true'>
         <el-form-item label='委托商：'>
@@ -37,7 +37,6 @@
           </el-button>
           <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
           <el-button size='small' type='primary' @click='generateStatement'>生成对账单</el-button>
-          <!--          <el-button size='small' type='primary' @click='modifyLedgerMonth'>修改台账月</el-button>-->
         </el-form-item>
       </el-form>
     </div>
@@ -45,7 +44,8 @@
       <el-col :span='24' style='text-align: end;font-size: 14px!important;' class='exportButton'>
         <div style='display: flex;justify-content: flex-end;'>
           <span @click='download'>模板下载</span>
-          <batch-import :uploadUrl='uploadUrl' @importSuccess='searchBtn' />
+          <batch-import :uploadUrl='uploadUrl' @importSuccess='searchBtn' @changeImportLoading='changeImportLoading'
+                        :type='26'/>
           <span @click='exportData'>导出数据</span>
         </div>
       </el-col>
@@ -77,8 +77,6 @@
         <el-table-column prop='taxContractPrice' label='含税合同价' width="90" align='center' show-overflow-tooltip/>
         <el-table-column prop='taxPreparePrice' label='含税预结算价' align='center' width="130" show-overflow-tooltip/>
         <el-table-column prop='difPrice' label='差价' align='center' show-overflow-tooltip/>
-<!--        <el-table-column label='含税金额' prop='taxPrice' align='center' />-->
-<!--        <el-table-column label='不含税金额' prop='price' align='center' />-->
         <el-table-column label='是否生成对账单' prop='isReconciliation' align='center' width="150"
                          :formatter='isReconciliationFormat' />
         <el-table-column prop='title' label='对账单标题' align='center' show-overflow-tooltip width="130"/>
@@ -114,16 +112,19 @@ import {clientPortWarehouseSettlementPage,} from '@/service/warehouse';
 import BatchImport from '@/components/batchImport';
 import { getSessionStore } from '@/config/mUtils';
 import { baseUrl } from '@/config/env';
+import ImportStatement from "@/views/settle/entrust/components/import-statement.vue";
 
 export default {
   name: 'clientPortWarehouseSettlement',
   components: {
+    ImportStatement,
     ModifyLedgerMonth,
     clientStatement,
     BatchImport,
   },
   data() {
     return {
+      importLoading: false,
       searchForm: {
         customerName: '',
         name: '',
@@ -156,7 +157,7 @@ export default {
       ],
       selectedData: [],
       settlement: '',
-      uploadUrl: '/platform/settlement/consignorPortAndWarehouse/importExcel',
+      uploadUrl: '/platform/settlement/consignorPortAndWarehouse/add/importExcel',
     };
   },
   mounted() {
@@ -190,18 +191,9 @@ export default {
         });
       }
       if (consignorFlag) return this.$message.warning('只能选择同一家委托商数据！');
-      if (taxFlag) return this.$message.warning('部分数据税率不相等！');
       if (reconciliationFlag) return this.$message.warning('部分数据已生成对账单！');
       this.$refs.clientStatementRef.dialogOpen(this.selectedData);
     },
-    /**
-     * 修改台账月
-     */
-    // modifyLedgerMonth() {
-    //   if (!this.selectedData.length || this.selectedData.length === 0) return this.$message.warning('请选择至少一条数据！');
-    //   if (this.selectedData.length > 100) return this.$message.warning('最多选择100条数据！');
-    //   this.$refs.modifyLedgerMonthRef.dialogOpen(this.selectedData);
-    // },
     // 结算类型格式化
     settlementTypeFormat(row, column, cellValue) {
       switch (cellValue) {
@@ -230,6 +222,9 @@ export default {
         case 2:
           return '部分生成';
       }
+    },
+    changeImportLoading(flag) {
+      this.importLoading = flag;
     },
     // 查询
     searchBtn() {
@@ -325,15 +320,17 @@ export default {
     // 导出数据
     exportData() {
       let token = getSessionStore('token');
-      const {
-        customerName,
-        name,
-        settlementType,
-        standingBookMonth,
-        brand,
-        isReconciliation,
-      } = this.searchForm;
-      window.location.href = `${baseUrl}/platform/settlement/consignorPortAndWarehouse/exportExcel?access_token=${token}&customerName=${customerName}&name=${name}&settlementType=${settlementType}&standingBookMonth=${standingBookMonth}&brand=${brand}&isReconciliation=${isReconciliation}`;
+      let url = baseUrl + '/platform/settlement/consignorPortAndWarehouse/add/exportExcel?access_token='+token;
+      const exportParams = {
+        customerName: this.searchForm.customerName,
+        name: this.searchForm.name,
+        settlementType: this.searchForm.settlementType,
+        standingBookMonth: this.searchForm.standingBookMonth,
+        brand: this.searchForm.brand,
+        isReconciliation: this.searchForm.isReconciliation,
+      };
+      window.exportExcel(url, exportParams, '港口库房委托商补结算');
+
     },
   },
 };

@@ -78,32 +78,17 @@
               </el-tooltip>
             </div>
           </el-table-column>
-          <el-table-column prop='num' label='数量' align='center'  width="90px"/>
-          <el-table-column prop='settlementPrice' label='运费金额（含税）' align='center'  width="120px"/>
-          <el-table-column prop='oilPrice' label='油价联动金额' align='center'  width="120px"/>
-          <el-table-column prop='otherPrice' label='其他费用金额（含税）' align='center'  width="150px"/>
-          <el-table-column prop='taxPrice' label='合计金额（含税）' align='center'  width="120px"/>
           <el-table-column prop='taxRate' label='税率' align='center'>
             <template slot-scope='scope'>
               <span>{{ scope.row.taxRate }}</span>
             </template>
           </el-table-column>
-          <!--          <el-table-column label='合计含税费用' align='center'>-->
-          <!--            <template slot-scope='scope'>-->
-          <!--              <span >{{ scope.row.taxPrice }}</span>-->
-          <!--&lt;!&ndash;              <span v-else>{{ scope.row.taxSettPrice }}</span>&ndash;&gt;-->
-          <!--            </template>-->
-          <!--          </el-table-column>-->
-          <!--          <el-table-column prop='taxSettPrice' label='合计含税预结算费用' align='center'  width="180px"/>-->
-          <!--          <el-table-column prop='settlementPrice' label='合计结算费用' align='center'  width='100'/>-->
-          <!--          <el-table-column prop='otherPrice' label='其他费用' align='center' />-->
-          <el-table-column prop='deductAmount' label='抵扣费用' align='center' width='150' show-overflow-tooltip />
+          <el-table-column prop='taxPrice' label='差价' align='center' width="90px"/>
+          <el-table-column prop='settlementPrice' label='合同价' align='center' width="90px"/>
+          <el-table-column prop='taxSettPrice' label='预结算价' align='center' width="90px"/>
           <el-table-column prop='createTime' label='对账单生成时间' align='center' min-width='100' />
           <el-table-column prop='invoiceNo' label='发票号' width='140' align='center' show-overflow-tooltip />
           <el-table-column prop='invoiceCreateTime' label='发票时间' width='140' align='center' show-overflow-tooltip />
-          <el-table-column prop='invoiceTaxPrice' label='发票金额' width='140' align='center' show-overflow-tooltip />
-          <!--          <el-table-column prop='noTaxPrice' label='合计不含税费用' align='center' />-->
-          <!--          <el-table-column prop='endDate' label='已付款费用' align='center' />-->
           <el-table-column prop='status' label='状态' align='center'>
             <div slot-scope='scope'>{{ getState(scope.row.status) }}</div>
           </el-table-column>

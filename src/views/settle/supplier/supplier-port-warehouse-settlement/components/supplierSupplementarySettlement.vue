@@ -1,5 +1,5 @@
 <template>
-  <div class='mainContainer'>
+  <div class='mainContainer' v-loading="importLoading">
     <div class='nav'>
       <el-form :model='searchForm' label-width='130px' :inline='true'>
         <el-form-item label='供应商：'>
@@ -37,7 +37,6 @@
           </el-button>
           <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
           <el-button size='small' type='primary' @click='generateStatement'>生成对账单</el-button>
-          <!--          <el-button size='small' type='primary' @click='modifyLedgerMonth'>修改台账月</el-button>-->
         </el-form-item>
       </el-form>
     </div>
@@ -45,7 +44,8 @@
       <el-col :span='24' style='text-align: end;font-size: 14px!important;' class='exportButton'>
         <div style='display: flex;justify-content: flex-end;'>
           <span @click='download'>模板下载</span>
-          <batch-import :uploadUrl='uploadUrl' @importSuccess='searchBtn' />
+          <batch-import :uploadUrl='uploadUrl' @importSuccess='searchBtn'
+                        @changeImportLoading='changeImportLoading' :type='27'/>
           <span @click='exportData'>导出数据</span>
         </div>
       </el-col>
@@ -79,8 +79,6 @@
         <el-table-column prop='taxContractPrice' label='含税合同价' width="90" align='center' show-overflow-tooltip/>
         <el-table-column prop='taxPreparePrice' label='含税预结算价' align='center' width="130" show-overflow-tooltip/>
         <el-table-column prop='difPrice' label='差价' align='center' show-overflow-tooltip/>
-<!--        <el-table-column label='含税金额' prop='taxPrice' align='center' />-->
-<!--        <el-table-column label='不含税金额' prop='price' align='center' />-->
         <el-table-column label='是否生成对账单' prop='isReconciliation' align='center' width="150"
                          :formatter='isReconciliationFormat' />
         <el-table-column prop='title' label='对账单标题' align='center' width="130" show-overflow-tooltip/>
@@ -118,16 +116,19 @@ import {
 import { getSessionStore } from '@/config/mUtils';
 import { baseUrl } from '@/config/env';
 import BatchImport from '@/components/batchImport';
+import ImportStatement from "@/views/settle/entrust/components/import-statement.vue";
 
 export default {
   name: 'supplierPortWarehouseSettlement',
   components: {
+    ImportStatement,
     ModifyLedgerMonth,
     supplierStatement,
     BatchImport,
   },
   data() {
     return {
+      importLoading: false,
       searchForm: {
         supplierName: '',
         name: '',
@@ -159,7 +160,7 @@ export default {
       selectedData: [],
       tipOne: true,
       settlement: '',
-      uploadUrl: '/platform/settlement/supplierPortAndWarehouse/importExcel',
+      uploadUrl: '/platform/settlement/supplierPortAndWarehouse/add/importExcel',
     };
   },
   mounted() {
@@ -230,6 +231,9 @@ export default {
     searchBtn() {
       this.searchForm.page = 1;
       this.getTableData();
+    },
+    changeImportLoading(flag) {
+      this.importLoading = flag;
     },
     // 重置
     resetBtn() {
@@ -331,15 +335,16 @@ export default {
     // 导出数据
     exportData() {
       let token = getSessionStore('token');
-      const {
-        supplierName,
-        name,
-        settlementType,
-        standingBookMonth,
-        brand,
-        isReconciliation,
-      } = this.searchForm;
-      window.location.href = `${baseUrl}/platform/settlement/supplierPortAndWarehouse/exportExcel?access_token=${token}&supplierName=${supplierName}&name=${name}&settlementType=${settlementType}&standingBookMonth=${standingBookMonth}&brand=${brand}&isReconciliation=${isReconciliation}`;
+      const exportParams = {
+        supplierName: this.searchForm.supplierName,
+        name: this.searchForm.name,
+        settlementType: this.searchForm.settlementType,
+        standingBookMonth: this.searchForm.standingBookMonth,
+        brand: this.searchForm.brand,
+        isReconciliation: this.searchForm.isReconciliation,
+      } ;
+      window.exportExcel(`${baseUrl}/platform/settlement/supplierPortAndWarehouse/add/exportExcel?access_token=${token}`, exportParams, '供应商港口操作费补结算');
+
     },
   },
 };

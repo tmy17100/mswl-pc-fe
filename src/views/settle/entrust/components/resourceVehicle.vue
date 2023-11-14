@@ -62,7 +62,7 @@
         <span @click='download' class='pointer'>模板下载</span>
         <span style='cursor: pointer;display: inline-block;'>
           <import-statement @getList='searchBtn' @changeImportLoading='changeImportLoading'
-                            :type='10'/>
+                            :type='22'/>
         </span>
         <span @click='exportData'>导出数据</span>
       </el-col>
@@ -84,9 +84,11 @@
                            show-overflow-tooltip/>
           <el-table-column prop='waybillNo' label='运单编号' width='160px' align='center'
                            show-overflow-tooltip/>
-          <el-table-column prop='startPortName' label='起始港' width='160px' align='center'
+          <el-table-column prop='frameNumber' label='车架号' width='160px' align='center'
                            show-overflow-tooltip/>
-          <el-table-column prop='deliveryPortName' label='目的港' width='160px' align='center'
+          <el-table-column prop='departurePort' label='起始港' width='160px' align='center'
+                           show-overflow-tooltip/>
+          <el-table-column prop='arrivePort' label='目的港' width='160px' align='center'
                            show-overflow-tooltip/>
           <el-table-column prop='standingBookMonth' label='台账月' width='160px' align='center'
                            show-overflow-tooltip/>
@@ -106,8 +108,6 @@
               {{ scope.row.deliveryDate | tableValueFormat('deliveryDate') }}
             </template>
           </el-table-column>
-          <el-table-column prop='carNumber' label='数量' width='160px' align='center'
-                           show-overflow-tooltip/>
           <el-table-column prop='taxRate' label='税率(%)' width='160px' align='center'
                            show-overflow-tooltip/>
           <el-table-column label='单价' width='160px' align='center' :formatter='priceFormat'
@@ -671,24 +671,24 @@ export default {
         });
       }
       if (consignorFlag) return this.$message.warning('只能选择同一家委托商数据！');
-      if (taxFlag) return this.$message.warning('部分数据税率不相等！');
+      // if (taxFlag) return this.$message.warning('部分数据税率不相等！');
       if (reconciliationFlag) return this.$message.warning('部分数据已生成对账单！');
 
-      this.$confirm('请选择结算方式', '提示', {
-        confirmButtonText: '合同价',
-        cancelButtonText: '预结算',
-        distinguishCancelAndClose: true,
-        type: 'warning',
-      })
-        .then(() => {
+      // this.$confirm('请选择结算方式', '提示', {
+      //   confirmButtonText: '合同价',
+      //   cancelButtonText: '预结算',
+      //   distinguishCancelAndClose: true,
+      //   type: 'warning',
+      // })
+      //   .then(() => {
           let type = false;
           this.checkData.forEach((item) => {
             if (!item.taxContractPrice || item.taxContractPrice == '' || !item.contractPrice || item.contractPrice == '') {
               type = true;
             }
           });
-          if (type) return this.$message.warning('操作失败，部分结算暂无合同价！');
-          this.settlement = 1;
+          // if (type) return this.$message.warning('操作失败，部分结算暂无合同价！');
+          // this.settlement = 1;
           // 生成对账单弹窗显示
           this.dialogVisible = true;
           this.$nextTick(() => {
@@ -698,34 +698,33 @@ export default {
           });
           // 判断是否是导入生成对账单
           this.importShow = false;
-        })
-        .catch((action) => {
-          if (action == 'close') return false;
-          let type = false;
-          let state = false;
-          this.checkData.forEach((item) => {
-            if (item.taxContractPrice && item.taxContractPrice != '' && item.contractPrice && item.contractPrice != '') {
-              type = true;
-            }
-          });
-          if (type) return this.$message.warning('部分数据只能使用合同价！');
-          this.checkData.forEach((item) => {
-            if (!item.taxPreparePrice || item.taxPreparePrice == '' || !item.preparePrice || item.preparePrice == '') {
-              state = true;
-            }
-          });
-          if (state) return this.$message.warning('操作失败，部分结算暂无预结算价！');
-          this.settlement = 2;
-          // 生成对账单弹窗显示
-          this.dialogVisible = true;
-          this.$nextTick(() => {
-            // 传入表格数据
-            this.$refs.accountState.init(this.checkData);
-            this.$refs.accountState.type = 10
-          });
-          // 判断是否是导入生成对账单
-          this.importShow = false;
-        });
+        // })
+        // .catch((action) => {
+        //   if (action == 'close') return false;
+        //   let state = false;
+        //   this.checkData.forEach((item) => {
+        //     if (item.taxContractPrice && item.taxContractPrice != '' && item.contractPrice && item.contractPrice != '') {
+        //       type = true;
+        //     }
+        //   });
+        //   if (type) return this.$message.warning('部分数据只能使用合同价！');
+        //   this.checkData.forEach((item) => {
+        //     if (!item.taxPreparePrice || item.taxPreparePrice == '' || !item.preparePrice || item.preparePrice == '') {
+        //       state = true;
+        //     }
+        //   });
+        //   if (state) return this.$message.warning('操作失败，部分结算暂无预结算价！');
+        //   this.settlement = 2;
+        //   // 生成对账单弹窗显示
+        //   this.dialogVisible = true;
+        //   this.$nextTick(() => {
+        //     // 传入表格数据
+        //     this.$refs.accountState.init(this.checkData);
+        //     this.$refs.accountState.type = 10
+        //   });
+        //   // 判断是否是导入生成对账单
+        //   this.importShow = false;
+        // });
     },
     // 关闭弹窗并刷新页面
     closeDialogAndSearch() {
@@ -789,7 +788,7 @@ export default {
     // 导出数据
     exportData() {
       let token = getSessionStore('token');
-      let url = baseUrl + '/platform/settlement/consignorLine/exportResourcesCarXls'
+      let url = baseUrl + '/platform/settlement/consignorLine/add/exportResourcesCarXls?access_token='+token
       const exportParams = {
         consignorName: this.entrustIpt,
         batchNumber: this.batchIpt,
@@ -804,7 +803,7 @@ export default {
         deliveryEndDate: this.dealersIpt[1] || '',
         isReconciliation: this.stateIpt,
       }
-        window.location.href = `${url}?access_token=${token}&consignorName=${this.entrustIpt}&batchNumber=${this.batchIpt}&waybillNo=${this.waybillIpt}&frameNumber=${this.chassisIpt}&brandName=${this.brandIpt}&standingBookMonth=${this.monthIpt}&transportationTerms=${this.termsIpt}&planStartDate=${this.timeIpt[0]}&planEndDate=${this.timeIpt[1]}&deliveryStartDate=${this.dealersIpt[0]}&deliveryEndDate=${this.dealersIpt[1]}&isReconciliation=${this.stateIpt}`;
+      window.exportExcel(url, exportParams, '委托商资源车托运费用补结算');
     },
     // 分页查询 -- 查询条件
     _shippingFeeSettlement() {
@@ -836,50 +835,6 @@ export default {
       this.dataOne = data.data.records;
       this.total = data.data.total;
     },
-    // 修改台账月 -- 打开弹窗
-    // ledgerRevise() {
-    //   if (!this.checkData.length || this.checkData.length == 0) return this.$message.error('请选择至少一条数据！');
-    //   if (this.checkData.length > 100) return this.$message.error('最多选择100条数据！');
-    //   this.ledgerData = this.checkData;
-    //   this.ledgerVisible = true;
-    // },
-    /* // 修改台账月 -- 台账月改变
-    leadChange(val) {
-      if (this.ledgerData.length > 0) {
-        this.ledgerData.forEach((item) => {
-          item.standingBookMonth = val;
-        });
-      }
-    }, */
-    // 修改台账月 -- 删除
-    // delLedger(index) {
-    //   this.ledgerData.splice(index, 1);
-    // },
-    // // 修改台账月 -- 确认
-    // async ledgerChange() {
-    //   const params = {
-    //     standingBookMonth: this.ledger,
-    //     childs: [],
-    //   };
-    //   this.ledgerData.forEach((res) => {
-    //     params.childs.push({id: res.id});
-    //   });
-    //   let data;
-    //   if (this.carType === 1) {
-    //     data = await updateStandingBookMonth(params);
-    //   } else {
-    //     data = await updateBatchStandingBookMonth(params);
-    //   }
-    //   if (data.status !== 0) return this.$message.warning(data.message);
-    //   this.ledgerVisible = false;
-    //   this._shippingFeeSettlement();
-    // },
-    // // 修改台账月 -- 取消(关闭弹窗)
-    // ledgerClose() {
-    //   this.ledger = '';
-    //   this.ledgerData = [];
-    //   this.ledgerVisible = false;
-    // },
     // 多选事件触发
     handleCurrentChange(val) {
       this.checkData = val;

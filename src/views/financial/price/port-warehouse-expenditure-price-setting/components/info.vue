@@ -98,7 +98,7 @@
                            align='center' />
           <el-table-column width='200px' label='操作' align='center' fixed='right'>
             <template slot-scope='scope'>
-              <el-button type='danger' size='small' @click='deleteTableClick(scope.row.id)'>删除</el-button>
+              <el-button type='danger' size='small' @click='deleteTableClick(scope.row)'>删除</el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -187,24 +187,24 @@
         this.form.contractData = res1.data;
       },
       //详情-补录合同-删除
-      deleteTableClick(id){
+      deleteTableClick(row){
         this.$confirm('确认删除当前合同吗？', '提示', {
           confirmButtonText: '确定',
           cancelButtonText: '取消',
           type: 'warning',
         })
           .then(async () => {
-            const res = await deleteContractInfo(id);
-            if (res.status === 0) {
-              this.$message.success(res.message);
-              await this.detailClick()
-            } else {
-              this.$message.error(res.message);
+            let obj = {
+              priceInfoId: row.supplementaryContract.priceInfoId,
+              contractId: row.supplementaryContract.contractId,
+              type: 6,
             }
+            const res = await deleteContractInfo(obj);
+            if (res.status !== 0) return this.$message.error(res.message);
+            this.$message.success(res.message);
+            this.detailDialogVisible = false;
           })
-          .catch(() => {
-          });
-        this.form.contractData.splice(index, 1);
+
       },
       // 时间长度处理
       getDate(row, column, cellValue) {

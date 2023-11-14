@@ -171,7 +171,7 @@
           </el-table-column>
         </el-table>
       </div>
-      <div class='paginationContainer' v-if="carType === 1">
+      <div class='paginationContainer' v-if="carType === 1|| carType === 0">
         <span>共{{ total }}条</span>
         <el-pagination background :page-sizes='[10, 20, 30, 40]'
                        layout='sizes,prev, pager, next,jumper' :total='total'

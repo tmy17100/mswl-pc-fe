@@ -75,14 +75,14 @@
         <span @click='download' class='pointer'>模板下载</span>
         <span style='cursor: pointer;display: inline-block;'>
           <import-statement @getList='searchBtn' @changeImportLoading='changeImportLoading'
-                            :type='10'/>
+                            :type='21'/>
         </span>
         <span @click='exportData'>导出数据</span>
       </el-col>
     </el-row>
     <div class='content'>
       <div class='tableContainer' >
-        <el-table v-loading='tableLoading' :data='dataOne' style='width: 100%' border stripe
+        <el-table v-loading='tableLoading' :data='tableData' style='width: 100%' border stripe
                   ref='multipleTable'
                   @select='handleCurrentChange' @select-all='handleCurrentChange'
                   :reserve-selection='true'
@@ -97,9 +97,11 @@
                            show-overflow-tooltip/>
           <el-table-column prop='waybillNo' label='运单编号' width='160px' align='center'
                            show-overflow-tooltip/>
-          <el-table-column prop='startPortName' label='起始港' width='160px' align='center'
+          <el-table-column prop='frameNumber' label='车架号' width='160px' align='center'
                            show-overflow-tooltip/>
-          <el-table-column prop='deliveryPortName' label='目的港' width='160px' align='center'
+          <el-table-column prop='departurePort' label='起始港' width='160px' align='center'
+                           show-overflow-tooltip/>
+          <el-table-column prop='arrivePort' label='目的港' width='160px' align='center'
                            show-overflow-tooltip/>
           <el-table-column prop='standingBookMonth' label='台账月' width='160px' align='center'
                            show-overflow-tooltip/>
@@ -119,8 +121,6 @@
               {{ scope.row.deliveryDate | tableValueFormat('deliveryDate') }}
             </template>
           </el-table-column>
-          <el-table-column prop='carNumber' label='数量' width='160px' align='center'
-                           show-overflow-tooltip/>
           <el-table-column prop='taxRate' label='税率(%)' width='160px' align='center'
                            show-overflow-tooltip/>
           <el-table-column label='单价' width='160px' align='center' :formatter='priceFormat'
@@ -684,25 +684,15 @@ export default {
         });
       }
       if (consignorFlag) return this.$message.warning('只能选择同一家委托商数据！');
-      if (taxFlag) return this.$message.warning('部分数据税率不相等！');
       if (reconciliationFlag) return this.$message.warning('部分数据已生成对账单！');
-
-      this.$confirm('请选择结算方式', '提示', {
-        confirmButtonText: '合同价',
-        cancelButtonText: '预结算',
-        distinguishCancelAndClose: true,
-        type: 'warning',
-      })
-        .then(() => {
           let type = false;
           this.checkData.forEach((item) => {
             if (!item.taxContractPrice || item.taxContractPrice == '' || !item.contractPrice || item.contractPrice == '') {
               type = true;
             }
           });
-          if (type) return this.$message.warning('操作失败，部分结算暂无合同价！');
-          this.settlement = 1;
           // 生成对账单弹窗显示
+          this.settlement === 1
           this.dialogVisible = true;
           this.$nextTick(() => {
             // 传入表格数据
@@ -711,34 +701,7 @@ export default {
           });
           // 判断是否是导入生成对账单
           this.importShow = false;
-        })
-        .catch((action) => {
-          if (action == 'close') return false;
-          let type = false;
-          let state = false;
-          this.checkData.forEach((item) => {
-            if (item.taxContractPrice && item.taxContractPrice != '' && item.contractPrice && item.contractPrice != '') {
-              type = true;
-            }
-          });
-          if (type) return this.$message.warning('部分数据只能使用合同价！');
-          this.checkData.forEach((item) => {
-            if (!item.taxPreparePrice || item.taxPreparePrice == '' || !item.preparePrice || item.preparePrice == '') {
-              state = true;
-            }
-          });
-          if (state) return this.$message.warning('操作失败，部分结算暂无预结算价！');
-          this.settlement = 2;
-          // 生成对账单弹窗显示
-          this.dialogVisible = true;
-          this.$nextTick(() => {
-            // 传入表格数据
-            this.$refs.accountState.init(this.checkData);
-            this.$refs.accountState.type = 1;
-          });
-          // 判断是否是导入生成对账单
-          this.importShow = false;
-        });
+
     },
     // 关闭弹窗并刷新页面
     closeDialogAndSearch() {
@@ -802,7 +765,7 @@ export default {
     // 导出数据
     exportData() {
       let token = getSessionStore('token');
-      let url = baseUrl + '/platform/settlement/consignorLine/exportXls?access_token='+token;
+      let url = baseUrl + '/platform/settlement/consignorLine/add/exportXls?access_token='+token;
       const exportParams = {
         consignorName: this.entrustIpt,
         batchNumber: this.batchIpt,
@@ -817,10 +780,10 @@ export default {
         deliveryEndDate: this.dealersIpt[1] || '',
         isReconciliation: this.stateIpt,
       }
-        window.exportExcel(url, exportParams, '委托商常规车托运费用结算');
+        window.exportExcel(url, exportParams, '委托商常规车托运费用补结算');
     },
     // 分页查询 -- 查询条件
-    _shippingFeeSettlement() {
+    async _shippingFeeSettlement() {
       const data = {
         consignorName: this.entrustIpt, // 委托商
         batchNumber: this.batchIpt, // 批次号
@@ -837,19 +800,21 @@ export default {
         page: this.page,
         rows: this.size,
       };
-      this.shippingFees(data);
+      this.tableLoading = true
+      const res = await shippingFeePage(data);
+      this.tableLoading = false
+      if (res.status !== 0) return this.$message.warning(res.message);
+      this.tableData = res.data.records;
+      this.total = res.data.total;
     },
     // 分页查询 -- 调用查询接口
     async shippingFees(data) {
-      const temp = this.dataOne;
       this.dataOne = [];
       this.importLoading = true
       const res = await shippingFeePage(data);
       this.importLoading = false
-      if (res.status !== 0) {
-        this.dataOne = temp;
-        return this.$message.error(res.message);
-      }
+      if (data.status !== 0) return this.$message.warning(data.message);
+      this.dataOne = data.data.records;
       this.total = res.data.total;
       // const newRes = res.data.records.map(item => ({
       //   ...item,
@@ -863,50 +828,6 @@ export default {
       //   this.$refs.checkTable.defaultSelect(this.checkData, this.dataOne);
       // });
     },
-    // 修改台账月 -- 打开弹窗
-    // ledgerRevise() {
-    //   if (!this.checkData.length || this.checkData.length == 0) return this.$message.error('请选择至少一条数据！');
-    //   if (this.checkData.length > 100) return this.$message.error('最多选择100条数据！');
-    //   this.ledgerData = this.checkData;
-    //   this.ledgerVisible = true;
-    // },
-    /* // 修改台账月 -- 台账月改变
-    leadChange(val) {
-      if (this.ledgerData.length > 0) {
-        this.ledgerData.forEach((item) => {
-          item.standingBookMonth = val;
-        });
-      }
-    }, */
-    // 修改台账月 -- 删除
-    // delLedger(index) {
-    //   this.ledgerData.splice(index, 1);
-    // },
-    // // 修改台账月 -- 确认
-    // async ledgerChange() {
-    //   const params = {
-    //     standingBookMonth: this.ledger,
-    //     childs: [],
-    //   };
-    //   this.ledgerData.forEach((res) => {
-    //     params.childs.push({id: res.id});
-    //   });
-    //   let data;
-    //   if (this.carType === 1) {
-    //     data = await updateStandingBookMonth(params);
-    //   } else {
-    //     data = await updateBatchStandingBookMonth(params);
-    //   }
-    //   if (data.status !== 0) return this.$message.warning(data.message);
-    //   this.ledgerVisible = false;
-    //   this._shippingFeeSettlement();
-    // },
-    // // 修改台账月 -- 取消(关闭弹窗)
-    // ledgerClose() {
-    //   this.ledger = '';
-    //   this.ledgerData = [];
-    //   this.ledgerVisible = false;
-    // },
     // 多选事件触发
     handleCurrentChange(val) {
       this.checkData = val;
@@ -944,7 +865,7 @@ export default {
     },
 
     download() {
-      window.location.href = '/file/委托商托运费导入模板（资源车）.xlsx';
+      window.location.href = '/file/委托商托运费导入模板.xlsx';
     },
     changeImportLoading(flag) {
       this.importLoading = flag;

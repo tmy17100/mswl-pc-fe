@@ -100,7 +100,6 @@
                 </el-button>
                 <el-button  size='mini' type='info' @click='deleteClick(scope.row.id)'>删除
                 </el-button>
-                <el-button size='mini' class='yellow-bg' type='danger' @click='recordBtn(scope.row)'>补录合同</el-button>
               </div>
             </template>
           </el-table-column>

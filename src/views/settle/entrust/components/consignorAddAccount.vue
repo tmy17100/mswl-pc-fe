@@ -19,14 +19,14 @@
                    :title='oldSupplier'></i>
                 <!-- <span>原委托商:{{oldSupplier}}</span> -->
               </div>
-              <el-row v-if='settlement ===1'>
+              <el-row>
                 <el-col :span='14'>
-                  <el-form-item label='合计含税费用:' label-width='120px'>
+                  <el-form-item label='含税合同价:' label-width='120px'>
                     {{ informationData.sumIncluded }}
                   </el-form-item>
                 </el-col>
                 <el-col :span='10'>
-                  <el-form-item label='合计不含税费用:' label-width='120px'>
+                  <el-form-item label='含税预结算价:' label-width='120px'>
                     <div style='display: flex;flex-direction: row;align-items: center;'>
                       <div>{{ informationData.sumNotIncluded }}</div>
                     </div>
@@ -34,62 +34,10 @@
 
                 </el-col>
               </el-row>
-              <!-- 结算方式是 预结算价-->
-              <el-row v-if='settlement !==1'>
-                <el-col :span='14'>
-                  <el-form-item label='含税预结算费用:' label-width='120px'>
-                    {{ informationData.sumBudget }}
-                  </el-form-item>
-                </el-col>
-                <el-col :span='10'>
-                  <el-form-item label='不含税预结算费用:' label-width='150px'>
-                    {{ informationData.sumNotBudget }}
-                  </el-form-item>
-                </el-col>
-              </el-row>
-
               <el-form-item label='标题:' prop='title' label-width='120px'>
                 <el-input size='mini' placeholder='请输入对账单标题'
                           v-model='informationData.title'></el-input>
               </el-form-item>
-              <el-form-item label='是否抵扣开票:' label-width='120px' prop='isInvoicing'>
-                <el-radio-group v-model='informationData.isInvoicing' @change='isInvoicingChange'>
-                  <el-radio :label='0'>否</el-radio>
-                  <el-radio :label='1'>是</el-radio>
-                </el-radio-group>
-              </el-form-item>
-              <el-row :gutter='24' v-if='informationData.isInvoicing ===1'>
-                <el-col :span="10">
-                  <el-form-item label="选择抵扣费用:"  style="margin-bottom: 17px;" prop="instruction" class="costList">
-                    <el-select size="mini" v-model="informationData.instruction" filterable placeholder="请选择抵扣费用数据" style=" width: 100%;"
-                               @change="(value)=>{
-                                   this.informationData.Deductible = value.remainingDiscountAmount
-                                 }" >
-                      <el-option v-for="item in InvoicingList" :key="item.id" :value="item" :label="item.deductionNum"></el-option>
-                    </el-select>
-                  </el-form-item>
-                </el-col>
-                <el-col :span='14'>
-                  <el-form-item label='抵扣费用:' label-width='120px' style='margin-bottom: 17px;'
-                                prop='Deductible'>
-                    <el-input size='mini' v-model='informationData.Deductible' style='width:100%;' :disabled="informationData.instruction?false:true" :placeholder="informationData.instruction?'请输入抵扣费用':'请先选择抵扣费用数据'">
-                      <i slot='suffix' class='input-right'>元</i>
-                    </el-input>
-                  </el-form-item>
-                </el-col>
-                <el-col :span='10'>
-                  <el-form-item label='最多抵扣费用:' label-width='100px' style='margin-bottom: 17px;margin-left: 20px'
-                                prop='remainingDiscountAmount'>
-                    <span>{{ informationData.remainingDiscountAmount }}</span>
-                  </el-form-item>
-                </el-col>
-              </el-row>
-              <!-- <el-form-item label="是否启用油价:" prop="IsoilPrice" style="margin-bottom: 17px;">
-                <el-radio-group v-model="informationData.IsoilPrice">
-                  <el-radio :label="1">否</el-radio>
-                  <el-radio :label="2">是</el-radio>
-                </el-radio-group>
-              </el-form-item> -->
               <el-form-item label='备注:' label-width='120px'>
                 <el-input size='mini' placeholder='请输入备注' :autosize='{ minRows: 5, maxRows: 10}'
                           v-model='informationData.remark'
@@ -328,9 +276,9 @@ export default {
     importShow: {
       default: false,
     },
-    settlement: {
-      default: 1,
-    },
+    // settlement: {
+    //   default: 1,
+    // },
   },
   data() {
     return {
@@ -340,17 +288,12 @@ export default {
       tableData: [],
       informationData: {
         supplier: '', // 供应商
-        // Settlement:1,//结算方式
+        Settlement:1,//结算方式
         sumIncluded: '', // 合计含税费用
         sumNotIncluded: '', // 合计不含税费用
         sumBudget: '', // 合计含税预结算费用
         sumNotBudget: '', // 合计不含税预结算费用
         title: '', //
-        isInvoicing: 0, // 是否抵扣开票
-        instruction: '', // 选择抵扣费用
-        Deductible: '', // 抵扣费用
-        remainingDiscountAmount: 0,// 最高抵扣费用
-        IsoilPrice: 1, // 是否启用油价
         remark: '',
       },
       InvoicingList: [], // 选择抵扣费用 下拉
@@ -371,26 +314,6 @@ export default {
           message: '请输入对账单标题',
           trigger: 'blur',
         },
-        isInvoicing: {
-          required: true,
-          message: '请选择是否抵扣开票',
-          trigger: 'blur',
-        },
-        instruction: {
-          required: true,
-          message: '请选择抵扣费用数据',
-          trigger: 'blur',
-        },
-        Deductible: {
-          required: true,
-          message: '请输入抵扣费用',
-          trigger: 'blur',
-        },
-        IsoilPrice: {
-          required: true,
-          message: '请选择是否启用油价',
-          trigger: 'blur',
-        },
       },
       type: 21,
     };
@@ -401,11 +324,10 @@ export default {
   watch: {
     // 监听已选择运单
     tableData(val) {
-      // console.log(val)
       // 运单费用含税费用
       this.sumContract = this.calculation(val, 'taxContractPrice');
       // 运单费用不含税费用
-      this.sumNotIncluded = this.calculation(val, 'contractPrice');
+      this.sumNotIncluded = this.calculation(val, 'taxPreparePrice');
       // 运单费用含税预结算费用
       this.sumBudget = this.calculation(val, 'taxPreparePrice');
       // 运单费用不含税预结算费用
@@ -457,11 +379,7 @@ export default {
     init(data) {
       this.tableData = JSON.parse(JSON.stringify(data));
       this.informationData.sumIncluded = this.calculation(this.tableData, 'taxContractPrice');
-      this.informationData.sumNotIncluded = this.calculation(this.tableData, 'contractPrice');
-      this.informationData.sumBudget = this.calculation(this.tableData, 'taxPreparePrice');
-      this.informationData.sumNotBudget = this.calculation(this.tableData, 'preparePrice');
-
-      console.log(this.tableData[0], 'this.tableData[0].consignorName');
+      this.informationData.sumNotIncluded = this.calculation(this.tableData, 'taxPreparePrice');
       this.decideContract(this.tableData, this.otherTableData);
       // 保存原始供应商   判断是否为空
       this.informationData.supplier = this.oldSupplier = this.tableData.length > 0 ? this.tableData[0].consignorName : '';
@@ -599,11 +517,7 @@ export default {
         sumIncluded,
         sumNotIncluded,
         title,
-        isInvoicing,
-        instruction,
-        Deductible,
         remark,
-        IsoilPrice,
       } = this.informationData;
       let settIds = '';
       this.tableData.forEach((item, index) => {
@@ -622,18 +536,12 @@ export default {
         taxPrice: parseFloat(sumIncluded),
         noTaxPrice: parseFloat(sumNotIncluded),
         title,
-        isOilPrice: IsoilPrice,
-        isDeduct: isInvoicing,
-        deductId: instruction.id,
-        deductAmount: Deductible,
         remark,
-        type: this.type, // 委托商托运费生成对账单结算
+        type: 21, // 委托商托运费生成对账单结算
         settIds: this.tableData.length > 0 ? settIds : '',
         otherCostIds: this.otherTableData.length > 0 ? otherCostIds : '',
-
-        settType: this.settlement,
+        settType: this.informationData.Settlement,
       };
-      // console.log('IsoilPrice',IsoilPrice,obj);
       const res = await customerAdd(obj);
       if (res.status !== 0) return this.$message.error(res.message);
       this.$message.success(res.message);
