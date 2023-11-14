@@ -59,65 +59,40 @@
         <el-tab-pane label='结算费用' name='second'>
           <div class='baseInfo'>
             <div class='operationTable' style='margin-top:0;'>
-              <el-table v-if=' searchForm.type === 1 ' :data=' detailTable ' border script>
+              <el-table v-if=' searchForm.companyType === 1' :data='detailTable' border script>
                 <el-table-column prop='batchNumber' label='批次号' min-width='100' align='center' show-overflow-tooltip />
                 <el-table-column prop='waybillNo' label='运单号' min-width='120' align='center' show-overflow-tooltip />
                 <el-table-column prop='frameNumber' label='车架号' min-width='150' align='center' show-overflow-tooltip />
-                <el-table-column label='运输方式' min-width='120' align='center' show-overflow-tooltip>
-                  <template slot-scope='scope'>
-                    {{
-                      scope.row.transportationTerms === 1 ? '公路' : scope.row.transportationTerms === 2 ? '水路' : '水陆联运'
-                    }}
-                  </template>
-                </el-table-column>
                 <el-table-column prop='brandName' label='品牌' align='center' show-overflow-tooltip />
                 <el-table-column prop='modelName' label='型号' align='center' show-overflow-tooltip />
-                <el-table-column prop='departurePlace' label='起始地' min-width='150' align='center' show-overflow-tooltip>
-                  <template slot-scope='scope'>
-                    {{
-                      scope.row.departurePlaceType == 1 ? scope.row.departurePlace : scope.row.departurePort
-                    }}
-                  </template>
-                </el-table-column>
-                <el-table-column prop='arrivePlace' label='交车地' min-width='150' align='center' show-overflow-tooltip>
-                  <template slot-scope='scope'>
-                    {{
-                      scope.row.arrivePlaceType == 1 ?
-                        scope.row.arrivePlace : scope.row.arrivePort
-                    }}
-                  </template>
-                </el-table-column>
+                <el-table-column prop='startName' label='起始地' min-width='150' align='center' show-overflow-tooltip/>
+                <el-table-column prop='deliveryName' label='交车地' min-width='150' align='center' show-overflow-tooltip/>
+                <el-table-column prop='startPortName' label='起始港' min-width='150' align='center' show-overflow-tooltip />
+                <el-table-column prop='deliveryPortName' label='目的港' min-width='150' align='center' show-overflow-tooltip />
                 <el-table-column prop='taxRate' label='税率' align='center' />
-                <el-table-column prop='standingBookMonth' label='台账月' min-width='100' align='center'
-                                 show-overflow-tooltip />
-                <el-table-column v-if=' settlement === 1 || settlement === 3' prop='taxContractPrice' label='含税合同价' align='center'
-                                 show-overflow-tooltip />
-                <el-table-column  v-if=' settlement === 2 || settlement === 3' prop='taxPreparePrice' label='含税预结算价' align='center' show-overflow-tooltip />
-                <el-table-column  v-if=' settlement === 1 || settlement === 3' prop='contractPrice' label='不含税合同价' align='center'
-                                  show-overflow-tooltip />
-                <el-table-column  v-if=' settlement === 1 || settlement === 3' prop='preparePrice' label='不含税预结算价' align='center' show-overflow-tooltip />
+                <el-table-column prop='standingBookMonth' label='台账月' min-width='100' align='center' show-overflow-tooltip />
+                <el-table-column prop='taxContractPrice' label='含税合同价' align='center' show-overflow-tooltip />
+                <el-table-column prop='taxPreparePrice' label='含税预结算价' align='center' show-overflow-tooltip />
+                <el-table-column prop='contractPrice' label='不含税合同价' align='center' show-overflow-tooltip />
+                <el-table-column prop='preparePrice' label='不含税预结算价' align='center' show-overflow-tooltip />
                 <el-table-column prop='taxAdjustPrice' label='含税调整金额' align='center' show-overflow-tooltip />
                 <el-table-column prop='oilPrice' label='油价联动金额' align='center' show-overflow-tooltip />
               </el-table>
-              <el-table v-else :data=' detailTable ' border script>
-                <el-table-column prop='consignorName' label='委托商' min-width='100' align='center'
-                                 show-overflow-tooltip />
+              <el-table v-else :data='detailTable' border script>
+                <el-table-column prop='consignorName' label='委托商' min-width='100' align='center' show-overflow-tooltip />
                 <el-table-column prop='batchNumber' label='批次号' min-width='100' align='center' show-overflow-tooltip />
                 <el-table-column prop='waybillNo' label='运单号' min-width='120' align='center' show-overflow-tooltip />
                 <el-table-column prop='brandName' label='品牌' align='center' show-overflow-tooltip />
                 <el-table-column prop='modelName' label='型号' align='center' show-overflow-tooltip />
-                <el-table-column prop='startPortName' label='起始港' min-width='150' align='center'
-                                 show-overflow-tooltip />
-                <el-table-column prop='deliveryPortName' label='目的港' min-width='150' align='center'
-                                 show-overflow-tooltip />
-                <el-table-column prop='standingBookMonth' label='台账月' min-width='100' align='center'
-                                 show-overflow-tooltip />
-                <el-table-column v-if=' settlement === 1 ' prop='taxContractPrice' label='含税合同价' align='center'
-                                 show-overflow-tooltip />
-                <el-table-column v-else prop='taxPreparePrice' label='含税预结算价' align='center' show-overflow-tooltip />
-                <el-table-column v-if=' settlement === 1 ' prop='contractPrice' label='不含税合同价' align='center'
-                                 show-overflow-tooltip />
-                <el-table-column v-else prop='preparePrice' label='不含税预结算价' align='center' show-overflow-tooltip />
+                <el-table-column prop='startName' label='起始地' min-width='150' align='center' show-overflow-tooltip/>
+                <el-table-column prop='arrivePlace' label='交车地' min-width='150' align='center' show-overflow-tooltip/>
+                <el-table-column prop='departurePort' label='起始港' min-width='150' align='center' show-overflow-tooltip />
+                <el-table-column prop='arrivePort' label='目的港' min-width='150' align='center' show-overflow-tooltip />
+                <el-table-column prop='standingBookMonth' label='台账月' min-width='100' align='center' show-overflow-tooltip />
+                <el-table-column prop='taxContractPrice' label='含税合同价' align='center' show-overflow-tooltip />
+                <el-table-column prop='taxPreparePrice' label='含税预结算价' align='center' show-overflow-tooltip />
+                <el-table-column prop='contractPrice' label='不含税合同价' align='center' show-overflow-tooltip />
+                <el-table-column prop='preparePrice' label='不含税预结算价' align='center' show-overflow-tooltip />
                 <el-table-column prop='taxAdjustPrice' label='含税调整金额' align='center' show-overflow-tooltip />
               </el-table>
             </div>
@@ -149,7 +124,8 @@ export default {
         companyName: '',
         companyType: '',
         reconciliationTitle: '',
-        oilPrice: ''
+        oilPrice: '',
+        detailTable: []
       },
       searchForm: {
         type: 1,
@@ -159,6 +135,7 @@ export default {
         startTime: '',
         endTime: '',
         settType: '',
+        companyType: '',
         status: '',
         page: 1,
         rows: 50,
@@ -178,18 +155,12 @@ export default {
       }
     },
   },
-  watch: {
-    activeName(val) {
-      if (val === 'first') {
-        this.getPageId();
-      } else if (val === 'second') {
-        this.getPageList();
-      }
-    },
-  },
+
   methods: {
-    dialogOpen(id) {
+    dialogOpen(id,companyType) {
       this.detailDialogVisible = true;
+      this.searchForm.companyType = companyType
+      console.log(this.searchForm.companyType)
       this.getPageId(id)
       this.getPageList(id)
     },
@@ -212,12 +183,13 @@ export default {
         data,
       } = await getPageList({
         id,
-        type: this.detailData.companyType,
+        type: this.searchForm.companyType,
         page: this.searchForm.page,
         rows: this.searchForm.rows
       });
       if (status !== 0) return this.$message.warning(message);
-      this.detailTable = data;
+      this.detailTable = data.records;
+      console.log(this.detailData)
       this.total = data.total;
     },
     // 结算费用条数
