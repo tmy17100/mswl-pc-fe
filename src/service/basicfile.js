@@ -1,4 +1,5 @@
 import fetch from '@/config/fetch';
+import {number} from "echarts/lib/export";
 
 /**
  * 分公司管理
@@ -120,6 +121,12 @@ export const customerDetail = id => fetch(`/platform/sys/customerInfo/detail/${i
 
 // export const companyScale = ( data ) => fetch( `/platform/sys/dict/selectDictListByType/companyScale`, data, 'POST')
 export const companyScale = data => fetch('/platform/paramCategoryAttr/selectCategoryAttr', data, 'GET');
+
+export const getIncrement = data => fetch('/platform/inspur/getIncrement', data, 'GET');
+
+export const getMasterDate = data => fetch('platform/inspur/getMasterDate', data, 'POST');
+
+export const getPageList = data => fetch('/platform/supplier/pageList', data, 'GET');
 
 export const dropDownData = data => fetch('/platform/sys/customerInfo/dropDownData', data, 'GET');
 
@@ -512,7 +519,11 @@ export const refreshAccount = data => fetch('/platform/settlement/consignorLine/
 export const consignmentRefreshAccount = data => fetch('/platform/settlement/consignorLine/addResourcesConsignorFreight', data, 'POST');
 // 委托商-托运费结算-资源车-分页
 export const consignmentList = data => fetch('/platform/settlement/consignorLine/resourceVehiclePageList', data, 'GET');
+// 委托商-托运费补结算-常规车-分页
+export const shippingFeePage = data => fetch('/platform/settlement/consignorLine/add/pageList', data, 'POST');
 
+// 委托商-托运费补结算-资源车-分页
+export const consignmentPage = data => fetch('/platform/settlement/consignorLine/add/resourceVehiclePageList', data, 'GET');
 /**
  * 供应商托运费用结算
  */
@@ -566,6 +577,9 @@ export const portOperatePriceRefreshRenovate = data => fetch('/platform/settleme
 export const priceRefreshRenovate = data => fetch('/platform/finance/stockpile/priceReshRenovate', data, 'POST');
 // 委托商结算管理-提车费
 export const supplierHandoverPriceRefresh = data => fetch('/platform/settlement/supplierHandover/priceReshRenovate', data, 'POST');
+// eslint-disable-next-line no-shadow
+export const importConsignorOilPriceLink = (data) => fetch(`/platform/customer/account/importConsignorOilPriceLink?title=${data.title}&number=${data.number}`, {}, 'POST');
+
 
 // 供应商管理
 export const supplierInfoTransition = data => fetch('/platform/supplierInfoTransition/pageList', data, 'GET');
