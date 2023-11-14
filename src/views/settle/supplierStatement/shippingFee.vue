@@ -1,138 +1,303 @@
 <template>
-  <div class='mainContainer'>
-    <div class='tabs'>
-      <div @click='typeFun(4)' class='left' :class='{ active: planType === 4 }'>公路</div>
-      <div @click='typeFun(5)' :class='{ active: planType === 5 }'>水路</div>
-      <div style="width: 150px" @click='typeFun(11)' :class='{ active: planType === 11 }'>
+  <div class="mainContainer">
+    <div class="tabs">
+      <div @click="typeFun(4)" class="left" :class="{ active: planType === 4 }">
+        公路
+      </div>
+      <div @click="typeFun(5)" :class="{ active: planType === 5 }">水路</div>
+      <div
+        style="width: 150px"
+        @click="typeFun(11)"
+        :class="{ active: planType === 11 }">
         水路（资源车）
       </div>
-      <div @click='typeFun(1)' class='right' :class='{ active: planType === 1 }'>提车费</div>
+      <div
+        @click="typeFun(1)"
+        class="right"
+        :class="{ active: planType === 1 }">
+        提车费
+      </div>
     </div>
 
-    <div class='nav' v-if="planType === 4 || planType === 5 || planType === 11">
-      <div class='navContainer' style='width: 240px'>
+    <div class="nav" v-if="planType === 4 || planType === 5 || planType === 11">
+      <div class="navContainer" style="width: 240px">
         <p>对账单编号：</p>
-        <el-input v-model='numIpt' size='mini' style='width:150px' placeholder='请输入对账单编号'/>
+        <el-input
+          v-model="numIpt"
+          size="mini"
+          style="width: 150px"
+          placeholder="请输入对账单编号" />
       </div>
-      <div class='navContainer' style='width: 210px'>
-        <p style='width: 60px'>标题：</p>
-        <el-input v-model='titleIpt' size='mini' style='width:150px' placeholder='请输入标题'/>
+      <div class="navContainer" style="width: 210px">
+        <p style="width: 60px">标题：</p>
+        <el-input
+          v-model="titleIpt"
+          size="mini"
+          style="width: 150px"
+          placeholder="请输入标题" />
       </div>
-      <div class='navContainer' style='width: 240px'>
+      <div class="navContainer" style="width: 240px">
         <p>环节：</p>
-        <el-select v-model='link' filterable size='mini' style='width:150px'
-                   placeholder='请选择环节'>
-          <el-option v-for='item in typeIptOption' :key='item.label' :label='item.label'
-                     :value='item.value'/>
+        <el-select
+          v-model="link"
+          filterable
+          size="mini"
+          style="width: 150px"
+          placeholder="请选择环节">
+          <el-option
+            v-for="item in typeIptOption"
+            :key="item.label"
+            :label="item.label"
+            :value="item.value" />
         </el-select>
       </div>
-      <div class='navContainer' style='width: 240px'>
+      <div class="navContainer" style="width: 240px">
         <p>结算方式：</p>
-        <el-select v-model='typeIpt' filterable size='mini' style='width:150px'
-                   placeholder='请选择结算方式'>
-          <el-option v-for='item in typeOption' :key='item.label' :label='item.label'
-                     :value='item.value'/>
+        <el-select
+          v-model="typeIpt"
+          filterable
+          size="mini"
+          style="width: 150px"
+          placeholder="请选择结算方式">
+          <el-option
+            v-for="item in typeOption"
+            :key="item.label"
+            :label="item.label"
+            :value="item.value" />
         </el-select>
       </div>
-      <div class='navContainer' style='width: 210px'>
-        <p style='width: 60px'>供应商：</p>
-        <el-input v-model='companyNameNew' size='mini' style='width:150px'
-                  placeholder='请输入供应商'/>
+      <div class="navContainer" style="width: 210px">
+        <p style="width: 60px">供应商：</p>
+        <el-input
+          v-model="companyNameNew"
+          size="mini"
+          style="width: 150px"
+          placeholder="请输入供应商" />
       </div>
-      <div class='navContainer' style='width: 420px'>
-        <p style='width: 120px'>对账单生成时间：</p>
-        <el-date-picker v-model='timeIpt[0]' size='mini' style='width:150px'
-                        value-format='yyyy-MM-dd'
-                        @change='dateChange' type='dare' placeholder='开始日期'/>
-        <span style='display:inline-block;width:15px;text-align:center;font-size:18px'>-</span>
-        <el-date-picker v-model='timeIpt[1]' size='mini' style='width:150px'
-                        value-format='yyyy-MM-dd'
-                        @change='dateChange' type='date' placeholder='结束日期'/>
+      <div class="navContainer" style="width: 420px">
+        <p style="width: 120px">对账单生成时间：</p>
+        <el-date-picker
+          v-model="timeIpt[0]"
+          size="mini"
+          style="width: 150px"
+          value-format="yyyy-MM-dd"
+          @change="dateChange"
+          type="dare"
+          placeholder="开始日期" />
+        <span
+          style="
+            display: inline-block;
+            width: 15px;
+            text-align: center;
+            font-size: 18px;
+          "
+          >-</span
+        >
+        <el-date-picker
+          v-model="timeIpt[1]"
+          size="mini"
+          style="width: 150px"
+          value-format="yyyy-MM-dd"
+          @change="dateChange"
+          type="date"
+          placeholder="结束日期" />
       </div>
-      <div class='navContainer' style='width: 210px'>
-        <p style='width: 60px'>状态：</p>
-        <el-select v-model='stateIpt' filterable size='mini' style='width:150px'
-                   placeholder='请选择状态'>
-          <el-option v-for='item in stateOption' :key='item.label' :label='item.label'
-                     :value='item.value'/>
+      <div class="navContainer" style="width: 210px">
+        <p style="width: 60px">状态：</p>
+        <el-select
+          v-model="stateIpt"
+          filterable
+          size="mini"
+          style="width: 150px"
+          placeholder="请选择状态">
+          <el-option
+            v-for="item in stateOption"
+            :key="item.label"
+            :label="item.label"
+            :value="item.value" />
         </el-select>
       </div>
-      <div class='navContainer' style='width: 210px'>
-        <p style='width: 90px'>对账人员：</p>
-        <el-input v-model='reconciliator' size='mini' style='width:150px'
-                  placeholder='请输入对账人员'/>
+      <div class="navContainer" style="width: 210px">
+        <p style="width: 90px">对账人员：</p>
+        <el-input
+          v-model="reconciliator"
+          size="mini"
+          style="width: 150px"
+          placeholder="请输入对账人员" />
       </div>
-      <div class='navBtn'>
-        <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
-        <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
+      <div class="navBtn">
+        <el-button size="small" class="searchBtn" @click="searchBtn"
+          >查询</el-button
+        >
+        <el-button size="small" class="resetBtn" @click="resetBtn"
+          >重置</el-button
+        >
       </div>
     </div>
     <el-row v-if="planType === 4 || planType === 5 || planType === 11">
-      <el-col :span='24' style='text-align: end;font-size: 14px!important;' class='exportButton'>
-        <span @click='exportData'>导出数据</span>
+      <el-col
+        :span="24"
+        style="text-align: end; font-size: 14px !important"
+        class="exportButton">
+        <span @click="exportData">导出数据</span>
       </el-col>
     </el-row>
-    <div class='content' v-if="planType === 4 || planType === 5 || planType === 11">
-      <div class='tableContainer'>
-        <el-table v-loading='tableLoad' :data='TableDatas' style='width: 100%' max-height='600px'
-                  ref='listTable' border
-                  stripe
-                  :header-cell-style="{ color: '#3B3B3B', 'font-size': '13px', 'height': '48px', background: '#E8E8E8' }"
-                  :cell-style="{ 'color': '#7F7F7F', 'font-size': '13px', 'height': '52px', }"
-                  :expand-row-keys='expands'
-                  @selection-change='selectionDataChange'>
-          <el-table-column type='selection' align='center' width='50px'/>
-          <el-table-column prop='settNo' label='对账单编号' width='160px' align='center'/>
-          <el-table-column prop='title' label='标题' width='110px' align='center'
-                           show-overflow-tooltip/>
-          <el-table-column prop='type' label='环节' width='130' align='center'>
-            <template slot-scope='scope'>{{ scope.row.type | typeFormat }}</template>
+    <div
+      class="content"
+      v-if="planType === 4 || planType === 5 || planType === 11">
+      <div class="tableContainer">
+        <el-table
+          v-loading="tableLoad"
+          :data="TableDatas"
+          style="width: 100%"
+          max-height="600px"
+          ref="listTable"
+          border
+          stripe
+          :header-cell-style="{
+            color: '#3B3B3B',
+            'font-size': '13px',
+            height: '48px',
+            background: '#E8E8E8',
+          }"
+          :cell-style="{
+            color: '#7F7F7F',
+            'font-size': '13px',
+            height: '52px',
+          }"
+          :expand-row-keys="expands"
+          @selection-change="selectionDataChange">
+          <el-table-column type="selection" align="center" width="50px" />
+          <el-table-column
+            prop="settNo"
+            label="对账单编号"
+            width="160px"
+            align="center" />
+          <el-table-column
+            prop="title"
+            label="标题"
+            width="110px"
+            align="center"
+            show-overflow-tooltip />
+          <el-table-column prop="type" label="环节" width="130" align="center">
+            <template slot-scope="scope">{{
+              scope.row.type | typeFormat
+            }}</template>
           </el-table-column>
-          <el-table-column prop='settType' label='结算方式' align='center' width="150px">
-            <template slot-scope='scope'>{{ scope.row.settType | settTypeFormat }}</template>
+          <el-table-column
+            prop="settType"
+            label="结算方式"
+            align="center"
+            width="150px">
+            <template slot-scope="scope">{{
+              scope.row.settType | settTypeFormat
+            }}</template>
           </el-table-column>
-          <el-table-column label='供应商' align='center' show-overflow-tooltip width="140">
-            <div slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
+          <el-table-column
+            label="供应商"
+            align="center"
+            show-overflow-tooltip
+            width="140">
+            <div
+              slot-scope="scope"
+              style="
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              ">
               {{ scope.row.companyNameNew }}
               <!--  判断与 原结算单位 是否相同  相同不显示 -->
-              <el-tooltip v-if='scope.row.companyNameNew !== scope.row.companyNameOld'
-                          :content='`原供应商：${scope.row.companyNameOld}`' placement='bottom'
-                          effect='light'>
-                <img v-if='scope.row.companyNameOld' alt=''
-                     :src="require('@/assets/images/warnning.png')"/>
+              <el-tooltip
+                v-if="scope.row.companyNameNew !== scope.row.companyNameOld"
+                :content="`原供应商：${scope.row.companyNameOld}`"
+                placement="bottom"
+                effect="light">
+                <img
+                  v-if="scope.row.companyNameOld"
+                  alt=""
+                  :src="require('@/assets/images/warnning.png')" />
               </el-tooltip>
             </div>
           </el-table-column>
-          <el-table-column prop='num' label='数量' align='center' width="90px"/>
-          <el-table-column prop='settlementPrice' label='运费金额（含税）' align='center'
-                           width="120px"/>
-          <el-table-column prop='oilPrice' label='油价联动金额' align='center' width="120px"/>
-          <el-table-column prop='otherPrice' label='其他费用金额（含税）' align='center'
-                           width="150px"/>
-          <el-table-column prop='taxPrice' label='合计金额（含税）' align='center' width="120px"/>
-          <el-table-column prop='taxRate' label='税率（%）' align='center' width="90px"/>
-          <el-table-column label='合计含税费用' align='center'>
-            <template slot-scope='scope'>
+          <el-table-column
+            prop="num"
+            label="数量"
+            align="center"
+            width="90px" />
+          <el-table-column
+            prop="settlementPrice"
+            label="运费金额（含税）"
+            align="center"
+            width="120px" />
+          <el-table-column
+            prop="oilPrice"
+            label="油价联动金额"
+            align="center"
+            width="120px" />
+          <el-table-column
+            prop="otherPrice"
+            label="其他费用金额（含税）"
+            align="center"
+            width="150px" />
+          <el-table-column
+            prop="taxPrice"
+            label="合计金额（含税）"
+            align="center"
+            width="120px" />
+          <el-table-column
+            prop="taxRate"
+            label="税率（%）"
+            align="center"
+            width="90px" />
+          <el-table-column label="合计含税费用" align="center">
+            <template slot-scope="scope">
               <div>
                 <span>{{ scope.row.taxPrice }}</span>
                 <!--                <span v-else>{{ scope.row.taxSettPrice }}</span>-->
               </div>
             </template>
           </el-table-column>
-          <el-table-column prop='taxSettPrice' label='合计含税预结算费用' align='center'
-                           width="180px"/>
-          <el-table-column prop='settlementPrice' label='合计结算费用' align='center' width='100'/>
-          <el-table-column prop='otherPrice' label='其他费用' align='center'/>
-          <el-table-column prop='oilPrice' label='油价费用' align='center'/>
-          <el-table-column prop='deductAmount' label='抵扣费用' align='center' width='150'
-                           show-overflow-tooltip/>
-          <el-table-column prop='createTime' label='生成时间' width='140' align='center'/>
-          <el-table-column prop='invoiceNo' label='发票号' width='140' align='center'
-                           show-overflow-tooltip/>
-          <el-table-column prop='invoiceCreateTime' label='发票时间' width='140' align='center'
-                           show-overflow-tooltip/>
-          <el-table-column prop='invoiceTaxPrice' label='发票金额' width='140' align='center'
-                           show-overflow-tooltip/>
+          <el-table-column
+            prop="taxSettPrice"
+            label="合计含税预结算费用"
+            align="center"
+            width="180px" />
+          <el-table-column
+            prop="settlementPrice"
+            label="合计结算费用"
+            align="center"
+            width="100" />
+          <el-table-column prop="otherPrice" label="其他费用" align="center" />
+          <el-table-column prop="oilPrice" label="油价费用" align="center" />
+          <el-table-column
+            prop="deductAmount"
+            label="抵扣费用"
+            align="center"
+            width="150"
+            show-overflow-tooltip />
+          <el-table-column
+            prop="createTime"
+            label="生成时间"
+            width="140"
+            align="center" />
+          <el-table-column
+            prop="invoiceNo"
+            label="发票号"
+            width="140"
+            align="center"
+            show-overflow-tooltip />
+          <el-table-column
+            prop="invoiceCreateTime"
+            label="发票时间"
+            width="140"
+            align="center"
+            show-overflow-tooltip />
+          <el-table-column
+            prop="invoiceTaxPrice"
+            label="发票金额"
+            width="140"
+            align="center"
+            show-overflow-tooltip />
           <!--          <el-table-column prop='noTaxPrice' label='合计不含税费用' width='120' align='center'>-->
           <!--            <template slot-scope='scope'>-->
           <!--              <div>-->
@@ -148,234 +313,341 @@
                         <span v-else>&#45;&#45;</span>
                       </template>
                     </el-table-column>-->
-          <el-table-column prop='status' label='状态' align='center'>
-            <div slot-scope='scope'>{{ getState(scope.row.status) }}</div>
+          <el-table-column prop="status" label="状态" align="center">
+            <div slot-scope="scope">{{ getState(scope.row.status) }}</div>
           </el-table-column>
-          <el-table-column prop='reconciliator' label='对账人员' width='140' align='center'
-                           show-overflow-tooltip/>
-          <el-table-column prop='remark' label='备注' width='140' align='center'
-                           show-overflow-tooltip/>
+          <el-table-column
+            prop="reconciliator"
+            label="对账人员"
+            width="140"
+            align="center"
+            show-overflow-tooltip />
+          <el-table-column
+            prop="remark"
+            label="备注"
+            width="140"
+            align="center"
+            show-overflow-tooltip />
           <!--          <el-table-column prop='operateRecord.operationName' label='操作人' width='140' align='center' show-overflow-tooltip />-->
-          <el-table-column label='操作' width='425' align='center'>
-            <template slot-scope='scope'>
+          <el-table-column label="操作" width="425" align="center">
+            <template slot-scope="scope">
               <div>
                 <div
-                  style='display:flex;align-items:center;padding-left: 10px;justify-content: center;'>
-                  <el-tooltip placement='bottom' v-if='scope.row.show' effect='light'>
-                    <div slot='content'>
-                      <span style='color: rgb(16, 16, 16);font-weight: 700;'>提示</span><br/>
-                      <span>预结算超出合同价，已记录到 <span
-                        style='color: rgb(58, 98, 215);text-decoration: underline;cursor: pointer;'
-                        @click="$router.push('/settle/exceedContract');">补结算管理</span> 页面中，下次结算可以选择是否抵消当前超出费用！</span>
+                  style="
+                    display: flex;
+                    align-items: center;
+                    padding-left: 10px;
+                    justify-content: center;
+                  ">
+                  <el-tooltip
+                    placement="bottom"
+                    v-if="scope.row.show"
+                    effect="light">
+                    <div slot="content">
+                      <span style="color: rgb(16, 16, 16); font-weight: 700"
+                        >提示</span
+                      ><br />
+                      <span
+                        >预结算超出合同价，已记录到
+                        <span
+                          style="
+                            color: rgb(58, 98, 215);
+                            text-decoration: underline;
+                            cursor: pointer;
+                          "
+                          @click="$router.push('/settle/exceedContract')"
+                          >补结算管理</span
+                        >
+                        页面中，下次结算可以选择是否抵消当前超出费用！</span
+                      >
                     </div>
-                    <i class='el-icon-warning'
-                       style='color: red;font-size: 18px;margin-right: 5px;'/>
+                    <i
+                      class="el-icon-warning"
+                      style="color: red; font-size: 18px; margin-right: 5px" />
                   </el-tooltip>
-                  <el-button v-has=' "pc_reckoning_supplier_freight_check" '
-                             v-if=' scope.row.status === 0 || scope.row.status === -1 ' size='mini'
-                             class='searchBtn'
-                             type='primary' @click=' changeClick(scope.row.id) '>核对对账单
+                  <el-button
+                    v-has="'pc_reckoning_supplier_freight_check'"
+                    v-if="scope.row.status === 0 || scope.row.status === -1"
+                    size="mini"
+                    class="searchBtn"
+                    type="primary"
+                    @click="changeClick(scope.row.id)"
+                    >核对对账单
                   </el-button>
-                  <el-button size='mini' class='searchBtn' type='primary'
-                             @click=' detailClick(scope.row.id) '>详情
+                  <el-button
+                    size="mini"
+                    class="searchBtn"
+                    type="primary"
+                    @click="detailClick(scope.row.id)"
+                    >详情
                   </el-button>
-                  <el-button v-has=' "pc_reckoning_supplier_freight_submit" '
-                             v-if=' scope.row.status === 0 || scope.row.status === -1 ' size='mini'
-                             type='primary'
-                             @click=' auditClick(scope.row.id) '>提交审核
+                  <el-button
+                    v-has="'pc_reckoning_supplier_freight_submit'"
+                    v-if="scope.row.status === 0 || scope.row.status === -1"
+                    size="mini"
+                    type="primary"
+                    @click="auditClick(scope.row.id)"
+                    >提交审核
                   </el-button>
-                  <el-button v-has=' "pc_reckoning_supplier_freight_unapprove" '
-                             v-if=' scope.row.status === 1 '
-                             size='mini' type='danger' @click=' disableClick(scope.row.id,scope.row.reconciliator) '>取消审核
+                  <el-button
+                    v-has="'pc_reckoning_supplier_freight_unapprove'"
+                    v-if="scope.row.status === 1"
+                    size="mini"
+                    type="danger"
+                    @click="disableClick(scope.row.id, scope.row.reconciliator)"
+                    >取消审核
                   </el-button>
-                  <el-button v-has=' "pc_reckoning_supplier_freight_sendInvoice" '
-                             v-if=' scope.row.status === 3 '
-                             size='mini' type='primary' @click=' invoiceClick(scope.row.id) '>寄送发票
+                  <el-button
+                    v-has="'pc_reckoning_supplier_freight_sendInvoice'"
+                    v-if="scope.row.status === 3"
+                    size="mini"
+                    type="primary"
+                    @click="invoiceClick(scope.row.id)"
+                    >寄送发票
                   </el-button>
-                  <el-button v-has=' "pc_reckoning_supplier_freight_confirmReceipt" '
-                             v-if=' scope.row.status === 5 '
-                             size='mini' type='primary' @click=' invoiceReceived(scope.row.id) '>
+                  <el-button
+                    v-has="'pc_reckoning_supplier_freight_confirmReceipt'"
+                    v-if="scope.row.status === 5"
+                    size="mini"
+                    type="primary"
+                    @click="invoiceReceived(scope.row.id)">
                     确认收票
                   </el-button>
-                  <el-button v-has=' "pc_reckoning_supplier_freight_confirmReceipt" '
-                             v-if=' scope.row.status === 5 '
-                             size='mini' type='danger' @click=' invoiceReturn(scope.row.id,scope.row.reconciliator) '>退回
+                  <el-button
+                    v-has="'pc_reckoning_supplier_freight_confirmReceipt'"
+                    v-if="scope.row.status === 5"
+                    size="mini"
+                    type="danger"
+                    @click="
+                      invoiceReturn(scope.row.id, scope.row.reconciliator)
+                    "
+                    >退回
                   </el-button>
-                  <el-button v-has=' "pc_reckoning_supplier_freight_del" '
-                             v-if=' scope.row.status === 0 || scope.row.status === -1 ' size='mini'
-                             type='info'
-                             @click=' deleteClick(scope.row.id,scope.row.reconciliator) '>删除
+                  <el-button
+                    v-has="'pc_reckoning_supplier_freight_del'"
+                    v-if="scope.row.status === 0 || scope.row.status === -1"
+                    size="mini"
+                    type="info"
+                    @click="deleteClick(scope.row.id, scope.row.reconciliator)"
+                    >删除
                   </el-button>
-                  <el-button v-has=' "pc_reckoning_supplier_freight_fillInInvoicet" '
-                             v-if=' scope.row.status === 2 '
-                             size='mini' type='primary' @click=' fillInInvoice(scope.row.id) '>填写发票
+                  <el-button
+                    v-has="'pc_reckoning_supplier_freight_fillInInvoicet'"
+                    v-if="scope.row.status === 2"
+                    size="mini"
+                    type="primary"
+                    @click="fillInInvoice(scope.row.id)"
+                    >填写发票
                   </el-button>
-                  <el-button v-if=' scope.row.status === 0 ' size='mini' type='primary'
-                             @click=' titleChange(scope.row.id) '>更改标题
+                  <el-button
+                    v-if="scope.row.status === 0"
+                    size="mini"
+                    type="primary"
+                    @click="titleChange(scope.row.id)"
+                    >更改标题
                   </el-button>
-                  <el-button v-if=' scope.row.status >= 2 ' size='mini' type='primary'
-                             @click='dataPush(scope.row.id,scope.row.reconciliator) '>推送
+                  <el-button
+                    v-if="scope.row.status >= 2"
+                    size="mini"
+                    type="primary"
+                    @click="dataPush(scope.row.id, scope.row.reconciliator)"
+                    >推送
                   </el-button>
-                  <el-button v-if=' scope.row.isSend === 1 ' size='mini' type='primary'
-                             @click='cancelPush(scope.row.id) '>取消推送
+                  <el-button
+                    v-if="scope.row.isSend === 1"
+                    size="mini"
+                    type="primary"
+                    @click="cancelPush(scope.row.id)"
+                    >取消推送
                   </el-button>
                   <!--                  <el-button v-if='scope.row.status === 2' size='mini' type='primary'-->
                   <!--                             @click='addContractPrice(scope.row.id)'>添加合同价-->
                   <!--                  </el-button>-->
                 </div>
               </div>
-<!--              <div>-->
-<!--                <div v-if=' planType === 11 || scope.row.settType === 1 '-->
-<!--                     style='display:flex;align-items:center;padding-left: 10px;justify-content: center'>-->
-<!--                  <el-button v-has=' "pc_reckoning_supplier_freight_check" '-->
-<!--                             v-if=' scope.row.status === 0 || scope.row.status === -1 ' size='mini'-->
-<!--                             class='searchBtn'-->
-<!--                             type='primary' @click=' changeClick(scope.row.id) '>-->
-<!--                    核对对账单-->
-<!--                  </el-button>-->
-<!--                  <el-button size='mini' class='searchBtn' type='primary'-->
-<!--                             @click=' detailClick(scope.row.id) '>详情-->
-<!--                  </el-button>-->
-<!--                  <el-button v-has=' "pc_reckoning_supplier_freight_submit" '-->
-<!--                             v-if=' scope.row.status === 0 || scope.row.status === -1 ' size='mini'-->
-<!--                             type='primary'-->
-<!--                             @click=' auditClick(scope.row.id) '>提交审核-->
-<!--                  </el-button>-->
-<!--                  <el-button v-has=' "pc_reckoning_supplier_freight_unapprove" '-->
-<!--                             v-if=' scope.row.status === 1 '-->
-<!--                             size='mini' type='danger' @click=' disableClick(scope.row.id) '>取消审核-->
-<!--                  </el-button>-->
-<!--                  <el-button-->
-<!--                    v-if=' scope.row.child && scope.row.child.length && scope.row.child.length !== 0 '-->
-<!--                    size='mini' class='resetBtn' type='primary'-->
-<!--                    @click=' hiddenClick(scope.$index, scope.row) '>-->
-<!--                  </el-button>-->
-<!--                  &lt;!&ndash;                  <el-button v-if='scope.row.status===1' size='mini' class='yellow-bg'&ndash;&gt;-->
-<!--                  &lt;!&ndash;                             type='primary'>&ndash;&gt;-->
-<!--                  &lt;!&ndash;                    添加对账单&ndash;&gt;-->
-<!--                  &lt;!&ndash;                  </el-button>&ndash;&gt;-->
-<!--                  <el-button v-has=' "pc_reckoning_supplier_freight_collectionAndInvoicing" '-->
-<!--                             v-if=' scope.row.status === 3 ' size='mini' class='yellow-bg'-->
-<!--                             type='primary'-->
-<!--                             @click=' collectionClick(scope.row.id) '>催收开票-->
-<!--                  </el-button>-->
-<!--                  <el-button v-has=' "pc_reckoning_supplier_freight_del" '-->
-<!--                             v-if=' scope.row.status === 0 || scope.row.status === -1 ' size='mini'-->
-<!--                             type='info'-->
-<!--                             @click=' deleteClick(scope.row.id) '>删除-->
-<!--                  </el-button>-->
-<!--                  <el-button v-has=' "pc_reckoning_supplier_freight_fillInInvoicet" '-->
-<!--                             v-if=' scope.row.status === 2 '-->
-<!--                             size='mini' type='primary' @click=' fillInInvoice(scope.row.id) '>填写发票-->
-<!--                  </el-button>-->
-<!--                  <el-button v-has=' "pc_reckoning_supplier_freight_sendInvoice" '-->
-<!--                             v-if=' scope.row.status === 3 '-->
-<!--                             size='mini' type='primary' @click=' invoiceClick(scope.row.id) '>寄送发票-->
-<!--                  </el-button>-->
-<!--                  <el-button v-has=' "pc_reckoning_supplier_freight_confirmReceipt" '-->
-<!--                             v-if=' scope.row.status === 5 '-->
-<!--                             size='mini' type='primary' @click=' invoiceReceived(scope.row.id) '>-->
-<!--                    确认收票-->
-<!--                  </el-button>-->
-<!--                  <el-button v-has=' "pc_reckoning_supplier_freight_confirmReceipt" '-->
-<!--                             v-if=' scope.row.status === 5 '-->
-<!--                             size='mini' type='danger' @click=' invoiceReturn(scope.row.id) '>退回-->
-<!--                  </el-button>-->
-<!--                  <el-button v-if=' scope.row.status === 0 ' size='mini' type='primary'-->
-<!--                             @click=' titleChange(scope.row.id) '>更改标题-->
-<!--                  </el-button>-->
-<!--                  <el-button v-if=' scope.row.status >= 2 ' size='mini' type='primary'-->
-<!--                             @click='dataPush(scope.row.id) '>推送-->
-<!--                  </el-button>-->
-<!--                  <el-button v-if=' scope.row.isSend === 1 ' size='mini' type='primary'-->
-<!--                             @click='cancelPush(scope.row.id) '>取消推送-->
-<!--                  </el-button>-->
+              <!--              <div>-->
+              <!--                <div v-if=' planType === 11 || scope.row.settType === 1 '-->
+              <!--                     style='display:flex;align-items:center;padding-left: 10px;justify-content: center'>-->
+              <!--                  <el-button v-has=' "pc_reckoning_supplier_freight_check" '-->
+              <!--                             v-if=' scope.row.status === 0 || scope.row.status === -1 ' size='mini'-->
+              <!--                             class='searchBtn'-->
+              <!--                             type='primary' @click=' changeClick(scope.row.id) '>-->
+              <!--                    核对对账单-->
+              <!--                  </el-button>-->
+              <!--                  <el-button size='mini' class='searchBtn' type='primary'-->
+              <!--                             @click=' detailClick(scope.row.id) '>详情-->
+              <!--                  </el-button>-->
+              <!--                  <el-button v-has=' "pc_reckoning_supplier_freight_submit" '-->
+              <!--                             v-if=' scope.row.status === 0 || scope.row.status === -1 ' size='mini'-->
+              <!--                             type='primary'-->
+              <!--                             @click=' auditClick(scope.row.id) '>提交审核-->
+              <!--                  </el-button>-->
+              <!--                  <el-button v-has=' "pc_reckoning_supplier_freight_unapprove" '-->
+              <!--                             v-if=' scope.row.status === 1 '-->
+              <!--                             size='mini' type='danger' @click=' disableClick(scope.row.id) '>取消审核-->
+              <!--                  </el-button>-->
+              <!--                  <el-button-->
+              <!--                    v-if=' scope.row.child && scope.row.child.length && scope.row.child.length !== 0 '-->
+              <!--                    size='mini' class='resetBtn' type='primary'-->
+              <!--                    @click=' hiddenClick(scope.$index, scope.row) '>-->
+              <!--                  </el-button>-->
+              <!--                  &lt;!&ndash;                  <el-button v-if='scope.row.status===1' size='mini' class='yellow-bg'&ndash;&gt;-->
+              <!--                  &lt;!&ndash;                             type='primary'>&ndash;&gt;-->
+              <!--                  &lt;!&ndash;                    添加对账单&ndash;&gt;-->
+              <!--                  &lt;!&ndash;                  </el-button>&ndash;&gt;-->
+              <!--                  <el-button v-has=' "pc_reckoning_supplier_freight_collectionAndInvoicing" '-->
+              <!--                             v-if=' scope.row.status === 3 ' size='mini' class='yellow-bg'-->
+              <!--                             type='primary'-->
+              <!--                             @click=' collectionClick(scope.row.id) '>催收开票-->
+              <!--                  </el-button>-->
+              <!--                  <el-button v-has=' "pc_reckoning_supplier_freight_del" '-->
+              <!--                             v-if=' scope.row.status === 0 || scope.row.status === -1 ' size='mini'-->
+              <!--                             type='info'-->
+              <!--                             @click=' deleteClick(scope.row.id) '>删除-->
+              <!--                  </el-button>-->
+              <!--                  <el-button v-has=' "pc_reckoning_supplier_freight_fillInInvoicet" '-->
+              <!--                             v-if=' scope.row.status === 2 '-->
+              <!--                             size='mini' type='primary' @click=' fillInInvoice(scope.row.id) '>填写发票-->
+              <!--                  </el-button>-->
+              <!--                  <el-button v-has=' "pc_reckoning_supplier_freight_sendInvoice" '-->
+              <!--                             v-if=' scope.row.status === 3 '-->
+              <!--                             size='mini' type='primary' @click=' invoiceClick(scope.row.id) '>寄送发票-->
+              <!--                  </el-button>-->
+              <!--                  <el-button v-has=' "pc_reckoning_supplier_freight_confirmReceipt" '-->
+              <!--                             v-if=' scope.row.status === 5 '-->
+              <!--                             size='mini' type='primary' @click=' invoiceReceived(scope.row.id) '>-->
+              <!--                    确认收票-->
+              <!--                  </el-button>-->
+              <!--                  <el-button v-has=' "pc_reckoning_supplier_freight_confirmReceipt" '-->
+              <!--                             v-if=' scope.row.status === 5 '-->
+              <!--                             size='mini' type='danger' @click=' invoiceReturn(scope.row.id) '>退回-->
+              <!--                  </el-button>-->
+              <!--                  <el-button v-if=' scope.row.status === 0 ' size='mini' type='primary'-->
+              <!--                             @click=' titleChange(scope.row.id) '>更改标题-->
+              <!--                  </el-button>-->
+              <!--                  <el-button v-if=' scope.row.status >= 2 ' size='mini' type='primary'-->
+              <!--                             @click='dataPush(scope.row.id) '>推送-->
+              <!--                  </el-button>-->
+              <!--                  <el-button v-if=' scope.row.isSend === 1 ' size='mini' type='primary'-->
+              <!--                             @click='cancelPush(scope.row.id) '>取消推送-->
+              <!--                  </el-button>-->
 
-<!--                </div>-->
-<!--                <span v-else>&#45;&#45;</span>-->
-<!--              </div>-->
+              <!--                </div>-->
+              <!--                <span v-else>&#45;&#45;</span>-->
+              <!--              </div>-->
             </template>
           </el-table-column>
         </el-table>
       </div>
-      <div class='paginationContainer'>
+      <div class="paginationContainer">
         <span>共{{ total }}条</span>
-        <el-pagination background :page-sizes=' [50, 100, 200] '
-                       layout='sizes,prev, pager, next,jumper' :total=' total '
-                       @size-change=' contractSizeChange ' @current-change=' contractCurrentChange '
-                       @prev-click=' contractCurrentChange ' @next-click=' contractCurrentChange '/>
+        <el-pagination
+          background
+          :page-sizes="[50, 100, 200]"
+          layout="sizes,prev, pager, next,jumper"
+          :total="total"
+          @size-change="contractSizeChange"
+          @current-change="contractCurrentChange"
+          @prev-click="contractCurrentChange"
+          @next-click="contractCurrentChange" />
       </div>
     </div>
-    <el-dialog title='详情' :visible.sync=' detailDialogVisible ' :width=' detailDialogWidth '
-               @close=' detailClose ' center
-               top='10vh'>
-      <div class='detail' v-loading=' detailLoading '>
-        <el-tabs v-model=' detailActiveName '>
-          <el-tab-pane label='基础信息' name='first'>
-            <div class='baseInfo'>
-              <div class='baseInfoContent'>
-                <div class='baseInfoContentItem'>
-                  <span class='span1'>对账单编号：</span>
+    <el-dialog
+      title="详情"
+      :visible.sync="detailDialogVisible"
+      :width="detailDialogWidth"
+      @close="detailClose"
+      center
+      top="10vh">
+      <div class="detail" v-loading="detailLoading">
+        <el-tabs v-model="detailActiveName">
+          <el-tab-pane label="基础信息" name="first">
+            <div class="baseInfo">
+              <div class="baseInfoContent">
+                <div class="baseInfoContentItem">
+                  <span class="span1">对账单编号：</span>
                   <span>{{ detailData.settNo }}</span>
                 </div>
-                <div class='baseInfoContentItem'>
-                  <span class='span1'>标题：</span>
+                <div class="baseInfoContentItem">
+                  <span class="span1">标题：</span>
                   <span>{{ detailData.title }}</span>
                 </div>
-                <div class='baseInfoContentItem specialItem'>
-                  <div class='specialOne'>
-                    <span class='span1'>环节：</span>
+                <div class="baseInfoContentItem specialItem">
+                  <div class="specialOne">
+                    <span class="span1">环节：</span>
                     <!-- <span>{{detailData.customerNatureName}}</span> -->
                     <span>{{ this.planType === 4 ? '公路' : '水路' }}</span>
                   </div>
                   <div>
-                    <span class='span1'>供应商名称：</span>
+                    <span class="span1">供应商名称：</span>
                     <span>{{ detailData.companyNameNew }}</span>
-                    <el-tooltip v-if=' detailData.companyNameOld != detailData.companyNameNew '
-                                placement='bottom'
-                                effect='light'>
-                      <div slot='content'>
-                        <span style='color: #999;'>原委托商名称：{{
-                            detailData.companyNameOld
-                          }}</span>
+                    <el-tooltip
+                      v-if="
+                        detailData.companyNameOld != detailData.companyNameNew
+                      "
+                      placement="bottom"
+                      effect="light">
+                      <div slot="content">
+                        <span style="color: #999"
+                          >原委托商名称：{{ detailData.companyNameOld }}</span
+                        >
                       </div>
-                      <i class='el-icon-warning'
-                         style='color: red;font-size: 18px;margin-right: 5px;'/>
+                      <i
+                        class="el-icon-warning"
+                        style="
+                          color: red;
+                          font-size: 18px;
+                          margin-right: 5px;
+                        " />
                     </el-tooltip>
                   </div>
                 </div>
-                <div class='baseInfoContentItem'>
-                  <span class='span1'>结算方式：</span>
+                <div class="baseInfoContentItem">
+                  <span class="span1">结算方式：</span>
                   <span>{{ detailData.settType | settTypeFormat }}</span>
                 </div>
-                <div class='baseInfoContentItem specialItem'>
-                  <div class='specialOne'>
-                    <span class='span1'>合计含税费用：</span>
-                    <span>{{
-                        (detailData.settType === 1 ? detailData.taxPrice : detailData.taxSettPrice)
-                        || 0
-                      }}元</span>
-                    <el-tooltip placement='bottom' effect='light'>
-                      <div slot='content'>
-                        <span style='color: #999;'>
-                          结算费用:{{ detailData.settlementPrice || 0 }}元
-                        </span><br/>
-                        <span style='color: #999;'>
-                          其他结算费用:{{ detailData.otherPrice || 0 }}元
-                        </span><br/>
-                        <span style='color: #999;'>
-                          油价联动金额:{{ detailData.oilPrice || 0 }}元
-                        </span><br/>
+                <div class="baseInfoContentItem specialItem">
+                  <div class="specialOne">
+                    <span class="span1">合计含税费用：</span>
+                    <span
+                      >{{
+                        (detailData.settType === 1
+                          ? detailData.taxPrice
+                          : detailData.taxSettPrice) || 0
+                      }}元</span
+                    >
+                    <el-tooltip placement="bottom" effect="light">
+                      <div slot="content">
+                        <span style="color: #999">
+                          结算费用:{{
+                            detailData.settlementPrice || 0
+                          }}元 </span
+                        ><br />
+                        <span style="color: #999">
+                          其他结算费用:{{ detailData.otherPrice || 0 }}元 </span
+                        ><br />
+                        <span style="color: #999">
+                          油价联动金额:{{ detailData.oilPrice || 0 }}元 </span
+                        ><br />
                       </div>
-                      <i class='el-icon-warning'
-                         style='color: red;font-size: 18px;margin-right: 5px;'/>
+                      <i
+                        class="el-icon-warning"
+                        style="
+                          color: red;
+                          font-size: 18px;
+                          margin-right: 5px;
+                        " />
                     </el-tooltip>
                   </div>
                   <div>
-                    <span class='span1'>合计不含税费用：</span>
-                    <span>{{
-                        (detailData.settType === 1 ? detailData.noTaxPrice : detailData.noTaxSettPrice) || 0
-                      }}元</span>
+                    <span class="span1">合计不含税费用：</span>
+                    <span
+                      >{{
+                        (detailData.settType === 1
+                          ? detailData.noTaxPrice
+                          : detailData.noTaxSettPrice) || 0
+                      }}元</span
+                    >
                   </div>
                 </div>
                 <!--                <div class='baseInfoContentItem specialItem'>
@@ -398,57 +670,74 @@
                                     <span>{{ detailData.noTaxPrice }}</span>
                                   </div>
                                 </div>-->
-                <div class='baseInfoContentItem'>
-                  <span class='span1'>生成对账单时间：</span>
+                <div class="baseInfoContentItem">
+                  <span class="span1">生成对账单时间：</span>
                   <span>{{ detailData.createTime }}</span>
                 </div>
-                <div class='baseInfoContentItem'>
-                  <span class='span1'>台账月汇总金额：</span>
+                <div class="baseInfoContentItem">
+                  <span class="span1">台账月汇总金额：</span>
                   <span>{{ detailData.statistics }}</span>
                 </div>
               </div>
             </div>
-            <div class='operation' v-if=' detailData.isDeduct == 1 '>
-              <div class='operationTitle'>
-                <div class='line'/>
+            <div class="operation" v-if="detailData.isDeduct == 1">
+              <div class="operationTitle">
+                <div class="line" />
                 <span>抵扣对账单</span>
               </div>
-              <div class='operationTable'>
-                <el-table :data=' detailData.table1 ' border>
-                  <el-table-column label='序号' align='center' type='index'/>
-                  <el-table-column prop='operateType' label='对账单编号' align='center'/>
-                  <el-table-column prop='operationName' label='抵扣费用' align='center'/>
+              <div class="operationTable">
+                <el-table :data="detailData.table1" border>
+                  <el-table-column label="序号" align="center" type="index" />
+                  <el-table-column
+                    prop="operateType"
+                    label="对账单编号"
+                    align="center" />
+                  <el-table-column
+                    prop="operationName"
+                    label="抵扣费用"
+                    align="center" />
                 </el-table>
               </div>
             </div>
-            <div class='baseInfo' v-if=' detailData.status == 1 '>
-              <div class='baseInfoTitle'>
-                <div class='line'/>
+            <div class="baseInfo" v-if="detailData.status == 1">
+              <div class="baseInfoTitle">
+                <div class="line" />
                 <span>审核信息</span>
               </div>
-              <div style='width:70%'>
-                <steps :step-data=' stepData ' :step-state=' stepState '/>
+              <div style="width: 70%">
+                <steps :step-data="stepData" :step-state="stepState" />
               </div>
             </div>
-            <div class='operation'>
-              <div class='operationTitle'>
-                <div class='line'/>
+            <div class="operation">
+              <div class="operationTitle">
+                <div class="line" />
                 <span>操作记录</span>
               </div>
-              <div class='operationTable'>
-                <el-table :data=' operationData ' border>
-                  <el-table-column label='操作时间' align='center' width='160px'>
-                    <div slot-scope='scope'>{{ getTime(scope.row.createTime) }}</div>
+              <div class="operationTable">
+                <el-table :data="operationData" border>
+                  <el-table-column
+                    label="操作时间"
+                    align="center"
+                    width="160px">
+                    <div slot-scope="scope">
+                      {{ getTime(scope.row.createTime) }}
+                    </div>
                   </el-table-column>
-                  <el-table-column prop='operateType' label='操作类型' align='center'/>
-                  <el-table-column prop='operationName' label='操作人' align='center'/>
-                  <el-table-column prop='remark' label='备注' align='center'/>
+                  <el-table-column
+                    prop="operateType"
+                    label="操作类型"
+                    align="center" />
+                  <el-table-column
+                    prop="operationName"
+                    label="操作人"
+                    align="center" />
+                  <el-table-column prop="remark" label="备注" align="center" />
                 </el-table>
               </div>
             </div>
           </el-tab-pane>
-          <el-tab-pane label='结算费用' name='second'>
-            <div class='baseInfo'>
+          <el-tab-pane label="结算费用" name="second">
+            <div class="baseInfo">
               <!--              <div class='baseInfoContent' style='padding: 0'>-->
               <!--                <div class='baseInfoContentItem specialItem' v-if='detailData.settType !==1'>
                                 <div class='specialOne'>
@@ -471,92 +760,201 @@
                                 </div>
                               </div>
                             </div>-->
-              <div class='operationTable' style='margin-top:0;padding-left:0'>
+              <div
+                class="operationTable"
+                style="margin-top: 0; padding-left: 0">
                 <!--                  <div class='operationTableNav'>
                                     <span>导出数据</span>
                                   </div>-->
-                <el-table v-if=' planType === 11 ' :data=' detailTable1 '
-                          v-loading=' detailTable1Loading ' border script>
-                  <el-table-column prop='supplierName' label='供应商' align='center' width='200'
-                                   show-overflow-tooltip/>
-                  <el-table-column prop='batchNumber' label='批次号' align='center'
-                                   show-overflow-tooltip/>
-                  <el-table-column prop='waybillNo' label='运单编号' align='center'
-                                   show-overflow-tooltip/>
-                  <el-table-column prop='brandName' label='品牌' align='center'
-                                   show-overflow-tooltip/>
-                  <el-table-column prop='modelName' label='型号' align='center'
-                                   show-overflow-tooltip/>
-                  <el-table-column prop='carNumber' label='数量' align='center'
-                                   show-overflow-tooltip/>
-                  <el-table-column prop='startPortName' label='起始港' align='center' width='150'
-                                   show-overflow-tooltip/>
-                  <el-table-column prop='deliveryPortName' label='目的港' align='center' width='150'
-                                   show-overflow-tooltip/>
-                  <el-table-column prop='standingBookMonth' label='台账月' align='center'
-                                   width='150'
-                                   show-overflow-tooltip/>
-                  <el-table-column v-if=' settlement === 1 ' prop='taxContractPrice'
-                                   label='含税合同价' align='center'/>
-                  <el-table-column v-else prop='taxPreparePrice' label='含税预结算价'
-                                   align='center'/>
-                  <el-table-column v-if=' settlement === 1 ' prop='contractPrice'
-                                   label='不含税合同价' align='center'/>
-                  <el-table-column v-else prop='preparePrice' label='不含税预结算价'
-                                   align='center'/>
-                  <el-table-column prop='taxAdjustPrice' label='含税调整金额' align='center'
-                                   show-overflow-tooltip/>
+                <el-table
+                  v-if="planType === 11"
+                  :data="detailTable1"
+                  v-loading="detailTable1Loading"
+                  border
+                  script>
+                  <el-table-column
+                    prop="supplierName"
+                    label="供应商"
+                    align="center"
+                    width="200"
+                    show-overflow-tooltip />
+                  <el-table-column
+                    prop="batchNumber"
+                    label="批次号"
+                    align="center"
+                    show-overflow-tooltip />
+                  <el-table-column
+                    prop="waybillNo"
+                    label="运单编号"
+                    align="center"
+                    show-overflow-tooltip />
+                  <el-table-column
+                    prop="brandName"
+                    label="品牌"
+                    align="center"
+                    show-overflow-tooltip />
+                  <el-table-column
+                    prop="modelName"
+                    label="型号"
+                    align="center"
+                    show-overflow-tooltip />
+                  <el-table-column
+                    prop="carNumber"
+                    label="数量"
+                    align="center"
+                    show-overflow-tooltip />
+                  <el-table-column
+                    prop="startPortName"
+                    label="起始港"
+                    align="center"
+                    width="150"
+                    show-overflow-tooltip />
+                  <el-table-column
+                    prop="deliveryPortName"
+                    label="目的港"
+                    align="center"
+                    width="150"
+                    show-overflow-tooltip />
+                  <el-table-column
+                    prop="standingBookMonth"
+                    label="台账月"
+                    align="center"
+                    width="150"
+                    show-overflow-tooltip />
+                  <el-table-column
+                    v-if="settlement === 1"
+                    prop="taxContractPrice"
+                    label="含税合同价"
+                    align="center" />
+                  <el-table-column
+                    v-else
+                    prop="taxPreparePrice"
+                    label="含税预结算价"
+                    align="center" />
+                  <el-table-column
+                    v-if="settlement === 1"
+                    prop="contractPrice"
+                    label="不含税合同价"
+                    align="center" />
+                  <el-table-column
+                    v-else
+                    prop="preparePrice"
+                    label="不含税预结算价"
+                    align="center" />
+                  <el-table-column
+                    prop="taxAdjustPrice"
+                    label="含税调整金额"
+                    align="center"
+                    show-overflow-tooltip />
                 </el-table>
-                <el-table v-else :data=' detailTable1 ' v-loading=' detailTable1Loading ' border
-                          script>
-                  <el-table-column prop='batchNumber' label='批次号' width='130' align='center'
-                                   show-overflow-tooltip/>
-                  <el-table-column prop='waybillNo' label='运单号' width='100' align='center'/>
-                  <el-table-column prop='frameNumber' label='车架号' width='130' align='center'/>
-                  <el-table-column prop='brandName' label='品牌' align='center'/>
-                  <el-table-column prop='modelName' label='型号' align='center'/>
-                  <el-table-column prop='plannedDate' label='计划日期' align='center'>
-                    <template slot-scope='scope'>{{ scope.row.plannedDate |formatTime }}
+                <el-table
+                  v-else
+                  :data="detailTable1"
+                  v-loading="detailTable1Loading"
+                  border
+                  script>
+                  <el-table-column
+                    prop="batchNumber"
+                    label="批次号"
+                    width="130"
+                    align="center"
+                    show-overflow-tooltip />
+                  <el-table-column
+                    prop="waybillNo"
+                    label="运单号"
+                    width="100"
+                    align="center" />
+                  <el-table-column
+                    prop="frameNumber"
+                    label="车架号"
+                    width="130"
+                    align="center" />
+                  <el-table-column
+                    prop="brandName"
+                    label="品牌"
+                    align="center" />
+                  <el-table-column
+                    prop="modelName"
+                    label="型号"
+                    align="center" />
+                  <el-table-column
+                    prop="plannedDate"
+                    label="计划日期"
+                    align="center">
+                    <template slot-scope="scope"
+                      >{{ scope.row.plannedDate | formatTime }}
                     </template>
                   </el-table-column>
-                  <el-table-column prop='shippingDate' label='发运日期' align='center'>
-                    <template slot-scope='scope'>{{ scope.row.shippingDate |formatTime }}
+                  <el-table-column
+                    prop="shippingDate"
+                    label="发运日期"
+                    align="center">
+                    <template slot-scope="scope"
+                      >{{ scope.row.shippingDate | formatTime }}
                     </template>
                   </el-table-column>
-                  <el-table-column prop='deliveryDate' label='交车日期' align='center'>
-                    <template slot-scope='scope'>{{ scope.row.deliveryDate |formatTime }}
+                  <el-table-column
+                    prop="deliveryDate"
+                    label="交车日期"
+                    align="center">
+                    <template slot-scope="scope"
+                      >{{ scope.row.deliveryDate | formatTime }}
                     </template>
                   </el-table-column>
-                  <el-table-column prop='taxRate' label='税率(%)' align='center'/>
-                  <el-table-column v-if=' settlement === 1 ' prop='taxContractPrice'
-                                   label='含税合同价' align='center'
-                                   show-overflow-tooltip/>
-                  <el-table-column v-else prop='taxPreparePrice' label='含税预结算价' align='center'
-                                   show-overflow-tooltip/>
-                  <el-table-column v-if=' settlement === 1 ' prop='contractPrice'
-                                   label='不含税合同价' align='center'
-                                   show-overflow-tooltip/>
-                  <el-table-column v-else prop='preparePrice' label='不含税预结算价' width='130'
-                                   align='center'
-                                   show-overflow-tooltip/>
-                  <el-table-column prop='taxAdjustPrice' label='含税调整金额' align='center'
-                                   show-overflow-tooltip/>
+                  <el-table-column
+                    prop="taxRate"
+                    label="税率(%)"
+                    align="center" />
+                  <el-table-column
+                    v-if="settlement === 1"
+                    prop="taxContractPrice"
+                    label="含税合同价"
+                    align="center"
+                    show-overflow-tooltip />
+                  <el-table-column
+                    v-else
+                    prop="taxPreparePrice"
+                    label="含税预结算价"
+                    align="center"
+                    show-overflow-tooltip />
+                  <el-table-column
+                    v-if="settlement === 1"
+                    prop="contractPrice"
+                    label="不含税合同价"
+                    align="center"
+                    show-overflow-tooltip />
+                  <el-table-column
+                    v-else
+                    prop="preparePrice"
+                    label="不含税预结算价"
+                    width="130"
+                    align="center"
+                    show-overflow-tooltip />
+                  <el-table-column
+                    prop="taxAdjustPrice"
+                    label="含税调整金额"
+                    align="center"
+                    show-overflow-tooltip />
                 </el-table>
               </div>
-              <div class='paginationContainer'
-                   style='display: flex;align-items: center;padding: 10px 20px;'>
+              <div
+                class="paginationContainer"
+                style="display: flex; align-items: center; padding: 10px 20px">
                 <span>共{{ detailTable1Total }}条</span>
-                <el-pagination background :page-sizes=' [10, 20, 30, 40] '
-                               layout='sizes,prev, pager, next,jumper'
-                               :total=' detailTable1Total ' @size-change=' detailSizeChange '
-                               @current-change=' detailCurrentChange '
-                               @prev-click=' detailCurrentChange '
-                               @next-click=' detailCurrentChange '/>
+                <el-pagination
+                  background
+                  :page-sizes="[10, 20, 30, 40]"
+                  layout="sizes,prev, pager, next,jumper"
+                  :total="detailTable1Total"
+                  @size-change="detailSizeChange"
+                  @current-change="detailCurrentChange"
+                  @prev-click="detailCurrentChange"
+                  @next-click="detailCurrentChange" />
               </div>
             </div>
           </el-tab-pane>
-          <el-tab-pane label='其它结算费用' name='third'>
-            <div class='baseInfo'>
+          <el-tab-pane label="其它结算费用" name="third">
+            <div class="baseInfo">
               <!--              <div class='baseInfoContent' style='padding: 0'>
                               <div class='baseInfoContentItem specialItem'>
                                 <div class='specialOne'>
@@ -569,36 +967,71 @@
                                 </div>
                               </div>
                             </div>-->
-              <div class='operationTable' style='margin-top:0;padding-left:0'>
-                <el-table :data=' detailTable2 ' v-loading=' detailTable2Loading ' border script>
-                  <el-table-column label='序号' align='center' type='index'/>
-                  <el-table-column prop='costNum' label='费用编号' align='center'/>
-                  <el-table-column prop='costTypeName' label='费用类型' align='center'/>
-                  <el-table-column prop='costInstruction' label='费用说明' align='center'/>
-                  <el-table-column prop='costTime' label='费用时间' align='center'>
-                    <template slot-scope='scope'>{{ scope.row.costTime |formatTime }}</template>
+              <div
+                class="operationTable"
+                style="margin-top: 0; padding-left: 0">
+                <el-table
+                  :data="detailTable2"
+                  v-loading="detailTable2Loading"
+                  border
+                  script>
+                  <el-table-column label="序号" align="center" type="index" />
+                  <el-table-column
+                    prop="costNum"
+                    label="费用编号"
+                    align="center" />
+                  <el-table-column
+                    prop="costTypeName"
+                    label="费用类型"
+                    align="center" />
+                  <el-table-column
+                    prop="costInstruction"
+                    label="费用说明"
+                    align="center" />
+                  <el-table-column
+                    prop="costTime"
+                    label="费用时间"
+                    align="center">
+                    <template slot-scope="scope">{{
+                      scope.row.costTime | formatTime
+                    }}</template>
                   </el-table-column>
-                  <el-table-column prop='taxRate' label='税率(%)' align='center'/>
-                  <el-table-column prop='costAmount' label='含税价' align='center'/>
-                  <el-table-column prop='excludingTaxAmount' label='不含税价' align='center'/>
-                  <el-table-column prop='remark' label='说明' align='center'/>
+                  <el-table-column
+                    prop="taxRate"
+                    label="税率(%)"
+                    align="center" />
+                  <el-table-column
+                    prop="costAmount"
+                    label="含税价"
+                    align="center" />
+                  <el-table-column
+                    prop="excludingTaxAmount"
+                    label="不含税价"
+                    align="center" />
+                  <el-table-column prop="remark" label="说明" align="center" />
                 </el-table>
               </div>
-              <div class='paginationContainer'
-                   style='display: flex;align-items: center;padding: 10px 20px;'>
+              <div
+                class="paginationContainer"
+                style="display: flex; align-items: center; padding: 10px 20px">
                 <span>共{{ detailTable2Total }}条</span>
-                <el-pagination background :page-sizes=' [10, 20, 30, 40] '
-                               layout='sizes,prev, pager, next,jumper'
-                               :total=' detailTable2Total ' @size-change=' detail2SizeChange '
-                               @current-change=' detail2CurrentChange '
-                               @prev-click=' detail2CurrentChange '
-                               @next-click=' detail2CurrentChange '/>
+                <el-pagination
+                  background
+                  :page-sizes="[10, 20, 30, 40]"
+                  layout="sizes,prev, pager, next,jumper"
+                  :total="detailTable2Total"
+                  @size-change="detail2SizeChange"
+                  @current-change="detail2CurrentChange"
+                  @prev-click="detail2CurrentChange"
+                  @next-click="detail2CurrentChange" />
               </div>
             </div>
           </el-tab-pane>
-          <el-tab-pane v-if=' detailData.status != 0 && detailData.status != 1 ' label='开票信息'
-                       name='fourth'>
-            <div class='baseInfo'>
+          <el-tab-pane
+            v-if="detailData.status != 0 && detailData.status != 1"
+            label="开票信息"
+            name="fourth">
+            <div class="baseInfo">
               <!--              <div class='baseInfoContent' style='padding: 0'>
                               <div class='baseInfoContentItem'>
                                 <span class='span1'>是否抵扣开票：</span>
@@ -638,21 +1071,38 @@
                                 </div>
                               </div>
                             </div>-->
-              <div class='operationTable' style='margin-top:0;padding-left:0px'>
-                <el-table :data=' infoInvoice ' border script>
-                  <el-table-column label='序号' align='center' type='index'/>
-                  <el-table-column prop='invoiceNo' label='发票号码' align='center'/>
-                  <el-table-column prop='invoiceCode' label='发票代码' align='center'/>
-                  <el-table-column prop='invoicDate' label='发票日期' align='center'/>
-                  <el-table-column prop='taxPrice' label='含税金额' align='center'/>
-                  <el-table-column prop='price' label='不含税金额' align='center'/>
-                  <el-table-column prop='taxRate' label='税率' align='center'/>
-                  <el-table-column label='开票类型' align='center'>
-                    <template slot-scope='scope'>
+              <div
+                class="operationTable"
+                style="margin-top: 0; padding-left: 0px">
+                <el-table :data="infoInvoice" border script>
+                  <el-table-column label="序号" align="center" type="index" />
+                  <el-table-column
+                    prop="invoiceNo"
+                    label="发票号码"
+                    align="center" />
+                  <el-table-column
+                    prop="invoiceCode"
+                    label="发票代码"
+                    align="center" />
+                  <el-table-column
+                    prop="invoicDate"
+                    label="发票日期"
+                    align="center" />
+                  <el-table-column
+                    prop="taxPrice"
+                    label="含税金额"
+                    align="center" />
+                  <el-table-column
+                    prop="price"
+                    label="不含税金额"
+                    align="center" />
+                  <el-table-column prop="taxRate" label="税率" align="center" />
+                  <el-table-column label="开票类型" align="center">
+                    <template slot-scope="scope">
                       {{ scope.row.invoiceType ? '补开票' : '正常开票' }}
                     </template>
                   </el-table-column>
-                  <el-table-column prop='remark' label='备注' align='center'/>
+                  <el-table-column prop="remark" label="备注" align="center" />
                 </el-table>
               </div>
             </div>
@@ -661,79 +1111,100 @@
       </div>
     </el-dialog>
     <!-- 核对对账单 -->
-    <el-dialog :title=' dialogTitle ' :visible.sync=' dialogVisible ' width='1200px' center
-               @close=' dialogClose '
-               :close-on-click-modal=' false '>
-      <div class='detail'>
-        <div class='baseInfo'>
-          <div class='baseInfoTitle'>
-            <div class='line'/>
+    <el-dialog
+      :title="dialogTitle"
+      :visible.sync="dialogVisible"
+      width="1200px"
+      center
+      @close="dialogClose"
+      :close-on-click-modal="false">
+      <div class="detail">
+        <div class="baseInfo">
+          <div class="baseInfoTitle">
+            <div class="line" />
             <span>基础信息</span>
           </div>
-          <div class='baseInfoContent'>
-            <div class='baseInfoContentItem'>
-              <span class='span1'>供应商：</span>
+          <div class="baseInfoContent">
+            <div class="baseInfoContentItem">
+              <span class="span1">供应商：</span>
               <span>{{ companyData.companyNameNew }}</span>
             </div>
-            <div class='baseInfoContentItem'>
-              <span class='span1'>标题：</span>
+            <div class="baseInfoContentItem">
+              <span class="span1">标题：</span>
               <span>{{ companyData.title }}</span>
             </div>
-            <div class='baseInfoContentItem specialItem'>
-              <div class='specialOne'>
-                <span class='span1'>合计含税费用：</span>
-                <span>{{
-                    companyData.settType === 1 ? companyData.taxPrice : companyData.taxSettPrice || 0
-                  }}元</span>
+            <div class="baseInfoContentItem specialItem">
+              <div class="specialOne">
+                <span class="span1">合计含税费用：</span>
+                <span
+                  >{{
+                    companyData.settType === 1
+                      ? companyData.taxPrice
+                      : companyData.taxSettPrice || 0
+                  }}元</span
+                >
               </div>
               <div>
-                <span class='span1'>合计不含税费用：</span>
-                <span>{{
-                    companyData.settType === 1 ? companyData.noTaxPrice : companyData.noTaxSettPrice || 0
-                  }}元</span>
+                <span class="span1">合计不含税费用：</span>
+                <span
+                  >{{
+                    companyData.settType === 1
+                      ? companyData.noTaxPrice
+                      : companyData.noTaxSettPrice || 0
+                  }}元</span
+                >
               </div>
             </div>
-            <el-tabs v-model=' activeName '>
-              <el-tab-pane label='托运费用核对' name='first'>
+            <el-tabs v-model="activeName">
+              <el-tab-pane label="托运费用核对" name="first">
                 <!--                <div class="baseInfoContentItem">-->
                 <!--                  <span class="span1">结算方式：</span>-->
                 <!--                  <span>{{companyData.name}}</span>-->
                 <!--                </div>-->
-                <div class='baseInfoContentItem specialItem'>
-                  <div class='specialOne'>
-                    <span class='span1'>合计含税结算金额：</span>
+                <div class="baseInfoContentItem specialItem">
+                  <div class="specialOne">
+                    <span class="span1">合计含税结算金额：</span>
                     <span>{{ companyData.settlementPrice }}元</span>
                   </div>
                   <div>
-                    <span class='span1'>合计不含税结算金额：</span>
+                    <span class="span1">合计不含税结算金额：</span>
                     <span>{{ settlementPriceCalculation }}元</span>
                   </div>
                 </div>
-                <div class='baseInfoContentItem' style='display: flex'>
-                  <span class='span1'>上传时间：</span>
+                <div class="baseInfoContentItem" style="display: flex">
+                  <span class="span1">上传时间：</span>
                   <span>{{ companyData.time }}</span>
-                  <span class='spanStyle' @click=' download '>下载</span>
-                  <span class='spanStyle'>
-                    <el-upload ref='upload' class='upload-demo' :disabled=' uploadDis1 '
-                               :action=' uploadUrl1 '
-                               :auto-upload=' true ' :show-file-list=' false ' :data=' uploadData1 '
-                               :http-request=' uploadHttp '
-                               :on-success=' planOnSuccess ' :before-upload=' beforeUpload '>重新上传
+                  <span class="spanStyle" @click="download">下载</span>
+                  <span class="spanStyle">
+                    <el-upload
+                      ref="upload"
+                      class="upload-demo"
+                      :disabled="uploadDis1"
+                      :action="uploadUrl1"
+                      :auto-upload="true"
+                      :show-file-list="false"
+                      :data="uploadData1"
+                      :http-request="uploadHttp"
+                      :on-success="planOnSuccess"
+                      :before-upload="beforeUpload"
+                      >重新上传
                     </el-upload>
                   </span>
                 </div>
               </el-tab-pane>
-              <el-tab-pane label='其它费用核对' name='second'>
-                <div class='baseInfoContentItem specialItem'>
-                  <div class='specialOne'>
-                    <span class='span1'>其它费合计含税费用：</span>
+              <el-tab-pane label="其它费用核对" name="second">
+                <div class="baseInfoContentItem specialItem">
+                  <div class="specialOne">
+                    <span class="span1">其它费合计含税费用：</span>
                     <span>{{ companyData.otherPrice || 0 }}元</span>
                   </div>
                   <div>
-                    <span class='span1'>其它费合计不含税费用：</span>
+                    <span class="span1">其它费合计不含税费用：</span>
                     <span>
                       {{
-                        (Number(sumCost(tableData2, 'excludingTaxAmount'))).toFixed(2)
+                        Number(
+                          sumCost(tableData2, 'excludingTaxAmount'),
+                        ).toFixed(2)
                       }}元
                     </span>
                   </div>
@@ -741,41 +1212,80 @@
               </el-tab-pane>
             </el-tabs>
           </div>
-          <div class='operation'>
-            <div class='operationTitle'>
-              <div class='line'/>
-              <span>{{ activeName === 'first' ? '异常数据' : '已选择其它费用' }}</span>
+          <div class="operation">
+            <div class="operationTitle">
+              <div class="line" />
+              <span>{{
+                activeName === 'first' ? '异常数据' : '已选择其它费用'
+              }}</span>
             </div>
-            <div class='operationTable' v-if=" activeName === 'first' ">
-              <el-table :data=' tableData1 ' v-loading=' tableLoad1 '
-                        :row-class-name=' tableRowClassName ' border script>
-                <el-table-column label='序号' align='center' type='index'/>
-                <el-table-column prop='waybillNo' label='运单号' align='center'/>
-                <el-table-column prop='frameNumber' label='车架号' align='center'/>
-                <el-table-column prop='taxRate' label='税率(%)' align='center'/>
-                <el-table-column prop='taxPrice' label='含税费用' align='center'/>
-                <el-table-column prop='neTaxPrice' label='不含税费用' align='center'/>
+            <div class="operationTable" v-if="activeName === 'first'">
+              <el-table
+                :data="tableData1"
+                v-loading="tableLoad1"
+                :row-class-name="tableRowClassName"
+                border
+                script>
+                <el-table-column label="序号" align="center" type="index" />
+                <el-table-column
+                  prop="waybillNo"
+                  label="运单号"
+                  align="center" />
+                <el-table-column
+                  prop="frameNumber"
+                  label="车架号"
+                  align="center" />
+                <el-table-column
+                  prop="taxRate"
+                  label="税率(%)"
+                  align="center" />
+                <el-table-column
+                  prop="taxPrice"
+                  label="含税费用"
+                  align="center" />
+                <el-table-column
+                  prop="neTaxPrice"
+                  label="不含税费用"
+                  align="center" />
                 <!--                <el-table-column prop='type' label='异常类型' align='center'>
                                   <template slot-scope='scope'>
                                     {{ scope.row.type === 1 ? '数据未找到' : scope.row.type === 2 ? '未导入数据' : '价格异常' }}
                                   </template>
                                 </el-table-column>-->
 
-                <el-table-column label='环节' align='center' show-overflow-tooltip>
-                  <template slot-scope='scope'>
+                <el-table-column
+                  label="环节"
+                  align="center"
+                  show-overflow-tooltip>
+                  <template slot-scope="scope">
                     {{ planType === 4 ? '公路' : '水路' }}
                   </template>
                 </el-table-column>
-                <el-table-column prop='remark' label='说明' align='center' show-overflow-tooltip/>
-                <el-table-column label='操作' align='center' width='170'>
-                  <template slot-scope='scope'>
-                    <div v-if=' scope.row.type !== 1 '
-                         style='display:flex;align-items:center;justify-content: center;padding: 5px;'>
-                      <el-button size='mini' type='primary'
-                                 @click=' changePriceClick(scope.$index, scope.row) '>修改金额
+                <el-table-column
+                  prop="remark"
+                  label="说明"
+                  align="center"
+                  show-overflow-tooltip />
+                <el-table-column label="操作" align="center" width="170">
+                  <template slot-scope="scope">
+                    <div
+                      v-if="scope.row.type !== 1"
+                      style="
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        padding: 5px;
+                      ">
+                      <el-button
+                        size="mini"
+                        type="primary"
+                        @click="changePriceClick(scope.$index, scope.row)"
+                        >修改金额
                       </el-button>
-                      <el-button size='mini' type='danger'
-                                 @click=' removeClick(scope.$index, scope.row, 0) '>
+                      <el-button
+                        size="mini"
+                        type="danger"
+                        @click="removeClick(scope.$index, scope.row, 0)">
                         删除
                       </el-button>
                     </div>
@@ -784,29 +1294,63 @@
                 </el-table-column>
               </el-table>
             </div>
-            <div class='operationTable' v-else>
-              <div class='operationTableNav'>
-                <span @click=' exportClick '>添加</span>
+            <div class="operationTable" v-else>
+              <div class="operationTableNav">
+                <span @click="exportClick">添加</span>
               </div>
-              <el-table :data=' tableData2 ' :row-class-name=' tableRowClassName ' border script>
-                <el-table-column label='序号' align='center' type='index'/>
-                <el-table-column prop='costNum' label='费用编号' align='center'/>
-                <el-table-column prop='costTypeName' label='费用类型' align='center'/>
-                <el-table-column prop='costInstruction' label='费用说明' align='center'/>
-                <el-table-column prop='costTime' label='费用时间' align='center'>
-                  <template slot-scope='scope'>{{ scope.row.costTime |formatTime }}</template>
+              <el-table
+                :data="tableData2"
+                :row-class-name="tableRowClassName"
+                border
+                script>
+                <el-table-column label="序号" align="center" type="index" />
+                <el-table-column
+                  prop="costNum"
+                  label="费用编号"
+                  align="center" />
+                <el-table-column
+                  prop="costTypeName"
+                  label="费用类型"
+                  align="center" />
+                <el-table-column
+                  prop="costInstruction"
+                  label="费用说明"
+                  align="center" />
+                <el-table-column
+                  prop="costTime"
+                  label="费用时间"
+                  align="center">
+                  <template slot-scope="scope">{{
+                    scope.row.costTime | formatTime
+                  }}</template>
                 </el-table-column>
-                <el-table-column prop='taxRate' label='税率(%)' align='center'/>
-                <el-table-column prop='costAmount' label='含税价' align='center'/>
-                <el-table-column prop='excludingTaxAmount' label='不含税价' align='center'/>
-                <el-table-column prop='remark' label='说明' align='center'/>
-                <el-table-column label='操作' align='center' width='50px'>
-                  <div slot-scope='scope'
-                       style='display:flex;align-items:center;justify-content:center'
-                       v-if=' tableData2.length > 0 '>
-                    <img alt='' :src=" require('@/assets/images/u725.png') "
-                         :style=" 'width:22px;height:22px;cursor: pointer;' "
-                         @click=' removeClick(scope.$index, scope.row, 1) '/>
+                <el-table-column
+                  prop="taxRate"
+                  label="税率(%)"
+                  align="center" />
+                <el-table-column
+                  prop="costAmount"
+                  label="含税价"
+                  align="center" />
+                <el-table-column
+                  prop="excludingTaxAmount"
+                  label="不含税价"
+                  align="center" />
+                <el-table-column prop="remark" label="说明" align="center" />
+                <el-table-column label="操作" align="center" width="50px">
+                  <div
+                    slot-scope="scope"
+                    style="
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                    "
+                    v-if="tableData2.length > 0">
+                    <img
+                      alt=""
+                      :src="require('@/assets/images/u725.png')"
+                      :style="'width:22px;height:22px;cursor: pointer;'"
+                      @click="removeClick(scope.$index, scope.row, 1)" />
                   </div>
                 </el-table-column>
               </el-table>
@@ -816,258 +1360,434 @@
       </div>
     </el-dialog>
     <!-- 选择适配车型 -->
-    <el-dialog title='选择适配车型' :visible.sync=' carVisible ' width='600px' @close=' carClose '
-               center
-               :close-on-click-modal=' false ' top='20vh'>
-      <div class='carContainer'>
-        <div class='carContainerTitle'>
+    <el-dialog
+      title="选择适配车型"
+      :visible.sync="carVisible"
+      width="600px"
+      @close="carClose"
+      center
+      :close-on-click-modal="false"
+      top="20vh">
+      <div class="carContainer">
+        <div class="carContainerTitle">
           <span>已选择车型：</span>
-          <div class='carContainerTitleContent'>
-            <div class='carContainerTitleContentItem' v-for='   item    in    selectCar   '
-                 @click=' selectRemove(item) '>
-              {{ item.name }}<i class='el-icon-close'/>
+          <div class="carContainerTitleContent">
+            <div
+              class="carContainerTitleContentItem"
+              v-for="(item, index) in selectCar"
+              @click="selectRemove(item)"
+              :key="index">
+              {{ item.name }}<i class="el-icon-close" />
             </div>
           </div>
         </div>
-        <div class='carContainerTitle'>
+        <div class="carContainerTitle">
           <span>选择品牌：</span>
-          <div class='carContainerTitleContent'>
-            <div class='carContainerTitleContentItem' v-for='   item    in    selectBrand   '>
-              <p @click=' brandClick(item.id) '>{{ item.name }}&nbsp;</p><i class='el-icon-plus'
-                                                                            @click=' brandAdd(item) '/>
+          <div class="carContainerTitleContent">
+            <div
+              class="carContainerTitleContentItem"
+              v-for="(item, index) in selectBrand"
+              :key="index">
+              <p @click="brandClick(item.id)">{{ item.name }}&nbsp;</p>
+              <i class="el-icon-plus" @click="brandAdd(item)" />
             </div>
           </div>
         </div>
-        <div class='carContainerTitle'>
+        <div class="carContainerTitle">
           <span>选择型号：</span>
-          <div class='carContainerTitleContent'>
-            <div class='carContainerTitleContentItem' v-for='   item    in    selectModel   '
-                 @click=' modelAdd(item) '>
-              <p>{{ item.name }}</p><i class='el-icon-plus'/>
+          <div class="carContainerTitleContent">
+            <div
+              class="carContainerTitleContentItem"
+              v-for="(item, index) in selectModel"
+              @click="modelAdd(item)"
+              :key="index">
+              <p>{{ item.name }}</p>
+              <i class="el-icon-plus" />
             </div>
           </div>
         </div>
-        <div class='btnContainer'>
-          <el-button class='searchBtn' size='mini' @click=' carAddClick '>确定</el-button>
-          <el-button class='resetBtn' size='mini' @click=' carClose '>关闭</el-button>
+        <div class="btnContainer">
+          <el-button class="searchBtn" size="mini" @click="carAddClick"
+            >确定</el-button
+          >
+          <el-button class="resetBtn" size="mini" @click="carClose"
+            >关闭</el-button
+          >
         </div>
       </div>
     </el-dialog>
-    <el-dialog title='添加其它费用' :visible.sync=' addVisible ' width='1000px' @close=' addClose '
-               center
-               :close-on-click-modal=' false ' top='20vh'>
+    <el-dialog
+      title="添加其它费用"
+      :visible.sync="addVisible"
+      width="1000px"
+      @close="addClose"
+      center
+      :close-on-click-modal="false"
+      top="20vh">
       <!-- otherDataCelect  多选表格触发联动  otherDateProps 传递已有数据用以回显   consignor-id 供应商，公司id 分页查询用 -->
-      <accounts-other-add ref='otherAdds' @closeDialog=' addClose ' @addOther=' getOtherData '
-                          :account-id=' basicId '
-                          :consignor-id=' companyData.companyId '/>
+      <accounts-other-add
+        ref="otherAdds"
+        @closeDialog="addClose"
+        @addOther="getOtherData"
+        :account-id="basicId"
+        :consignor-id="companyData.companyId" />
     </el-dialog>
-    <el-dialog title='已收发票' :visible.sync=' invoiceVisible ' width='600px'
-               @close=' invoiceClose ' center
-               :close-on-click-modal=' false '>
-      <div class='depart'>
-        <el-form :model=' invoiceData ' label-width='110px' :rules=' rules ' ref='ruleForm'
-                 size='medium'>
-          <div-border label='开票选择' divStyle='margin-top: 10px'>
-            <el-form-item label='收取时间：' prop='date' style='margin-top: 10px;'>
-              <el-date-picker v-model=' invoiceData.date ' type='datetime'
-                              value-format='yyyy-MM-dd HH:mm:ss' size='mini'
-                              placeholder='请选择收取时间'/>
+    <el-dialog
+      title="已收发票"
+      :visible.sync="invoiceVisible"
+      width="600px"
+      @close="invoiceClose"
+      center
+      :close-on-click-modal="false">
+      <div class="depart">
+        <el-form
+          :model="invoiceData"
+          label-width="110px"
+          :rules="rules"
+          ref="ruleForm"
+          size="medium">
+          <div-border label="开票选择" divStyle="margin-top: 10px">
+            <el-form-item
+              label="收取时间："
+              prop="date"
+              style="margin-top: 10px">
+              <el-date-picker
+                v-model="invoiceData.date"
+                type="datetime"
+                value-format="yyyy-MM-dd HH:mm:ss"
+                size="mini"
+                placeholder="请选择收取时间" />
             </el-form-item>
-            <el-form-item label='备注：'>
-              <el-input :style=" 'width:100%' " type='textarea' v-model=' invoiceData.remark '
-                        placeholder='请输入备注'
-                        autocomplete='off' size='mini'/>
+            <el-form-item label="备注：">
+              <el-input
+                :style="'width:100%'"
+                type="textarea"
+                v-model="invoiceData.remark"
+                placeholder="请输入备注"
+                autocomplete="off"
+                size="mini" />
             </el-form-item>
           </div-border>
-          <div-border label='上传凭证' divStyle='margin-top: 10px;padding-bottom:10px;'>
-            <div class='imgUp'>
-              <div class='imgLength'><span>{{ invoiceData.img.length }}/5</span></div>
-              <el-upload ref='uploads' list-type='picture-card' :action=' uploadUrl '
-                         :data=' uploadData '
-                         :before-upload=' beforeAvatarUpload ' :on-change=' uploadChange '
-                         :on-remove=' handleRemove '
-                         :on-progress=' progress ' :on-success=' success '
-                         accept='image/png, image/jpeg, image/jpeg, image/bmp, image/gif'
-                         :file-list=' invoiceData.img '
-                         :limit=' 5 '>
-                <div class='img-box'>
-                  <i class='el-icon-plus'/>
-                  <span class='tips'>点击上传照片</span>
+          <div-border
+            label="上传凭证"
+            divStyle="margin-top: 10px;padding-bottom:10px;">
+            <div class="imgUp">
+              <div class="imgLength">
+                <span>{{ invoiceData.img.length }}/5</span>
+              </div>
+              <el-upload
+                ref="uploads"
+                list-type="picture-card"
+                :action="uploadUrl"
+                :data="uploadData"
+                :before-upload="beforeAvatarUpload"
+                :on-change="uploadChange"
+                :on-remove="handleRemove"
+                :on-progress="progress"
+                :on-success="success"
+                accept="image/png, image/jpeg, image/jpeg, image/bmp, image/gif"
+                :file-list="invoiceData.img"
+                :limit="5">
+                <div class="img-box">
+                  <i class="el-icon-plus" />
+                  <span class="tips">点击上传照片</span>
                 </div>
               </el-upload>
             </div>
           </div-border>
-          <div class='btnContainer'>
-            <el-button size='medium' class='searchBtn' :loading=' imgIsUpload ' @click=' addClick '>
+          <div class="btnContainer">
+            <el-button
+              size="medium"
+              class="searchBtn"
+              :loading="imgIsUpload"
+              @click="addClick">
               确定
             </el-button>
-            <el-button size='medium' class='resetBtn' @click=' invoiceClose '>关闭</el-button>
+            <el-button size="medium" class="resetBtn" @click="invoiceClose"
+              >关闭</el-button
+            >
           </div>
         </el-form>
       </div>
     </el-dialog>
     <!-- 提交审核 -->
-    <el-dialog title='提交审核' :visible.sync=' auditVisible ' width='1050px' @close=' auditClose '
-               center
-               :close-on-click-modal=' false '>
-      <div class='depart'>
-        <el-form :model=' auditData ' label-width='120px' :rules=' rules2 ' ref='ruleForm2'
-                 size='medium'>
-
-          <div-border label='开票选择' divStyle='margin-top: 10px;padding-top:15px;'>
+    <el-dialog
+      title="提交审核"
+      :visible.sync="auditVisible"
+      width="1050px"
+      @close="auditClose"
+      center
+      :close-on-click-modal="false">
+      <div class="depart">
+        <el-form
+          :model="auditData"
+          label-width="120px"
+          :rules="rules2"
+          ref="ruleForm2"
+          size="medium">
+          <div-border
+            label="开票选择"
+            divStyle="margin-top: 10px;padding-top:15px;">
             <el-row>
-              <el-col :span=' 12 '>
-                <el-form-item label='购买方名称：' label-width='150px' style='margin-bottom: 0'>
+              <el-col :span="12">
+                <el-form-item
+                  label="购买方名称："
+                  label-width="150px"
+                  style="margin-bottom: 0">
                   {{ auditData.purchaserName }}
                 </el-form-item>
               </el-col>
-              <el-col :span=' 12 '>
-                <el-form-item label='销售方名称：' label-width='150px' style='margin-bottom: 0'>
+              <el-col :span="12">
+                <el-form-item
+                  label="销售方名称："
+                  label-width="150px"
+                  style="margin-bottom: 0">
                   {{ auditData.sellerName }}
                 </el-form-item>
               </el-col>
-              <el-col :span=' 12 '>
-                <el-form-item label='购买纳税人识别号：' label-width='150px'
-                              style='margin-bottom: 0'>
+              <el-col :span="12">
+                <el-form-item
+                  label="购买纳税人识别号："
+                  label-width="150px"
+                  style="margin-bottom: 0">
                   {{ auditData.purchaserDentificaNumber }}
                 </el-form-item>
               </el-col>
-              <el-col :span=' 12 '>
-                <el-form-item label='销售纳税人识别号：' label-width='150px'
-                              style='margin-bottom: 0'>
+              <el-col :span="12">
+                <el-form-item
+                  label="销售纳税人识别号："
+                  label-width="150px"
+                  style="margin-bottom: 0">
                   {{ auditData.sellerDentificaNumber }}
                 </el-form-item>
               </el-col>
-              <el-col :span=' 12 '>
-                <el-form-item label='购买方地址：' label-width='150px' style='margin-bottom: 0'>
+              <el-col :span="12">
+                <el-form-item
+                  label="购买方地址："
+                  label-width="150px"
+                  style="margin-bottom: 0">
                   {{ auditData.purchaserAddress }}
                 </el-form-item>
               </el-col>
-              <el-col :span=' 12 '>
-                <el-form-item label='销售方地址：' label-width='150px' style='margin-bottom: 0'>
+              <el-col :span="12">
+                <el-form-item
+                  label="销售方地址："
+                  label-width="150px"
+                  style="margin-bottom: 0">
                   {{ auditData.sellerAddress }}
                 </el-form-item>
               </el-col>
-              <el-col :span=' 12 '>
-                <el-form-item label='购买方电话：' label-width='150px' style='margin-bottom: 0'>
+              <el-col :span="12">
+                <el-form-item
+                  label="购买方电话："
+                  label-width="150px"
+                  style="margin-bottom: 0">
                   {{ auditData.purchaserTel }}
                 </el-form-item>
               </el-col>
-              <el-col :span=' 12 '>
-                <el-form-item label='销售方电话：' label-width='150px' style='margin-bottom: 0'>
+              <el-col :span="12">
+                <el-form-item
+                  label="销售方电话："
+                  label-width="150px"
+                  style="margin-bottom: 0">
                   {{ auditData.sellerTel }}
                 </el-form-item>
               </el-col>
-              <el-col :span=' 12 '>
-                <el-form-item label='购买方开户行：' label-width='150px' style='margin-bottom: 0'>
+              <el-col :span="12">
+                <el-form-item
+                  label="购买方开户行："
+                  label-width="150px"
+                  style="margin-bottom: 0">
                   {{ auditData.purchaserBankDeposit }}
                 </el-form-item>
               </el-col>
-              <el-col :span=' 12 '>
-                <el-form-item label='销售方开户行：' label-width='150px' style='margin-bottom: 0'>
+              <el-col :span="12">
+                <el-form-item
+                  label="销售方开户行："
+                  label-width="150px"
+                  style="margin-bottom: 0">
                   {{ auditData.sellerBankDeposit }}
                 </el-form-item>
               </el-col>
-              <el-col :span=' 12 '>
-                <el-form-item label='购买方银行账号：' label-width='150px' style='margin-bottom: 0'>
+              <el-col :span="12">
+                <el-form-item
+                  label="购买方银行账号："
+                  label-width="150px"
+                  style="margin-bottom: 0">
                   {{ auditData.purchaserBankAccount }}
                 </el-form-item>
               </el-col>
-              <el-col :span=' 12 '>
-                <el-form-item label='销售方银行账号：' label-width='150px' style='margin-bottom: 0'>
+              <el-col :span="12">
+                <el-form-item
+                  label="销售方银行账号："
+                  label-width="150px"
+                  style="margin-bottom: 0">
                   {{ auditData.sellerBankAccount }}
                 </el-form-item>
               </el-col>
             </el-row>
-            <el-form-item label='是否开具销售清单：' label-width='150px' prop='type'>
-              <el-radio v-model=' isSalesList ' :label=' 0 '>否</el-radio>
-              <el-radio v-model=' isSalesList ' :label=' 1 '>是</el-radio>
+            <el-form-item
+              label="是否开具销售清单："
+              label-width="150px"
+              prop="type">
+              <el-radio v-model="isSalesList" :label="0">否</el-radio>
+              <el-radio v-model="isSalesList" :label="1">是</el-radio>
             </el-form-item>
 
             <div>
-              <el-row type='flex' justify='space-between' align='middle'
-                      style='margin-bottom: 10px;'>
-                <el-col :span=' 12 '>
-                  <el-button type='primary' @click=' addInvoice '>添加</el-button>
+              <el-row
+                type="flex"
+                justify="space-between"
+                align="middle"
+                style="margin-bottom: 10px">
+                <el-col :span="12">
+                  <el-button type="primary" @click="addInvoice">添加</el-button>
                 </el-col>
-                <el-col :span=' 12 '>
-                  <div style='float: right'>
-                    结算数量：{{ auditData.settlementNum || 0 }}
-                    剩余未结算数量：{{ settlementQuantityCalculation || 0 }}
-                    其他数量：{{ auditData.otherNum || 0 }}
+                <el-col :span="12">
+                  <div style="float: right">
+                    结算数量：{{
+                      auditData.settlementNum || 0
+                    }}
+                    剩余未结算数量：{{
+                      settlementQuantityCalculation || 0
+                    }}
+                    其他数量：{{
+                      auditData.otherNum || 0
+                    }}
                     剩余其他未结算数量：{{ otherNumCalculation || 0 }}
                   </div>
                 </el-col>
               </el-row>
-              <div class='tableContainer'>
-                <el-table :data=' invoiceTableData ' style='width: 100%;margin-bottom: 10px;' border
-                          stripe
-                          :header-cell-style=' headerCellStyle ' :cell-style=' cellStyle '>
-                  <el-table-column label='序号' align='center' type='index'/>
-                  <el-table-column width='160px' label='服务名称' prop='serviceName' align='center'
-                                   show-overflow-tooltip/>
-                  <el-table-column width='200px' label='规格型号' prop='specificaModel'
-                                   align='center'
-                                   show-overflow-tooltip/>
-                  <el-table-column label='结算数量' prop='settlementNum' align='center'
-                                   show-overflow-tooltip/>
-                  <el-table-column width='120p' x label='其它结算数量' prop='otherNum'
-                                   align='center' show-overflow-tooltip/>
-                  <el-table-column width='150px' label='不含税金额' prop='price' align='center'
-                                   show-overflow-tooltip/>
-                  <el-table-column label='税率(%)' prop='taxRate' align='center'
-                                   show-overflow-tooltip/>
-                  <el-table-column label='含税金额' prop='taxPrice' align='center'
-                                   show-overflow-tooltip/>
-                  <el-table-column width='200px' label='是否抵扣开票' align='center'
-                                   show-overflow-tooltip>
-                    <template slot-scope='scope'>
+              <div class="tableContainer">
+                <el-table
+                  :data="invoiceTableData"
+                  style="width: 100%; margin-bottom: 10px"
+                  border
+                  stripe
+                  :header-cell-style="headerCellStyle"
+                  :cell-style="cellStyle">
+                  <el-table-column label="序号" align="center" type="index" />
+                  <el-table-column
+                    width="160px"
+                    label="服务名称"
+                    prop="serviceName"
+                    align="center"
+                    show-overflow-tooltip />
+                  <el-table-column
+                    width="200px"
+                    label="规格型号"
+                    prop="specificaModel"
+                    align="center"
+                    show-overflow-tooltip />
+                  <el-table-column
+                    label="结算数量"
+                    prop="settlementNum"
+                    align="center"
+                    show-overflow-tooltip />
+                  <el-table-column
+                    width="120p"
+                    x
+                    label="其它结算数量"
+                    prop="otherNum"
+                    align="center"
+                    show-overflow-tooltip />
+                  <el-table-column
+                    width="150px"
+                    label="不含税金额"
+                    prop="price"
+                    align="center"
+                    show-overflow-tooltip />
+                  <el-table-column
+                    label="税率(%)"
+                    prop="taxRate"
+                    align="center"
+                    show-overflow-tooltip />
+                  <el-table-column
+                    label="含税金额"
+                    prop="taxPrice"
+                    align="center"
+                    show-overflow-tooltip />
+                  <el-table-column
+                    width="200px"
+                    label="是否抵扣开票"
+                    align="center"
+                    show-overflow-tooltip>
+                    <template slot-scope="scope">
                       {{ scope.row.isDeduct ? '是' : '否' }}
                     </template>
                   </el-table-column>
-                  <el-table-column width='200px' label='是否抵扣超出合同价对账单' align='center'
-                                   show-overflow-tooltip>
-                    <template slot-scope='scope'>
+                  <el-table-column
+                    width="200px"
+                    label="是否抵扣超出合同价对账单"
+                    align="center"
+                    show-overflow-tooltip>
+                    <template slot-scope="scope">
                       {{ scope.row.isDeductionPrice ? '是' : '否' }}
                     </template>
                   </el-table-column>
-                  <el-table-column width='200px' label='是否暂缓开票' prop='se' align='center'
-                                   show-overflow-tooltip>
-                    <template slot-scope='scope'>
+                  <el-table-column
+                    width="200px"
+                    label="是否暂缓开票"
+                    prop="se"
+                    align="center"
+                    show-overflow-tooltip>
+                    <template slot-scope="scope">
                       {{ scope.row.isSuspendBilling ? '是' : '否' }}
                     </template>
                   </el-table-column>
-                  <el-table-column width='200px' label='操作' align='center' fixed='right'>
-                    <template slot-scope='scope'>
-                      <el-button type='warning' size='small'
-                                 @click=' editTableClick(scope.row.id) '>编辑
+                  <el-table-column
+                    width="200px"
+                    label="操作"
+                    align="center"
+                    fixed="right">
+                    <template slot-scope="scope">
+                      <el-button
+                        type="warning"
+                        size="small"
+                        @click="editTableClick(scope.row.id)"
+                        >编辑
                       </el-button>
-                      <el-button type='danger' size='small'
-                                 @click=' deleteTableClick(scope.row.id) '>
+                      <el-button
+                        type="danger"
+                        size="small"
+                        @click="deleteTableClick(scope.row.id)">
                         删除
                       </el-button>
-
                     </template>
                   </el-table-column>
                 </el-table>
               </div>
             </div>
           </div-border>
-          <div class='btnContainer'>
-            <el-button size='medium' class='searchBtn' @click=' auditConfirmClick '
-                       :disabled=' !(settlementQuantityCalculation === 0 && otherNumCalculation === 0) '>
+          <div class="btnContainer">
+            <el-button
+              size="medium"
+              class="searchBtn"
+              @click="auditConfirmClick"
+              :disabled="
+                !(
+                  settlementQuantityCalculation === 0 &&
+                  otherNumCalculation === 0
+                )
+              ">
               确定
             </el-button>
-            <el-button size='medium' class='resetBtn' @click=' auditClose '>关闭</el-button>
+            <el-button size="medium" class="resetBtn" @click="auditClose"
+              >关闭</el-button
+            >
           </div>
         </el-form>
       </div>
     </el-dialog>
-    <el-dialog title='修改金额' :visible.sync=' modifyAmountPortFlog ' width='600px' center
-               :close-on-click-modal=' false '
-               @close=' modifyRemoveClick '>
-      <div class='modifyAmountPort'>
-        <div class='Basics' style='margin-top:20px;padding:0 20px 20px'>
+    <el-dialog
+      title="修改金额"
+      :visible.sync="modifyAmountPortFlog"
+      width="600px"
+      center
+      :close-on-click-modal="false"
+      @close="modifyRemoveClick">
+      <div class="modifyAmountPort">
+        <div class="Basics" style="margin-top: 20px; padding: 0 20px 20px">
           <!-- <div-border label="基础信息" style="padding: 20px 20px 20px 40px">
             <div v-if="type ==='委托商港口对账单'||type ==='供应商港口对账单'">
               <div class="BasicsItem">
@@ -1115,48 +1835,65 @@
               </div>
             </div>
           </div-border> -->
-          <div-border label='金额修改' style='padding: 20px;'>
-            <el-form :model=' modigyData ' label-width='110px' :rules=' rules1 ' ref='ruleForm'>
-              <el-form-item label='税率：' prop='taxRate'>
-                <el-input size='mini' v-model=' modigyData.taxRate ' placeholder='请输入税率'>
-                  <i slot='suffix' class='input-right'>%</i>
+          <div-border label="金额修改" style="padding: 20px">
+            <el-form
+              :model="modigyData"
+              label-width="110px"
+              :rules="rules1"
+              ref="ruleForm">
+              <el-form-item label="税率：" prop="taxRate">
+                <el-input
+                  size="mini"
+                  v-model="modigyData.taxRate"
+                  placeholder="请输入税率">
+                  <i slot="suffix" class="input-right">%</i>
                 </el-input>
               </el-form-item>
-              <el-form-item label='含税合同价：' prop='taxPrice'>
-                <el-input size='mini' v-model=' modigyData.taxPrice '
-                          placeholder='请输入含税合同价'>
-                  <i slot='suffix' class='input-right'>元</i>
+              <el-form-item label="含税合同价：" prop="taxPrice">
+                <el-input
+                  size="mini"
+                  v-model="modigyData.taxPrice"
+                  placeholder="请输入含税合同价">
+                  <i slot="suffix" class="input-right">元</i>
                 </el-input>
               </el-form-item>
               <!-- <el-form-item label="税后：">{{}}元</el-form-item> -->
             </el-form>
           </div-border>
-          <div style='display: flex;justify-content: center;'>
-            <el-button class='searchBtn' size='mini' @click=' modifyConfirmClick '>确定</el-button>
-            <el-button type='info' size='mini' @click=' modifyRemoveClick '>取消</el-button>
+          <div style="display: flex; justify-content: center">
+            <el-button class="searchBtn" size="mini" @click="modifyConfirmClick"
+              >确定</el-button
+            >
+            <el-button type="info" size="mini" @click="modifyRemoveClick"
+              >取消</el-button
+            >
           </div>
         </div>
       </div>
     </el-dialog>
     <!-- 创建发票 -->
-    <el-dialog title='创建发票' :visible.sync=' addInvoiceVisible ' width='950px'
-               @close=' addInvoiceClose ' center
-               :close-on-click-modal=' false '>
-      <div class='depart'>
-        <add-invoice ref='addInvoice' @addInvoiceClose=' addInvoiceClose '/>
+    <el-dialog
+      title="创建发票"
+      :visible.sync="addInvoiceVisible"
+      width="950px"
+      @close="addInvoiceClose"
+      center
+      :close-on-click-modal="false">
+      <div class="depart">
+        <add-invoice ref="addInvoice" @addInvoiceClose="addInvoiceClose" />
       </div>
     </el-dialog>
 
     <!-- 填写发票 -->
-    <invoice-information ref='invoiceInformation' @getList=' accountList '/>
+    <invoice-information ref="invoiceInformation" @getList="accountList" />
     <!-- 添加合同价 -->
-    <add-contract-price ref='addContractPrice' @getList=' accountList '/>
+    <add-contract-price ref="addContractPrice" @getList="accountList" />
     <!-- 寄送发票 -->
-    <send-invoice ref='sendInvoiceRef' @success=' accountList '/>
+    <send-invoice ref="sendInvoiceRef" @success="accountList" />
     <!-- 退回 -->
-    <statement-returned ref='statementReturnedRef' @success=' accountList '/>
+    <statement-returned ref="statementReturnedRef" @success="accountList" />
     <!-- 提车费 -->
-    <warehouse-fee v-if="planType === 1"/>
+    <warehouse-fee v-if="planType === 1" />
   </div>
 </template>
 
@@ -1170,12 +1907,19 @@ import { formatDateTime, formatTime, getSessionStore } from '@/config/mUtils';
 import {
   accountDelete,
   accountDetail,
-  accountList, cancelApplyFor, cancellation, dataPush, changeTitle,
-  deleteInvoice, delOther, getInfoInvoice,
+  accountList,
+  cancelApplyFor,
+  cancellation,
+  dataPush,
+  changeTitle,
+  deleteInvoice,
+  delOther,
+  getInfoInvoice,
   getInvoiceList,
   getPageListSCFI,
   getPageListSOCI,
-  infoInvoice, receiveInvoice,
+  infoInvoice,
+  receiveInvoice,
   submitAuditInvoice,
   updateAndDeleteAmount,
 } from '@/service/getData';
@@ -1184,7 +1928,7 @@ import { getImport } from '@/service/getIP';
 import AddContractPrice from '@/components/addContractPrice';
 import SendInvoice from '@/components/sendInvoice';
 import StatementReturned from '@/components/statementReturned';
-import WarehouseFee from "@/views/settle/supplierStatement/warehouseFee.vue";
+import WarehouseFee from '@/views/settle/supplierStatement/warehouseFee.vue';
 
 export default {
   components: {
@@ -1434,13 +2178,13 @@ export default {
         height: '52px',
       },
       basicId: 0,
-      companyId: '',// 公司 id
+      companyId: '', // 公司 id
       settlement: 1, // 结算方式 1：合同价 2：预结算价
       uploadDis1: false, // 批量导入状态
       uploadUrl1: '', // 托运费用核对导入
       // 托运费用核对导入
       uploadData1: {
-        mFile: '',// 托运费用核对导入
+        mFile: '', // 托运费用核对导入
       },
       tableLoad1: false,
       addInvoiceVisible: false,
@@ -1538,17 +2282,29 @@ export default {
     sumCost(tableData, field) {
       return function (tableData, field) {
         let sum = 0;
-        tableData ? tableData.forEach((item) => {
-          sum += parseFloat(item[field]);
-        }) : 0;
+        tableData
+          ? tableData.forEach(item => {
+              sum += parseFloat(item[field]);
+            })
+          : 0;
         return sum;
       };
     },
     settlementPriceCalculation() {
-      return this.companyData.settlementPrice ? (this.companyData.settlementPrice - (this.companyData.settlementPrice * this.companyData.taxRate / 100)).toFixed(2) : 0;
+      return this.companyData.settlementPrice
+        ? (
+            this.companyData.settlementPrice -
+            (this.companyData.settlementPrice * this.companyData.taxRate) / 100
+          ).toFixed(2)
+        : 0;
     },
     otherFeeCalculation() {
-      return this.companyData.otherPrice ? (this.companyData.otherPrice - (this.companyData.otherPrice * this.companyData.taxRate / 100)).toFixed(2) : 0;
+      return this.companyData.otherPrice
+        ? (
+            this.companyData.otherPrice -
+            (this.companyData.otherPrice * this.companyData.taxRate) / 100
+          ).toFixed(2)
+        : 0;
     },
     settlementQuantityCalculation() {
       let returnStr = this.auditData.settlementNum;
@@ -1616,7 +2372,6 @@ export default {
           return '预结算价';
         case 3:
           return '合并价格';
-
       }
     },
     isReconciliationFormat(value) {
@@ -1646,7 +2401,9 @@ export default {
   },
   mounted() {
     // this.accountList();
-    this.uploadUrl1 = getImport('/platform/customer/account/checkAccountStatement');
+    this.uploadUrl1 = getImport(
+      '/platform/customer/account/checkAccountStatement',
+    );
   },
   methods: {
     cancelPush(id) {
@@ -1654,26 +2411,28 @@ export default {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning',
-      }).then(async () => {
-        const { status, message, } = await cancellation({ id });
-        if (status !== 0) return this.$message.warning(message);
-        this.$message.success(message);
-        await this.accountList();
-      }).catch(() => {
-      });
+      })
+        .then(async () => {
+          const { status, message } = await cancellation({ id });
+          if (status !== 0) return this.$message.warning(message);
+          this.$message.success(message);
+          await this.accountList();
+        })
+        .catch(() => {});
     },
-    dataPush(id,reconciliator) {
+    dataPush(id, reconciliator) {
       this.$confirm('确定要推送当前数据吗？', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning',
-      }).then(async () => {
-        const { status, message, } = await dataPush(id,reconciliator);
-        if (status !== 0) return this.$message.warning(message);
-        this.$message.success(message);
-        await this.accountList();
-      }).catch(() => {
-      });
+      })
+        .then(async () => {
+          const { status, message } = await dataPush(id, reconciliator);
+          if (status !== 0) return this.$message.warning(message);
+          this.$message.success(message);
+          await this.accountList();
+        })
+        .catch(() => {});
     },
     // 公路 —— 水路切换
     typeFun(val) {
@@ -1704,16 +2463,20 @@ export default {
       }
       this.total = res.data.total;
       this.TableDatas = res.data.records;
-      this.TableDatas.forEach((item) => {
+      this.TableDatas.forEach(item => {
         item.child = [];
       });
     },
     compareDate(d1, d2) {
-      return ((new Date(d1.replace(/-/g, '\/'))) > (new Date(d2.replace(/-/g, '\/'))));
+      return new Date(d1.replace(/-/g, '/')) > new Date(d2.replace(/-/g, '/'));
     },
     // 结束时间
     dateChange(val) {
-      if (this.timeIpt[1] && this.timeIpt[0] && this.compareDate(this.timeIpt[0], this.timeIpt[1])) {
+      if (
+        this.timeIpt[1] &&
+        this.timeIpt[0] &&
+        this.compareDate(this.timeIpt[0], this.timeIpt[1])
+      ) {
         if (val == this.timeIpt[1]) this.timeIpt[1] = '';
         if (val == this.timeIpt[0]) this.timeIpt[0] = '';
         this.$forceUpdate();
@@ -1748,7 +2511,7 @@ export default {
       return time1.getTime() - time2.getTime() < 0;
     },
     addClick() {
-      this.$refs.ruleForm.validate(async (valid) => {
+      this.$refs.ruleForm.validate(async valid => {
         if (valid) {
           this.imgIsUpload = true;
           this.imgIsUpload = false;
@@ -1758,8 +2521,7 @@ export default {
         }
       });
     },
-    nameChange() {
-    },
+    nameChange() {},
     carClick() {
       this.carVisible = true;
       this.selectCar = [...this.selectedCar];
@@ -1775,7 +2537,8 @@ export default {
       }
     },
     brandAdd(item) {
-      if (this.selectCar.indexOf(item) !== -1) return this.$message.warning('已选择该品牌！');
+      if (this.selectCar.indexOf(item) !== -1)
+        return this.$message.warning('已选择该品牌！');
       let arr = [];
       for (let i = 0; i < this.allCar.length; i++) {
         if (this.allCar[i].id === item.id) {
@@ -1802,7 +2565,8 @@ export default {
         if (this.selectCar[i].id === item.brandId) {
           return this.$message.warning('上方已选择该品牌的全部车型！');
         }
-        if (this.selectCar[i].id === item.id) return this.$message.warning('已选择该车型！');
+        if (this.selectCar[i].id === item.id)
+          return this.$message.warning('已选择该车型！');
       }
       this.selectCar.push(item);
       this.models.push(item);
@@ -1826,11 +2590,7 @@ export default {
     },
     async getOtherData() {
       this.addVisible = false;
-      const {
-        status,
-        message,
-        data,
-      } = await getPageListSOCI({
+      const { status, message, data } = await getPageListSOCI({
         id: this.basicId,
         page: 1,
         rows: 10,
@@ -1846,10 +2606,7 @@ export default {
       })
         .then(async () => {
           if (type) {
-            const {
-              status,
-              message,
-            } = await delOther({
+            const { status, message } = await delOther({
               accountId: this.basicId,
               otherCostId: val.id,
             });
@@ -1870,8 +2627,7 @@ export default {
             this.companyData = data;
           }
         })
-        .catch(() => {
-        });
+        .catch(() => {});
     },
     addTableClick(index, val) {
       if (val) {
@@ -1888,7 +2644,7 @@ export default {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         inputErrorMessage: '请输入修改金额',
-        inputValidator: (value) => {
+        inputValidator: value => {
           if (!value) return '请输入修改金额';
           if (!numReg.test(value)) return '请输入修改金额（仅非负数字）';
         },
@@ -1903,10 +2659,7 @@ export default {
             flag: this.planType,
             operateType: 'update',
           };
-          const {
-            status,
-            message,
-          } = await updateAndDeleteAmount(obj);
+          const { status, message } = await updateAndDeleteAmount(obj);
           if (status !== 0) return this.$message.warning(message);
           this.$message.success(message);
           done();
@@ -1928,17 +2681,14 @@ export default {
         }
       }
     },
-    deleteClick(id,reconciliator) {
+    deleteClick(id, reconciliator) {
       this.$confirm('确认删除当前对账单吗？', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning',
       })
         .then(async () => {
-          const {
-            status,
-            message,
-          } = await accountDelete(id,reconciliator);
+          const { status, message } = await accountDelete(id, reconciliator);
           if (status === 0) {
             this.$message.success(message);
             this.searchBtn();
@@ -1946,8 +2696,7 @@ export default {
             this.$message.error(message);
           }
         })
-        .catch(() => {
-        });
+        .catch(() => {});
     },
     collectionClick() {
       this.$confirm('确认要催收开票吗？', '提示', {
@@ -1955,10 +2704,8 @@ export default {
         cancelButtonText: '取消',
         type: 'warning',
       })
-        .then(async () => {
-        })
-        .catch(() => {
-        });
+        .then(async () => {})
+        .catch(() => {});
     },
     hiddenClick(index, row) {
       this.TableDatas[index].tableShow = !this.TableDatas[index].tableShow;
@@ -1974,7 +2721,7 @@ export default {
         this.expands.remove(row.id);
       }
     },
-    disableClick(id,reconciliator) {
+    disableClick(id, reconciliator) {
       this.$confirm('确认要取消审核申请吗？', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
@@ -1982,16 +2729,12 @@ export default {
       })
         .then(async () => {
           console.log(1);
-          const {
-            status,
-            message,
-          } = await cancelApplyFor(id,reconciliator);
+          const { status, message } = await cancelApplyFor(id, reconciliator);
           if (status !== 0) return this.$message.warning(message);
           this.$message.success(message);
           await this.accountList();
         })
-        .catch(() => {
-        });
+        .catch(() => {});
     },
     async detailClick(id) {
       this.detailDialogVisible = true;
@@ -2004,7 +2747,8 @@ export default {
         // 审核信息数据
         res.data.auditRecordList.forEach(res => {
           const str = this.strFormat(res.status);
-          const state = res.status == 3 ? 'failure' : res.status == 2 ? 'success' : '';
+          const state =
+            res.status == 3 ? 'failure' : res.status == 2 ? 'success' : '';
           this.stepData.push({
             title: res.auditorName + str,
             time: res.createTime,
@@ -2020,11 +2764,7 @@ export default {
       this.getInfoInvoice(id);
     },
     async getInfoInvoice(id) {
-      const {
-        status,
-        data,
-        message,
-      } = await getInfoInvoice(id);
+      const { status, data, message } = await getInfoInvoice(id);
       if (status !== 0) return this.$message.warning(message);
       this.infoInvoice = data;
     },
@@ -2036,11 +2776,7 @@ export default {
       this.$refs.sendInvoiceRef.invoiceOpen(id);
     },
     async changeClick(id) {
-      const {
-        status,
-        data,
-        message,
-      } = await accountDetail(id);
+      const { status, data, message } = await accountDetail(id);
       if (status !== 0) return this.$message.error(message);
       this.basicId = id;
       this.companyId = data.companyId;
@@ -2063,7 +2799,7 @@ export default {
       this.reconciliator = '';
       this.stateIpt = '';
       this.timeIpt = ['', ''];
-      this.searchBtn()
+      this.searchBtn();
     },
     async auditClick(id) {
       this.basicId = id;
@@ -2073,21 +2809,17 @@ export default {
         type: 'warning',
       })
         .then(async () => {
-          const {
-            status,
-            message,
-          } = await submitAuditInvoice({
+          const { status, message } = await submitAuditInvoice({
             id: this.basicId,
             isDetailedList: this.isSalesList,
             type: this.planType,
-            reconciliator: this.TableDatas[0].reconciliator
+            reconciliator: this.TableDatas[0].reconciliator,
           });
           if (status !== 0) this.$message.warning(message);
           this.$message.success(message);
           await this.accountList();
         })
-        .catch(() => {
-        });
+        .catch(() => {});
     },
     auditClose() {
       this.auditVisible = false;
@@ -2095,12 +2827,9 @@ export default {
     },
     auditConfirmClick() {
       this.auditData.isSalesList = this.isSalesList;
-      this.$refs.ruleForm2.validate(async (valid) => {
+      this.$refs.ruleForm2.validate(async valid => {
         if (valid) {
-          const {
-            status,
-            message,
-          } = await submitAuditInvoice({
+          const { status, message } = await submitAuditInvoice({
             id: this.basicId,
             isDetailedList: this.isSalesList,
           });
@@ -2134,7 +2863,13 @@ export default {
       this.auditData.table2.splice(index, 1);
     },
     beforeAvatarUpload(file) {
-      const TypeArr = ['image/jpeg', 'image/png', 'image/bmp', 'image/gif', 'image/jpg'];
+      const TypeArr = [
+        'image/jpeg',
+        'image/png',
+        'image/bmp',
+        'image/gif',
+        'image/jpg',
+      ];
       const isJPG = TypeArr.includes(file.type);
       const isLt10M = file.size / 1024 / 1024 < 10;
       if (!isJPG) this.$message.error('上传图片只能为jpg/png/jpeg/bmp/gif格式');
@@ -2143,8 +2878,7 @@ export default {
     },
     uploadChange(file, fileList) {
       this.invoiceData.img = fileList;
-      if (Object.keys(file)
-        .includes('response')) {
+      if (Object.keys(file).includes('response')) {
         if (file.response.status !== 0) {
           this.invoiceData.img.splice(this.invoiceData.img.indexOf(file), 1);
         }
@@ -2169,15 +2903,16 @@ export default {
       // this.$refs.modifyAmountPort.$refs.ruleForm.validate(valid =>{
       //   if (valid){}else {}
       // })
-      this.$refs.ruleForm.validate((valid) => {
+      this.$refs.ruleForm.validate(valid => {
         if (valid) {
           console.log(this.modigyData, this.reviseIndex);
           this.tableData1[this.reviseIndex].taxRate = this.modigyData.taxRate;
-          this.tableData1[this.reviseIndex].taxContractPrice = this.modigyData.taxPrice;
-          this.tableData1[this.reviseIndex].contractPrice = this.modigyData.taxPrice * (100 - this.modigyData.taxRate) / 100;
+          this.tableData1[this.reviseIndex].taxContractPrice =
+            this.modigyData.taxPrice;
+          this.tableData1[this.reviseIndex].contractPrice =
+            (this.modigyData.taxPrice * (100 - this.modigyData.taxRate)) / 100;
           this.modifyRemoveClick();
         } else {
-
         }
       });
     },
@@ -2202,7 +2937,10 @@ export default {
     beforeUpload(file) {
       this.tableLoad1 = true;
       this.uploadDis1 = true;
-      if (file.name.split('.')[file.name.split('.').length - 1] == 'xls' || file.name.split('.')[file.name.split('.').length - 1] == 'xlsx') {
+      if (
+        file.name.split('.')[file.name.split('.').length - 1] == 'xls' ||
+        file.name.split('.')[file.name.split('.').length - 1] == 'xlsx'
+      ) {
         this.uploadData.mFile = file.name;
       } else {
         this.uploadDis1 = false;
@@ -2237,8 +2975,18 @@ export default {
         })
         .catch(error => {
           if (error.response) {
-            that.$message.error('配时文件上传失败(' + error.response.status + ')，' + error.response.data);
-            console.log('配时文件上传失败(' + error.response.status + ')，' + error.response.data);
+            that.$message.error(
+              '配时文件上传失败(' +
+                error.response.status +
+                ')，' +
+                error.response.data,
+            );
+            console.log(
+              '配时文件上传失败(' +
+                error.response.status +
+                ')，' +
+                error.response.data,
+            );
           } else if (error.request) {
             that.$message.error('配时文件上传失败，服务器端无响应');
             console.log('配时文件上传失败，服务器端无响应');
@@ -2265,11 +3013,7 @@ export default {
     },
     // 获取发票数据
     async getInvoiceList(id) {
-      const {
-        data,
-        status,
-        message,
-      } = await getInvoiceList(id);
+      const { data, status, message } = await getInvoiceList(id);
       if (status === 0) {
         this.invoiceTableData = data;
       } else {
@@ -2295,16 +3039,13 @@ export default {
       // this.$refs.ruleForm.resetFields();
     },
     async editTableClick(id) {
-      const {
-        data,
-        status,
-        message,
-      } = await infoInvoice(id);
+      const { data, status, message } = await infoInvoice(id);
       if (status === 0) {
         this.addInvoiceVisible = true;
         this.$nextTick(() => {
           this.$refs.addInvoice.invoiceData = data;
-          this.$refs.addInvoice.settlementNum = this.settlementNum + data.settlementNum;
+          this.$refs.addInvoice.settlementNum =
+            this.settlementNum + data.settlementNum;
           this.$refs.addInvoice.otherNum = this.otherNum;
           this.$refs.addInvoice.addOrEdit = 'edit';
           this.$refs.addInvoice.getServiceName();
@@ -2328,8 +3069,7 @@ export default {
             this.$message.error(res.message);
           }
         })
-        .catch(() => {
-        });
+        .catch(() => {});
       this.invoiceTableData.splice(index, 1);
     },
     // 结算费用条数
@@ -2354,11 +3094,7 @@ export default {
     },
     async getPageListSCFI() {
       this.detailTable1Loading = true;
-      const {
-        status,
-        message,
-        data,
-      } = await getPageListSCFI({
+      const { status, message, data } = await getPageListSCFI({
         id: this.basicId,
         page: this.detailTable1Page,
         rows: this.detailTable1Size,
@@ -2371,11 +3107,7 @@ export default {
     },
     async getPageListSOCI() {
       this.detailTable2Loading = true;
-      const {
-        status,
-        message,
-        data,
-      } = await getPageListSOCI({
+      const { status, message, data } = await getPageListSOCI({
         id: this.basicId,
         page: this.detailTable2Page,
         rows: this.detailTable2Size,
@@ -2434,8 +3166,18 @@ export default {
         status: this.stateIpt,
         ids: ids,
       };
-      const exportName = this.planType === 4 ? '供应商公路托运费对账单结算数据' : this.planType === 5 ? '供应商水路托运费对账单结算数据' : '供应商水路资源车托运费对账单结算数据';
-      window.exportExcel(baseUrl + `/platform/customer/accountPrice/export?access_token=${token}`, exportParams, exportName);
+      const exportName =
+        this.planType === 4
+          ? '供应商公路托运费对账单结算数据'
+          : this.planType === 5
+          ? '供应商水路托运费对账单结算数据'
+          : '供应商水路资源车托运费对账单结算数据';
+      window.exportExcel(
+        baseUrl +
+          `/platform/customer/accountPrice/export?access_token=${token}`,
+        exportParams,
+        exportName,
+      );
       this.clearCheckTableData();
     },
     selectionDataChange(selection) {
@@ -2453,20 +3195,15 @@ export default {
         type: 'warning',
       })
         .then(async () => {
-          const {
-            status,
-            message,
-          } = await receiveInvoice(id);
+          const { status, message } = await receiveInvoice(id);
           if (status !== 0) return this.$message.warning(message);
           this.$message.success(message);
           await this.accountList();
         })
-        .catch(() => {
-
-        });
+        .catch(() => {});
     },
-    invoiceReturn(id,reconciliator) {
-      this.$refs.statementReturnedRef.dialogOpen(id,reconciliator);
+    invoiceReturn(id, reconciliator) {
+      this.$refs.statementReturnedRef.dialogOpen(id, reconciliator);
     },
     async titleChange(id) {
       this.$prompt('标题', '更改标题', {
@@ -2475,13 +3212,10 @@ export default {
         closeOnClickModal: false,
       })
         .then(async ({ value }) => {
-          const {
-            status,
-            message,
-          } = await changeTitle({
+          const { status, message } = await changeTitle({
             id,
             title: value,
-            reconciliator: this.TableDatas[0].reconciliator
+            reconciliator: this.TableDatas[0].reconciliator,
           });
           if (status !== 0) return this.$message.warning(message);
           this.$message.success(message);
@@ -2498,8 +3232,7 @@ export default {
 };
 </script>
 
-
-<style lang='scss' scoped>
+<style lang="scss" scoped>
 .mainContainer {
   width: 100%;
   padding: 20px 15px 0 25px;
@@ -2518,13 +3251,13 @@ export default {
       width: 120px;
       height: 30px;
       line-height: 30px;
-      color: #48599E;
+      color: #48599e;
       text-align: center;
       font-size: 13px;
       cursor: pointer;
-      border: 1px solid #48599E;
+      border: 1px solid #48599e;
       font-weight: 700;
-      transition: all .3s;
+      transition: all 0.3s;
     }
 
     .left {
@@ -2539,7 +3272,7 @@ export default {
     }
 
     .active {
-      background: #48599E;
+      background: #48599e;
       color: #fff;
     }
   }
@@ -2565,7 +3298,7 @@ export default {
       //bottom:0;
       top: 0;
       left: 0;
-      color: #FFF;
+      color: #fff;
       width: 146px;
       z-index: 10;
       height: 148px;
@@ -2659,7 +3392,7 @@ export default {
         }
 
         .el-badge__content {
-          background-color: #F56C6C !important;
+          background-color: #f56c6c !important;
         }
 
         .el-table .cell {
@@ -2756,7 +3489,6 @@ export default {
     overflow: auto;
 
     ::v-deep {
-
       .el-table td,
       .el-table th {
         padding: 0;
@@ -2826,7 +3558,10 @@ export default {
           background-color: #fef0f0 !important;
         }
 
-        .el-table--enable-row-hover .el-table__body tr.ui-warning-row:hover > td {
+        .el-table--enable-row-hover
+          .el-table__body
+          tr.ui-warning-row:hover
+          > td {
           background-color: #fef0f0 !important;
         }
 
@@ -2927,7 +3662,7 @@ export default {
 
         .el-table__header .el-table-column--selection .cell .el-checkbox:after {
           color: rgb(127, 127, 127);
-          content: "全选";
+          content: '全选';
           font-size: 12px;
           font-weight: 700;
           //margin-left: 2px;
@@ -2995,7 +3730,7 @@ export default {
       width: 100%;
 
       .tableAddBtnContainer {
-        border: 1px solid #EBEEF5;;
+        border: 1px solid #ebeef5;
         border-top-style: none;
         width: 100%;
         height: 35px;
@@ -3019,7 +3754,7 @@ export default {
 
         p {
           font-size: 13px;
-          color: #F59A23;
+          color: #f59a23;
           font-family: 'Arial Normal', 'Arial', sans-serif;
         }
       }
@@ -3094,7 +3829,7 @@ export default {
   .el-dialog__title {
     line-height: 24px;
     font-size: 14px;
-    color: #FFFFFF;
+    color: #ffffff;
   }
 
   .el-dialog__headerbtn {

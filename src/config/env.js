@@ -15,7 +15,8 @@ if (process.env.NODE_ENV === 'development') {
     // baseUrl = baseImgUrl = 'http://192.168.3.120:9200';// 胡耀博
     // baseUrl = baseImgUrl = 'http://192.168.3.83:9200'; // 刘佳-公司
     // baseUrl = baseImgUrl = 'http://192.168.0.141:9200'; // 刘佳-民生
-    baseUrl = baseImgUrl = 'http://121.36.21.220:9200'; // 测试
+    // baseUrl = baseImgUrl = 'http://121.36.21.220:9200'; // 测试
+    baseUrl = baseImgUrl = 'http://192.168.0.144:9200'; // 刘林
     //baseUrl = baseImgUrl = 'http://192.168.1.62:9200';// 吴松林
     // baseUrl = 'http://192.168.226.245:9200';
     // baseUrl='http://114.116.242.185:9200';

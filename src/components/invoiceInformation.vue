@@ -199,12 +199,16 @@
         this.dialogVisible = true;
         this.basicId = id;
         this.formData.reconciliator = reconciliator
+        // console.log(this.formData);
       },
       // 关闭弹出框
       dialogClose() {
         this.dialogVisible = false;
         this.form.formData = [];
+        // console.log(this.formData);
+        console.log(JSON.parse(JSON.stringify(this.formData)));
         this.form.formData.push(JSON.parse(JSON.stringify(this.formData)));
+        // console.log(this.form.formData);
         this.$emit('getList');
       },
       // 提交
@@ -239,8 +243,9 @@
         let flag = false;
         if (this.form.formData && this.form.formData.length > 0) {
           this.form.formData.forEach(res => {
+            console.log(res);
             for (const resKey in res) {
-              if (resKey === 'remark') continue;
+              if (resKey === 'remark' || resKey === 'reconciliator') continue;
               if (!res[resKey] || res[resKey] === '') flag = true;
             }
           });
@@ -263,6 +268,9 @@
           .catch();
       },
     },
+    mounted() {
+      console.log('<<<');
+    }
   };
 </script>
 
