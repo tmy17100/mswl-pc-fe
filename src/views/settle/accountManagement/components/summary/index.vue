@@ -93,6 +93,7 @@
           standingBookMonth: '',
           consignorName: '',
           supplierName: '',
+          summaryId: '',
           submitType: 0,
           page: 1,
           rows: 10,
@@ -214,8 +215,10 @@
           if (index === 0) {
             spanOneArr.push(1);
           } else {
-            // name 修改
-            if (item[value] === arr[index - 1][value]) {
+            if (item['consignorName'] !== arr[index - 1]['consignorName']) {
+              spanOneArr.push(1);
+              concatOne = index;
+            }else if (item[value] === arr[index - 1][value]) {
               spanOneArr[concatOne] += 1;
               spanOneArr.push(0);
             } else {
@@ -229,7 +232,7 @@
       // 导出数据
       exportData() {
         let token = getSessionStore('token');
-        window.location.href = `${baseUrl}/platform/settlement/accountCollect/countExportXls?access_token=${token}&submitType=${this.searchForm.submitType}&standingBookMonth=${this.searchForm.standingBookMonth}&consignorName=${this.searchForm.consignorName}&supplierName=${this.searchForm.supplierName}`;
+        window.location.href = `${baseUrl}/platform/settlement/portAndWarehouse/accountCollect/exportAccountCollectAll?access_token=${token}&submitType=${this.searchForm.submitType}&standingBookMonth=${this.searchForm.standingBookMonth}&consignorName=${this.searchForm.consignorName}&supplierName=${this.searchForm.supplierName}`;
       },
     },
   };
