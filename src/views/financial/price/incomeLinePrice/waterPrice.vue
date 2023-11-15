@@ -255,7 +255,7 @@
                 <span>补录合同</span>
               </div>
               <div class='operationTable'>
-                <el-table :data='detailData.contractData' border
+                <el-table :data='contractTableList' border
                           :header-cell-style="{background:'#E8E8E8',color:'#3B3B3B',height:'35px'}">
                   <el-table-column type='index' label='序号' width='50' align='center'></el-table-column>
                   <el-table-column property='codeNumber' label='合同编号' min-width='150' align='center' />
@@ -635,6 +635,7 @@
           createMan: '李忘生',
           basicsData: [],
         },
+        contractTableList: [],
         operationData: [
           {
             operateTime: '2021-8-31 15:49:58',
@@ -867,12 +868,13 @@
       },
       // 详情
       async detailClick(id) {
+        this.detailDialogVisible = true;
         const res = await waterwayDetail(id);
         if (res.status !== 0) return this.$message.error(res.message);
         this.detailData = res.data;
         const res1 = await getContractInfo(id);
         if (res1.status !== 0) return this.$message.error(res1.message);
-        this.detailData.contractData = res1.data;
+        this.contractTableList = res1.data;
         // if(this.detailData.priceBasicsLadders&&this.detailData.priceBasicsLadders.length>0) {
         //   this.detailData.priceBasicsLadders.sort(this.compare('sort'));
         // }
@@ -891,7 +893,6 @@
         //     }
         //   });
         // }
-        this.detailDialogVisible = true;
       },
       // 修改 —— 打开弹窗
       async changeClick(id, type) {
@@ -1055,7 +1056,7 @@
       async getContractPage() {
         let obj = {
           id: this.condition.id,
-          companyId: this.companyId ? this.companyId: '',
+          companyId: this.companyId,
           rate: this.condition.rate,
           contractPrice: this.contractPrice ? this.contractPrice : '',
           preparePrice:  this.preparePrice ? this.preparePrice : '',
@@ -1129,11 +1130,11 @@
         this.selectContract = val;
       },
       addContractSizeChange(rows) {
-        this.condition.row = rows;
+        this.row = rows;
         this.getContractPage();
       },
       addContractCurrentChange(page) {
-        this.condition.page = page;
+        this.page = page;
         this.getContractPage();
       },
       // 完善价格 —— 确认

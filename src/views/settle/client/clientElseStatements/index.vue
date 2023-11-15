@@ -463,7 +463,7 @@ export default {
       switch (str) {
         case 'info':
           console.log(row.id);
-          this.$refs.clientElseStatementInfoRef.dialogOpen(row.id);
+          this.$refs.clientElseStatementInfoRef.dialogOpen(row.id,row.reconciliator);
           break;
         case 'submitReview':
           this.$refs.submitReviewRef.dialogOpen(row.id);

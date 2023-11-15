@@ -332,7 +332,7 @@
           </div>
           <div class="operationTable">
             <el-table
-              :data="detailData.contractData"
+              :data="contractTableList"
               border
               :header-cell-style="{
                 background: '#E8E8E8',
@@ -1217,7 +1217,7 @@
             background
             :page-sizes="[10, 20, 30, 40]"
             layout="total, sizes, prev, pager, next, jumper"
-            :total="total"
+            :total="contractTotal"
             @size-change="addContractSizeChange"
             @current-change="addContractCurrentChange"
             :current-page.sync="page"
@@ -1328,10 +1328,12 @@ export default {
       //每页显示多少条数据
       row: 10,
       size: 10,
+      contractTotal: 0,
       tableLoad: false,
       TableDatas: [],
       detailDialogVisible: false,
       detailData: {},
+      contractTableList: [],
       dialogVisible: false,
       dialogTitle: '',
       nameOption: [],
@@ -2003,7 +2005,7 @@ export default {
       } else {
         this.contractVisible = true;
         this.contractTableData = res.data.records;
-        this.total = res.data.total;
+        this.contractTotal = res.data.total;
       }
     },
     async _contractConfirm() {
@@ -2037,11 +2039,11 @@ export default {
       this.contractVisible = false;
     },
     addContractSizeChange(rows) {
-      this.condition.row = rows;
+      this.row = rows;
       this.getContractPage();
     },
     addContractCurrentChange(page) {
-      this.condition.page = page;
+      this.page = page;
       this.getContractPage();
     },
     // 启用
@@ -2090,6 +2092,7 @@ export default {
     },
     // 详情
     async detailClick(id) {
+      this.detailDialogVisible = true;
       let res = await portConfigureDetail(id);
       if (res.status !== 0) return this.$message.error(res.message);
       this.detailData = res.data;
@@ -2098,8 +2101,7 @@ export default {
       }
       const res1 = await getContractInfo(id);
       if (res1.status !== 0) return this.$message.error(res1.message);
-      this.detailData.contractData = res1.data;
-      this.detailDialogVisible = true;
+      this.contractTableList= res1.data;
     },
     // 修改
     async changeClick(row, type) {

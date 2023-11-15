@@ -286,7 +286,7 @@
                 <span>补录合同</span>
               </div>
               <div class='operationTable'>
-                <el-table :data='detailData.contractData' border
+                <el-table :data='contractTableList' border
                           :header-cell-style="{background:'#E8E8E8',color:'#3B3B3B',height:'35px'}">
                   <el-table-column type='index' label='序号' width='50' align='center'></el-table-column>
                   <el-table-column property='codeNumber' label='合同编号' min-width='150' align='center' />
@@ -617,6 +617,7 @@
         editType: 0,
         checkTableData: [],
         contractVisible: false,
+        contractTableList: []
       };
     },
     filters: {
@@ -750,6 +751,7 @@
       },
       // 详情
       async detailClick(id) {
+        this.detailDialogVisible = true;
         let res = await highwayDetail(id);
         if (res.status !== 0) return this.$message.error(res.message);
         this.detailData = res.data;
@@ -769,9 +771,8 @@
           });
           let res2 = await getContractInfo(id)
           if (res2.status !== 0) return this.$message.error(res2.message);
-          this.detailData.contractData = res2.data;
+          this.contractTableList= res2.data;
         }
-        this.detailDialogVisible = true;
       },
       //详情-补录合同-删除
       deleteTableClick(row){
@@ -850,7 +851,7 @@
       // 补录合同
        recordBtn(row) {
          this.condition.id = row.id
-         this.companyId = row.customerId
+         this.companyId = row.highwayId
          this.condition.rate = row.taxRate,
          this.contractPrice = row.contractPrice
          this.preparePrice = row.preparePrice
@@ -863,7 +864,7 @@
       async getContractPage() {
         let obj = {
           id: this.condition.id,
-          companyId: this.companyId ? this.companyId: '',
+          companyId: this.companyId,
           rate: this.condition.rate,
           contractPrice: this.contractPrice ? this.contractPrice : '',
           preparePrice:  this.preparePrice ? this.preparePrice : '',

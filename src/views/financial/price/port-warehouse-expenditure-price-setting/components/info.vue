@@ -80,7 +80,7 @@
         <el-table
           ref='registerTable'
           row-key='id'
-          :data='form.contractData'
+          :data='contractTableList'
           style='width: 100%'
           border
           :header-cell-style='headerCellStyle'
@@ -141,6 +141,7 @@
         dialogVisible: false,
         defaultForm: {},
         form: {},
+        contractTableList: [],
         headerCellStyle: {
           'color': '#3B3B3B',
           'font-size': '13px',
@@ -164,9 +165,9 @@
     },
     methods: {
       dialogOpen(id) {
+        this.dialogVisible = true;
         this.form = JSON.parse(JSON.stringify(this.defaultForm));
         this.getDetails(id);
-        this.dialogVisible = true;
       },
       dialogClose() {
         this.dialogVisible = false;
@@ -184,7 +185,7 @@
         this.form = data;
         const res1 = await getContractInfo(id);
         if (res1.status !== 0) return this.$message.error(res1.message);
-        this.form.contractData = res1.data;
+        this.contractTableList = res1.data;
       },
       //详情-补录合同-删除
       deleteTableClick(row){
@@ -202,7 +203,7 @@
             const res = await deleteContractInfo(obj);
             if (res.status !== 0) return this.$message.error(res.message);
             this.$message.success(res.message);
-            this.detailDialogVisible = false;
+            this.dialogVisible = false;
           })
 
       },

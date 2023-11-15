@@ -80,11 +80,12 @@
         <el-table
           ref='registerTable'
           row-key='id'
-          :data='form.contractData'
+          :data='contractData'
           style='width: 100%'
           border
           :header-cell-style='headerCellStyle'
         >
+
           <el-table-column type='index' label='序号' width='50' align='center'></el-table-column>
           <el-table-column property='codeNumber' label='合同编号' min-width='150' align='center' />
           <el-table-column property='contractName' label='合同名称' min-width='150' align='center' />
@@ -98,7 +99,7 @@
                            align='center' />
           <el-table-column width='200px' label='操作' align='center' fixed='right'>
             <template slot-scope='scope'>
-              <el-button type='danger' size='small' @click='deleteTableClick(scope.row.id)'>删除</el-button>
+              <el-button type='danger' size='small' @click='deleteTableClick(scope.row)'>删除</el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -140,6 +141,7 @@
         dialogTitle: '详情',
         dialogVisible: false,
         defaultForm: {},
+        contractData: [],
         form: {},
         headerCellStyle: {
           'color': '#3B3B3B',
@@ -164,9 +166,9 @@
     },
     methods: {
       dialogOpen(id) {
+        this.dialogVisible = true;
         this.form = JSON.parse(JSON.stringify(this.defaultForm));
         this.getDetails(id);
-        this.dialogVisible = true;
       },
       dialogClose() {
         this.dialogVisible = false;
@@ -183,9 +185,8 @@
         if (status !== 0) return this.$message.warning(message);
         this.form = data;
        let res1 = await getContractInfo(id);
-        this.formLoading = false;
         if (res1.status !== 0) return this.$message.warning(res1.message);
-        this.form.contractData = res1.data
+        this.contractData = res1.data
       },
       //详情-补录合同-删除
       deleteTableClick(row){

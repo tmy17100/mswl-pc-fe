@@ -307,7 +307,7 @@
           <el-tab-pane label='结算费用' name='second'>
             <div class='baseInfo'>
               <div class='operationTable' style='margin-top:0;'>
-                <el-table v-if=' searchForm.type === 1 ' :data=' detailTable ' border script>
+                <el-table :data=' detailTable ' border script>
                   <el-table-column prop='batchNumber' label='批次号' min-width='100' align='center' show-overflow-tooltip />
                   <el-table-column prop='waybillNo' label='运单号' min-width='120' align='center' show-overflow-tooltip />
                   <el-table-column prop='frameNumber' label='车架号' min-width='150' align='center' show-overflow-tooltip />
@@ -320,53 +320,17 @@
                   </el-table-column>
                   <el-table-column prop='brandName' label='品牌' align='center' show-overflow-tooltip />
                   <el-table-column prop='modelName' label='型号' align='center' show-overflow-tooltip />
-                  <el-table-column prop='departurePlace' label='起始地' min-width='150' align='center' show-overflow-tooltip>
-                    <template slot-scope='scope'>
-                      {{
-                        scope.row.departurePlaceType == 1 ? scope.row.departurePlace : scope.row.departurePort
-                      }}
-                    </template>
-                  </el-table-column>
-                  <el-table-column prop='arrivePlace' label='交车地' min-width='150' align='center' show-overflow-tooltip>
-                    <template slot-scope='scope'>
-                      {{
-                        scope.row.arrivePlaceType == 1 ?
-                          scope.row.arrivePlace : scope.row.arrivePort
-                      }}
-                    </template>
-                  </el-table-column>
+                  <el-table-column prop='departurePort' label='起始地' min-width='150' align='center' show-overflow-tooltip/>
+                  <el-table-column prop='arrivePort' label='交车地' min-width='150' align='center' show-overflow-tooltip/>
                   <el-table-column prop='taxRate' label='税率' align='center' />
                   <el-table-column prop='standingBookMonth' label='台账月' min-width='100' align='center'
                                    show-overflow-tooltip />
-                  <el-table-column v-if=' settlement === 1 || settlement === 3' prop='taxContractPrice' label='含税合同价' align='center'
+                  <el-table-column prop='taxContractPrice' label='含税合同价' align='center'
                                    show-overflow-tooltip />
-                  <el-table-column  v-if=' settlement === 2 || settlement === 3' prop='taxPreparePrice' label='含税预结算价' align='center' show-overflow-tooltip />
-                  <el-table-column  v-if=' settlement === 1 || settlement === 3' prop='contractPrice' label='不含税合同价' align='center'
-                                    show-overflow-tooltip />
-                  <el-table-column  v-if=' settlement === 1 || settlement === 3' prop='preparePrice' label='不含税预结算价' align='center' show-overflow-tooltip />
-                  <el-table-column prop='taxAdjustPrice' label='含税调整金额' align='center' show-overflow-tooltip />
-                  <el-table-column prop='oilPrice' label='油价联动金额' align='center' show-overflow-tooltip />
-                </el-table>
-                <el-table v-else :data=' detailTable ' border script>
-                  <el-table-column prop='consignorName' label='委托商' min-width='100' align='center'
-                                   show-overflow-tooltip />
-                  <el-table-column prop='batchNumber' label='批次号' min-width='100' align='center' show-overflow-tooltip />
-                  <el-table-column prop='waybillNo' label='运单号' min-width='120' align='center' show-overflow-tooltip />
-                  <el-table-column prop='brandName' label='品牌' align='center' show-overflow-tooltip />
-                  <el-table-column prop='modelName' label='型号' align='center' show-overflow-tooltip />
-                  <el-table-column prop='startPortName' label='起始港' min-width='150' align='center'
-                                   show-overflow-tooltip />
-                  <el-table-column prop='deliveryPortName' label='目的港' min-width='150' align='center'
-                                   show-overflow-tooltip />
-                  <el-table-column prop='standingBookMonth' label='台账月' min-width='100' align='center'
-                                   show-overflow-tooltip />
-                  <el-table-column v-if=' settlement === 1 ' prop='taxContractPrice' label='含税合同价' align='center'
-                                   show-overflow-tooltip />
-                  <el-table-column v-else prop='taxPreparePrice' label='含税预结算价' align='center' show-overflow-tooltip />
-                  <el-table-column v-if=' settlement === 1 ' prop='contractPrice' label='不含税合同价' align='center'
-                                   show-overflow-tooltip />
-                  <el-table-column v-else prop='preparePrice' label='不含税预结算价' align='center' show-overflow-tooltip />
-                  <el-table-column prop='taxAdjustPrice' label='含税调整金额' align='center' show-overflow-tooltip />
+                  <el-table-column   prop='taxPreparePrice' label='含税预结算价' align='center' show-overflow-tooltip />
+                  <el-table-column prop='taxPrice' label='差价' align='center' width="90px"/>
+                  <el-table-column prop='settlementPrice' label='合同价' align='center' width="90px"/>
+                  <el-table-column prop='taxSettPrice' label='预结算价' align='center' width="90px"/>
                 </el-table>
               </div>
               <div class='paginationContainer' style='display: flex;align-items: center;padding: 10px 20px;'>
@@ -2270,7 +2234,7 @@ export default {
         ...this.searchForm,
         ids: ids,
       };
-      window.exportExcel(baseUrl + `/platform/customer/accountPrice/export?access_token=${token}`, exportParams, this.searchForm.type === 1 ? '委托商托运费对账单常规车结算数据' : '委托商托运费对账单资源车结算数据');
+      window.exportExcel(baseUrl + `/platform/customer/accountPrice/export?access_token=${token}`, exportParams,  '委托商托运费补结算对账单资源车结算数据');
       this.clearCheckTableData();
     },
     searchCopyFormat(value, flag) {
