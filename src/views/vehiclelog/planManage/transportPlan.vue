@@ -3364,9 +3364,10 @@
           // state 0待分配运输 不让删除
           let tableId = '';
           for (let [index, checkTableDatum] of this.checkTableData.entries()) {
-            if (checkTableDatum.is_out_storage === 1) {
-              return this.$message.warning(`已出库不能删除`);
-            } else if (checkTableDatum.state !== 0) {
+            // if (checkTableDatum.is_out_storage === 1) {
+            //   return this.$message.warning(`已出库不能删除`);
+            // } else
+              if (checkTableDatum.state !== 0) {
               return this.$message.warning(`该状态不能删除`);
             }
           }
