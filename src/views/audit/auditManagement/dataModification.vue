@@ -225,7 +225,7 @@
         this._dataModificationPageList();
       },
       async detailClick(applyNo) {
-        console.log(applyNo);
+        // console.log(applyNo);
         this.applyNoi = applyNo;
         this.detailDialogVisible = true;
         this.getPageListDetail();
@@ -245,7 +245,7 @@
           page: this.detailPage,
           rows: this.detailSize,
         });
-        console.log(res);
+        // console.log(res);
         this.detailData.table = res.data.records;
         this.detailTotal = res.data.total;
         this.dialogTableLoad = false;
