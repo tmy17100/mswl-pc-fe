@@ -423,7 +423,7 @@
           </div>
           <div class="baseInfoContent">
             <el-table
-              :data="detailData.contractData"
+              :data="contractDataList"
               style="width: 100%"
               border
               :header-cell-style="{
@@ -868,8 +868,8 @@
           time: '2021-8-31 15:25:53',
           createMan: '李忘生',
           basicsData: [],
-          contractData: [],
         },
+        contractData: [],
         operationData: [],
         dialogTitle: '',
         DialogVisible: false,
@@ -908,7 +908,7 @@
         //   rows: 10,
         // },
         conditionTotal: 0,
-        contractData: [],
+        contractDataList: [],
         selectContract: {
           id: '',
           codeNumber: '',
@@ -1097,6 +1097,7 @@
       },
       // 详情
       async detailClick(id) {
+        this.detailDialogVisible = true;
         let res = await lineConfigDetail(id);
         if (res.status !== 0) return this.$message.error(res.message);
         this.detailData = res.data;
@@ -1116,9 +1117,8 @@
           });
           let res2 = await getContractInfo(id);
           if (res2.status !== 0) return this.$message.error(res2.message);
-          this.detailData.contractData = res2.data;
+          this.contractDataList= res2.data;
         }
-        this.detailDialogVisible = true;
       },
       //详情-补录合同-删除
       deleteTableClick(row) {
@@ -1260,8 +1260,8 @@
           companyId: this.companyId,
           contractPrice: this.contractPrice ? this.contractPrice : '',
           preparePrice: this.preparePrice ? this.preparePrice : '',
-          page: this.condition.page,
-          row: this.condition.row,
+          page: this.page,
+          row: this.row,
         };
         this.contractLoad = true;
         let res = await getContractPageList(obj);
@@ -1272,7 +1272,7 @@
         } else {
           this.contractVisible = true;
           this.contractTableData = res.data.records;
-          this.total = res.data.total;
+          this.contractTotal = res.data.total;
         }
       },
       async contractConfirm() {

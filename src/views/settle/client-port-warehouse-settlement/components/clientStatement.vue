@@ -21,12 +21,12 @@
               </div>
               <el-row>
                 <el-col :span='12'>
-                  <el-form-item label='合计含税费用：'>
+                  <el-form-item label='含税合同价：'>
                     {{ informationData.sumIncluded }}
                   </el-form-item>
                 </el-col>
                 <el-col :span='12'>
-                  <el-form-item label='合计不含税费用：'>
+                  <el-form-item label='含税预结算价：'>
                     {{ informationData.sumNotIncluded }}
                   </el-form-item>
                 </el-col>
@@ -54,10 +54,10 @@
               <div class='total' style='margin-left: 35px'>
                 <el-row style='margin-bottom: 10px'>
                   <el-col :span='9' style='font-size: 14px;color: #606266;font-weight: 700;'>
-                    含税费用:{{ sumContract }}
+                    含税合同价:{{ sumContract }}
                   </el-col>
                   <el-col :span='9' style='font-size: 14px;color: #606266;font-weight: 700;'>
-                    不含税费用:{{ sumNotIncluded }}
+                    含税预结算价:{{ sumNotIncluded }}
                   </el-col>
                 </el-row>
               </div>
@@ -84,8 +84,10 @@
                   <el-table-column label='结算方式' prop='settlementStyle' align='center'
                                    :formatter='settlementStyleFormat' />
                   <el-table-column label='税率（%）' prop='taxRate' align='center' />
-                  <el-table-column label='含税金额' prop='taxPrice' align='center' />
-                  <el-table-column label='不含税金额' prop='price' align='center' />
+                  <el-table-column prop='taxContractPrice' label='含税合同价'
+                                   align='center' show-overflow-tooltip />
+                  <el-table-column prop='taxPreparePrice' label='含税预结算价' align='center'
+                                   show-overflow-tooltip />
                   <el-table-column label='操作' align='center'>
                     <template slot-scope='scope'>
                       <div class='iconError'>
@@ -115,28 +117,16 @@
                                    show-overflow-tooltip />
                   <el-table-column prop='frameNumber' label='车架号' min-width='150' align='center'
                                    show-overflow-tooltip />
-                  <el-table-column prop='brandName' label='品牌' align='center' />
+                  <el-table-column prop='brandName' label='品牌' align='center' show-overflow-tooltip />
                   <el-table-column prop='modelName' label='型号' align='center' />
-                  <el-table-column prop='departurePlace' label='起始地' min-width='150' align='center'
-                                   show-overflow-tooltip>
-                    <template slot-scope='scope'
-                              v-if="scope.row.departurePlaceType==2&&scope.row.departurePort&&scope.row.departurePort!=''">
-                      {{ scope.row.departurePlace }}【{{ scope.row.departurePort }}】
-                    </template>
-                    <template slot-scope='scope' v-else>{{ scope.row.departurePlace }}</template>
-                  </el-table-column>
-                  <el-table-column prop='arrivePlace' label='交车地' min-width='150' align='center'
-                                   show-overflow-tooltip>
-                    <template slot-scope='scope'
-                              v-if="scope.row.arrivePlaceType==2&&scope.row.arrivePort&&scope.row.arrivePort!=''">
-                      {{ scope.row.arrivePlace }}【{{ scope.row.arrivePort }}】
-                    </template>
-                    <template slot-scope='scope' v-else>{{ scope.row.arrivePlace }}</template>
-                  </el-table-column>
+                  <el-table-column prop='departurePort' label='起始地' min-width='150' align='center'
+                                   show-overflow-tooltip/>
+                  <el-table-column prop='arrivePort' label='交车地' min-width='150' align='center'
+                                   show-overflow-tooltip/>
                   <el-table-column prop='standingBookMonth' label='台账月' min-width='100'
                                    align='center' />
                   <el-table-column prop='taxContractPrice' label='含税合同价' align='center' />
-                  <el-table-column prop='contractPrice' label='不含税合同价' align='center' />
+                  <el-table-column prop='taxPreparePrice' label='含税预结算价' align='center' />
                   <el-table-column label='操作' align='center'>
                     <template slot-scope='scope'>
                       <el-button size='mini' type='primary' @click='addWaybill(scope.$index)'>添加
@@ -149,53 +139,7 @@
 
           </div>
         </el-tab-pane>
-        <!-- 其他费用 -->
-        <el-tab-pane label='其他费用' name='otherCost'>
-          <div class='otherCost'>
-            <div class='total' style='margin-left: 35px'>
-              <el-row style='margin-bottom: 10px'>
-                <el-col :span='7' style='font-size: 14px;color: #606266;font-weight: 700;'>
-                  合计含税费用:{{ otherIncluded }}
-                </el-col>
-                <el-col :span='7' style='font-size: 14px;color: #606266;font-weight: 700;'>
-                  合计不含税费用:{{ otherNotIncluded }}
-                </el-col>
-              </el-row>
-              <div class='mb10 right pointer' style='color: #38f' @click='otherAddClick'>添加</div>
-            </div>
-            <el-table
-              v-loading='tableLoading'
-              :data='otherTableData'
-              style='width: 100%'
-              border
-              :header-cell-style="{background:'#E8E8E8',color:'#3B3B3B'}"
-            >
-              <el-table-column type='index' label='序号' align='center' width='50px' />
-              <el-table-column prop='costNum' label='费用编号' align='center' />
-              <el-table-column prop='costTypeName' label='费用类型' align='center' />
-              <el-table-column prop='costInstruction' label='费用说明' align='center' />
-              <el-table-column prop='taxRate' label='税率(%)' align='center' />
-              <el-table-column prop='costAmount' label='含税合同价' align='center' />
-              <el-table-column prop='excludingTaxAmount' label='不含税合同价' align='center' />
-
-              <el-table-column label='操作' align='center'>
-                <template slot-scope='scope'>
-                  <div class='iconError'>
-                    <!--   2 为其他费用删除-->
-                    <i class='el-icon-error' @click='deleteClick(scope.$index,2)'></i>
-                  </div>
-                </template>
-              </el-table-column>
-            </el-table>
-          </div>
-        </el-tab-pane>
       </el-tabs>
-    </el-dialog>
-
-    <el-dialog title='添加其他费用' :visible.sync='otherAddFlag' width='750px'>
-      <other-add @otherDataCelect='otherData' ref='otherAdds'
-                 :otherDateProps='JSON.parse(JSON.stringify(otherTableData))'
-                 :consignor-id='consignorId' />
     </el-dialog>
   </div>
 </template>
@@ -274,9 +218,9 @@ export default {
     // 监听已选择运单
     tableData(newVal) {
       // 运单费用含税费用
-      this.sumContract = this.calculation(newVal, 'taxPrice');
+      this.sumContract = this.calculation(newVal, 'taxContractPrice');
       // 运单费用不含税费用
-      this.sumNotIncluded = this.calculation(newVal, 'price');
+      this.sumNotIncluded = this.calculation(newVal, 'taxPreparePrice');
       // 计算合计  含税费用 不含税费用 含税预结算费用
       this.sumCost();
       // 判断 不/含税合同价是否为空  是就禁用
@@ -335,8 +279,8 @@ export default {
       this.tableData = selectedData;
       this.informationData.sumIncluded = this.calculation(this.tableData, 'taxContractPrice');
       this.informationData.sumNotIncluded = this.calculation(this.tableData, 'taxPreparePrice');
-      this.sumContract = this.calculation(this.tableData, 'taxPrice');
-      this.sumNotIncluded = this.calculation(this.tableData, 'price');
+      this.sumIncluded = this.calculation(this.tableData, 'taxContractPrice');
+      this.sumNotIncluded = this.calculation(this.tableData, 'taxPreparePrice');
       this.decideContract(this.tableData, this.otherTableData);
       // 保存原始供应商   判断是否为空
       this.informationData.supplier = this.oldSupplier = this.tableData.length > 0 ? this.tableData[0].customerName : '';

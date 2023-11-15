@@ -164,13 +164,7 @@
         ref='accountState'>
         <template slot='label'>基础信息</template>
         <template slot='label2'>运单费用</template>
-        <template slot='label3'>其他费用</template>
       </operation-add-account-state>
-    </el-dialog>
-    <el-dialog title='添加其他费用' :visible.sync='otherAddFlag' append-to-body width='750px'>
-      <otherAdd @otherDataCelect='otherData' ref='otherAdds'
-                :otherDateProps='JSON.parse(JSON.stringify(otherTableData))'
-                :consignor-id='consignorId'></otherAdd>
     </el-dialog>
   </div>
 </template>
@@ -528,7 +522,6 @@ export default {
     // 生成对账单按钮
     addBtn() {
       if (this.checkTableData.length <= 0) return this.$message.warning('请至少选择一条结算数据！');
-
       let supplierFlag = false; // 供应商
       let taxFlag = false; // 税率
       let reconciliationFlag = false; // 是否生成对账单

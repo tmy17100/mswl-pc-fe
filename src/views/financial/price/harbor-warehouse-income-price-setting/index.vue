@@ -88,7 +88,7 @@
           width="180"
           show-overflow-tooltip />
         <el-table-column label="作业类型" prop="taskType" align="center" width="160" />
-        <el-table-column label="价格有效期" prop="date" align="center" width="200">
+        <el-table-column label="价格有效期" prop="date" align="center" width="200" show-overflow-tooltip>
           <template slot-scope="scope">
             {{ scope.row.startDate | validityDady }}--{{ scope.row.endDate | validityDady }}
           </template>
@@ -279,7 +279,7 @@
     filters: {
       //有效期
       validityDady(val) {
-        return formatTime(val, 'yyyy-mm-dd');
+        return formatTime(val, 'yyyy-mm-dd hh:ii:ss');
       },
       getCreatTime(val) {
         if (val) {

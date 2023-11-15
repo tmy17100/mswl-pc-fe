@@ -184,7 +184,6 @@ export default {
           }
         });
       }
-      if (taxFlag) return this.$message.warning('部分数据税率不相等！');
       this.$refs.supplierStatementRef.dialogOpen(this.selectedData);
     },
     /**

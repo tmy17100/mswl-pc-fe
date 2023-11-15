@@ -162,7 +162,6 @@
         ref='accountAddState'>
         <template slot='label'>基础信息</template>
         <template slot='label2'>运单费用</template>
-        <template slot='label3'>其他费用</template>
       </accountAddState>
     </el-dialog>
   </div>
@@ -293,7 +292,7 @@ export default {
   },
   mounted() {
     // 0 公路 1 水路
-    // this._supplierLinePageList(0);
+    this._supplierLinePageList(0);
   },
   methods: {
     // 导出数据
@@ -330,7 +329,6 @@ export default {
       } = this.form;
       this.tableLoad = true;
       const res = await supplierLinePage({
-        // 0 公路 1 水路
         supplierType,
         supplierName: supplier,
         consignorName: consignorName,
