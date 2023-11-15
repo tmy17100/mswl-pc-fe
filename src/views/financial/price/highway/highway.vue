@@ -1209,24 +1209,31 @@
           .catch(() => {});
       },
       onClickDeletes() {
-        this.$confirm('确认要删除选中的线路价格吗？', '提示', {
-          confirmButtonText: '确定',
-          cancelButtonText: '取消',
-          type: 'warning',
-        })
-          .then(async () => {
-            console.log(this.checkTableData);
-            let ids = '';
-            this.checkTableData.forEach(rowData => {
-              if (rowData['id']) ids = ids + rowData['id'] + ',';
-            });
-            ids = ids.substring(0, ids.lastIndexOf(','));
-            let res = await lineConDelete(ids);
-            if (res.status !== 0) return this.$message.error(res.message);
-            this.$message.success(res.message);
-            this._lineConsignorLineList();
+        if (this.checkTableData.length > 0) {
+          this.$confirm('确认要删除选中的线路价格吗？', '提示', {
+            confirmButtonText: '确定',
+            cancelButtonText: '取消',
+            type: 'warning',
           })
-          .catch(() => {});
+            .then(async () => {
+              console.log(this.checkTableData);
+              let ids = '';
+              this.checkTableData.forEach(rowData => {
+                if (rowData['id']) ids = ids + rowData['id'] + ',';
+              });
+              ids = ids.substring(0, ids.lastIndexOf(','));
+              let res = await lineConDelete(ids);
+              if (res.status !== 0) return this.$message.error(res.message);
+              this.$message.success(res.message);
+              this._lineConsignorLineList();
+            })
+            .catch(() => {});
+        } else {
+          this.$message({
+            message: '请先选择数据！',
+            type: 'warning',
+          });
+        }
       },
       //修改金额-打开对话框
       changePriceOpenDialog(row) {

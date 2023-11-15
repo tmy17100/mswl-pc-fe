@@ -134,7 +134,7 @@ export const lineConfigDetail = (data) => fetch(`/platform/price/consignorLine/d
 // 完善价格
 export const completePrice = (data) => fetch(`/platform/price/consignorLine/perfectPrice${data}`, {}, 'POST');
 // 删除
-export const lineConDelete = (data) => fetch(`/platform/price/consignorLine/delete/${data}`, {}, 'POST');
+export const lineConDelete = (data) => fetch(`/platform/price/consignorLine/deleteMore/${data}`, {}, 'POST');
 // 新增
 export const lineAddConsignorLine = (data) => fetch('/platform/price/consignorLine/addConsignorLine', data, 'POST');
 // 修改
