@@ -58,20 +58,11 @@
             <div class="operation">
               <div class="total" style="margin-left: 35px">
                 <el-row style="margin-bottom: 10px">
-                  <el-col :span="9" style="font-size: 14px;color: #606266;font-weight: 700;"
-                          v-if="settlement ===1">
-                    合计含税费用:{{ informationData.sumIncluded }}
+                  <el-col :span="9" style="font-size: 14px;color: #606266;font-weight: 700;">
+                    含税合同价:{{ informationData.sumIncluded }}
                   </el-col>
-                  <el-col :span="9" style="font-size: 14px;color: #606266;font-weight: 700;" v-else>
-                    合计含税预结算费用:{{ informationData.sumBudget }}
-                  </el-col>
-                  <el-col :span="9" style="font-size: 14px;color: #606266;font-weight: 700;"
-                          v-if="settlement ===1">
-                    合计不含税费用:{{ informationData.sumNotIncluded }}
-                  </el-col>
-
-                  <el-col :span="9" style="font-size: 14px;color: #606266;font-weight: 700;" v-else>
-                    合计不含税预结算费用:{{ informationData.sumNotBudget }}
+                  <el-col :span="9" style="font-size: 14px;color: #606266;font-weight: 700;">
+                    含税预结算价:{{ informationData.sumBudget }}
                   </el-col>
                 </el-row>
               </div>
@@ -111,29 +102,12 @@
                                    show-overflow-tooltip>
                     <template slot-scope="scope">{{ scope.row.deliveryDate |formatTime }}</template>
                   </el-table-column>
-                  <el-table-column label="起运地" align="center" width="150" show-overflow-tooltip>
-                    <template slot-scope="scope">
-                      {{
-                        scope.row.startType == 0 ?
-                          scope.row.startName : scope.row.startPortName
-                      }}
-                    </template>
-                  </el-table-column>
-                  <el-table-column label="交车地" align="center">
-                    <template slot-scope="scope">
-                      {{
-                        scope.row.deliveryType == 0 ?
-                          scope.row.deliveryName : scope.row.deliveryPortName
-                      }}
-                    </template>
-                  </el-table-column>
+                  <el-table-column prop="startPortName" label="起运地" align="center" width="150" show-overflow-tooltip/>
+                  <el-table-column prop="deliveryPortName" label="交车地" align="center"/>
                   <el-table-column prop="taxRate" label="税率(%)" align="center"/>
-                  <el-table-column v-if="settlement === 1" prop="taxContractPrice" label="含税合同价"
-                                   align="center"/>
-                  <el-table-column v-else prop="taxPreparePrice" label="含税预结算价" align="center"/>
-                  <el-table-column v-if="settlement === 1" prop="contractPrice" label="不含税合同价"
-                                   align="center"/>
-                  <el-table-column v-else prop="preparePrice" label="不含税预结算价" align="center"/>
+                  <el-table-column prop='taxContractPrice' label='含税合同价'
+                                   align='center' />
+                  <el-table-column prop='taxPreparePrice' label='含税预结算价' align='center' />
                   <el-table-column label="操作" align="center">
                     <template slot-scope="scope">
                       <div class="iconError">
@@ -168,8 +142,9 @@
                   <el-table-column prop="modelName" label="型号" align="center"/>
                   <el-table-column prop="expenseType" label="费用类型" align="center"/>
                   <el-table-column prop="taxRate" label="税率(%)" align="center"/>
-                  <el-table-column prop="included" label="含税费用" align="center"/>
-                  <el-table-column prop="afterTax" label="税后费用" align="center"/>
+                  < <el-table-column prop='taxContractPrice' label='含税合同价'
+                                     align='center' />
+                  <el-table-column prop='taxPreparePrice' label='含税预结算价' align='center' />
                   <el-table-column prop="remark" label="说明" align="center"/>
                   <el-table-column label="操作" align="center">
                     <template slot-scope="scope">
@@ -180,69 +155,10 @@
                 </el-table>
               </div>
             </div>
-
           </div>
         </el-tab-pane>
-        <!-- 其他费用 -->
-        <el-tab-pane name="otherCost">
-          <template slot="label">
-            <slot name="label3"></slot>
-          </template>
-          <slot name="otherCost"></slot>
-          <div class="otherCost">
-            <div class="total" style="margin-left: 35px">
-              <el-row style="margin-bottom: 10px">
-                <el-col :span="7" style="font-size: 14px;color: #606266;font-weight: 700;">
-                  合计含税费用:{{ otherIncluded }}
-                </el-col>
-                <el-col :span="7" style="font-size: 14px;color: #606266;font-weight: 700;">
-                  合计不含税费用:{{ otherNotIncluded }}
-                </el-col>
-              </el-row>
-              <div class="otherAdd" style="margin-bottom: 10px" @click="otherAddClick">添加</div>
-            </div>
-            <el-table
-              v-loading="checkLoad"
-              :data="otherTableData"
-              style="width: 100%"
-              border
-              :header-cell-style="{background:'#E8E8E8',color:'#3B3B3B'}"
-            >
-              <el-table-column label="序号" align="center" width="50px">
-                <div slot-scope="scope">{{ scope.$index + 1 }}</div>
-              </el-table-column>
-              <el-table-column prop="costNum" label="费用编号" align="center"/>
-              <el-table-column prop="costTypeName" label="费用类型" align="center"/>
-              <el-table-column prop="costInstruction" label="费用说明" align="center"/>
-              <el-table-column prop="costTime" label="费用时间" align="center">
-                <template slot-scope="scope">{{ scope.row.costTime|formatTime }}</template>
-              </el-table-column>
-              <el-table-column prop="taxRate" label="税率(%)" align="center"/>
-              <el-table-column prop="costAmount" label="含税价" align="center"/>
-              <el-table-column prop="excludingTaxAmount" label="不含税价" align="center"/>
-
-              <el-table-column label="操作" align="center">
-                <template slot-scope="scope">
-                  <div class="iconError">
-                    <!--   2 为其他费用删除-->
-                    <i class="el-icon-error" @click="deleteClick(scope.$index,2)"></i>
-                  </div>
-                </template>
-              </el-table-column>
-            </el-table>
-
-          </div>
-        </el-tab-pane>
-        <slot name="elTabPane"></slot>
       </el-tabs>
-
     </div>
-    <el-dialog title="添加其他费用" :visible.sync="otherAddFlag" append-to-body width="750px">
-      <otherAdd @otherDataCelect="otherData" ref="otherAdds"
-                :otherDateProps="JSON.parse(JSON.stringify(otherTableData))"
-                :consignor-id="consignorId"></otherAdd>
-    </el-dialog>
-
   </div>
 </template>
 
@@ -349,7 +265,7 @@ export default {
       // 运单费用含税费用
       this.sumContract = this.calculation(val, 'taxContractPrice');
       // 运单费用不含税费用
-      this.sumNotIncluded = this.calculation(val, 'contractPrice');
+      this.sumNotIncluded = this.calculation(val, 'taxPreparePrice');
       // 运单费用含税预结算费用
       this.sumBudget = this.calculation(val, 'taxPreparePrice');
       // 运单费用不含税预结算费用

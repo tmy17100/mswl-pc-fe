@@ -86,9 +86,9 @@
                            show-overflow-tooltip/>
           <el-table-column prop='frameNumber' label='车架号' width='160px' align='center'
                            show-overflow-tooltip/>
-          <el-table-column prop='departurePort' label='起始港' width='160px' align='center'
+          <el-table-column prop='startPortName' label='起始港' width='160px' align='center'
                            show-overflow-tooltip/>
-          <el-table-column prop='arrivePort' label='目的港' width='160px' align='center'
+          <el-table-column prop='deliveryPortName' label='目的港' width='160px' align='center'
                            show-overflow-tooltip/>
           <el-table-column prop='standingBookMonth' label='台账月' width='160px' align='center'
                            show-overflow-tooltip/>
@@ -165,59 +165,8 @@
                                        :settlement='settlement' ref='accountState'>
         <template slot='label'>基础信息</template>
         <template slot='label2'>运单费用</template>
-        <template slot='label3'>其他费用</template>
       </consignor-resources-car-add-account>
     </el-dialog>
-
-    <!-- 修改台账月 -->
-<!--    <el-dialog title='修改台账月' :visible.sync='ledgerVisible' width='750px' center-->
-<!--               @close='ledgerClose'>-->
-<!--      <div class='ledger'>-->
-<!--        <div class='leader-input'>-->
-<!--          <span>请输入台账月：</span>-->
-<!--          <el-input size='small' type='text' v-model='ledger' style='display:inline-block'/>-->
-<!--          <div style='display:inline-block;width:calc(100% - 300px);text-align:right'>-->
-<!--            <el-button size='small' class='searchBtn' @click='ledgerChange'>确 定</el-button>-->
-<!--            <el-button size='small' class='resetBtn' @click='ledgerClose'>取 消</el-button>-->
-<!--          </div>-->
-<!--        </div>-->
-<!--        <el-table v-loading='ledgerLoad' :data='ledgerData' style='width: 100%' border-->
-<!--                  :header-cell-style="{ background: '#E8E8E8', color: '#3B3B3B' }">-->
-<!--          <el-table-column prop='batchNumber' label='批次号' min-width='150' show-overflow-tooltip-->
-<!--                           align='center'/>-->
-<!--          <el-table-column prop='waybillNo' label='运单号' min-width='150' show-overflow-tooltip-->
-<!--                           align='center'/>-->
-<!--          <el-table-column  prop='frameNumber' label='车架号' min-width='150'-->
-<!--                           show-overflow-tooltip-->
-<!--                           align='center'/>-->
-<!--          <el-table-column prop='brandName' label='品牌' min-width='100' show-overflow-tooltip-->
-<!--                           align='center'/>-->
-<!--          <el-table-column prop='modelName' label='型号' min-width='100' show-overflow-tooltip-->
-<!--                           align='center'/>-->
-<!--          <el-table-column label='起始地' min-width='150' show-overflow-tooltip align='center'>-->
-<!--            <template slot-scope='scope'>-->
-<!--              {{scope.row.startPortName}}-->
-<!--            </template>-->
-<!--          </el-table-column>-->
-<!--          <el-table-column prop='arrivePlace' label='交车地' min-width='150' show-overflow-tooltip-->
-<!--                           align='center'>-->
-<!--            <template slot-scope='scope'>-->
-<!--              {{scope.row.deliveryPortName}}-->
-<!--            </template>-->
-<!--          </el-table-column>-->
-<!--          <el-table-column prop='standingBookMonth' label='台账月' min-width='120'-->
-<!--                           show-overflow-tooltip align='center'/>-->
-<!--          &lt;!&ndash;          <el-table-column prop="taxContractPrice" label="含税合同价" min-width="100" align="center"/>&ndash;&gt;-->
-<!--          &lt;!&ndash;          <el-table-column prop="contractPrice" label="不含税合同价" min-width="110" align="center"/>&ndash;&gt;-->
-<!--          <el-table-column label='操作' align='center'>-->
-<!--            <template slot-scope='scope'>-->
-<!--              <i class='el-icon-error' style='font-size: 20px;'-->
-<!--                 @click='delLedger(scope.$index)'></i>-->
-<!--            </template>-->
-<!--          </el-table-column>-->
-<!--        </el-table>-->
-<!--      </div>-->
-<!--    </el-dialog>-->
   </div>
 </template>
 
@@ -671,24 +620,13 @@ export default {
         });
       }
       if (consignorFlag) return this.$message.warning('只能选择同一家委托商数据！');
-      // if (taxFlag) return this.$message.warning('部分数据税率不相等！');
       if (reconciliationFlag) return this.$message.warning('部分数据已生成对账单！');
-
-      // this.$confirm('请选择结算方式', '提示', {
-      //   confirmButtonText: '合同价',
-      //   cancelButtonText: '预结算',
-      //   distinguishCancelAndClose: true,
-      //   type: 'warning',
-      // })
-      //   .then(() => {
           let type = false;
           this.checkData.forEach((item) => {
             if (!item.taxContractPrice || item.taxContractPrice == '' || !item.contractPrice || item.contractPrice == '') {
               type = true;
             }
           });
-          // if (type) return this.$message.warning('操作失败，部分结算暂无合同价！');
-          // this.settlement = 1;
           // 生成对账单弹窗显示
           this.dialogVisible = true;
           this.$nextTick(() => {
@@ -698,33 +636,6 @@ export default {
           });
           // 判断是否是导入生成对账单
           this.importShow = false;
-        // })
-        // .catch((action) => {
-        //   if (action == 'close') return false;
-        //   let state = false;
-        //   this.checkData.forEach((item) => {
-        //     if (item.taxContractPrice && item.taxContractPrice != '' && item.contractPrice && item.contractPrice != '') {
-        //       type = true;
-        //     }
-        //   });
-        //   if (type) return this.$message.warning('部分数据只能使用合同价！');
-        //   this.checkData.forEach((item) => {
-        //     if (!item.taxPreparePrice || item.taxPreparePrice == '' || !item.preparePrice || item.preparePrice == '') {
-        //       state = true;
-        //     }
-        //   });
-        //   if (state) return this.$message.warning('操作失败，部分结算暂无预结算价！');
-        //   this.settlement = 2;
-        //   // 生成对账单弹窗显示
-        //   this.dialogVisible = true;
-        //   this.$nextTick(() => {
-        //     // 传入表格数据
-        //     this.$refs.accountState.init(this.checkData);
-        //     this.$refs.accountState.type = 10
-        //   });
-        //   // 判断是否是导入生成对账单
-        //   this.importShow = false;
-        // });
     },
     // 关闭弹窗并刷新页面
     closeDialogAndSearch() {

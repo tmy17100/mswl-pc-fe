@@ -21,7 +21,7 @@
           </el-select>
         </el-form-item>
         <el-form-item label='台账月：'>
-          <el-date-picker v-model='searchForm.standingBookMonth' size='mini' value-format='yyyy-MM'
+          <el-date-picker v-model='searchForm.standingBookMonth' size='mini' :value-format="'yyyyMM'"
                           type='month' placeholder='请选择台账月' />
         </el-form-item>
         <el-form-item label='品牌：'>
@@ -66,7 +66,8 @@
         :header-cell-style='headerCellStyle'
         :reserve-selection='true'
         @selection-change='selectionChange'>
-        <el-table-column type='selection' align='center' min-width='50' />
+        <el-table-column type='selection' align='center' min-width='50'
+                         :selectable='(row) => { return row.isReconciliation !== 1 }'/>
         <el-table-column label='委托商' prop='customerName' align='center' />
         <el-table-column label='结算类型' prop='settlementType' align='center'
                          :formatter='settlementTypeFormat' />
@@ -173,6 +174,19 @@
       this.defaultSearchForm = JSON.parse(JSON.stringify(this.searchForm));
      // this.searchBtn();
     },
+    computed: {
+      formattedStandingBookMonth: {
+        get() {
+          if (!this.searchForm.standingBookMonth) return null;
+          const date = new Date(this.searchForm.standingBookMonth);
+          const year = date.getFullYear();
+          const month = (date.getMonth() + 1).toString().padStart(2, '0');
+          return `${year}${month}`;
+        },
+        set(value) {
+        },
+      }
+      },
     methods: {
       //库场及其他结算/库场及其他补结算切换
       typeFun(val) {
@@ -180,6 +194,12 @@
         this.$nextTick(() => {
           this.total = 0;
         });
+      },
+      formattedStandingBookMonth(){
+        const date = new Date(this.searchForm.standingBookMonth);
+        const year = date.getFullYear();
+        const month = (date.getMonth() + 1).toString().padStart(2, '0');
+        return `${year}${month}`;
       },
       /**
        * 生成对账单

@@ -203,7 +203,6 @@
         @selectionTable='selectChange' ref='accountState'>
         <template slot='label'>基础信息</template>
         <template slot='label2'>运单费用</template>
-        <template slot='label3'>其他费用</template>
       </waterWayAccountState>
     </el-dialog>
   </div>
@@ -333,8 +332,7 @@ export default {
     },
   },
   mounted() {
-    // 0 公路 1 水路
-    // this._supplierLinePageList(1);
+    this._supplierLinePageList(1);
   },
   methods: {
     // 导出数据
@@ -394,7 +392,7 @@ export default {
         page,
         rows,
       });
-      this.tableLoad = false;
+      this.tableLoad = false
       if (res.status !== 0) return this.$message.error(res.message);
       this.TableDatas = res.data.records;
       this.total = res.data.total;

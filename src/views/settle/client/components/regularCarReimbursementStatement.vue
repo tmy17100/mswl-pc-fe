@@ -227,32 +227,17 @@
                   <span>{{ detailData.settType === 1 ? '合同价' : detailData.settType === 2?'预结算价':'合同价/预结算价' }}</span>
                 </div>
                 <div class='baseInfoContentItem specialItem'>
-                  <div class='specialOne'>
-                    <span class='span1'>合计含税费用：</span>
-                    <span>{{
-                        (detailData.settType === 1 ? detailData.taxPrice : detailData.taxSettPrice)
-                        || 0
-                      }}元</span>
-                    <el-tooltip placement='bottom' effect='light'>
-                      <div slot='content'>
-                        <span style='color: #999;'>
-                          结算费用:{{ detailData.settlementPrice || 0 }}元
-                        </span><br />
-                        <span style='color: #999;'>
-                          其他结算费用:{{ detailData.otherPrice || 0 }}元
-                        </span><br />
-                        <span style='color: #999;'>
-                          油价联动金额:{{ detailData.oilPrice || 0 }}元
-                        </span><br />
-                      </div>
-                      <i class='el-icon-warning' style='color: red;font-size: 18px;margin-right: 5px;' />
-                    </el-tooltip>
+                  <div class='specialOne' style="width: 250px">
+                    <span class='span1'>差价：</span>
+                    <span>{{ detailData.taxPrice || 0}}元</span>
                   </div>
-                  <div>
-                    <span class='span1'>合计不含税费用：</span>
-                    <span>{{
-                        (detailData.settType === 1 ? detailData.noTaxPrice : detailData.noTaxSettPrice) || 0
-                      }}元</span>
+                  <div style="width: 250px">
+                    <span class='span1'>合同价：</span>
+                    <span>{{ detailData.settlementPrice  || 0 }}元</span>
+                  </div>
+                  <div style="width: 250px">
+                    <span class='span1'>预结算价：</span>
+                    <span>{{ detailData.taxSettPrice || 0}}元</span>
                   </div>
                 </div>
                 <div class='baseInfoContentItem'>
@@ -320,17 +305,15 @@
                   </el-table-column>
                   <el-table-column prop='brandName' label='品牌' align='center' show-overflow-tooltip />
                   <el-table-column prop='modelName' label='型号' align='center' show-overflow-tooltip />
-                  <el-table-column prop='departurePort' label='起始地' min-width='150' align='center' show-overflow-tooltip/>
-                  <el-table-column prop='arrivePort' label='交车地' min-width='150' align='center' show-overflow-tooltip/>
+                  <el-table-column prop='startPortName' label='起始地' min-width='150' align='center' show-overflow-tooltip/>
+                  <el-table-column prop='deliveryPortName' label='交车地' min-width='150' align='center' show-overflow-tooltip/>
                   <el-table-column prop='taxRate' label='税率' align='center' />
                   <el-table-column prop='standingBookMonth' label='台账月' min-width='100' align='center'
                                    show-overflow-tooltip />
                   <el-table-column prop='taxContractPrice' label='含税合同价' align='center'
                                    show-overflow-tooltip />
                   <el-table-column   prop='taxPreparePrice' label='含税预结算价' align='center' show-overflow-tooltip />
-                  <el-table-column prop='taxPrice' label='差价' align='center' width="90px"/>
-                  <el-table-column prop='settlementPrice' label='合同价' align='center' width="90px"/>
-                  <el-table-column prop='taxSettPrice' label='预结算价' align='center' width="90px"/>
+                  <el-table-column prop='difPrice' label='差价' align='center' width="90px"/>
                 </el-table>
               </div>
               <div class='paginationContainer' style='display: flex;align-items: center;padding: 10px 20px;'>
@@ -2063,7 +2046,7 @@ export default {
             status,
             message,
           } = await submitAuditInvoice({
-            id: this.basicId,
+            id: this.auditData.id,
             isDetailedList: this.isSalesList,
             type: this.searchForm.type,
             reconciliator: this.TableDatas[0].reconciliator,

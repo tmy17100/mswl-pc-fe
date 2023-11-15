@@ -61,7 +61,8 @@
         :header-cell-style='headerCellStyle'
         :reserve-selection='true'
         @selection-change='selectionChange'>
-        <el-table-column type='selection' align='center' min-width='50' />
+        <el-table-column type='selection' align='center' min-width='50'
+                         :selectable='(row) => { return row.isReconciliation !== 1 }'/>
         <el-table-column label='委托商' prop='customerName' align='center' />
         <el-table-column label='结算类型' prop='settlementType' align='center'
                          :formatter='settlementTypeFormat' />

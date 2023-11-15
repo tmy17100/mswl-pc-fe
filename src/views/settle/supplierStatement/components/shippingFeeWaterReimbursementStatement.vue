@@ -303,33 +303,17 @@
                   <span>{{ detailData.settType | settTypeFormat }}</span>
                 </div>
                 <div class='baseInfoContentItem specialItem'>
-                  <div class='specialOne'>
-                    <span class='span1'>合计含税费用：</span>
-                    <span>{{
-                        (detailData.settType === 1 ? detailData.taxPrice : detailData.taxSettPrice)
-                        || 0
-                      }}元</span>
-                    <el-tooltip placement='bottom' effect='light'>
-                      <div slot='content'>
-                        <span style='color: #999;'>
-                          结算费用:{{ detailData.settlementPrice || 0 }}元
-                        </span><br/>
-                        <span style='color: #999;'>
-                          其他结算费用:{{ detailData.otherPrice || 0 }}元
-                        </span><br/>
-                        <span style='color: #999;'>
-                          油价联动金额:{{ detailData.oilPrice || 0 }}元
-                        </span><br/>
-                      </div>
-                      <i class='el-icon-warning'
-                         style='color: red;font-size: 18px;margin-right: 5px;'/>
-                    </el-tooltip>
+                  <div class='specialOne' style="width: 250px">
+                    <span class='span1'>差价：</span>
+                    <span>{{ detailData.taxPrice || 0}}元</span>
                   </div>
-                  <div>
-                    <span class='span1'>合计不含税费用：</span>
-                    <span>{{
-                        (detailData.settType === 1 ? detailData.noTaxPrice : detailData.noTaxSettPrice) || 0
-                      }}元</span>
+                  <div style="width: 250px">
+                    <span class='span1'>合同价：</span>
+                    <span>{{ detailData.settlementPrice  || 0 }}元</span>
+                  </div>
+                  <div style="width: 250px">
+                    <span class='span1'>预结算价：</span>
+                    <span>{{ detailData.taxSettPrice || 0}}元</span>
                   </div>
                 </div>
                 <!--                <div class='baseInfoContentItem specialItem'>
@@ -482,14 +466,10 @@
                     </template>
                   </el-table-column>
                   <el-table-column prop='taxRate' label='税率(%)' align='center'/>
-                  <el-table-column prop='taxContractPrice'
-                                   label='含税合同价' align='center'
-                                   show-overflow-tooltip/>
+                  <el-table-column prop='taxContractPrice' label='含税合同价' align='center' show-overflow-tooltip/>
                   <el-table-column prop='taxPreparePrice' label='含税预结算价' align='center'
                                    show-overflow-tooltip/>
-                  <el-table-column prop='taxPrice' label='差价' align='center' width="90px"/>
-                  <el-table-column prop='settlementPrice' label='合同价' align='center' width="90px"/>
-                  <el-table-column prop='taxSettPrice' label='预结算价' align='center' width="90px"/>
+                  <el-table-column prop='difPrice' label='差价' align='center' width="90px"/>
                 </el-table>
               </div>
               <div class='paginationContainer'

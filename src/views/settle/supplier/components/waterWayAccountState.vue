@@ -33,59 +33,10 @@
                   </el-form-item>
                 </el-col>
               </el-row>
-              <el-row v-if='settlement !==1'>
-                <el-col :span='14'>
-                  <el-form-item label='含税预结算费用：' label-width='130px'>
-                    {{ informationData.sumBudget }}
-                  </el-form-item>
-                </el-col>
-                <el-col :span='10'>
-                  <el-form-item label='不含税预结算费用：' label-width='150px'>
-                    {{ informationData.sumNotBudget }}
-                  </el-form-item>
-                </el-col>
-              </el-row>
-
               <el-form-item label='标题：' prop='title' label-width='130px'>
                 <el-input size='mini' placeholder='请输入对账单标题'
                           v-model='informationData.title'></el-input>
               </el-form-item>
-              <el-form-item label='是否抵扣开票：' label-width='130px' prop='isInvoicing'>
-                <el-radio-group v-model='informationData.isInvoicing' @change='isInvoicingChange'>
-                  <el-radio :label='0'>否</el-radio>
-                  <el-radio :label='1'>是</el-radio>
-                </el-radio-group>
-              </el-form-item>
-              <el-row :gutter='24' v-if='informationData.isInvoicing ===1'>
-                <el-col :span='13'>
-                  <el-form-item label='选择抵扣费用：' style='margin-bottom: 17px;width:100%'
-                                class='costList' prop='instruction'>
-                    <el-select size='mini' filterable v-model='informationData.instruction'
-                               placeholder='请选择抵扣费用数据' style=' width: 100%;'
-                               @change='(value)=>{
-                                   this.informationData.Deductible = value.remainingDiscountAmount
-                                 }'>
-                      <el-option v-for='item in InvoicingList' :key='item.id' :value='item'
-                                 :label='item.deductionNum'></el-option>
-                    </el-select>
-                  </el-form-item>
-                </el-col>
-                <el-col :span='10'>
-                  <el-form-item label='抵扣费用：' label-width='100px' style='margin-bottom: 17px;'
-                                prop='Deductible'>
-                    <el-input size='mini' v-model='informationData.Deductible'
-                              style='width: 180px;' :disabled="informationData.instruction?false:true" :placeholder="informationData.instruction?'请输入抵扣费用':'请先选择抵扣费用数据'">
-                      <i slot='suffix' class='input-right'>元</i>
-                    </el-input>
-                  </el-form-item>
-                </el-col>
-                <el-col :span='10'>
-                  <el-form-item label='最多抵扣费用:' label-width='100px' style='margin-bottom: 17px;margin-left: 20px'
-                                prop='remainingDiscountAmount'>
-                    <span>{{ informationData.remainingDiscountAmount }}</span>
-                  </el-form-item>
-                </el-col>
-              </el-row>
               <el-form-item label='备注：' label-width='130px'>
                 <el-input size='mini' placeholder='请输入备注' :autosize='{ minRows: 5, maxRows: 10}'
                           v-model='informationData.remark'
@@ -107,20 +58,11 @@
             <div class='operation'>
               <div class='total' style='margin-left: 35px'>
                 <el-row style='margin-bottom: 10px'>
-                  <el-col :span='9' style='font-size: 14px;color: #606266;font-weight: 700;'
-                          v-if='settlement ===1'>
-                    合计含税费用:{{ informationData.sumIncluded }}
+                  <el-col :span='9' style='font-size: 14px;color: #606266;font-weight: 700;'>
+                    含税合同价:{{ informationData.sumIncluded }}
                   </el-col>
-                  <el-col :span='9' style='font-size: 14px;color: #606266;font-weight: 700;' v-else>
-                    合计含税预结算费用:{{ informationData.sumBudget }}
-                  </el-col>
-                  <el-col :span='9' style='font-size: 14px;color: #606266;font-weight: 700;'
-                          v-if='settlement ===1'>
-                    合计不含税费用:{{ informationData.sumNotIncluded }}
-                  </el-col>
-
-                  <el-col :span='9' style='font-size: 14px;color: #606266;font-weight: 700;' v-else>
-                    合计不含税预结算费用:{{ informationData.sumNotBudget }}
+                  <el-col :span='9' style='font-size: 14px;color: #606266;font-weight: 700;'>
+                    含税预结算价:{{ informationData.sumBudget }}
                   </el-col>
                 </el-row>
               </div>
@@ -160,29 +102,12 @@
                                    show-overflow-tooltip>
                     <template slot-scope='scope'>{{ scope.row.deliveryDate |formatTime }}</template>
                   </el-table-column>
-                  <el-table-column label='起运地' align='center' width='150' show-overflow-tooltip>
-                    <template slot-scope='scope'>
-                      {{
-                        scope.row.startType == 0 ?
-                          scope.row.startName : scope.row.startPortName
-                      }}
-                    </template>
-                  </el-table-column>
-                  <el-table-column label='交车地' align='center'>
-                    <template slot-scope='scope'>
-                      {{
-                        scope.row.deliveryType == 0 ?
-                          scope.row.deliveryName : scope.row.deliveryPortName
-                      }}
-                    </template>
-                  </el-table-column>
+                  <el-table-column prop="startPortName" label='起运地' align='center' width='150' show-overflow-tooltip />
+                  <el-table-column prop="deliveryPortName" label='交车地' align='center'/>
                   <el-table-column prop='taxRate' label='税率(%)' align='center' />
-                  <el-table-column v-if='settlement === 1' prop='taxContractPrice' label='含税合同价'
+                  <el-table-column prop='taxContractPrice' label='含税合同价'
                                    align='center' />
-                  <el-table-column v-else prop='taxPreparePrice' label='含税预结算价' align='center' />
-                  <el-table-column v-if='settlement === 1' prop='contractPrice' label='不含税合同价'
-                                   align='center' />
-                  <el-table-column v-else prop='preparePrice' label='不含税预结算价' align='center' />
+                  <el-table-column prop='taxPreparePrice' label='含税预结算价' align='center' />
                   <el-table-column label='操作' align='center'>
                     <template slot-scope='scope'>
                       <div class='iconError'>
@@ -217,8 +142,6 @@
                   <el-table-column prop='modelName' label='型号' align='center' />
                   <el-table-column prop='expenseType' label='费用类型' align='center' />
                   <el-table-column prop='taxRate' label='税率(%)' align='center' />
-                  <el-table-column prop='included' label='含税费用' align='center' />
-                  <el-table-column prop='afterTax' label='税后费用' align='center' />
                   <el-table-column prop='remark' label='说明' align='center' />
                   <el-table-column label='操作' align='center'>
                     <template slot-scope='scope'>
@@ -232,66 +155,8 @@
 
           </div>
         </el-tab-pane>
-        <!-- 其他费用 -->
-        <el-tab-pane name='otherCost'>
-          <template slot='label'>
-            <slot name='label3'></slot>
-          </template>
-          <slot name='otherCost'></slot>
-          <div class='otherCost'>
-            <div class='total' style='margin-left: 35px'>
-              <el-row style='margin-bottom: 10px'>
-                <el-col :span='7' style='font-size: 14px;color: #606266;font-weight: 700;'>
-                  合计含税费用:{{ otherIncluded }}
-                </el-col>
-                <el-col :span='7' style='font-size: 14px;color: #606266;font-weight: 700;'>
-                  合计不含税费用:{{ otherNotIncluded }}
-                </el-col>
-              </el-row>
-              <div class='otherAdd' style='margin-bottom: 10px' @click='otherAddClick'>添加</div>
-            </div>
-            <el-table
-              v-loading='checkLoad'
-              :data='otherTableData'
-              style='width: 100%'
-              border
-              :header-cell-style="{background:'#E8E8E8',color:'#3B3B3B'}"
-            >
-              <el-table-column label='序号' align='center' width='50px'>
-                <div slot-scope='scope'>{{ scope.$index + 1 }}</div>
-              </el-table-column>
-              <el-table-column prop='costNum' label='费用编号' align='center' />
-              <el-table-column prop='costTypeName' label='费用类型' align='center' />
-              <el-table-column prop='costInstruction' label='费用说明' align='center' />
-              <el-table-column prop='costTime' label='费用时间' align='center'>
-                <template slot-scope='scope'>{{ scope.row.costTime|formatTime }}</template>
-              </el-table-column>
-              <el-table-column prop='taxRate' label='税率(%)' align='center' />
-              <el-table-column prop='costAmount' label='含税价' align='center' />
-              <el-table-column prop='excludingTaxAmount' label='不含税价' align='center' />
-
-              <el-table-column label='操作' align='center'>
-                <template slot-scope='scope'>
-                  <div class='iconError'>
-                    <!--   2 为其他费用删除-->
-                    <i class='el-icon-error' @click='deleteClick(scope.$index,2)'></i>
-                  </div>
-                </template>
-              </el-table-column>
-            </el-table>
-
-          </div>
-        </el-tab-pane>
-        <slot name='elTabPane'></slot>
       </el-tabs>
-
     </div>
-    <el-dialog title='添加其他费用' :visible.sync='otherAddFlag' append-to-body width='750px'>
-      <otherAdd @otherDataCelect='otherData' ref='otherAdds'
-                :otherDateProps='JSON.parse(JSON.stringify(otherTableData))'
-                :consignor-id='consignorId'></otherAdd>
-    </el-dialog>
-
   </div>
 </template>
 
@@ -405,7 +270,7 @@ export default {
       // 运单费用含税费用
       this.sumContract = this.calculation(val, 'taxContractPrice');
       // 运单费用不含税费用
-      this.sumNotIncluded = this.calculation(val, 'contractPrice');
+      this.sumNotIncluded = this.calculation(val, 'taxPreparePrice');
       // 运单费用含税预结算费用
       this.sumBudget = this.calculation(val, 'taxPreparePrice');
       // 运单费用不含税预结算费用
