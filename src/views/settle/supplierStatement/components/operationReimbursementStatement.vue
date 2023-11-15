@@ -98,7 +98,7 @@
           <el-table-column label='操作' width='425' align='center'>
             <!-- childrenType 100：子数据 0：父数据-->
             <template slot-scope='scope'>
-              <div v-if='scope.row.childrenType === 100'>
+              <div>
                 <div class='fatherTable'>
                   <el-button v-has='"pc_reckoning_supplier_port_check"'
                              v-if='scope.row.status === 0 || scope.row.status === -1' size='mini' class='searchBtn' type='primary'
@@ -148,70 +148,6 @@
                   <!--                             @click='addContractPrice(scope.row.id)'>添加合同价-->
                   <!--                  </el-button>-->
                 </div>
-              </div>
-              <div v-else>
-                <div v-if='scope.row.settType === 1'>
-                  <el-tooltip placement='bottom' v-if='scope.row.show' effect='light'>
-                    <div slot='content'>
-                      <span style='color: rgb(16, 16, 16);font-weight: 700;'>提示</span><br />
-                      <span>预结算超出合同价，已记录到
-                        <span style='color: rgb(58, 98, 215);
-                          text-decoration: underline;
-                          cursor: pointer;' @click="$router.push('/settle/exceedContract');">
-                          补结算管理
-                        </span>
-                        页面中，下次结算可以选择是否抵消当前超出费用！
-                      </span>
-                    </div>
-                    <i class='el-icon-warning' style='color: red;font-size: 18px;margin-right: 5px;' />
-                  </el-tooltip>
-                  <el-button v-has=' "pc_reckoning_supplier_port_check" '
-                             v-if=' scope.row.status === 0 || scope.row.status === -1 ' size='mini' class='searchBtn' type='primary'
-                             @click=' changeClick(scope.row.id) '>核对对账单
-                  </el-button>
-                  <el-button size='mini' class='searchBtn' type='primary' @click=' detailClick(scope.row.id) '>详情
-                  </el-button>
-                  <el-button v-has=' "pc_reckoning_supplier_port_submit" '
-                             v-if=' scope.row.status === 0 || scope.row.status === -1 ' size='mini' type='primary'
-                             @click=' auditClick(scope.row.id) '>提交审核
-                  </el-button>
-                  <el-button v-has=' "pc_reckoning_supplier_port_unapprove" ' v-if=' scope.row.status === 1 ' size='mini'
-                             type='danger' @click=' disableClick(scope.row.id,scope.row.reconciliator) '>取消审核
-                  </el-button>
-                  <el-button v-if=' scope.row.child && scope.row.child.length && scope.row.child.length !== 0 ' size='mini'
-                             class='resetBtn' type='primary' @click=' hiddenClick(scope.$index, scope.row) '>
-                    <div style='cursor:pointer;'>
-                      <span>{{ scope.row.tableShow ? '隐藏' : '展开' }}</span>
-                      <i v-if=' scope.row.child && scope.row.child.length && scope.row.child.length !== 0 '
-                         class='el-icon el-icon-arrow-right' style='margin-right: 5px;transition: all .3s'
-                         :style=" scope.row.tableShow ? 'transform:rotate(90deg);' : '' " />
-                    </div>
-                  </el-button>
-                  <!--                  <el-button v-if='scope.row.status === 1' size='mini' class='yellow-bg'
-                                               type='primary'>
-                                      添加对账单
-                                    </el-button>-->
-                  <el-button v-has=' "pc_reckoning_supplier_port_sendInvoice" ' v-if=' scope.row.status === 3 ' size='mini'
-                             type='primary' @click=' invoiceClick(scope.row.id) '>寄送发票
-                  </el-button>
-                  <el-button v-has=' "pc_reckoning_supplier_port_confirmReceipt" ' v-if=' scope.row.status === 5 ' size='mini'
-                             type='primary' @click=' invoiceReceived(scope.row.id) '>确认收票
-                  </el-button>
-                  <el-button v-has=' "pc_reckoning_supplier_freight_confirmReceipt" ' v-if=' scope.row.status === 5 '
-                             size='mini' type='danger' @click=' invoiceReturn(scope.row.id,scope.row.reconciliator) '>退回
-                  </el-button>
-                  <el-button v-has=' "pc_reckoning_supplier_port_del" '
-                             v-if=' scope.row.status === 0 || scope.row.status === -1 ' size='mini' type='info'
-                             @click=' deleteClick(scope.row.id,scope.row.reconciliator) '>删除
-                  </el-button>
-                  <el-button v-has=' "pc_reckoning_supplier_port_fillInInvoicet" ' v-if=' scope.row.status === 2 ' size='mini'
-                             type='primary' @click=' fillInInvoice(scope.row.id) '>填写发票
-                  </el-button>
-                  <el-button v-if=' scope.row.status === 0 ' size='mini' type='primary'
-                             @click=' titleChange(scope.row.id) '>更改标题
-                  </el-button>
-                </div>
-                <span v-else>--</span>
               </div>
             </template>
           </el-table-column>
@@ -372,11 +308,11 @@
                   <el-table-column prop='standingBookMonth' label='台账月' align='center' width='100' show-overflow-tooltip>
                   </el-table-column>
                   <el-table-column prop='taxRate' label='税率(%)' align='center' />
-                  <el-table-column v-if=' settlement === 1 ' prop='taxContractPrice' label='含税合同价' align='center' />
-                  <el-table-column v-else prop='taxPreparePrice' label='含税预结算价' align='center' />
-                  <el-table-column v-if=' settlement === 1 ' prop='contractPrice' label='不含税合同价' align='center' />
-                  <el-table-column v-else prop='preparePrice' label='不含税预结算价' align='center' />
-                  <el-table-column prop='taxAdjustPrice' label='含税调整金额' align='center' show-overflow-tooltip />
+                  <el-table-column prop='taxContractPrice' label='含税合同价' align='center' />
+                  <el-table-column prop='taxPreparePrice' label='含税预结算价' align='center' />
+                  <el-table-column prop='taxPrice' label='差价' align='center' width="90px"/>
+                  <el-table-column prop='settlementPrice' label='合同价' align='center' width="90px"/>
+                  <el-table-column prop='taxSettPrice' label='预结算价' align='center' width="90px"/>
                 </el-table>
               </div>
               <div class='paginationContainer' style='display: flex;align-items: center;padding: 10px 20px;'>
@@ -1512,7 +1448,7 @@ export default {
           } else {
             const obj = {
               ...val,
-              flag: 6,
+              flag: 25,
               operateType: 'delete',
             };
             const res = await updateAndDeleteAmount(obj);
@@ -1553,7 +1489,7 @@ export default {
           val.taxPrice = instance.inputValue;
           let obj = {
             ...val,
-            flag: 6,
+            flag: 25,
             operateType: 'update',
           };
           const {
@@ -1734,7 +1670,7 @@ export default {
           } = await submitAuditInvoice({
             id: this.basicId,
             isDetailedList: this.isSalesList,
-            type: 6,
+            type: 25,
             reconciliator: this.TableDatas[0].reconciliator
           });
           if (status !== 0) this.$message.warning(message);
@@ -1957,7 +1893,7 @@ export default {
         id: this.basicId,
         page: this.detailTable1Page,
         rows: this.detailTable1Size,
-        type: 6,
+        type: 25,
       });
       this.detailTable1Loading = false;
       if (status !== 0) return this.$message.warning(message);
@@ -2072,7 +2008,7 @@ export default {
       });
     },
     addContractPrice(id) {
-      this.$refs.addContractPrice.openDialog(id, 6);
+      this.$refs.addContractPrice.openDialog(id, 25);
     },
     // 导出数据
     exportData() {
@@ -2082,7 +2018,7 @@ export default {
         ids.push(item.id);
       });
       const exportParams = {
-        type: 6,
+        type: 25,
         settNo: this.numIpt,
         title: this.titleIpt,
         companyName: this.entrustIpt,
@@ -2092,7 +2028,7 @@ export default {
         status: this.stateIpt,
         ids: ids,
       };
-      window.exportExcel(baseUrl + `/platform/customer/accountPrice/export?access_token=${token}`, exportParams, '供应商港口操作费对账单结算数据');
+      window.exportExcel(baseUrl + `/platform/customer/accountPrice/export?access_token=${token}`, exportParams, '供应商港口操作费补结算对账单结算数据');
       this.clearCheckTableData();
     },
     selectionDataChange(selection) {

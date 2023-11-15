@@ -1709,7 +1709,7 @@ export default {
           } else {
             const obj = {
               ...val,
-              flag: 1,
+              flag: 21,
               operateType: 'delete',
             };
             const res = await updateAndDeleteAmount(obj);
@@ -1805,7 +1805,7 @@ export default {
           val.taxPrice = instance.inputValue;
           let obj = {
             ...val,
-            flag: 1,
+            flag: 21,
             operateType: 'update',
           };
           const {
@@ -1969,11 +1969,9 @@ export default {
     },
     addInvoice() {
       this.addInvoiceVisible = true;
-      this.basicId = this.id
-      console.log(this.basicId)
+      this.id = this.auditData.id
       this.$nextTick(() => {
-        this.$refs.addInvoice.invoiceData.basicId = this.basicId;
-        console.log(this.basicId,i)
+        this.$refs.addInvoice.invoiceData.basicId = this.id;
         this.$refs.addInvoice.settlementNum = this.settlementNum;
         this.$refs.addInvoice.otherNum = this.otherNum;
         this.$refs.addInvoice.addOrEdit = 'add';
@@ -1996,7 +1994,7 @@ export default {
     invoiceClick() {
       this.invoiceVisible = true;
       this.invoiceData = {
-        type: 1,
+        type: 21,
       };
     },
     async changeClick(id) {
@@ -2033,6 +2031,7 @@ export default {
       this.searchBtn()
     },
     async auditClick(id) {
+      console.log(id)
       this.auditDataSelectedValue = JSON.parse(JSON.stringify(this.defaultAuditDataSelectedValue));
       const {
         status,
@@ -2041,6 +2040,7 @@ export default {
       } = await getInvoiceInfo(id);
       if (status !== 0) return this.$message.error(message);
       this.auditData = data;
+      this.auditData.id = id
       this.purchaserId = data.purchaserId;
       this.auditVisible = true;
       this.$nextTick(() => {

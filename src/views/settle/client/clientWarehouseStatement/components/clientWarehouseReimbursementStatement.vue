@@ -151,14 +151,14 @@
       </div>
     </div>
     <!-- 详情 -->
-    <client-warehouse-statement-info ref='clientWarehouseStatementInfoRef' />
+    <client-statement-info ref='clientStatementInfoRef' />
     <!-- 提交审核 -->
     <submit-review  ref='submitReviewRef' :searchBtn="searchBtn"/>
   </div>
 </template>
 
 <script>
-import ClientWarehouseStatementInfo from '../components/info';
+import clientStatementInfo from '../components/clientStatementinfo.vue';
 import SubmitReview from '../components/submitReview';
 import {
   accountDelete,
@@ -175,7 +175,7 @@ export default {
   name: 'clientWarehouseStatement',
   components: {
     SubmitReview,
-    ClientWarehouseStatementInfo,
+    clientStatementInfo,
   },
   data() {
     return {
@@ -378,7 +378,7 @@ export default {
         startTime: this.settDate[0] ? this.settDate[0] : '',
         endTime: this.settDate[1] ? this.settDate[1] : '',
         ids,
-      }, '委托商港口库房对账单');
+      }, '委托商港口库房补结算对账单');
       this.clearCheckTableData();
     },
     selectionDataChange(selection) {
@@ -451,7 +451,7 @@ export default {
       switch (str) {
         case 'info':
           console.log(row.id);
-          this.$refs.clientWarehouseStatementInfoRef.dialogOpen(row.id);
+          this.$refs.clientStatementInfoRef.dialogOpen(row.id);
           break;
         case 'submitReview':
           this.$refs.submitReviewRef.dialogOpen(row.id,row.reconciliator);

@@ -2055,8 +2055,9 @@ export default {
     },
     addInvoice() {
       this.addInvoiceVisible = true;
+      this.id = this.auditData.id
       this.$nextTick(() => {
-        this.$refs.addInvoice.invoiceData.basicId = this.basicId;
+        this.$refs.addInvoice.invoiceData.basicId = this.id;
         this.$refs.addInvoice.settlementNum = this.settlementNum;
         this.$refs.addInvoice.otherNum = this.otherNum;
         this.$refs.addInvoice.addOrEdit = 'add';
@@ -2124,6 +2125,7 @@ export default {
       } = await getInvoiceInfo(id);
       if (status !== 0) return this.$message.error(message);
       this.auditData = data;
+      this.auditData.id = id
       this.purchaserId = data.purchaserId;
       this.auditVisible = true;
       this.$nextTick(() => {

@@ -167,7 +167,7 @@
       </div>
     </div>
     <!-- 详情 -->
-    <supplier-warehouse-statement-info ref='supplierWarehouseStatementInfoInfo' />
+    <supplier-statement-info ref='supplierStatementInfoInfo' />
     <!-- 提交审核 -->
     <submit-review ref='submitReviewRef' />
     <!-- 填写发票 -->
@@ -179,7 +179,7 @@
 
 <script>
 import { commercialCarPriceList } from '@/service/financial';
-import SupplierWarehouseStatementInfo from '../components/info';
+import SupplierStatementInfo from '../components/supplierStatementInfo.vue';
 import SubmitReview from '../components/submitReview';
 import {
   accountDelete,
@@ -199,7 +199,7 @@ export default {
   components: {
     invoiceInformation,
     SubmitReview,
-    SupplierWarehouseStatementInfo,
+    SupplierStatementInfo,
     SendInvoice,
   },
   data() {
@@ -433,7 +433,7 @@ export default {
         startTime: this.settDate[0] ? this.settDate[0] : '',
         endTime: this.settDate[1] ? this.settDate[1] : '',
         ids,
-      }, '供应商港口库房对账单');
+      }, '供应商港口库房补结算对账单');
       this.clearCheckTableData();
     },
     selectionDataChange(selection) {
@@ -583,7 +583,7 @@ export default {
     btnClick(str, row) {
       switch (str) {
         case 'info':
-          this.$refs.supplierWarehouseStatementInfoInfo.dialogOpen(row.id);
+          this.$refs.supplierStatementInfoInfo.dialogOpen(row.id);
           break;
         case 'submitReview':
           this.submitReview(row.id,row.reconciliator);
@@ -609,7 +609,7 @@ export default {
           } = await submitAudit({
             isDetailedList: 0,
             id,
-            type: 14,
+            type: 27,
             reconciliator: this.tableData[0].reconciliator
           });
           if (status !== 0) return this.$message.warning(message);

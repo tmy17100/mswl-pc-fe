@@ -189,7 +189,7 @@
         otherNum: 0,
         // 发票数据
         invoiceData: {
-          basicId: '',
+          basicId:'',
           serviceName: '',
           settlementNum: 0,
           otherNum: 0,

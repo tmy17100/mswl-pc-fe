@@ -429,39 +429,39 @@
                 <!--                  <div class='operationTableNav'>
                                     <span>导出数据</span>
                                   </div>-->
-                <el-table v-if=' planType === 11 ' :data=' detailTable1 '
-                          v-loading=' detailTable1Loading ' border script>
-                  <el-table-column prop='supplierName' label='供应商' align='center' width='200'
-                                   show-overflow-tooltip/>
-                  <el-table-column prop='batchNumber' label='批次号' align='center'
-                                   show-overflow-tooltip/>
-                  <el-table-column prop='waybillNo' label='运单编号' align='center'
-                                   show-overflow-tooltip/>
-                  <el-table-column prop='brandName' label='品牌' align='center'
-                                   show-overflow-tooltip/>
-                  <el-table-column prop='modelName' label='型号' align='center'
-                                   show-overflow-tooltip/>
-                  <el-table-column prop='carNumber' label='数量' align='center'
-                                   show-overflow-tooltip/>
-                  <el-table-column prop='startPortName' label='起始港' align='center' width='150'
-                                   show-overflow-tooltip/>
-                  <el-table-column prop='deliveryPortName' label='目的港' align='center' width='150'
-                                   show-overflow-tooltip/>
-                  <el-table-column prop='standingBookMonth' label='台账月' align='center'
-                                   width='150'
-                                   show-overflow-tooltip/>
-                  <el-table-column v-if=' settlement === 1 ' prop='taxContractPrice'
-                                   label='含税合同价' align='center'/>
-                  <el-table-column v-else prop='taxPreparePrice' label='含税预结算价'
-                                   align='center'/>
-                  <el-table-column v-if=' settlement === 1 ' prop='contractPrice'
-                                   label='不含税合同价' align='center'/>
-                  <el-table-column v-else prop='preparePrice' label='不含税预结算价'
-                                   align='center'/>
-                  <el-table-column prop='taxAdjustPrice' label='含税调整金额' align='center'
-                                   show-overflow-tooltip/>
-                </el-table>
-                <el-table v-else :data=' detailTable1 ' v-loading=' detailTable1Loading ' border
+<!--                <el-table v-if=' planType === 11 ' :data=' detailTable1 '-->
+<!--                          v-loading=' detailTable1Loading ' border script>-->
+<!--                  <el-table-column prop='supplierName' label='供应商' align='center' width='200'-->
+<!--                                   show-overflow-tooltip/>-->
+<!--                  <el-table-column prop='batchNumber' label='批次号' align='center'-->
+<!--                                   show-overflow-tooltip/>-->
+<!--                  <el-table-column prop='waybillNo' label='运单编号' align='center'-->
+<!--                                   show-overflow-tooltip/>-->
+<!--                  <el-table-column prop='brandName' label='品牌' align='center'-->
+<!--                                   show-overflow-tooltip/>-->
+<!--                  <el-table-column prop='modelName' label='型号' align='center'-->
+<!--                                   show-overflow-tooltip/>-->
+<!--                  <el-table-column prop='carNumber' label='数量' align='center'-->
+<!--                                   show-overflow-tooltip/>-->
+<!--                  <el-table-column prop='startPortName' label='起始港' align='center' width='150'-->
+<!--                                   show-overflow-tooltip/>-->
+<!--                  <el-table-column prop='deliveryPortName' label='目的港' align='center' width='150'-->
+<!--                                   show-overflow-tooltip/>-->
+<!--                  <el-table-column prop='standingBookMonth' label='台账月' align='center'-->
+<!--                                   width='150'-->
+<!--                                   show-overflow-tooltip/>-->
+<!--                  <el-table-column v-if=' settlement === 1 ' prop='taxContractPrice'-->
+<!--                                   label='含税合同价' align='center'/>-->
+<!--                  <el-table-column v-else prop='taxPreparePrice' label='含税预结算价'-->
+<!--                                   align='center'/>-->
+<!--                  <el-table-column v-if=' settlement === 1 ' prop='contractPrice'-->
+<!--                                   label='不含税合同价' align='center'/>-->
+<!--                  <el-table-column v-else prop='preparePrice' label='不含税预结算价'-->
+<!--                                   align='center'/>-->
+<!--                  <el-table-column prop='taxAdjustPrice' label='含税调整金额' align='center'-->
+<!--                                   show-overflow-tooltip/>-->
+<!--                </el-table>-->
+                <el-table :data=' detailTable1 ' v-loading=' detailTable1Loading ' border
                           script>
                   <el-table-column prop='batchNumber' label='批次号' width='130' align='center'
                                    show-overflow-tooltip/>
@@ -482,19 +482,14 @@
                     </template>
                   </el-table-column>
                   <el-table-column prop='taxRate' label='税率(%)' align='center'/>
-                  <el-table-column v-if=' settlement === 1 ' prop='taxContractPrice'
+                  <el-table-column prop='taxContractPrice'
                                    label='含税合同价' align='center'
                                    show-overflow-tooltip/>
-                  <el-table-column v-else prop='taxPreparePrice' label='含税预结算价' align='center'
+                  <el-table-column prop='taxPreparePrice' label='含税预结算价' align='center'
                                    show-overflow-tooltip/>
-                  <el-table-column v-if=' settlement === 1 ' prop='contractPrice'
-                                   label='不含税合同价' align='center'
-                                   show-overflow-tooltip/>
-                  <el-table-column v-else prop='preparePrice' label='不含税预结算价' width='130'
-                                   align='center'
-                                   show-overflow-tooltip/>
-                  <el-table-column prop='taxAdjustPrice' label='含税调整金额' align='center'
-                                   show-overflow-tooltip/>
+                  <el-table-column prop='taxPrice' label='差价' align='center' width="90px"/>
+                  <el-table-column prop='settlementPrice' label='合同价' align='center' width="90px"/>
+                  <el-table-column prop='taxSettPrice' label='预结算价' align='center' width="90px"/>
                 </el-table>
               </div>
               <div class='paginationContainer'
@@ -1150,6 +1145,7 @@ export default {
   },
   data() {
     return {
+      planType: 24,
       activeName: 'first',
       detailActiveName: 'first',
       entrustIpt: '',
@@ -1420,9 +1416,6 @@ export default {
     },
   },
   computed: {
-    getCompany() {
-      return this.planType === 4 ? '公路' : '水路';
-    },
     stepState() {
       return function (state) {
         switch (state) {
@@ -2378,7 +2371,7 @@ export default {
         status: this.stateIpt,
         ids: ids,
       };
-      const exportName = this.planType === 4 ? '供应商公路托运费对账单结算数据' : this.planType === 5 ? '供应商水路托运费对账单结算数据' : '供应商水路资源车托运费对账单结算数据';
+      const exportName =  this.planType === 24 ? '供应商水路托运费补结算对账单结算数据' : '供应商水路资源车托运费补结算对账单结算数据';
       window.exportExcel(baseUrl + `/platform/customer/accountPrice/export?access_token=${token}`, exportParams, exportName);
       this.clearCheckTableData();
     },
