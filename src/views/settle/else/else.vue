@@ -36,9 +36,9 @@
                         placeholder='结束日期'/>
       </div>
       <div class='navContainer' style='width: 230px'>
-        <p>审核状态：</p>
-        <el-select v-model='auditIp' filterable clearable size='mini' style='width:150px'
-                   placeholder='请选择审核状态'>
+        <p>是否生成对账单：</p>
+        <el-select v-model='isReconciliation' filterable clearable size='mini' style='width:150px'
+                   placeholder='请选择是否生成对账单'>
           <el-option v-for='item in auditOptions' :key='item.val' :label='item.label'
                      :value='item.val'/>
         </el-select>
@@ -640,19 +640,11 @@ export default {
         },
         {
           val: 1,
-          label: '待审核',
+          label: '是',
         },
         {
-          val: 2,
-          label: '已通过',
-        },
-        {
-          val: 3,
-          label: '已拒绝',
-        },
-        {
-          val: 4,
-          label: '已取消',
+          val: 0,
+          label: '否',
         },
       ],
       selectedData: [],
@@ -700,7 +692,7 @@ export default {
       batchIpt: '',
       numberIpt: '',
       chassisIpt: '',
-      auditIp: '',
+      isReconciliation: '',
       typeIpt: '',
       timeIpt: ['', ''],
       typeOption: [
@@ -1274,7 +1266,7 @@ export default {
         companyType: this.voyageIpt,//公司类型
         companyName: this.numberIpt,//公司名称
         costTypeId: this.batchIpt,//费用类型
-        auditType: this.auditIp, // 审核状态
+        isReconciliation: this.isReconciliation, // 审核状态
         startTime: this.timeIpt[0] === undefined ? '' : this.timeIpt[0],//开始时间
         endTime: this.timeIpt[1] === undefined ? '' : this.timeIpt[1],//结束时间
         isStatement: this.typeIpt,//是否生成对账单
