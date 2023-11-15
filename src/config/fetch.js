@@ -76,6 +76,7 @@ async function http(url, data, type, method, token) {
       },
       mode: 'cors',
       cache: 'no-cache',
+      timeout: 5 * 60 * 1000,
     };
 
     if (type === 'POST') {
