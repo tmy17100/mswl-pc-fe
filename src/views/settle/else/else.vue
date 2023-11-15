@@ -105,7 +105,9 @@
           <el-table-column prop='companyType' label='公司类型' align='center'>
             <span slot-scope='scope'>{{ scope.row.companyType|getCompanyType }}</span>
           </el-table-column>
-          <el-table-column prop='companyName' label='公司名称' align='center' width='150'
+          <el-table-column prop='companyName' label='公司名称' align='center' width='130'
+                           show-overflow-tooltip/>
+          <el-table-column prop='offlineNumber' label='线下审批号' align='center' width='150'
                            show-overflow-tooltip/>
           <el-table-column prop='costTypeName' label='费用类型' align='center'/>
           <el-table-column prop='costInstruction' label='费用说明' align='center' width='150'
@@ -204,6 +206,10 @@
                 value-format='yyyy-MM-dd HH:mm:ss'
                 placeholder='选择日期时间'>
               </el-date-picker>
+            </el-form-item>
+            <el-form-item label='线下审批号：' prop='offlineNumber'>
+              <el-input type='text' placeholder='请输入内容' v-model='modifyData.offlineNumber'
+                        size='mini'/>
             </el-form-item>
             <el-form-item label='费用金额：' prop='contentes'>
               <el-input type='text' placeholder='请输入内容' v-model='modifyData.contentes'
@@ -686,6 +692,7 @@ export default {
         costTypeName: '',//费用类型
         startTime: '',//有效期
         contentes: '',//费用金额
+        offlineNumber: '', //线下审批号
         costTypeId: '',//费用类型ID
         companynameId: '',//公司ID
         img: [],
@@ -746,6 +753,11 @@ export default {
         startTime: {
           required: true,
           message: '请选择有效期',
+          trigger: 'blur',
+        },
+        offlineNumber: {
+          required: true,
+          message: '请输入线下审批号',
           trigger: 'blur',
         },
         contentes: {
