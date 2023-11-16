@@ -190,52 +190,51 @@ export default {
     display: inline-block;
     width: 70px;
   }
+}
+::v-deep {
+  .transportTitle {
+    z-index: 99;
+  }
 
-  ::v-deep {
-    .transportTitle {
-      z-index: 99;
-    }
+  .el-table__body tr.current-row > td {
+    background-color: #409eff;
+    color: #fff !important;
+  }
 
-    .el-table__body tr.current-row > td {
-      background-color: #409eff;
-      color: #fff !important;
-    }
+  .cell .el-form-item {
+    padding: 0 2px;
+  }
 
-    .cell .el-form-item {
-      padding: 0 2px;
-    }
+  .el-dialog__header {
+    padding: 9px 20px 9px;
+    background: #335483;
+    text-align: center;
+  }
 
-    .el-dialog__header {
-      padding: 9px 20px 9px;
-      background: #335483;
-      text-align: center;
-    }
+  .el-dialog__headerbtn {
+    top: 0px;
+    height: 42px;
+    line-height: 42px;
+    right: 10px;
+    font-size: 20px;
 
-    .el-dialog__headerbtn {
-      top: 0px;
-      height: 42px;
-      line-height: 42px;
-      right: 10px;
-      font-size: 20px;
-
-      .el-dialog__close {
-        color: #fff;
-        font-size: 25px;
-      }
-    }
-
-    .el-dialog__title {
+    .el-dialog__close {
       color: #fff;
-      font-weight: 700;
-      font-size: 16px;
-      line-height: 24px;
+      font-size: 25px;
     }
+  }
 
-    .el-dialog__body {
-      padding: 20px !important;
-      max-height: 60vh;
-      overflow-y: auto;
-    }
+  .el-dialog__title {
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .el-dialog__body {
+    padding: 20px !important;
+    max-height: 60vh;
+    overflow-y: auto;
   }
 }
 </style>

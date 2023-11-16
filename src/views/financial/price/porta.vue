@@ -340,7 +340,6 @@
         </div>
       </div>
     </el-dialog>
-    <port-add-contract ref="portAddContractRef"/>
   </div>
 </template>
 
@@ -361,13 +360,10 @@
     contractPageList, enablePortConfigure, getContractInfo, deleteContractInfo,
   } from '@/service/financial';
   import { supplierPublicSelectPort } from '@/service/vehiclelog';
-  import PortAddContract
-    from "@/views/financial/price/port-warehouse-expenditure-price-setting/components/portAddContract.vue";
   // import {supplierPortOtherdetail} from "../../../service/financial";
 
   export default {
     components: {
-      PortAddContract,
       steps,
       divBorder,
     },
@@ -627,10 +623,6 @@
       await this._supplierPublicSelectPort();
     },
     methods: {
-      //补录合同
-      recordBtn(row){
-        this.$refs.portAddContractRef.dialogOpen(row)
-      },
       //详情-补录合同-删除
       deleteTableClick(id){
         this.$confirm('确认删除当前合同吗？', '提示', {
