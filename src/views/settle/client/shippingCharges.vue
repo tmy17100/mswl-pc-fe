@@ -2117,6 +2117,7 @@ export default {
       this.searchBtn()
     },
     async auditClick(id) {
+      console.log(id);
       this.auditDataSelectedValue = JSON.parse(JSON.stringify(this.defaultAuditDataSelectedValue));
       const {
         status,
@@ -2125,6 +2126,7 @@ export default {
       } = await getInvoiceInfo(id);
       if (status !== 0) return this.$message.error(message);
       this.auditData = data;
+      this.basicId = id;
       this.auditData.id = id
       this.purchaserId = data.purchaserId;
       this.auditVisible = true;
