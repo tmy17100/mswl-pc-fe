@@ -199,7 +199,7 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
     consignorWarehouseNew = r => require.ensure([], () => r(require('./views/basicfile/warehouseManagement/index')), 'consignorWarehouseNew'),
     portWarehouseCharges = r => require.ensure([], () => r(require('./views/warehouseManagement/port-warehouse-charges/index')), 'portWarehouseCharges'),
     harborWarehouseIncomePriceSetting = r => require.ensure([], () => r(require('./views/financial/price/harbor-warehouse-income-price-setting/index')), 'harborWarehouseIncomePriceSetting'),
-    portWarehouseExpenditurePriceSetting = r => require.ensure([], () => r(require('./views/financial/price/port-warehouse-expenditure-price-setting/index')), 'portWarehouseExpenditurePriceSetting'),
+    portWarehouseExpenditurePriceSetting = r => require.ensure([], () => r(require('./views/financial/price/port-warehouse-expenditure-price-setting/index.vue')), 'portWarehouseExpenditurePriceSetting'),
     clientPortWarehouseSettlement = r => require.ensure([], () => r(require('./views/settle/client-port-warehouse-settlement/index')), 'clientPortWarehouseSettlement'),
     supplierPortWarehouseSettlement = r => require.ensure([], () => r(require('./views/settle/supplier/supplier-port-warehouse-settlement/index')), 'supplierPortWarehouseSettlement'),
     portWarehouseLedger = r => require.ensure([], () => r(require('./views/settle/accountManagement/portWarehouseLedger/index')), 'portWarehouseLedger'),

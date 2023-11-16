@@ -38,7 +38,7 @@
                         v-model='item.invoiceCode'
                         :disabled="dialogTitle === '详情'"
                         placeholder='请输入发票代码'
-                        type='number'
+                        type='text'
                         size='mini' />
                     </el-form-item>
                   </el-col>
@@ -269,7 +269,7 @@
       },
     },
     mounted() {
-      console.log('<<<');
+      // console.log('<<<');
     }
   };
 </script>
