@@ -918,6 +918,18 @@
                     label="含税调整金额"
                     align="center"
                     show-overflow-tooltip/>
+                    <el-table-column
+                    prop="startName"
+                    label="起始地"
+                    width="130"
+                    align="center"
+                    show-overflow-tooltip/>
+                    <el-table-column
+                    prop="deliveryName"
+                    label="交车地"
+                    width="130"
+                    align="center"
+                    show-overflow-tooltip/>
                 </el-table>
               </div>
               <div
