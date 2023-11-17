@@ -60,6 +60,7 @@
         <el-button size="small" type="primary" @click="addBtn">新增</el-button>
         <el-button size="small" type="primary" @click="batchEnable">启用</el-button>
         <el-button size="small" type="danger" @click="onClickDeletes">批量删除</el-button>
+        <el-button size="small" class="resetBtn" @click="onClickStops">批量停用</el-button>
       </div>
     </div>
     <div class="content">
@@ -104,12 +105,7 @@
             type="selection"
             align="center"
             width="55"
-            :reserve-selection="true"
-            :selectable="
-              row => {
-                return row.status === 0;
-              }
-            "></el-table-column>
+            :reserve-selection="true"></el-table-column>
           <el-table-column label="序号" align="center" width="50px" type="index" />
           <el-table-column prop="portName" label="港口名称" align="center" />
           <el-table-column label="作业类型" align="center">
@@ -1771,6 +1767,8 @@
               let res = await deletePortConfigure(ids);
               if (res.status !== 0) return this.$message.error(res.message);
               this.$message.success(res.message);
+              this.$refs.tableRef.clearSelection();
+              this.checkTableData = [];
               await this._portConfigureInforList();
             })
             .catch(() => {});
@@ -1888,6 +1886,39 @@
             await this._portConfigureInforList();
           })
           .catch(() => {});
+      },
+      // 批量停用
+      onClickStops() {
+        if (this.checkTableData.length > 0) {
+          this.$confirm('确认停用当前选择的港口装卸费吗？', '提示', {
+            confirmButtonText: '确定',
+            cancelButtonText: '取消',
+            type: 'warning',
+          })
+            .then(async () => {
+              this.tableLoad = true;
+              const ids = this.checkTableData.map(item => item.id).join(',');
+              let res = await enablePortConfigure({
+                id: ids,
+                status: 2,
+              });
+              if (res.status !== 0) {
+                this.$message.error(res.message);
+                this.tableLoad = false;
+                return;
+              }
+              this.$message.success(res.message);
+              this.$refs.tableRef.clearSelection();
+              this.checkTableData = [];
+              await this._portConfigureInforList();
+            })
+            .catch(() => {});
+        } else {
+          this.$message({
+            message: '请先选择要停用的港口装卸费！',
+            type: 'warning',
+          });
+        }
       },
       // 对象数组排序
       compare(property) {

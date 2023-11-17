@@ -38,12 +38,28 @@
               :value="item.value" />
           </el-select>
         </el-form-item>
+        <el-form-item label="状态：">
+          <el-select
+            v-model="searchForm.status"
+            size="mini"
+            filterable
+            style="width: 100%"
+            placeholder="请选择状态"
+            value-key="id">
+            <el-option
+              v-for="item in statusOptions"
+              :key="item.value"
+              :label="item.label"
+              :value="item.value" />
+          </el-select>
+        </el-form-item>
         <el-form-item>
           <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
           <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>
           <el-button size="small" class="searchBtn" @click="btnClick('add')">新增</el-button>
           <el-button size="small" class="searchBtn" @click="btnClick('enable')">启用</el-button>
           <el-button size="small" type="danger" @click="onClickDeletes">批量删除</el-button>
+          <el-button size="small" class="resetBtn" @click="onClickStops">批量停用</el-button>
         </el-form-item>
       </el-form>
     </div>
@@ -326,6 +342,7 @@
         },
         searchForm: {
           contractType: '',
+          status: '',
           page: 1,
           rows: 10,
         },
@@ -382,6 +399,24 @@
           {
             value: 2,
             label: '只有预估算价',
+          },
+        ],
+        statusOptions: [
+          {
+            value: '',
+            label: '全部',
+          },
+          {
+            value: '0',
+            label: '待生效',
+          },
+          {
+            value: '1',
+            label: '生效中',
+          },
+          {
+            value: '2',
+            label: '已失效',
           },
         ],
         selectedData: [],
@@ -591,11 +626,13 @@
           }).then(async () => {
             let ids = '';
             this.selectedData.forEach(rowData => {
-                ids = ids + rowData['id'] + ',';
-              });
-              ids = ids.substring(0, ids.lastIndexOf(','));
+              ids = ids + rowData['id'] + ',';
+            });
+            ids = ids.substring(0, ids.lastIndexOf(','));
             const { status, message } = await portWarehouseSupplierPriceSettingDelete(ids);
             if (status !== 0) return this.$message.warning(message);
+            this.$refs.registerTable.clearSelection();
+            this.selectedData = [];
             this.$message.success(message);
             await this.getTableData();
           });
@@ -624,6 +661,35 @@
           this.$message.success(message);
           this.clearCheckTableData();
         });
+      },
+      onClickStops() {
+        if (this.selectedData.length > 0) {
+          this.$confirm(`确认停用当前选中数据？`, '提示', {
+            confirmButtonText: '确定',
+            cancelButtonText: '取消',
+            type: 'warning',
+          }).then(async () => {
+            this.tableLoading = true;
+            const ids = this.selectedData.map(item => item.id).join(',');
+            const { status, message } = await portWarehouseSupplierPriceSettingEnableOrDisabled({
+              ids,
+            });
+            if (status !== 0) {
+              this.$message.warning(message);
+              this.tableLoading = false;
+              return;
+            }
+            // this.$refs.registerTable.clearSelection();
+            // this.selectedData = [];
+            this.$message.success(message);
+            this.clearCheckTableData();
+          });
+        } else {
+          this.$message({
+            message: '请先选择要停用的数据！',
+            type: 'warning',
+          });
+        }
       },
       clearCheckTableData() {
         this.$refs.registerTable.clearSelection();

@@ -38,6 +38,21 @@
               :value="item.value" />
           </el-select>
         </el-form-item>
+        <el-form-item label="状态：">
+          <el-select
+            v-model="searchForm.status"
+            size="mini"
+            filterable
+            style="width: 100%"
+            placeholder="请选择状态"
+            value-key="id">
+            <el-option
+              v-for="item in statusOption"
+              :key="item.value"
+              :label="item.label"
+              :value="item.value" />
+          </el-select>
+        </el-form-item>
         <el-form-item>
           <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
           <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>
@@ -46,6 +61,7 @@
             >启用</el-button
           >
           <el-button size="small" type="danger" @click="onClcikDeletes">批量删除</el-button>
+          <el-button size="small" class="resetBtn" @click="onClickStops">批量停用</el-button>
         </el-form-item>
       </el-form>
     </div>
@@ -88,7 +104,12 @@
           width="180"
           show-overflow-tooltip />
         <el-table-column label="作业类型" prop="taskType" align="center" width="160" />
-        <el-table-column label="价格有效期" prop="date" align="center" width="200" show-overflow-tooltip>
+        <el-table-column
+          label="价格有效期"
+          prop="date"
+          align="center"
+          width="200"
+          show-overflow-tooltip>
           <template slot-scope="scope">
             {{ scope.row.startDate | validityDady }}--{{ scope.row.endDate | validityDady }}
           </template>
@@ -231,6 +252,7 @@
           ],
         },
         searchForm: {
+          status: '',
           page: 1,
           rows: 10,
         },
@@ -266,6 +288,24 @@
           {
             value: 2,
             label: '只有预估算价',
+          },
+        ],
+        statusOption: [
+          {
+            value: '',
+            label: '全部',
+          },
+          {
+            value: '0',
+            label: '待生效',
+          },
+          {
+            value: '1',
+            label: '生效中',
+          },
+          {
+            value: '2',
+            label: '已失效',
           },
         ],
         selectedData: [],
@@ -395,14 +435,17 @@
             cancelButtonText: '取消',
             type: 'warning',
           }).then(async () => {
-            let ids = '';
-            this.selectedData.forEach(rowData => {
-              ids = ids + rowData['id'] + ',';
-            });
-            ids = ids.substring(0, ids.lastIndexOf(','));
+            // let ids = '';
+            // this.selectedData.forEach(rowData => {
+            //   ids = ids + rowData['id'] + ',';
+            // });
+            // ids = ids.substring(0, ids.lastIndexOf(','));
+            const ids = this.selectedData.map(item => item.id).join(',');
             const { status, message } = await portWarehouseConsignorPriceSettingDelete(ids);
             if (status !== 0) return this.$message.warning(message);
             this.$message.success(message);
+            this.$refs.registerTable.clearSelection();
+            this.selectedData = [];
             await this.getTableData();
           });
         } else {
@@ -430,6 +473,37 @@
           this.$message.success(message);
           this.clearCheckTableData();
         });
+      },
+      // 批量停用
+      onClickStops() {
+        // console.log(this.selectedData);
+        if (this.selectedData.length > 0) {
+          this.$confirm(`确认停用当前选中数据？`, '提示', {
+            confirmButtonText: '确定',
+            cancelButtonText: '取消',
+            type: 'warning',
+          }).then(async () => {
+            this.tableLoading = true;
+            const ids = this.selectedData.map(item => item.id).join(',');
+            const { status, message } = await portWarehouseConsignorPriceSettingEnableOrDisabled({
+              ids,
+            });
+            if (status !== 0) {
+              this.$message.warning(message);
+              this.tableLoading = false;
+              return;
+            }
+            this.$message.success(message);
+            this.$refs.registerTable.clearSelection();
+            this.selectedData = [];
+            this.clearCheckTableData();
+          });
+        } else {
+          this.$message({
+            message: '请先选择数据！',
+            type: 'warning',
+          });
+        }
       },
       clearCheckTableData() {
         this.$refs.registerTable.clearSelection();

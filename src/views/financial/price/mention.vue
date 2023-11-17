@@ -36,6 +36,7 @@
         <el-button size="small" type="primary" @click="addBtn">新增</el-button>
         <el-button size="small" type="primary" @click="batchEnable">启用</el-button>
         <el-button size="small" type="danger" @click="onClickDeletes">批量删除</el-button>
+        <el-button size="small" class="resetBtn" @click="onClickStops">批量停用</el-button>
       </div>
     </div>
     <el-row>
@@ -65,12 +66,7 @@
             type="selection"
             align="center"
             width="55"
-            :reserve-selection="true"
-            :selectable="
-              row => {
-                return row.status === 0;
-              }
-            "></el-table-column>
+            :reserve-selection="true"></el-table-column>
           <el-table-column label="序号" align="center" width="50px" type="index" />
           <el-table-column label="供应商类型" min-width="80" align="center">
             <template slot-scope="scope">
@@ -1088,6 +1084,8 @@
               ids = ids.substring(0, ids.lastIndexOf(','));
               let res = await deleteConsignorHandover(ids);
               if (res.status !== 0) return this.$message.error(res.message);
+              this.$refs.tableRef.clearSelection();
+              this.checkTableData = [];
               this.$message.success(res.message);
               await this._consignorHandoverList();
             })
@@ -1117,6 +1115,40 @@
             await this._consignorHandoverList();
           })
           .catch(() => {});
+      },
+      // 批量停用
+      onClickStops() {
+        if (this.checkTableData.length > 0) {
+          this.$confirm('确认停用当前提车费设置吗？', '提示', {
+            confirmButtonText: '确定',
+            cancelButtonText: '取消',
+            type: 'warning',
+          })
+            .then(async () => {
+              this.tableLoad = true;
+              const ids = this.checkTableData.map(item => item.id).join(',');
+              // 调用启用弹窗
+              const res = await updateStatus({
+                id: ids,
+                status: 2,
+              });
+              if (res.status !== 0) {
+                this.$message.error(res.message);
+                this.tableLoad = false;
+                return
+              }
+              this.$refs.tableRef.clearSelection();
+              this.checkTableData = [];
+              this.$message.success(res.message);
+              await this._consignorHandoverList();
+            })
+            .catch(() => {});
+        } else {
+          this.$message({
+            message: '请先选择要停用的提车费设置！',
+            type: 'warning',
+          });
+        }
       },
       // 详情
       async detailClick(id) {

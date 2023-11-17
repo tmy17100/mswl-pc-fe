@@ -55,6 +55,7 @@
         <el-button size="small" type="primary" @click="addBtn">新增</el-button>
         <el-button size="small" type="primary" @click="batchEnable">启用</el-button>
         <el-button size="small" type="danger" @click="onClickDeletes">批量删除</el-button>
+        <el-button size="small" class="resetBtn" @click="onClickStops">批量停用</el-button>
       </div>
     </div>
     <el-row>
@@ -84,12 +85,7 @@
             type="selection"
             align="center"
             width="55"
-            :reserve-selection="true"
-            :selectable="
-              row => {
-                return row.status === 0;
-              }
-            "></el-table-column>
+            :reserve-selection="true"></el-table-column>
           <el-table-column label="序号" align="center" width="50px" type="index" />
           <el-table-column prop="portName" label="港口名称" width="150px" align="center" />
           <el-table-column prop="freeNum" label="免堆数量" align="center" />
@@ -1312,6 +1308,8 @@
               const res = await deleteStockpiled(ids);
               if (res.status !== 0) return this.$message.error(res.message);
               this.$message.success(res.message);
+              this.$refs.tableRef.clearSelection();
+              this.checkTableData = [];
               await this._stockpiledList();
             })
             .catch(() => {});
@@ -1337,6 +1335,38 @@
             await this._stockpiledList();
           })
           .catch(() => {});
+      },
+      // 批量停用
+      onClickStops() {
+        if (this.checkTableData.length > 0) {
+          this.$confirm('确认停用当前港口堆存费单价设置吗？', '提示', {
+            confirmButtonText: '确定',
+            cancelButtonText: '取消',
+            type: 'warning',
+          })
+            .then(async () => {
+              this.tableLoad = true;
+              const ids = this.checkTableData.map(item => item.id).join(',');
+              // 调用停用接口
+              const res = await enableStockpiled(ids);
+              if (res.status !== 0) {
+                this.$message.error(res.message);
+                this.tableLoad = false;
+                return;
+              }
+              this.$refs.tableRef.clearSelection();
+              this.checkTableData = [];
+              this.$message.success(res.message);
+              
+              await this._stockpiledList();
+            })
+            .catch(() => {});
+        } else {
+          this.$message({
+            message: '请先选择要停用的港口堆存费单价设置！',
+            type: 'warning',
+          });
+        }
       },
       // 打开详情弹窗
       async detailClick(row) {

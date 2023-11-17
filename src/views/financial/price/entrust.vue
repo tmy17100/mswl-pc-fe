@@ -54,6 +54,7 @@
         <el-button size="small" type="primary" @click="addBtn">新增</el-button>
         <el-button size="small" type="primary" @click="batchEnable">启用</el-button>
         <el-button size="small" type="danger" @click="onClickDeletes">批量删除</el-button>
+        <el-button size="small" class="resetBtn" @click="onClickStops">批量停用</el-button>
       </div>
     </div>
     <div class="content">
@@ -92,16 +93,12 @@
           }"
           :cell-style="{ color: '#7F7F7F', 'font-size': '13px', height: '52px' }"
           @selection-change="selectionChange">
+          <!-- :selectable="row => { return row.status === 0 }" -->
           <el-table-column
             type="selection"
             align="center"
             width="55"
-            :reserve-selection="true"
-            :selectable="
-              row => {
-                return row.status === 0;
-              }
-            "></el-table-column>
+            :reserve-selection="true"></el-table-column>
           <el-table-column label="序号" align="center" width="50px" type="index" />
           <el-table-column
             prop="customerName"
@@ -663,7 +660,10 @@
         <div class="carContainerTitle">
           <span>选择品牌：</span>
           <div class="carContainerTitleContent">
-            <div class="carContainerTitleContentItem" v-for="(item, index) in selectBrand" :key="index">
+            <div
+              class="carContainerTitleContentItem"
+              v-for="(item, index) in selectBrand"
+              :key="index">
               <p @click="brandClick(item.id)">{{ item.name }}&nbsp;</p>
               <i class="el-icon-plus" @click="brandAdd(item)" />
             </div>
@@ -1381,13 +1381,15 @@
           })
             .then(async () => {
               let ids = '';
-              this.checkTableData.forEach((rowData) => {
-                ids = ids + rowData.id + ','
-              })
+              this.checkTableData.forEach(rowData => {
+                ids = ids + rowData.id + ',';
+              });
               ids = ids.substring(0, ids.lastIndexOf(','));
               const res = await deleteConsignorOther(ids);
               if (res.status !== 0) return this.$message.error(res.message);
               this.$message.success(res.message);
+              this.$refs.tableRef.clearSelection();
+              this.checkTableData = []
               await this._consignorOtherList();
             })
             .catch(() => {});
@@ -1509,6 +1511,44 @@
             await this._consignorOtherList();
           })
           .catch(() => {});
+      },
+      // 批量停用
+      onClickStops() {
+        // console.log(this.checkTableData);
+        if (this.checkTableData.length > 0) {
+          this.$confirm('确认停用当前选择的港口作业单价设置吗？', '提示', {
+            confirmButtonText: '确定',
+            cancelButtonText: '取消',
+            type: 'warning',
+          })
+            .then(async () => {
+              this.tableLoad = true;
+              let ids = '';
+              this.checkTableData.forEach(rowData => {
+                ids = ids + rowData.id + ',';
+              });
+              ids = ids.substring(0, ids.lastIndexOf(','));
+              const res = await changeEnableDisable({
+                id: ids,
+                status: 2,
+              });
+              if (res.status !== 0) {
+                this.$message.error(res.message);
+                this.tableLoad = false;
+                return;
+              }
+              this.$message.success(res.message);
+              this.$refs.tableRef.clearSelection();
+              this.checkTableData = [];
+              await this._consignorOtherList();
+            })
+            .catch(() => {});
+        } else {
+          this.$message({
+            message: '请先选择停用的港口作业单价设置！',
+            type: 'warning',
+          });
+        }
       },
       getValue(filed, data, isAll) {
         let subData = JSON.parse(JSON.stringify(data));

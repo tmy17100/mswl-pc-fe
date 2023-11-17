@@ -57,6 +57,7 @@
           <el-button size="small" type="primary" @click="batchEnable">启用</el-button>
           <el-button size="small" type="primary" @click="motorcycleTypeFormat">车型格式</el-button>
           <el-button size="small" type="danger" @click="onClickDeletes">批量删除</el-button>
+          <el-button size="small" class="resetBtn" @click="onClickStips">批量停用</el-button>
           <!-- <el-button size="small" type="primary" >导出</el-button> -->
         </el-form-item>
       </el-form>
@@ -1117,7 +1118,7 @@
           });
           let res2 = await getContractInfo(id);
           if (res2.status !== 0) return this.$message.error(res2.message);
-          this.contractDataList= res2.data;
+          this.contractDataList = res2.data;
         }
       },
       //详情-补录合同-删除
@@ -1192,6 +1193,46 @@
           })
           .catch(() => {});
       },
+      // 批量停用
+      onClickStips() {
+        // console.log(this.checkTableData);
+        if (this.checkTableData.length>0) {
+          this.$confirm('确认要停用选中的线路价格吗？', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning',
+        })
+          .then(async () => {
+            this.tableLoad = true;
+            let ids = '';
+            this.checkTableData.forEach(rowData => {
+              ids = ids + rowData.id + ',';
+            });
+            ids = ids.substring(0, ids.lastIndexOf(','));
+            let obj = {
+              id: ids,
+              status: 2,
+            };
+            let res = await lineConfigStop(obj);
+            if (res.status !== 0) {
+              this.$message.error(res.message);
+              this.tableLoad = false;
+              return
+            }
+            this.$message.success(res.message);
+            this.checkTableData = [];
+            await this._lineConsignorLineList();
+          })
+          .catch(() => {
+          });
+        } else {
+          this.$message({
+            message: '请先选择要停用的路线价格！',
+            type: 'warning'
+          })
+        }
+        
+      },
       // 删除
       deleteClick(id) {
         this.$confirm('确认要删除线路价格吗？', '提示', {
@@ -1225,6 +1266,8 @@
               let res = await lineConDelete(ids);
               if (res.status !== 0) return this.$message.error(res.message);
               this.$message.success(res.message);
+              this.$refs.tableRef.clearSelection();
+              this.checkTableData = [];
               this._lineConsignorLineList();
             })
             .catch(() => {});

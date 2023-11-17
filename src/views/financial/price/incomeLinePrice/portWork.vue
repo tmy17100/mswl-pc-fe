@@ -46,6 +46,7 @@
         <el-button size="small" type="primary" @click="addBtn">新增</el-button>
         <el-button size="small" type="primary" @click="batchEnable">启用</el-button>
         <el-button size="small" type="danger" @click="onClickDeletes">批量删除</el-button>
+        <el-button size="small" class="resetBtn" @click="onClickStops">批量停用</el-button>
       </div>
     </div>
     <!-- <el-row>
@@ -116,12 +117,7 @@
             type="selection"
             align="center"
             width="55"
-            :reserve-selection="true"
-            :selectable="
-              row => {
-                return row.status === 0;
-              }
-            "></el-table-column>
+            :reserve-selection="true"></el-table-column>
           <el-table-column label="序号" align="center" width="50px" type="index" />
           <el-table-column
             prop="supplierName"
@@ -1035,13 +1031,15 @@
           })
             .then(async () => {
               let ids = '';
-              this.checkTableData.forEach((rowData) => {
-                ids = ids + rowData['id'] + ','
+              this.checkTableData.forEach(rowData => {
+                ids = ids + rowData['id'] + ',';
               });
-              ids = ids.substring(0, ids.lastIndexOf(','))
+              ids = ids.substring(0, ids.lastIndexOf(','));
               let res = await portWorkDelete(ids);
               if (res.status !== 0) return this.$message.error(res.message);
               this.$message.success(res.message);
+              this.$refs.tableRef.clearSelection();
+              this.checkTableData = [];
               await this._portWorkList();
             })
             .catch(() => {});
@@ -1093,6 +1091,34 @@
             await this._portWorkList();
           })
           .catch(() => {});
+      },
+      // 批量停用
+      onClickStops() {
+        if (this.checkTableData.length > 0) {
+          this.$confirm('确认停用当前港口作业单价设置吗？', '提示', {
+            confirmButtonText: '确定',
+            cancelButtonText: '取消',
+            type: 'warning',
+          })
+            .then(async () => {
+              const ids = this.checkTableData.map(item => item.id).join(',');
+              let res = await portWorkEnable({
+                id: ids,
+                status: 2,
+              });
+              if (res.status !== 0) return this.$message.error(res.message);
+              this.$message.success(res.message);
+              this.$refs.tableRef.clearSelection();
+              this.checkTableData = [];
+              await this._portWorkList();
+            })
+            .catch(() => {});
+        } else {
+          this.$message({
+            message: '请先选择要停用的港口作业单价设置！',
+            type: 'warning',
+          });
+        }
       },
       // 详情
       async detailClick(id) {
