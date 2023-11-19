@@ -144,9 +144,7 @@
               @click="btnClick('edit', scope.row)"
               >修改
             </el-button>
-            <el-button size="mini" class="yellow-bg" type="danger" @click="recordBtn(scope.row)"
-              >补录合同
-            </el-button>
+<!--            <el-button size="mini" class="yellow-bg" type="danger" @click="recordBtn(scope.row)" >补录合同</el-button>-->
             <!--            <el-button-->
             <!--              v-if="scope.row.status==1&&(scope.row.isPerfectPrice!=1||!scope.row.estimatePrice||scope.row.estimatePrice=='')"-->
             <!--              size='mini' class='yellow-bg' @click='btnClick("perfectPrice",scope.row)'>-->

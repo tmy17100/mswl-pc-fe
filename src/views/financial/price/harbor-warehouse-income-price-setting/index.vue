@@ -145,9 +145,9 @@
               @click="btnClick('edit', scope.row)"
               >修改
             </el-button>
-            <el-button size="mini" class="yellow-bg" @click="recordBtn(scope.row)">
-              补录合同
-            </el-button>
+<!--            <el-button size="mini" class="yellow-bg" @click="recordBtn(scope.row)">-->
+<!--              补录合同-->
+<!--            </el-button>-->
             <el-button size="mini" class="resetBtn" @click="btnClick('delete', scope.row)"
               >删除
             </el-button>
