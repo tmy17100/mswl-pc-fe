@@ -54,6 +54,7 @@
         <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
         <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
         <el-button size='small' type='primary' @click='addBtn'>生成对账单</el-button>
+        <el-button size='small' type='primary' @click='refreshBtn'>刷新补结算</el-button>
         <!--        <el-button size='small' type='primary' @click='ledgerRevise'>修改台账月</el-button>-->
       </div>
     </div>
@@ -174,13 +175,7 @@
 import checkTable from '@/components/checkTable.vue';
 import consignorResourcesCarAddAccount
   from '@/views/settle/entrust/components/consignorResourcesCarAddAccount';
-import {
-  consignmentList, consignmentPage,
-  consignmentRefreshAccount, consignOrLineConsignor, consignOrLinePriceRefresh,
-  refreshAccount,
-  shippingFee,
-  updateBatchStandingBookMonth, updateStandingBookMonth,
-} from '@/service/basicfile';
+import {addSettlementFreight, consignmentPage} from '@/service/basicfile';
 import {formatDateTime, getSessionStore} from '@/config/mUtils';
 import {baseUrl} from '@/config/env';
 import ImportStatement from '@/views/settle/entrust/components/import-statement';
@@ -577,6 +572,29 @@ export default {
     searchBtn() {
       this.page = 1;
       this._shippingFeeSettlement();
+    },
+    //刷新补结算
+    async refreshBtn() {
+      const data = {
+        consignorName: this.entrustIpt, // 委托商
+        batchNumber: this.batchIpt, // 批次号
+        waybillNo: this.waybillIpt, // 运单编号
+        frameNumber: this.chassisIpt, // 车架号
+        brandName: this.brandIpt, // 品牌名称
+        standingBookMonth: this.monthIpt, // 台账月
+        transportationTerms: this.termsIpt, // 运输方式
+        planStartDate: this.timeIpt[0] === undefined ? '' : this.timeIpt[0], // 计划日期
+        planEndDate: this.timeIpt[1] === undefined ? '' : this.timeIpt[1], // 计划日期后
+        deliveryStartDate: this.dealersIpt[0] === undefined ? '' : this.dealersIpt[0], // 交车日期
+        deliveryEndDate: this.dealersIpt[1] === undefined ? '' : this.dealersIpt[1], // 交车日期后
+        isReconciliation: '', // 是否生成对账单
+      };
+      this.tableLoading = true
+      const res = await addSettlementFreight(data)
+      this.tableLoading = false
+      if (res.status !== 0) return this.$message.warning(res.message);
+      this._shippingFeeSettlement()
+
     },
     dateChange1(val) {
       if (this.timeIpt[1] && this.timeIpt[0] && (this.timeIpt[1] <= this.timeIpt[0])) {

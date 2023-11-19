@@ -66,8 +66,8 @@
           <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
           <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
           <el-button size='small' type='primary' @click='addBtn'>生成对账单</el-button>
+          <el-button size='small' type='primary' @click='refreshBtn'>刷新补结算</el-button>
         </el-form-item>
-
       </el-form>
     </div>
     <el-row>
@@ -171,6 +171,7 @@
                            show-overflow-tooltip
                            align='center'/>
           <el-table-column prop='taxRate' label='税率(%)' align='center'/>
+          <el-table-column prop='difPrice' label='差价' align='center' show-overflow-tooltip/>
           <el-table-column prop='taxContractPrice' label='含税合同价' align='center'/>
           <el-table-column prop='taxPreparePrice' label='含税预结算价' align='center'/>
           <el-table-column prop='isReconciliation' label='生成对账单' align='center'>
@@ -212,7 +213,8 @@
 import {supplierLinePage, supplierLinePageList} from '@/service/getData';
 import {formatTime, getSessionStore} from '@/config/mUtils';
 import {
-  refreshSupplier,
+  addSettlementFreight, refreshAddSupplier,
+  refreshSupplier, supplierLineAddPriceRefresh,
   supplierLinePriceRefresh,
   updateStandingBook,
 } from '@/service/basicfile';
@@ -335,6 +337,9 @@ export default {
     this._supplierLinePageList(1);
   },
   methods: {
+    refreshBtn(){
+      this.refresh(1)
+    },
     // 导出数据
     exportData() {
       let token = getSessionStore('token');
@@ -370,7 +375,6 @@ export default {
       } = this.form;
       this.tableLoad = true;
       const res = await supplierLinePage({
-        // 0 公路 1 水路
         supplierType,
         supplierName: supplier,
         batchNumber: batch,
@@ -460,6 +464,37 @@ export default {
       this.form.planDate = ['', ''];
       this.form.page = 1;
       this.form.rows = 10;
+    },
+    //刷新补结算
+    async refresh(supplierType) {
+      const {
+        supplier,
+        batch,
+      } = this.form;
+      this.tableLoad = true;
+      const res = await refreshAddSupplier({
+        supplierType,
+        supplierName: supplier,
+        batchNumber: batch,
+        waybillNo: this.form.waybill,
+        frameNumber: this.form.frame,
+        brandName: this.form.brand,
+        firstTransportation: this.form.firstTransportation,
+        standingBookMonth: this.form.month,
+        voyageNumber: this.form.voyageNumber,
+        personnelName: this.form.personnelName,
+        planStartDate: this.form.planTime[0] || '',
+        planEndDate: this.form.planTime[1] || '',
+        deliveryStartDate: this.form.dealer[0] || '',
+        deliveryEndDate: this.form.dealer[1] || '',
+        endTimeStart: this.form.endTime[0] || '',
+        endTimeEnd: this.form.endTime[1] || '',
+        isReconciliation: '',
+        title: this.form.title,
+      });
+      this.tableLoad = false;
+      if (res.status !== 0) return this.$message.error(res.message);
+      await this._supplierLinePageList(1)
     },
     contractSizeChange(row) {
       this.form.rows = row;

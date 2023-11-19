@@ -62,6 +62,13 @@
             <el-option label='否' value='0'></el-option>
           </el-select>
         </el-form-item>
+        <el-form-item label='是否生成补结算:'  label-width='130px'>
+          <el-select v-model='form.isAdd' size='mini' placeholder='请选择是否生成补结算'>
+            <el-option label='全部' value='' />
+            <el-option label='是' :value='1' />
+            <el-option label='否' :value='0' />
+          </el-select>
+        </el-form-item>
         <el-form-item class='buttonClass'>
           <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
           <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
@@ -194,7 +201,11 @@
           <el-table-column prop='taxPreparePrice' label='含税预结算价' align='center'/>
           <el-table-column prop='preparePrice' label='不含税预结算价' width='110' align='center'/>
           <el-table-column prop='oilPrice' label='油价联动金额' width='100' align='center'/>
-          <el-table-column prop='isReconciliation' label='生成对账单' align='center'>
+          <el-table-column prop='isAdd' label='是否生成补结算' align='center' width='180' >
+            <template slot-scope='scope'>{{ scope.row.isAdd|isAddFormat }}
+            </template>
+          </el-table-column>
+          <el-table-column prop='isReconciliation' label='生成对账单' align='center' >
             <template slot-scope='scope'>{{ scope.row.isReconciliation |isReconciliationFormat }}
             </template>
           </el-table-column>
@@ -312,6 +323,7 @@ export default {
         dealer: ['', ''], // 交车日期
         endTime: ['',''],//航次结束时间
         isRecon: '', // 是否生成账单
+        isAdd: '', // 是否生成补结算
         firstTransportation: '',
         title:'',//对账单标题
         page: 1,
@@ -392,6 +404,16 @@ export default {
           return '是';
       }
     },
+    isAddFormat(value) {
+      switch (value) {
+        case 0:
+          return '否';
+        case 1:
+          return '是';
+        case null:
+          return '否';
+      }
+    },
     formatTime(val) {
       if (val) {
         return formatTime(val, 'yyyy-mm-dd ');
@@ -458,6 +480,7 @@ export default {
         endTimeEnd: this.form.endTime[1] || '',
         isReconciliation: isRecon,
         title: this.form.title,
+        isAdd: this.form.isAdd,
         page,
         rows,
       });
@@ -562,7 +585,7 @@ export default {
       this.tableLoad = false;
       if (res.status !== 0) return this.$message.error(res.message);
       this.$message.success(res.message);
-      this._supplierLinePageList(1);
+      await this._supplierLinePageList(1);
     },
     // 查询
     searchBtn() {

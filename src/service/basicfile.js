@@ -521,6 +521,9 @@ export const consignmentRefreshAccount = data => fetch('/platform/settlement/con
 export const consignmentList = data => fetch('/platform/settlement/consignorLine/resourceVehiclePageList', data, 'GET');
 // 委托商-托运费补结算-常规车-分页
 export const shippingFeePage = data => fetch('/platform/settlement/consignorLine/add/pageList', data, 'POST');
+// 委托商-托运费补结算-常规车-刷新补结算
+export const addSettlementFreight = data => fetch('/platform/settlement/consignorLine/add/addSettlementFreight', data, 'POST');
+
 
 // 委托商-托运费补结算-资源车-分页
 export const consignmentPage = data => fetch('/platform/settlement/consignorLine/add/resourceVehiclePageList', data, 'GET');
@@ -529,6 +532,9 @@ export const consignmentPage = data => fetch('/platform/settlement/consignorLine
  */
 // 刷新结算
 export const refreshSupplier = data => fetch('/platform/settlement/supplierLine/addSettlement', data, 'POST');
+// 刷新补结算
+export const refreshAddSupplier = data => fetch('/platform/settlement/supplierLine/add/addSettlement', data, 'POST');
+
 /**
  * 委托商借结算管理
  */
@@ -579,7 +585,6 @@ export const priceRefreshRenovate = data => fetch('/platform/finance/stockpile/p
 export const supplierHandoverPriceRefresh = data => fetch('/platform/settlement/supplierHandover/priceReshRenovate', data, 'POST');
 // eslint-disable-next-line no-shadow
 export const importConsignorOilPriceLink = (data) => fetch(`/platform/customer/account/importConsignorOilPriceLink?title=${data.title}&number=${data.number}`, {}, 'POST');
-
 
 // 供应商管理
 export const supplierInfoTransition = data => fetch('/platform/supplierInfoTransition/pageList', data, 'GET');

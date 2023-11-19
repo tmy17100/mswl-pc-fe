@@ -46,6 +46,8 @@
           :data='tableData'
           style='width: 100%'
           border
+          :summary-method="getSumRol"
+          :show-summary="true"
           :header-cell-style='headerCellStyle'
         >
           <el-table-column prop='standingBookMonth' label='板块' align='center' min-width='100px' />
@@ -64,7 +66,6 @@
             <el-table-column prop='taxZxPrice' label='发票号' align='center' min-width='100px' />
             <el-table-column prop='taxZxPrice' label='开票日期' align='center' min-width='100px' />
           </el-table-column>
-          <el-table-column prop='standingBookMonth' label='合计' align='center' min-width='100px' />
         </el-table>
       </div>
       <div class='paginationContainer'>
@@ -87,7 +88,7 @@ export default {
   data(){
     return{
       searchForm: {
-        type: '',
+        type: 0,
         standingBookMonth: '',
         consignorName: ''
       },
@@ -117,6 +118,30 @@ export default {
     //重置
     resetBtn(){
 
+    },
+    //表尾合计行计算方法
+    getSumRol(param) {
+      const { columns, data } = param;
+      const sums = [];
+      columns.forEach((column, index) => {
+        if (index === 0) {
+          sums[index] = '合计';
+          return;
+        }
+        const values = data.map(item => Number(item[column.property]));
+        if (column.property === 'departurePort' || column.property ==='arrivePort' || column.property==='cardNum' || column.property==='cardNum' ) {
+          sums[index] = values.reduce((prev, curr) => {
+            const value = Number(curr);
+            if (!isNaN(value)) {
+              return prev + curr;
+            } else {
+              return prev;
+            }
+          }, 0);
+          sums[index] += ''
+        }
+      });
+      return sums
     },
     contractSizeChange(row) {
       this.searchForm.rows = row;

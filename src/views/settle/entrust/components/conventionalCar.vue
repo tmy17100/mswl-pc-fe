@@ -67,95 +67,17 @@
         <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
         <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
         <el-button size='small' type='primary' @click='addBtn'>生成对账单</el-button>
+        <el-button size='small' type='primary' @click='refreshBtn'>刷新补结算</el-button>
         <!--        <el-button size='small' type='primary' @click='ledgerRevise'>修改台账月</el-button>-->
       </div>
     </div>
-    <el-row>
-      <el-col :span='24' style='text-align: end;font-size: 14px!important;' class='exportButton'>
-        <span @click='download' class='pointer'>模板下载</span>
-        <span style='cursor: pointer;display: inline-block;'>
-          <import-statement @getList='searchBtn' @changeImportLoading='changeImportLoading'
-                            :type='21'/>
-        </span>
-        <span @click='exportData'>导出数据</span>
-      </el-col>
-    </el-row>
     <div class='content'>
       <div class='tableContainer' >
-        <el-table v-loading='tableLoading' :data='tableData' style='width: 100%' border stripe
-                  ref='multipleTable'
-                  @select='handleCurrentChange' @select-all='handleCurrentChange'
-                  :reserve-selection='true'
-                  :header-cell-style="{ color: '#3B3B3B', 'font-size': '13px', 'height': '48px', background: '#E8E8E8' }"
-                  :cell-style="{ 'color': '#3b3b3b', 'font-size': '13px', 'height': '35px', }"
-                  :row-key='(row) => { return row.id }'>
-          <el-table-column type='selection' align='center' width='50px'
-                           :selectable='(row) => { return row.isReconciliation !== 1 }'/>
-          <el-table-column prop='consignorName' label='委托商' width='160px' align='center'
-                           show-overflow-tooltip/>
-          <el-table-column prop='batchNumber' label='批次号' width='160px' align='center'
-                           show-overflow-tooltip/>
-          <el-table-column prop='waybillNo' label='运单编号' width='160px' align='center'
-                           show-overflow-tooltip/>
-          <el-table-column prop='frameNumber' label='车架号' width='160px' align='center'
-                           show-overflow-tooltip/>
-          <el-table-column prop='departurePort' label='起始港' width='160px' align='center'
-                           show-overflow-tooltip/>
-          <el-table-column prop='arrivePort' label='目的港' width='160px' align='center'
-                           show-overflow-tooltip/>
-          <el-table-column prop='standingBookMonth' label='台账月' width='160px' align='center'
-                           show-overflow-tooltip/>
-          <el-table-column prop='brandName' label='品牌' width='160px' align='center'
-                           show-overflow-tooltip/>
-          <el-table-column prop='modelName' label='型号' width='160px' align='center'
-                           show-overflow-tooltip/>
-          <el-table-column prop='plannedDate' label='计划日期' width='160px' align='center'
-                           show-overflow-tooltip>
-            <template slot-scope='scope'>
-              {{ scope.row.plannedDate | tableValueFormat('plannedDate') }}
-            </template>
-          </el-table-column>
-          <el-table-column prop='deliveryDate' label='交车日期' width='160px' align='center'
-                           show-overflow-tooltip>
-            <template slot-scope='scope'>
-              {{ scope.row.deliveryDate | tableValueFormat('deliveryDate') }}
-            </template>
-          </el-table-column>
-          <el-table-column prop='taxRate' label='税率(%)' width='160px' align='center'
-                           show-overflow-tooltip/>
-          <el-table-column label='单价' width='160px' align='center' :formatter='priceFormat'
-                           show-overflow-tooltip/>
-          <el-table-column prop='taxContractPrice' label='含税合同价' width='160px' align='center'
-                           show-overflow-tooltip>
-            <template slot-scope='scope'>
-              {{ scope.row.taxContractPrice ? scope.row.taxContractPrice : '--' }}
-            </template>
-          </el-table-column>
-          <el-table-column prop='taxPreparePrice' label='含税预结算价' width='160px' align='center'
-                           show-overflow-tooltip>
-            <template slot-scope='scope'>
-              {{ scope.row.taxPreparePrice ? scope.row.taxPreparePrice : '--' }}
-            </template>
-          </el-table-column>
-          <el-table-column prop='difPrice' label='差价' width='160px' align='center'
-                           show-overflow-tooltip>
-            <template slot-scope='scope'>
-              {{ scope.row.difPrice ? scope.row.difPrice : '--' }}
-            </template>
-          </el-table-column>
-          <el-table-column prop='isReconciliation' label='生成对账单' width='160px' align='center'
-                           show-overflow-tooltip>
-            <template slot-scope='scope'>
-              {{ scope.row.isReconciliation | tableValueFormat('isReconciliation') }}
-            </template>
-          </el-table-column>
-          <el-table-column prop='taxPreparePrice' label='对账单标题' width='180px' align='center'
-                           show-overflow-tooltip>
-            <template slot-scope='scope'>
-              {{ scope.row.title ? scope.row.title : '--' }}
-            </template>
-          </el-table-column>
-        </el-table>
+        <conventional-check-table :columnOne='columnOne' :dataOne='dataOne'
+                     :columnTwo='columnTwo'
+                     :field='tableField' :childFiled='childName' @checkChange='checkChang'
+                     @exportData='exportData' ref='checkTable' @getList='searchBtn'>
+        </conventional-check-table>
       </div>
       <div class='paginationContainer'>
         <span>共{{ total }}条</span>
@@ -184,18 +106,12 @@
 </template>
 
 <script>
-import checkTable from '@/components/checkTable.vue';
+import conventionalCheckTable from '@/components/conventionalCheckTable.vue';
 import oilImport from './oilImport.vue';
 import consignorAddAccount from '@/views/settle/entrust/components/consignorAddAccount.vue';
 import consignorResourcesCarAccount
   from '@/views/settle/entrust/components/consignorResourcesCarAccount';
-import {
-  consignmentList, consignmentPage,
-  consignmentRefreshAccount, consignOrLineConsignor, consignOrLinePriceRefresh,
-  refreshAccount,
-  shippingFee, shippingFeePage,
-  updateBatchStandingBookMonth, updateStandingBookMonth,
-} from '@/service/basicfile';
+import {addSettlementFreight, shippingFeePage} from '@/service/basicfile';
 import {formatDateTime, getSessionStore} from '@/config/mUtils';
 import {baseUrl} from '@/config/env';
 import ImportStatement from '@/views/settle/entrust/components/import-statement';
@@ -203,7 +119,7 @@ import ImportStatement from '@/views/settle/entrust/components/import-statement'
 export default {
   components: {
     oilImport,
-    checkTable,
+    conventionalCheckTable,
     consignorAddAccount,
     consignorResourcesCarAccount,
     ImportStatement,
@@ -379,17 +295,16 @@ export default {
         },
         {
           id: 'th13',
+          width: '60',
+          title: '差价',
+          name: 'difPrice',
+        },
+        {
+          id: 'th14',
           width: '80',
           title: '含税合同价',
           name: 'taxContractPrice',
         },
-        {
-          id: 'th14',
-          width: '90',
-          title: '不含税合同价',
-          name: 'contractPrice',
-        },
-        // {id:'th15',width:'90', title:'预结算方式', name: 'prepareType'},
         {
           id: 'th15',
           width: '100',
@@ -398,24 +313,12 @@ export default {
         },
         {
           id: 'th16',
-          width: '110',
-          title: '不含税预结算价',
-          name: 'preparePrice',
-        },
-        {
-          id: 'th17',
-          width: '80',
-          title: '油价联动金额',
-          name: 'oilPrice',
-        },
-        {
-          id: 'th18',
           width: '80',
           title: '生成对账单',
           name: 'isReconciliation',
         },
         {
-          id: 'th18',
+          id: 'th17',
           width: '120',
           title: '对账单编号',
           name: 'title',
@@ -452,17 +355,16 @@ export default {
         },
         {
           id: 'td-th5',
-          width: '150',
-          title: '含税合同价',
-          name: 'taxContractPrice',
+          width: '60',
+          title: '差价',
+          name: 'difPrice',
         },
         {
           id: 'td-th6',
           width: '150',
-          title: '不含税合同价',
-          name: 'contractPrice',
+          title: '含税合同价',
+          name: 'taxContractPrice',
         },
-        // {id:'td-th5', width:'120', title:'预结算方式', name: 'prepareType'},
         {
           id: 'td-th7',
           width: '150',
@@ -471,18 +373,6 @@ export default {
         },
         {
           id: 'td-th8',
-          width: '150',
-          title: '不含税预结算价',
-          name: 'preparePrice',
-        },
-        {
-          id: 'td-th9',
-          width: '80',
-          title: '油价联动金额',
-          name: 'oilPrice',
-        },
-        {
-          id: 'th18',
           width: '120',
           title: '对账单编号',
           name: 'title',
@@ -563,7 +453,6 @@ export default {
       };
     },
   },
-  watch: {},
   mounted() {
     // this.allTrSelect(this.dataOne);
     // this.searchBtn();
@@ -590,6 +479,28 @@ export default {
     searchBtn() {
       this.page = 1;
       this._shippingFeeSettlement();
+    },
+    //刷新补结算
+    async refreshBtn() {
+      const data = {
+        consignorName: this.entrustIpt, // 委托商
+        batchNumber: this.batchIpt, // 批次号
+        waybillNo: this.waybillIpt, // 运单编号
+        frameNumber: this.chassisIpt, // 车架号
+        brandName: this.brandIpt, // 品牌名称
+        standingBookMonth: this.monthIpt, // 台账月
+        transportationTerms: this.termsIpt, // 运输方式
+        planStartDate: this.timeIpt[0] === undefined ? '' : this.timeIpt[0], // 计划日期
+        planEndDate: this.timeIpt[1] === undefined ? '' : this.timeIpt[1], // 计划日期后
+        deliveryStartDate: this.dealersIpt[0] === undefined ? '' : this.dealersIpt[0], // 交车日期
+        deliveryEndDate: this.dealersIpt[1] === undefined ? '' : this.dealersIpt[1], // 交车日期后
+        isReconciliation: '', // 是否生成对账单
+      };
+      this.importLoading = true
+      const res = await addSettlementFreight(data)
+      this.importLoading = false
+      if (res.status !== 0) return this.$message.warning(res.message);
+      await this._shippingFeeSettlement()
     },
     dateChange1(val) {
       if (this.timeIpt[1] && this.timeIpt[0] && (this.timeIpt[1] <= this.timeIpt[0])) {
@@ -748,33 +659,12 @@ export default {
         page: this.page,
         rows: this.size,
       };
-      this.tableLoading = true
-      const res = await shippingFeePage(data);
-      this.tableLoading = false
-      if (res.status !== 0) return this.$message.warning(res.message);
-      this.tableData = res.data.records;
-      this.total = res.data.total;
-    },
-    // 分页查询 -- 调用查询接口
-    async shippingFees(data) {
-      this.dataOne = [];
       this.importLoading = true
       const res = await shippingFeePage(data);
       this.importLoading = false
-      if (data.status !== 0) return this.$message.warning(data.message);
-      this.dataOne = data.data.records;
+      if (res.status !== 0) return this.$message.warning(res.message);
+      this.dataOne = res.data.records;
       this.total = res.data.total;
-      // const newRes = res.data.records.map(item => ({
-      //   ...item,
-      // }));
-      // newRes.forEach((item) => {
-      //   !item.childs ? item.childs = [] : item.childs;
-      //   this.dataOne.push(item);
-      // });
-      // this.$forceUpdate();
-      // this.$nextTick(() => {
-      //   this.$refs.checkTable.defaultSelect(this.checkData, this.dataOne);
-      // });
     },
     // 多选事件触发
     handleCurrentChange(val) {

@@ -126,6 +126,8 @@ export const updateStandingBook = data => fetch('/platform/settlement/supplierPo
 export const refreshSettlement = data => fetch('/platform/settlement/supplierPortOther/refreshSettlement', data, 'POST');
 // 结算管理->供应商结算管理->港口费用结算->操作费->刷新结算
 export const operationRefreshSettlement = id => fetch(`/platform/settlement/supplierPortOperation/addSettlementPort?type=${id}`, {}, 'POST');
+// 结算管理->供应商结算管理->港口费用结算->操作费->刷新补结算
+export const operationAddRefreshSettlement = data => fetch('/platform/settlement/supplierPortOperation/add/addSettlementPort', data, 'POST');
 
 // 堆存费->分页查询
 export const storageList = data => fetch('/platform/finance/stockpile/pageList', data, 'POST');

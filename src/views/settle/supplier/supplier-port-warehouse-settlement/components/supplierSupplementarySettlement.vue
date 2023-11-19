@@ -37,6 +37,7 @@
           </el-button>
           <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
           <el-button size='small' type='primary' @click='generateStatement'>生成对账单</el-button>
+          <el-button size='small' type='primary' @click='refreshBtn'>刷新补结算</el-button>
         </el-form-item>
       </el-form>
     </div>
@@ -110,6 +111,7 @@ import supplierStatement
 import ModifyLedgerMonth
   from '@/views/settle/supplier/supplier-port-warehouse-settlement/components/modifyLedgerMonth';
 import {
+  supplierPortWarehouseSettlementAddRefresh,
   supplierPortWarehouseSettlementList, supplierPortWarehouseSettlementPageList,
   supplierPortWarehouseSettlementRefresh,
 } from '@/service/warehouse';
@@ -117,6 +119,7 @@ import { getSessionStore } from '@/config/mUtils';
 import { baseUrl } from '@/config/env';
 import BatchImport from '@/components/batchImport';
 import ImportStatement from "@/views/settle/entrust/components/import-statement.vue";
+import {addSettlementFreight} from "@/service/basicfile";
 
 export default {
   name: 'supplierPortWarehouseSettlement',
@@ -237,6 +240,17 @@ export default {
     // 重置
     resetBtn() {
       this.searchForm = JSON.parse(JSON.stringify(this.defaultSearchForm));
+    },
+    //刷新补结算
+    async refreshBtn() {
+      this.tableLoading = true;
+      const {
+        status,
+        message,
+      } = await supplierPortWarehouseSettlementAddRefresh(this.searchForm);
+      this.tableLoading = false;
+      if (status !== 0) return this.$message.warning(message);
+      await this.getTableData()
     },
     // 获取表格数据
     async getTableData() {

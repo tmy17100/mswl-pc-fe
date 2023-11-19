@@ -142,9 +142,9 @@
             <span>其他对账单</span>
           </template>
           <el-menu-item-group>
-            <el-menu-item index='/settle/exceedContract' v-has="'pc_reckoning_other_exceeding'">
-              补结算管理
-            </el-menu-item>
+<!--            <el-menu-item index='/settle/exceedContract' v-has="'pc_reckoning_other_exceeding'">-->
+<!--              补结算管理-->
+<!--            </el-menu-item>-->
             <el-menu-item index='/settle/deferInvoicing' v-has="'pc_reckoning_other_suspend'">
               暂缓开票对账单
             </el-menu-item>

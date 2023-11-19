@@ -198,6 +198,15 @@ export default {
           case 2:
             return '部分生成';
         }
+      } else if (rowName == 'isAdd') {
+        switch (parseInt(val)) {
+          case 0:
+            return '否';
+          case 1:
+            return '是';
+          default:
+            return '否'
+        }
       } else if (rowName == 'plannedDate') {
         return val ? formatDateTime(val, 'yyyy-mm-dd') : '';
       } else if (rowName == 'dispatchDate') {

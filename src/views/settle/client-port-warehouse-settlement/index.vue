@@ -35,6 +35,13 @@
             <el-option label='部分生成' :value='2' />
           </el-select>
         </el-form-item>
+        <el-form-item label='是否生成补结算:'>
+          <el-select v-model='searchForm.isAdd' size='mini' placeholder='请选择是否生成补结算'>
+            <el-option label='全部' value='' />
+            <el-option label='是' :value='1' />
+            <el-option label='否' :value='0' />
+          </el-select>
+        </el-form-item>
         <el-form-item>
           <el-button size='small' style='margin-left: 10px;' class='searchBtn' @click='searchBtn'>
             查询
@@ -79,12 +86,14 @@
         <el-table-column label='作业数量' prop='taskNum' align='center' />
         <el-table-column label='结算方式' prop='settlementStyle' align='center'
                          :formatter='settlementStyleFormat' />
-        <el-table-column label='税率（%）' prop='taxRate' align='center' />
-        <el-table-column label='含税金额' prop='taxPrice' align='center' />
-        <el-table-column label='不含税金额' prop='price' align='center' />
+        <el-table-column label='税率（%）' prop='taxRate' align='center'  width="90"/>
+        <el-table-column label='含税金额' prop='taxPrice' align='center'  width="130"/>
+        <el-table-column label='不含税金额' prop='price' align='center'  width="130"/>
+        <el-table-column label='是否生成补结算' prop='isAdd' align='center' width="130"
+                         :formatter='isAddFormat' />
         <el-table-column label='是否生成对账单' prop='isReconciliation' align='center' width="180"
                          :formatter='isReconciliationFormat' />
-        <el-table-column label='对账单编号' prop='title' align='center' />
+        <el-table-column label='对账单编号' prop='title' align='center'  width="100"/>
       </el-table>
       <div class='paginationContainer'>
         <el-pagination
@@ -142,6 +151,7 @@
           standingBookMonth: '',
           brand: '',
           isReconciliation: '',
+          isAdd: '',
           page: 1,
           rows: 10,
         },
@@ -194,12 +204,6 @@
         this.$nextTick(() => {
           this.total = 0;
         });
-      },
-      formattedStandingBookMonth(){
-        const date = new Date(this.searchForm.standingBookMonth);
-        const year = date.getFullYear();
-        const month = (date.getMonth() + 1).toString().padStart(2, '0');
-        return `${year}${month}`;
       },
       /**
        * 生成对账单
@@ -277,6 +281,17 @@
             return '是';
           case 2:
             return '部分生成';
+        }
+      },
+      // 是否生成补结算格式化
+      isAddFormat(row, column, cellValue) {
+        switch (cellValue) {
+          case 0:
+            return '否';
+          case 1:
+            return '是';
+          case null:
+            return '否'
         }
       },
       // 查询

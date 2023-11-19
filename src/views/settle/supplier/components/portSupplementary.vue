@@ -65,8 +65,8 @@
           <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
           <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
           <el-button size='small' type='primary' @click='addBtn'>生成对账单</el-button>
+          <el-button size='small' type='primary' @click='refreshBtn'>刷新补结算</el-button>
         </el-form-item>
-
       </el-form>
     </div>
     <el-row>
@@ -174,7 +174,10 @@ import {
   supplierPortOperationPageList,
   customerAdd,
   deductionInvoicingCostGetAllByCompanyId,
-  operationRefreshSettlement, operationUpdateBookMonth, supplierPortOperationPage,
+  operationRefreshSettlement,
+  operationUpdateBookMonth,
+  supplierPortOperationPage,
+  operationAddRefreshSettlement,
 } from '@/service/getData';
 import {formatTime, getSessionStore} from '@/config/mUtils';
 import operationAddAccountState from '@/views/settle/supplier/components/operationAddAccountState.vue';
@@ -182,6 +185,7 @@ import otherAdd from './otherAdd.vue';
 import {baseUrl} from '@/config/env';
 import ImportStatement from '@/views/settle/entrust/components/import-statement';
 import OperationBatchImport from './operation-components/operationBatchImport';
+import {portOperateAddPriceRefreshRenovate} from "@/service/basicfile";
 
 export default {
   components: {
@@ -572,6 +576,18 @@ export default {
       this.form.page = 1;
       this.form.rows = 10;
       this.operationDate = ['', ''];
+    },
+    //刷新补结算
+    async refreshBtn() {
+      this.tableLoad = true;
+      const res = await operationAddRefreshSettlement({
+        ...this.form,
+        startDate: this.operationDate ? this.operationDate[0] : '',
+        endDate: this.operationDate ? this.operationDate[1] : '',
+      });
+      this.tableLoad = false;
+      if (res.status !== 0) return this.$message.error(res.message);
+      await this._supplierPortOperationPageList()
     },
     contractSizeChange(row) {
       this.form.rows = row;

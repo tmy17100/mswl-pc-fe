@@ -70,6 +70,14 @@
                      :value='item.value'/>
         </el-select>
       </div>
+      <div class='navContainer' style='width: 270px'>
+        <p style='width:120px !important'>是否生成补结算：</p>
+        <el-select v-model='isAdd' filterable size='mini' style='width:150px'
+                   placeholder='请选择'>
+          <el-option v-for='item in addOption' :key='item.label' :label='item.label'
+                     :value='item.value'/>
+        </el-select>
+      </div>
       <div class='navBtn'>
         <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
         <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
@@ -163,6 +171,8 @@
               {{ scope.row.isReconciliation | tableValueFormat('isReconciliation') }}
             </template>
           </el-table-column>
+          <el-table-column prop='isAdd' label='是否生成补结算' width='160px' align='center'
+                           show-overflow-tooltip :formatter="isAddFormat"/>
           <el-table-column prop='title' label='对账单标题' width='180px' align='center'
                            show-overflow-tooltip>
             <template slot-scope='scope'>
@@ -277,6 +287,7 @@ import {baseUrl} from '@/config/env';
 import ImportStatement from '@/views/settle/entrust/components/import-statement';
 import ConventionalCar from "@/views/settle/entrust/components/conventionalCar.vue";
 import ResourceVehicle from "@/views/settle/entrust/components/resourceVehicle.vue";
+import {format} from "echarts/lib/export";
 
 export default {
   components: {
@@ -301,6 +312,7 @@ export default {
       dealersIpt: ['', ''], // 交车日期
       timeIpt: ['', ''], // 计划日期
       stateIpt: '', // 是否生成对账单
+      isAdd: '',//是否生成补结算
       termsIpt: '', // 运输方式
       // 是否生成对账单下拉数据
       stateOption: [
@@ -320,6 +332,21 @@ export default {
           value: 2,
           label: '部分生成',
         },
+      ],
+      // 是否生成补结算下拉数据
+      addOption: [
+        {
+          value: '',
+          label: '全部',
+        },
+        {
+          value: 0,
+          label: '否',
+        },
+        {
+          value: 1,
+          label: '是',
+        }
       ],
       // 运输方式
       termsOption: [
@@ -495,12 +522,18 @@ export default {
         },
         {
           id: 'th18',
+          width: '130',
+          title: '是否生成补结算',
+          name: 'isAdd',
+        },
+        {
+          id: 'th19',
           width: '80',
           title: '生成对账单',
           name: 'isReconciliation',
         },
         {
-          id: 'th18',
+          id: 'th20',
           width: '120',
           title: '对账单编号',
           name: 'title',
@@ -611,11 +644,21 @@ export default {
           case 2:
             return '部分生成';
         }
-      } else if (rowName === 'plannedDate') {
+      }else if (rowName === 'isAdd') {
+        if (val === null) {
+          return '否';
+        }
+        switch (parseInt(val)) {
+          case 0:
+            return '否';
+          case 1:
+            return '是';
+        }
+      }else if (rowName === 'plannedDate') {
         return val ? formatDateTime(val, 'yyyy-mm-dd') : '';
       } else if (rowName === 'dispatchDate') {
         return val ? formatDateTime(val, 'yyyy-mm-dd') : '';
-      } else {
+      }  else {
         return val;
       }
     },
@@ -654,6 +697,17 @@ export default {
     // this.searchBtn();
   },
   methods: {
+    // 是否生成补结算格式化
+    isAddFormat(row, column, cellValue) {
+      switch (cellValue) {
+        case 0:
+          return '否';
+        case 1:
+          return '是';
+        default:
+          return '否'
+      }
+    },
     priceFormat(row) {
       if (row.taxContractPrice && row.carNumber) return row.taxContractPrice / row.carNumber;
       return '--';
@@ -679,6 +733,7 @@ export default {
       this.dealersIpt = ['', ''];
       this.timeIpt = ['', ''];
       this.termsIpt = '';
+      this.isAdd = ''
     },
     // 页面查询调用方法
     searchBtn() {
@@ -874,6 +929,7 @@ export default {
         deliveryStartDate: this.dealersIpt[0] || '',
         deliveryEndDate: this.dealersIpt[1] || '',
         isReconciliation: this.stateIpt,
+        isAdd: this.isAdd,
       }
       if (this.carType === 1) {
         window.location.href = `${url}?access_token=${token}&consignorName=${this.entrustIpt}&batchNumber=${this.batchIpt}&waybillNo=${this.waybillIpt}&frameNumber=${this.chassisIpt}&brandName=${this.brandIpt}&standingBookMonth=${this.monthIpt}&transportationTerms=${this.termsIpt}&planStartDate=${this.timeIpt[0]}&planEndDate=${this.timeIpt[1]}&deliveryStartDate=${this.dealersIpt[0]}&deliveryEndDate=${this.dealersIpt[1]}&isReconciliation=${this.stateIpt}`;
@@ -897,7 +953,8 @@ export default {
         planEndDate: this.timeIpt[1] === undefined ? '' : this.timeIpt[1], // 计划日期后
         deliveryStartDate: this.dealersIpt[0] === undefined ? '' : this.dealersIpt[0], // 交车日期
         deliveryEndDate: this.dealersIpt[1] === undefined ? '' : this.dealersIpt[1], // 交车日期后
-        isReconciliation: this.stateIpt, // 是否生成对账书
+        isReconciliation: this.stateIpt, // 是否生成对账单
+        isAdd: this.isAdd,// 是否生成补结算
         page: this.page,
         rows: this.size,
       };
@@ -916,7 +973,6 @@ export default {
     },
     // 分页查询 -- 调用查询接口
     async shippingFees(data) {
-      console.log(data);
       const temp = this.dataOne;
       this.dataOne = [];
       this.$refs.checkTable.loadTable = this.importLoading = true;
@@ -960,6 +1016,13 @@ export default {
         frameNumber: this.chassisIpt, // 车架号
         brandName: this.brandIpt, // 品牌名称
         standingBookMonth: this.monthIpt, // 台账月
+        transportationTerms: this.termsIpt, // 运输方式
+        planStartDate: this.timeIpt[0] === undefined ? '' : this.timeIpt[0], // 计划日期
+        planEndDate: this.timeIpt[1] === undefined ? '' : this.timeIpt[1], // 计划日期后
+        deliveryStartDate: this.dealersIpt[0] === undefined ? '' : this.dealersIpt[0], // 交车日期
+        deliveryEndDate: this.dealersIpt[1] === undefined ? '' : this.dealersIpt[1], // 交车日期后
+        isReconciliation: this.stateIpt, // 是否生成对账单
+        isAdd: this.isAdd,// 是否生成补结算
       };
       const {
         status,

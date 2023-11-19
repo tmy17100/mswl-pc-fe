@@ -45,7 +45,7 @@ export const
     // 结算管理-委托商结算管理-港口库房结算-END
     // 结算管理-委托商结算管理-港口库房补结算-START
     clientPortWarehouseSettlementPage = (data) => fetch('/platform/settlement/consignorPortAndWarehouse/add/pageList', data, 'GET'),
-    clientPortWarehouseSettlementAdd = (data) => fetch('/platform/settlement/consignorPortAndWarehouse/add/addSettlementFreight', data, 'GET'),
+    clientPortWarehouseSettlementAdd = (data) => fetch('/platform/settlement/consignorPortAndWarehouse/add/addSettlementFreight', data, 'POST'),
     clientUpdateBatchStandingBookMonth = (data) => fetch('/platform/settlement/consignorPortAndWarehouse/add/updateBatchStandingBookMonth', data, 'GET'),
     // 结算管理-委托商结算管理-港口库房补结算-END
     // 结算管理-供应商结算管理-港口库房结算-START
@@ -55,6 +55,7 @@ export const
     // 结算管理-供应商结算管理-港口库房结算-END
     // 结算管理-供应商结算管理-港口库房补结算-START
     supplierPortWarehouseSettlementPageList = (data) => fetch('/platform/settlement/supplierPortAndWarehouse/add/pageList', data, 'GET'),
+    supplierPortWarehouseSettlementAddRefresh = (data) => fetch('/platform/settlement/supplierPortAndWarehouse/add/addSettlementFreight', data, 'POST'),
     // 结算管理-供应商结算管理-港口库房补结算-END
     // 结算管理-台账管理-港口库房台账-START
     portWarehouseLedgerList = (data) => fetch('/platform/settlement/portAndWarehouse/getPage', data, 'GET'),

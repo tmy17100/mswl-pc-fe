@@ -464,7 +464,7 @@ export default {
           this.$refs.clientElseStatementInfoRef.dialogOpen(row.id,row.reconciliator);
           break;
         case 'submitReview':
-          this.$refs.submitReviewRef.dialogOpen(row.id);
+          this.$refs.submitReviewRef.dialogOpen(row.id,row.reconciliator);
           break;
         case 'cancelReview':
           this.cancelReview(row.id,row.reconciliator);

@@ -51,6 +51,13 @@
             <el-option label='否' value='0'></el-option>
           </el-select>
         </el-form-item>
+        <el-form-item label='是否生成补结算:' label-width='130px'>
+          <el-select v-model='form.isAdd' size='mini' placeholder='请选择是否生成补结算'>
+            <el-option label='全部' value='' />
+            <el-option label='是' :value='1' />
+            <el-option label='否' :value='0' />
+          </el-select>
+        </el-form-item>
         <el-form-item>
           <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
           <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
@@ -140,7 +147,11 @@
           <el-table-column prop='taxPreparePrice' label='含税预结算价' align='center'/>
           <el-table-column prop='preparePrice' label='不含税预结算价' width='110' align='center'/>
           <el-table-column prop='oilPrice' label='油价联动金额' width='100' align='center'/>
-          <el-table-column prop='isReconciliation' label='生成对账单' align='center'>
+          <el-table-column prop='isAdd' label='是否生成补结算' align='center' width='180' >
+            <template slot-scope='scope'>{{ scope.row.isAdd |isAddFormat }}
+            </template>
+          </el-table-column>
+          <el-table-column prop='isReconciliation' label='生成对账单' align='center' >
             <template slot-scope='scope'>{{ scope.row.isReconciliation |isReconciliationFormat }}
             </template>
           </el-table-column>
@@ -270,6 +281,7 @@ export default {
         planTime: ['', ''], // 计划日期
         dealer: ['', ''], // 交车日期
         isRecon: '', // 是否生成账单
+        isAdd: '', // 是否生成补结算
         title:'',
         page: 1,
         rows: 10,
@@ -356,6 +368,16 @@ export default {
           return '是';
       }
     },
+    isAddFormat(value) {
+      switch (value) {
+        case 0:
+          return '否';
+        case 1:
+          return '是';
+        case null:
+          return '否';
+      }
+    },
     formatTime(val) {
       if (val) {
         return formatTime(val, 'yyyy-mm-dd ');
@@ -385,6 +407,7 @@ export default {
         deliveryStartDate: this.form.dealer[0] || '',
         deliveryEndDate: this.form.dealer[1] || '',
         isReconciliation: this.form.isRecon,
+        isAdd: this.form.isAdd,
         title:this.form.title,
       }
       window.exportExcel(`${baseUrl}/platform/settlement/supplierLine/exportXls?access_token=${token}`, exportParams, '供应商公路托运费结算');
@@ -416,6 +439,7 @@ export default {
         deliveryStartDate: this.form.dealer[0] || '',
         deliveryEndDate: this.form.dealer[1] || '',
         isReconciliation: isRecon,
+        isAdd: this.form.isAdd,
         page,
         rows,
       });
@@ -517,7 +541,7 @@ export default {
       this.tableLoad = false;
       if (res.status !== 0) return this.$message.error(res.message);
       this.$message.success(res.message);
-      this._supplierLinePageList(0);
+      await this._supplierLinePageList(0);
     },
     // 查询
     searchBtn() {
@@ -584,6 +608,7 @@ export default {
         frameNumber: this.form.frame,
         brandName: this.form.brand,
         standingBookMonth: this.form.month,
+        isAdd: this.form.isAdd,
       });
       this.importLoading = false;
       if (status !== 0) return this.$message.warning(message);
