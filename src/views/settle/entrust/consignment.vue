@@ -1027,7 +1027,7 @@ export default {
       const {
         status,
         message,
-      } = carType === 0 ? await consignOrLinePriceRefresh(data) : await consignOrLineConsignor();
+      } = carType === 0 ? await consignOrLinePriceRefresh(data) : await consignOrLineConsignor(data);
       this.importLoading = false;
       if (status !== 0) return this.$message.warning(message);
       this.$message.success(message);
