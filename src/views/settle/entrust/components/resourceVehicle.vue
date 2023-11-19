@@ -175,7 +175,11 @@
 import checkTable from '@/components/checkTable.vue';
 import consignorResourcesCarAddAccount
   from '@/views/settle/entrust/components/consignorResourcesCarAddAccount';
-import {addSettlementFreight, consignmentPage} from '@/service/basicfile';
+import {
+  addSettlementFreight,
+  addSettlementFreightResources,
+  consignmentPage
+} from '@/service/basicfile';
 import {formatDateTime, getSessionStore} from '@/config/mUtils';
 import {baseUrl} from '@/config/env';
 import ImportStatement from '@/views/settle/entrust/components/import-statement';
@@ -590,7 +594,7 @@ export default {
         isReconciliation: '', // 是否生成对账单
       };
       this.tableLoading = true
-      const res = await addSettlementFreight(data)
+      const res = await addSettlementFreightResources(data)
       this.tableLoading = false
       if (res.status !== 0) return this.$message.warning(res.message);
       this._shippingFeeSettlement()

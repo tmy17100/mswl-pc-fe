@@ -111,7 +111,11 @@ import oilImport from './oilImport.vue';
 import consignorAddAccount from '@/views/settle/entrust/components/consignorAddAccount.vue';
 import consignorResourcesCarAccount
   from '@/views/settle/entrust/components/consignorResourcesCarAccount';
-import {addSettlementFreight, shippingFeePage} from '@/service/basicfile';
+import {
+  addSettlementFreight,
+  addSettlementFreightConsignor,
+  shippingFeePage
+} from '@/service/basicfile';
 import {formatDateTime, getSessionStore} from '@/config/mUtils';
 import {baseUrl} from '@/config/env';
 import ImportStatement from '@/views/settle/entrust/components/import-statement';
@@ -497,7 +501,7 @@ export default {
         isReconciliation: '', // 是否生成对账单
       };
       this.importLoading = true
-      const res = await addSettlementFreight(data)
+      const res = await addSettlementFreightConsignor(data)
       this.importLoading = false
       if (res.status !== 0) return this.$message.warning(res.message);
       await this._shippingFeeSettlement()

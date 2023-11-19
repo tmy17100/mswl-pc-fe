@@ -522,9 +522,10 @@ export const consignmentList = data => fetch('/platform/settlement/consignorLine
 // 委托商-托运费补结算-常规车-分页
 export const shippingFeePage = data => fetch('/platform/settlement/consignorLine/add/pageList', data, 'POST');
 // 委托商-托运费补结算-常规车-刷新补结算
-export const addSettlementFreight = data => fetch('/platform/settlement/consignorLine/add/addResourcesConsignorFreight', data, 'POST');
+export const addSettlementFreightConsignor = data => fetch('/platform/settlement/consignorLine/add/addSettlementFreight', data, 'POST');
 
-
+// 委托商-托运费补结算-资源车-刷新补结算
+export const addSettlementFreightResources = data => fetch('/platform/settlement/consignorLine/add/addResourcesConsignorFreight', data, 'POST');
 // 委托商-托运费补结算-资源车-分页
 export const consignmentPage = data => fetch('/platform/settlement/consignorLine/add/resourceVehiclePageList', data, 'GET');
 /**
