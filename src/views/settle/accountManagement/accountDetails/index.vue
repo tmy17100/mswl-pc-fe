@@ -95,8 +95,8 @@
           <el-button size='small' type='primary' @click='refreshActualSettlementPrice'>
             实际结算价格刷新
           </el-button>
-          <el-button size='small' type='primary' @click='correctionAndAdjustment'>纠错调账
-          </el-button>
+<!--          <el-button size='small' type='primary' @click='correctionAndAdjustment'>纠错调账
+          </el-button>-->
         </el-form-item>
       </el-form>
     </div>
@@ -770,7 +770,7 @@ export default {
       } = await refreshActualSettlementPrice({
         consignorName: this.searchForm.consignorName,
         supplierName: this.searchForm.supplierName,
-        type: this.searchForm.typeStrs
+        typeStrs: this.searchForm.typeStrs
       })
       if (status !== 0) return this.$message.warning(message);
       // 表格刷新

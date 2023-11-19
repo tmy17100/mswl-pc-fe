@@ -161,7 +161,7 @@
             <template slot-scope='scope'>{{ scope.row.isReconciliation|isReconciliationFormat }}
             </template>
           </el-table-column>
-          <el-table-column label='对账单编号' prop='settNo' align='center' />
+          <el-table-column label='对账单标题' prop='settNo' align='center' />
         </el-table>
       </div>
       <div class='paginationContainer'>
@@ -944,10 +944,15 @@ export default {
     // 价格刷新
     async priceRefresh() {
       this.importLoading = true;
+      const obj ={
+        ...this.form,
+        startDate: this.operationDate ? this.operationDate[0] : '',
+        endDate: this.operationDate ? this.operationDate[1] : '',
+      }
       const {
         status,
         message,
-      } = await portOperatePriceRefreshRenovate();
+      } = await portOperatePriceRefreshRenovate(obj);
       this.importLoading = false;
       if (status !== 0) return this.$message.warning(message);
       this.$message.success(message);

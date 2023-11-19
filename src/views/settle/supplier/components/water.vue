@@ -662,6 +662,12 @@ export default {
         frameNumber: this.form.frame,
         brandName: this.form.brand,
         standingBookMonth: this.form.month,
+        planStartDate: this.form.planTime[0] || '',
+        planEndDate: this.form.planTime[1] || '',
+        deliveryStartDate: this.form.dealer[0] || '',
+        deliveryEndDate: this.form.dealer[1] || '',
+        isReconciliation: isRecon,
+        isAdd: this.form.isAdd,
       });
       this.importLoading = false;
       if (status !== 0) return this.$message.warning(message);
