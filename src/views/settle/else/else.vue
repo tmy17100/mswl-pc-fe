@@ -289,6 +289,13 @@
                 >提交对账
               </el-button>
               <el-button
+                v-if="scope.row.isStatement === 1"
+                size="mini"
+                type="primary"
+                @click="cancelReferClick(scope.row.id)"
+              >取消对账
+              </el-button>
+              <el-button
                 size="mini"
                 type="primary"
                 @click="confirmBtn(scope.row.id, scope.row.standingBookMonth)">
@@ -800,7 +807,7 @@
     getReconciliation,
     settlementId,
     addStandingBookMonth,
-    addAttachment,
+    addAttachment, cancelRefer,
   } from '@/service/contract';
   import { highwayLineSelectList, highwayLineSelectWaterSupplier } from '@/service/financial';
   import { assignVehicle, supplierListSelectPort } from '@/service/vehiclelog';
@@ -1824,7 +1831,21 @@
         this.otherId = row.id;
         this.billSearch();
       },
-
+      //取消对账
+      cancelReferClick(id){
+        this.$confirm('确定要取消对账吗？', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning',
+        })
+          .then(async () => {
+            let res = await cancelRefer(id);
+            if (res.status !== 0) return this.$message.error(res.message);
+            this.$message.success(res.message);
+            this.searchBtn();
+          })
+          .catch(() => {});
+      },
       //台账月
       confirmBtn(id) {
         //打开弹窗

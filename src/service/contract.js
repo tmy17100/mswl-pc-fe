@@ -113,6 +113,8 @@ export const toExamine = (data) => fetch(`/platform/othercost/auditPageList`, da
 export const cancelAudit = (id) => fetch(`/platform/othercost/cancelApplyFor/${id}`, {}, 'POST');
 // 删除
 export const delOtherNew = (id) => fetch(`/platform/othercost/delete/${id}`, {}, 'POST');
+//取消对账
+export const cancelRefer = (id) => fetch(`/platform/othercost/cancel${id}`, {}, 'POST');
 // 详情
 export const detailList = (id) => fetch(`/platform/othercost/detail/${id}`, {}, 'GET');
 // 重新提交
