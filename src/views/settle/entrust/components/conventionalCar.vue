@@ -112,7 +112,6 @@ import consignorAddAccount from '@/views/settle/entrust/components/consignorAddA
 import consignorResourcesCarAccount
   from '@/views/settle/entrust/components/consignorResourcesCarAccount';
 import {
-  addSettlementFreight,
   addSettlementFreightConsignor,
   shippingFeePage
 } from '@/service/basicfile';
@@ -267,13 +266,13 @@ export default {
           name: 'arrivePlace',
         },
         {
-          id: 'th19',
+          id: 'th8',
           width: '120',
           title: '台账月',
           name: 'standingBookMonth',
         },
         {
-          id: 'th8',
+          id: 'th9',
           width: '110',
           title: '计划日期',
           name: 'plannedDate',

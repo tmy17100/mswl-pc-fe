@@ -20,18 +20,24 @@
                 <!-- <span>原委托商:{{oldSupplier}}</span> -->
               </div>
               <el-row>
-                <el-col :span='14'>
+                <el-col :span='8'>
                   <el-form-item label='含税合同价:' label-width='120px'>
                     {{ sumIncluded }}
                   </el-form-item>
                 </el-col>
-                <el-col :span='10'>
+                <el-col :span='8'>
                   <el-form-item label='含税预结算价:' label-width='120px'>
                     <div style='display: flex;flex-direction: row;align-items: center;'>
                       <div>{{ sumNotIncluded }}</div>
                     </div>
                   </el-form-item>
-
+                </el-col>
+                <el-col :span='8'>
+                  <el-form-item label='差价:' label-width='120px'>
+                    <div style='display: flex;flex-direction: row;align-items: center;'>
+                      <div>{{ difPrice }}</div>
+                    </div>
+                  </el-form-item>
                 </el-col>
               </el-row>
               <el-form-item label='标题:' prop='title' label-width='120px'>
@@ -59,11 +65,14 @@
             <div class='operation'>
               <div class='total' style='margin-left: 35px'>
                 <el-row style='margin-bottom: 10px'>
-                  <el-col :span='9' style='font-size: 14px;color: #606266;font-weight: 700;'>
+                  <el-col :span='8' style='font-size: 14px;color: #606266;font-weight: 700;'>
                     含税合同价:{{ sumIncluded }}
                   </el-col>
-                  <el-col :span='9' style='font-size: 14px;color: #606266;font-weight: 700;'>
+                  <el-col :span='8' style='font-size: 14px;color: #606266;font-weight: 700;'>
                     含税预结算价:{{ sumNotIncluded }}
+                  </el-col>
+                  <el-col :span='8' style='font-size: 14px;color: #606266;font-weight: 700;'>
+                    差价:{{ difPrice }}
                   </el-col>
                 </el-row>
               </div>
@@ -89,10 +98,22 @@
                                    show-overflow-tooltip />
                   <el-table-column prop='modelName' label='型号' align='center'
                                    show-overflow-tooltip />
-                  <el-table-column prop='departurePort' label='起始地' min-width='150' align='center'
-                                   show-overflow-tooltip/>
-                  <el-table-column prop='arrivePort' label='交车地' min-width='150' align='center'
-                                   show-overflow-tooltip/>
+                  <el-table-column label='起始地' min-width='150' align='center'
+                                   show-overflow-tooltip>
+                    <template slot-scope="scope">
+                      <span>
+                        {{ scope.row.departurePlaceType === 1? scope.row.departurePlace: scope.row.departurePort }}
+                      </span>
+                    </template>
+                  </el-table-column>
+                  <el-table-column label='交车地' min-width='150' align='center'
+                                   show-overflow-tooltip>
+                    <template slot-scope="scope">
+                      <span>
+                       {{ scope.row.arrivePlaceType === 1? scope.row.arrivePlace: scope.row.arrivePort }}
+                      </span>
+                    </template>
+                  </el-table-column>
                   <el-table-column prop='standingBookMonth' label='台账月' min-width='100'
                                    align='center' show-overflow-tooltip />
                   <el-table-column prop='taxContractPrice' label='含税合同价'
@@ -187,10 +208,9 @@ export default {
       informationData: {
         supplier: '', // 供应商
         Settlement:1,//结算方式
-        sumIncluded: '', // 合计含税费用
-        sumNotIncluded: '', // 合计不含税费用
-        sumBudget: '', // 合计含税预结算费用
-        sumNotBudget: '', // 合计不含税预结算费用
+        sumIncluded: '', // 合计含税合同
+        sumNotIncluded: '', // 合计含税预结算
+        difPrice: '', // 合计差价
         title: '', //
         remark: '',
       },
@@ -203,6 +223,7 @@ export default {
       otherNotIncluded: 0,
       sumIncluded: 0,
       sumNotIncluded: 0,
+      difPrice: 0,
       sumBudget: 0,
       sumNotBudget: 0,
       oldSupplier: '', // 原供应商
@@ -222,16 +243,16 @@ export default {
   watch: {
     // 监听已选择运单
     tableData(val) {
-      // 运单费用含税费用
+      // 含税合同价
       this.sumIncluded = this.calculation(val, 'taxContractPrice');
-      // 运单费用不含税费用
+      // 含税预结算价
       this.sumNotIncluded = this.calculation(val, 'taxPreparePrice');
+      //差价
+      this.difPrice = this.calculation(val,'difPrice')
       this.informationData.sumIncluded = this.calculation(this.tableData, 'taxContractPrice');
       this.informationData.sumNotIncluded = this.calculation(this.tableData, 'taxPreparePrice');
-      // 运单费用含税预结算费用
-      this.sumBudget = this.calculation(val, 'taxPreparePrice');
-      // 运单费用不含税预结算费用
-      this.sumNotBudget = this.calculation(val, 'preparePrice');
+      this.informationData.difPrice = this.calculation(val,'difPrice')
+
       // 计算合计  含税费用 不含税费用 含税预结算费用
       this.sumCost();
       // 判断 不/含税合同价是否为空  是就禁用
@@ -272,6 +293,7 @@ export default {
       this.tableData = JSON.parse(JSON.stringify(data));
       this.informationData.sumIncluded = this.calculation(this.tableData, 'taxContractPrice');
       this.informationData.sumNotIncluded = this.calculation(this.tableData, 'taxPreparePrice');
+      this.informationData.difPrice = this.calculation(this.tableData,'difPrice')
       // 保存原始供应商   判断是否为空
       this.informationData.supplier = this.oldSupplier = this.tableData.length > 0 ? this.tableData[0].consignorName : '';
       this.consignorId = this.tableData.length > 0 ? this.tableData[0].consignorId : '';

@@ -10,12 +10,6 @@
         <el-input v-model='titleIpt' size='mini' style='width:140px' placeholder='请输入标题' />
       </div>
       <div class='navContainer' style='width: 240px'>
-        <p>环节：</p>
-        <el-select v-model='type' filterable size='mini' style='width:150px' placeholder='请选择环节'>
-          <el-option v-for='item in typeIptOption' :key='item.label' :label='item.label' :value='item.value' />
-        </el-select>
-      </div>
-      <div class='navContainer' style='width: 240px'>
         <p>结算方式：</p>
         <el-select v-model='typeIpt' filterable size='mini' style='width:150px' placeholder='请选择结算方式'>
           <el-option v-for='item in typeOption' :key='item.label' :label='item.label' :value='item.value' />
@@ -78,9 +72,8 @@
               </el-tooltip>
             </div>
           </el-table-column>
-          <el-table-column prop='num' label='数量' align='center'  width="90px"/>
-          <el-table-column prop='settlementPrice' label='运费金额（含税）' align='center'  width="120px"/>
-          <el-table-column prop='oilPrice' label='油价联动金额' align='center'  width="120px"/>
+          <el-table-column prop='counts' label='数量' align='center'  width="90px"/>
+          <el-table-column prop='settlementPrice' label='结算金额（含税）' align='center'  width="120px"/>
           <el-table-column prop='otherPrice' label='其他费用金额（含税）' align='center'  width="150px"/>
           <el-table-column prop='taxPrice' label='合计金额（含税）' align='center'  width="120px"/>
           <el-table-column prop='taxRate' label='税率' align='center'>
@@ -88,17 +81,11 @@
               <span>{{ scope.row.taxRate }}</span>
             </template>
           </el-table-column>
-<!--          <el-table-column label='合计含税费用' prop='taxPrice' align='center' />-->
-<!--          <el-table-column prop='taxSettPrice' label='合计含税预结算费用' align='center'  width="180px"/>-->
-<!--          <el-table-column prop='settlementPrice' label='合计结算费用' align='center'  width='100'/>-->
-<!--          <el-table-column prop='otherPrice' label='其他费用' align='center' />-->
           <el-table-column prop='deductAmount' label='抵扣费用' align='center' width='150' show-overflow-tooltip />
           <el-table-column prop='createTime' label='对账单生成时间' align='center' width='200'/>
           <el-table-column prop='invoiceNo' label='发票号' width='140' align='center' show-overflow-tooltip />
           <el-table-column prop='invoiceCreateTime' label='发票时间' width='140' align='center' show-overflow-tooltip />
           <el-table-column prop='invoiceTaxPrice' label='发票金额' width='140' align='center' show-overflow-tooltip />
-<!--          <el-table-column prop='noTaxPrice' label='合计不含税费用' align='center' />-->
-          <!--          <el-table-column prop="endDate" label="已开票" align="center"/>-->
           <el-table-column prop='status' label='状态' align='center'>
             <div slot-scope='scope'>{{ getState(scope.row.status) }}</div>
           </el-table-column>
@@ -126,7 +113,7 @@
                   @click='invoiceClick(scope.row.id)'>寄送发票
                 </el-button>
                 <el-button v-if='scope.row.status === 5 && settlementFlag' size='mini' type='primary'
-                  @click='invoiceReceived(scope.row.id)'>确认收票
+                  @click='invoiceReceived(scope.row)'>确认收票
                 </el-button>
                 <el-button v-if='scope.row.status === 5 && settlementFlag' size='mini' type='danger'
                   @click='invoiceReturn(scope.row.id,scope.row.reconciliator)'>退回
@@ -745,7 +732,7 @@ import {
   cancelApplyFor, cancellation, changeTitle, dataPush,
   delOther, getInfoInvoice,
   getPageListSCFI,
-  getPageListSOCI,
+  getPageListSOCI, receiveInvoice,
   submitAuditInvoice,
   updateAndDeleteAmount,
 } from '@/service/getData';
@@ -770,7 +757,6 @@ export default {
       titleIpt: '',
       numIpt: '',
       stateIpt: '',
-      type: '',
       typeIpt: '',
       reconciliator: '',
       timeIpt: ['', ''],
@@ -810,60 +796,6 @@ export default {
         {
           value: -10,
           label: '已取消',
-        },
-      ],
-      typeIptOption: [
-        {
-          value: '',
-          label: '全部',
-        },
-        {
-          value: 1,
-          label: '委托商运费',
-        },
-        {
-          value: 2,
-          label: '委托商港口费',
-        },
-        {
-          value: 3,
-          label: '暂无',
-        },
-        {
-          value: 4,
-          label: '公路供应商托运费',
-        },
-        {
-          value: 5,
-          label: '水路供应商运费',
-        },
-        {
-          value: 6,
-          label: '港口供应商操作费',
-        },
-        {
-          value: 7,
-          label: '港口供应商燃油费',
-        },
-        {
-          value: 8,
-          label: '港口堆存费',
-        },
-        {
-          value: 9,
-          label: '提车费',
-        },
-        {
-          value: 13,
-          label: '港口库房委托商结算',
-        },
-        {
-          value: 14,
-          label: '港口库房供应商结算(库房)',
-        },
-        {
-          value: 15,
-          label: '港口库房供应商结算(港口)',
         },
       ],
       typeOption: [
@@ -1588,7 +1520,7 @@ export default {
     invoiceClick(id) {
       this.$refs.sendInvoiceRef.invoiceOpen(id);
     },
-    invoiceReceived(id) {
+    invoiceReceived(row) {
       this.$confirm('您确认已经收票么？', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
@@ -1598,7 +1530,7 @@ export default {
           const {
             status,
             message,
-          } = await receiveInvoice(id);
+          } = await receiveInvoice(row.id,row.reconciliator);
           if (status !== 0) return this.$message.warning(message);
           this.$message.success(message);
           await this.accountList();

@@ -84,13 +84,11 @@
             </el-tooltip>
           </template>
         </el-table-column>
-        <el-table-column prop='num' label='数量' align='center'  width="90px"/>
-        <el-table-column prop='settlementPrice' label='运费金额（含税）' align='center'  width="140px"/>
-        <el-table-column prop='oilPrice' label='油价联动金额' align='center'  width="120px"/>
+        <el-table-column prop='counts' label='数量' align='center'  width="90px"/>
+        <el-table-column prop='settlementPrice' label='结算金额（含税）' align='center'  width="140px"/>
         <el-table-column prop='otherPrice' label='其他费用金额（含税）' align='center'  width="160px"/>
         <el-table-column prop='taxPrice' label='合计金额（含税）' align='center'  width="130px"/>
         <el-table-column prop='taxRate' label='税率（%）' align='center' width="90px"/>
-        <el-table-column prop='deductAmount' label='抵扣费用' align='center' width='150' show-overflow-tooltip />
         <el-table-column label='生成时间' prop='createTime' align='center' width='150'/>
         <el-table-column prop='invoiceNo' label='发票号' width='140' align='center' show-overflow-tooltip />
         <el-table-column prop='invoiceCreateTime' label='发票时间' width='140' align='center' show-overflow-tooltip />
@@ -106,7 +104,6 @@
           </template>
         </el-table-column>
         <el-table-column prop='invoiceTaxPrice' label='发票金额' width='140' align='center' show-overflow-tooltip />
-<!--        <el-table-column label='合计不含税费用' prop='noTaxPrice' align='center' />-->
         <el-table-column label='状态' prop='status' align='center' :formatter='statusFormat' />
         <el-table-column prop='reconciliator' label='对账人员' width='140' align='center' show-overflow-tooltip />
         <el-table-column prop='remark' label='备注' width='140' align='center' show-overflow-tooltip />
@@ -129,7 +126,7 @@
                        @click='invoiceClick(scope.row.id)'>寄送发票
             </el-button>
             <el-button v-if='scope.row.status === 5' v-has="'pc_reckoning_supplier_depository_settlement'" size='mini' type='primary'
-                       @click='invoiceReceived(scope.row.id)'>确认收票
+                       @click='invoiceReceived(scope.row)'>确认收票
             </el-button>
             <el-button v-if='scope.row.status === 0' size='mini' type='primary'
                        @click='titleChange(scope.row.id)'>更改标题
@@ -308,7 +305,7 @@ export default {
       this.searchBtn();
     },
     //确认收票
-    invoiceReceived(id) {
+    invoiceReceived(row) {
       this.$confirm('您确认已经收票么？', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
@@ -318,7 +315,7 @@ export default {
           const {
             status,
             message,
-          } = await receiveInvoice(id);
+          } = await receiveInvoice(row.id,row.reconciliator);
           if (status !== 0) return this.$message.warning(message);
           this.$message.success(message);
           await this.getTableData();
@@ -388,7 +385,7 @@ export default {
         startTime: this.settDate[0] ? this.settDate[0] : '',
         endTime: this.settDate[1] ? this.settDate[1] : '',
         ids,
-      }, '委托商港口库房对账单');
+      }, '委托商其他费用对账单');
       this.clearCheckTableData();
     },
     selectionDataChange(selection) {

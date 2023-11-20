@@ -88,9 +88,8 @@
             </el-tooltip>
           </template>
         </el-table-column>
-        <el-table-column prop='num' label='数量' align='center'  width="90px"/>
-        <el-table-column prop='settlementPrice' label='运费金额（含税）' align='center'  width="140px"/>
-        <el-table-column prop='oilPrice' label='油价联动金额' align='center'  width="120px"/>
+        <el-table-column prop='counts' label='数量' align='center'  width="90px"/>
+        <el-table-column prop='settlementPrice' label='结算金额（含税）' align='center'  width="140px"/>
         <el-table-column prop='otherPrice' label='其他费用金额（含税）' align='center'  width="160px"/>
         <el-table-column prop='taxPrice' label='合计金额（含税）' align='center'  width="130px"/>
         <el-table-column prop='taxRate' label='税率（%）' align='center' width="90px">
@@ -98,10 +97,6 @@
             <span>{{ scope.row.taxRate }}</span>
           </template>
         </el-table-column>
-<!--        <el-table-column label='合计含税费用' prop='taxPrice' align='center' width="140"/>
-        <el-table-column prop='taxSettPrice' label='合计含税预结算费用' align='center'  width="180px"/>
-        <el-table-column prop='settlementPrice' label='合计结算费用' align='center'  width='100'/>
-        <el-table-column prop='otherPrice' label='其他费用' align='center' />-->
         <el-table-column label='抵扣费用'prop='deductAmount'  align='center' width='150' show-overflow-tooltip />
         <el-table-column label='生成时间' prop='createTime' align='center' />
         <el-table-column prop='invoiceId' label='发票号' width='140' align='center' show-overflow-tooltip />

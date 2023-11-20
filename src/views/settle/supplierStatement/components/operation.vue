@@ -10,12 +10,6 @@
         <el-input v-model='titleIpt' size='mini' style='width:140px' placeholder='请输入标题' />
       </div>
       <div class='navContainer' style='width: 240px'>
-        <p>环节：</p>
-        <el-select v-model='type' filterable size='mini' style='width:150px' placeholder='请选择环节'>
-          <el-option v-for='item in typeIptOption' :key='item.label' :label='item.label' :value='item.value' />
-        </el-select>
-      </div>
-      <div class='navContainer' style='width: 240px'>
         <p>结算方式：</p>
         <el-select v-model='typeIpt' filterable size='mini' style='width:150px' placeholder='请选择结算方式'>
           <el-option v-for='item in typeOption' :key='item.label' :label='item.label' :value='item.value' />
@@ -78,9 +72,8 @@
               </el-tooltip>
             </div>
           </el-table-column>
-          <el-table-column prop='num' label='数量' align='center'  width="90px"/>
-          <el-table-column prop='settlementPrice' label='运费金额（含税）' align='center'  width="120px"/>
-          <el-table-column prop='oilPrice' label='油价联动金额' align='center'  width="120px"/>
+          <el-table-column prop='counts' label='数量' align='center'  width="90px"/>
+          <el-table-column prop='settlementPrice' label='结算金额（含税）' align='center'  width="120px"/>
           <el-table-column prop='otherPrice' label='其他费用金额（含税）' align='center'  width="150px"/>
           <el-table-column prop='taxPrice' label='合计金额（含税）' align='center'  width="120px"/>
           <el-table-column prop='taxRate' label='税率' align='center'>
@@ -135,7 +128,7 @@
                     type='primary' @click='invoiceClick(scope.row.id)'>寄送发票
                   </el-button>
                   <el-button v-has='"pc_reckoning_supplier_port_confirmReceipt"' v-if='scope.row.status === 5' size='mini'
-                    type='primary' @click='invoiceReceived(scope.row.id)'>确认收票
+                    type='primary' @click='invoiceReceived(scope.row)'>确认收票
                   </el-button>
                   <el-button v-has='"pc_reckoning_supplier_freight_confirmReceipt"' v-if='scope.row.status === 5'
                     size='mini' type='danger' @click='invoiceReturn(scope.row.id,scope.row.reconciliator)'>退回
@@ -913,7 +906,6 @@ export default {
       entrustIpt: '',
       titleIpt: '',
       numIpt: '',
-      type: '',
       typeIpt: '',
       stateIpt: '',
       reconciliator: '',
@@ -954,60 +946,6 @@ export default {
         {
           value: -10,
           label: '已取消',
-        },
-      ],
-      typeIptOption: [
-        {
-          value: '',
-          label: '全部',
-        },
-        {
-          value: 1,
-          label: '委托商运费',
-        },
-        {
-          value: 2,
-          label: '委托商港口费',
-        },
-        {
-          value: 3,
-          label: '暂无',
-        },
-        {
-          value: 4,
-          label: '公路供应商托运费',
-        },
-        {
-          value: 5,
-          label: '水路供应商运费',
-        },
-        {
-          value: 6,
-          label: '港口供应商操作费',
-        },
-        {
-          value: 7,
-          label: '港口供应商燃油费',
-        },
-        {
-          value: 8,
-          label: '港口堆存费',
-        },
-        {
-          value: 9,
-          label: '提车费',
-        },
-        {
-          value: 13,
-          label: '港口库房委托商结算',
-        },
-        {
-          value: 14,
-          label: '港口库房供应商结算(库房)',
-        },
-        {
-          value: 15,
-          label: '港口库房供应商结算(港口)',
         },
       ],
       typeOption: [
@@ -2118,7 +2056,7 @@ export default {
       this.checkTableData = [];
       this.accountList();
     },
-    invoiceReceived(id) {
+    invoiceReceived(row) {
       this.$confirm('您确认已经收票么？', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
@@ -2128,7 +2066,7 @@ export default {
           const {
             status,
             message,
-          } = await receiveInvoice(id);
+          } = await receiveInvoice(row.id,row.reconciliator);
           if (status !== 0) return this.$message.warning(message);
           this.$message.success(message);
           await this.accountList();

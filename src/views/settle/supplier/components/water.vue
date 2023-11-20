@@ -132,7 +132,7 @@
                            show-overflow-tooltip/>
           <el-table-column prop='shipStop' label='船止' align='center' width='160px'
                            show-overflow-tooltip/>
-          <el-table-column prop='receiptManageNumber' label='添加交单编号' align='center' width='130'
+          <el-table-column prop='receiptManageNumber' label='交单编号' align='center' width='130'
                            show-overflow-tooltip/>
           <el-table-column prop='startTime' label='开航时间' align='center' width='160px'
                            show-overflow-tooltip>

@@ -8,13 +8,6 @@
         <el-form-item label='标题：'>
           <el-input v-model='searchForm.title' size='mini' placeholder='请输入标题' />
         </el-form-item>
-        <el-form-item label='环节：'>
-          <el-select v-model='searchForm.type' size='mini' filterable placeholder='请选择环节'
-                     value-key='id'>
-            <el-option v-for='item in typeIptOption' :key='item.value' :label='item.label'
-                       :value='item.value' />
-          </el-select>
-        </el-form-item>
         <el-form-item label='结算方式：'>
           <el-select v-model='searchForm.settType' size='mini' filterable placeholder='请选择结算方式'
                      value-key='id'>
@@ -94,35 +87,15 @@
             </el-tooltip>
           </template>
         </el-table-column>
-        <el-table-column prop='num' label='数量' align='center'  width="90px"/>
-        <el-table-column prop='settlementPrice' label='运费金额（含税）' align='center'  width="140px"/>
-        <el-table-column prop='oilPrice' label='油价联动金额' align='center'  width="120px"/>
+        <el-table-column prop='counts' label='数量' align='center'  width="90px"/>
+        <el-table-column prop='settlementPrice' label='结算金额（含税）' align='center'  width="140px"/>
         <el-table-column prop='otherPrice' label='其他费用金额（含税）' align='center'  width="160px"/>
         <el-table-column prop='taxPrice' label='合计金额（含税）' align='center'  width="130px"/>
-        <el-table-column label='税率（%）' prop='taxRate' align='center' width="90"/>
-<!--        <el-table-column label='合计含税费用' prop='taxPrice' align='center' width="140"/>-->
-<!--        <el-table-column prop='settlementPrice' label='合计结算费用' align='center'  width='100'/>-->
-        <el-table-column prop='deductAmount' label='抵扣费用' align='center' width='150' show-overflow-tooltip />
+        <el-table-column prop='taxRate' label='税率（%）'  align='center' width="90"/>
         <el-table-column prop='createTime' label='对账单生成时间' align='center' width='200'/>
         <el-table-column prop='invoiceNo' label='发票号' width='140' align='center' show-overflow-tooltip />
         <el-table-column prop='invoiceCreateTime' label='发票时间' width='140' align='center' show-overflow-tooltip />
         <el-table-column prop='invoiceTaxPrice' label='发票金额' width='140' align='center' show-overflow-tooltip />
-<!--        <el-table-column label='合计含税费用' align='center'>-->
-<!--          <template slot-scope='scope'>-->
-<!--            <div>-->
-<!--              <span v-if='scope.row.settType === 1'>{{ scope.row.taxPrice }}</span>-->
-<!--              <span v-else>{{ scope.row.taxSettPrice }}</span>-->
-<!--            </div>-->
-<!--          </template>-->
-<!--        </el-table-column>-->
-<!--        <el-table-column prop='noTaxPrice' label='合计不含税费用' width='120' align='center'>-->
-<!--          <template slot-scope='scope'>-->
-<!--            <div>-->
-<!--              <span v-if='scope.row.settType === 1'>{{ scope.row.noTaxPrice }}</span>-->
-<!--              <span v-else>{{ scope.row.noTaxSettPrice }}</span>-->
-<!--            </div>-->
-<!--          </template>-->
-<!--        </el-table-column>-->
         <el-table-column label='状态' prop='status' align='center' :formatter='statusFormat' />
         <el-table-column prop='reconciliator' label='对账人员' width='140' align='center' show-overflow-tooltip />
         <el-table-column label='操作' width='360' align='center'>
@@ -160,7 +133,7 @@
                        @click='invoiceClick(scope.row.id)'>寄送发票
             </el-button>
             <el-button v-if='scope.row.status === 5' v-has="'pc_reckoning_supplier_depository_settlement'" size='mini' type='primary'
-                       @click='invoiceReceived(scope.row.id)'>确认收票
+                       @click='invoiceReceived(scope.row)'>确认收票
             </el-button>
             <el-button v-if=' scope.row.status >= 2 ' size='mini' type='primary'
                        @click='dataPush(scope.row.id,scope.row.reconciliator) '>推送
@@ -211,6 +184,8 @@ import {
   submitAudit
 } from "@/service/getData";
 import {getSessionStore} from "@/config/mUtils";
+import {baseUrl} from "@/config/env";
+
 
 export default {
   components: {SubmitReview, SendInvoice, invoiceInformation, SupplierElseStatementInfo},
@@ -265,60 +240,6 @@ export default {
       'background': '#E8E8E8',
     },
     total: 0,
-    typeIptOption: [
-      {
-        value: '',
-        label: '全部',
-      },
-      {
-        value: 1,
-        label: '委托商运费',
-      },
-      {
-        value: 2,
-        label: '委托商港口费',
-      },
-      {
-        value: 3,
-        label: '暂无',
-      },
-      {
-        value: 4,
-        label: '公路供应商托运费',
-      },
-      {
-        value: 5,
-        label: '水路供应商运费',
-      },
-      {
-        value: 6,
-        label: '港口供应商操作费',
-      },
-      {
-        value: 7,
-        label: '港口供应商燃油费',
-      },
-      {
-        value: 8,
-        label: '港口堆存费',
-      },
-      {
-        value: 9,
-        label: '提车费',
-      },
-      {
-        value: 13,
-        label: '港口库房委托商结算',
-      },
-      {
-        value: 14,
-        label: '港口库房供应商结算(库房)',
-      },
-      {
-        value: 15,
-        label: '港口库房供应商结算(港口)',
-      },
-    ],
     settTypeOptions: [
       {
         label: '合同价',
@@ -445,7 +366,7 @@ methods: {
       startTime: this.settDate[0] ? this.settDate[0] : '',
       endTime: this.settDate[1] ? this.settDate[1] : '',
       ids,
-    }, '供应商港口库房对账单');
+    }, '供应商其他费用对账单');
     this.clearCheckTableData();
   },
   selectionDataChange(selection) {
@@ -488,7 +409,7 @@ methods: {
     });
   },
   //确认收票
-  invoiceReceived(id) {
+  invoiceReceived(row) {
     this.$confirm('您确认已经收票么？', '提示', {
       confirmButtonText: '确定',
       cancelButtonText: '取消',
@@ -498,7 +419,7 @@ methods: {
         const {
           status,
           message,
-        } = await receiveInvoice(id);
+        } = await receiveInvoice(row.id,row.reconciliator);
         if (status !== 0) return this.$message.warning(message);
         this.$message.success(message);
         await this.getTableData();
@@ -662,7 +583,7 @@ methods: {
         const {
           status,
           message,
-        } = await accountDelete(id, reconciliato);
+        } = await accountDelete(id, reconciliator);
         if (status !== 0) return this.$message.warning(message);
         this.$message.success(message);
         this.searchBtn();

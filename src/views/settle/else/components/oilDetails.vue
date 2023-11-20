@@ -99,7 +99,8 @@
             <div class='paginationContainer' style='display: flex;align-items: center;padding: 10px 20px;'>
               <span>共{{ detailTotal }}条</span>
               <el-pagination background :page-sizes=' [10, 20, 30, 40] ' layout='sizes,prev, pager, next,jumper'
-                             :total=' detailTotal ' @size-change=' detailSizeChange ' @current-change=' detailCurrentChange '
+                             :total=' detailTotal ':current-page.sync='searchForm.page'
+                             :page-size='searchForm.rows'
                              @prev-click=' detailCurrentChange ' @next-click=' detailCurrentChange ' />
             </div>
           </div>
@@ -138,7 +139,7 @@ export default {
         companyType: '',
         status: '',
         page: 1,
-        rows: 50,
+        rows: 10,
       },
       settlement: 1, // 结算方式 1：合同价 2：预结算价
       detailTable: [],
@@ -160,7 +161,6 @@ export default {
     dialogOpen(id,companyType) {
       this.detailDialogVisible = true;
       this.searchForm.companyType = companyType
-      console.log(this.searchForm.companyType)
       this.getPageId(id)
       this.getPageList(id)
     },
@@ -174,7 +174,6 @@ export default {
       });
       if (status !== 0) return this.$message.warning(message);
       this.detailData = data;
-      this.total = data.total;
     },
     async getPageList(id) {
       const {
@@ -189,17 +188,11 @@ export default {
       });
       if (status !== 0) return this.$message.warning(message);
       this.detailTable = data.records;
-      console.log(this.detailData)
-      this.total = data.total;
-    },
-    // 结算费用条数
-    detailSizeChange(size) {
-      this.detailSize = size;
-      this.getPageListSCFI();
+      this.detailTotal = data.total;
     },
     // 结算费用页数
     detailCurrentChange(page) {
-      this.detailPage = page;
+      this.searchForm.page = page;
       this.getPageListSCFI();
     },
   }

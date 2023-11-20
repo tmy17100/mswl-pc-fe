@@ -20,14 +20,19 @@
                    :title='oldSupplier' />
               </div>
               <el-row>
-                <el-col :span='12'>
+                <el-col :span='8'>
                   <el-form-item label='含税合同价：'>
                     {{ informationData.sumIncluded }}
                   </el-form-item>
                 </el-col>
-                <el-col :span='12'>
+                <el-col :span='8'>
                   <el-form-item label='含税预结算价：'>
                     {{ informationData.sumNotIncluded }}
+                  </el-form-item>
+                </el-col>
+                <el-col :span='8'>
+                  <el-form-item label='差价：'>
+                    {{ informationData.difPrice }}
                   </el-form-item>
                 </el-col>
               </el-row>
@@ -53,11 +58,14 @@
             <div class='operation'>
               <div class='total' style='margin-left: 35px'>
                 <el-row style='margin-bottom: 10px'>
-                  <el-col :span='9' style='font-size: 14px;color: #606266;font-weight: 700;'>
-                    含税费用:{{ sumContract }}
+                  <el-col :span='8' style='font-size: 14px;color: #606266;font-weight: 700;'>
+                    含税合同价:{{ sumContract }}
                   </el-col>
-                  <el-col :span='9' style='font-size: 14px;color: #606266;font-weight: 700;'>
-                    不含税费用:{{ sumNotIncluded }}
+                  <el-col :span='8' style='font-size: 14px;color: #606266;font-weight: 700;'>
+                    含税预结算价:{{ sumNotIncluded }}
+                  </el-col>
+                  <el-col :span='8' style='font-size: 14px;color: #606266;font-weight: 700;'>
+                    差价:{{ difPrice }}
                   </el-col>
                 </el-row>
               </div>
@@ -158,21 +166,16 @@ export default {
       InvoicingList: [], // 选择抵扣费用 下拉
       informationData: {
         supplier: '', // 供应商
-        sumIncluded: '', // 合计含税费用
-        sumNotIncluded: '', // 合计不含税费用
-        sumBudget: '', // 合计含税预结算费用
-        sumNotBudget: '', // 合计不含税预结算费用
-        title: '', //
-        isInvoicing: 0, // 是否抵扣开票
-        instruction: '', // 选择抵扣费用
-        Deductible: '', // 抵扣费用
-        remainingDiscountAmount: 0,// 最高抵扣费用
-        IsoilPrice: 1, // 是否启用油价
+        sumIncluded: '', // 含税合同价
+        sumNotIncluded: '', // 含税预结算价
+        difPrice: '', // 差价
+        title: '',
         remark: '',
       },
       oldSupplier: '',
-      sumContract: '', // 含税费用
-      sumNotIncluded: '', // 不含税费用
+      sumContract: 0, // 含税合同价
+      sumNotIncluded: 0, // 含税预结算价
+      difPrice: 0,//差价
       otherIncluded: '', // 合计含税费用
       otherNotIncluded: '', // 合计不含税费用
       importShow: '', // 是否导入
@@ -215,24 +218,14 @@ export default {
   watch: {
     // 监听已选择运单
     tableData(newVal) {
-      // 运单费用含税费用
-      this.sumContract = this.calculation(newVal, 'taxPrice');
-      // 运单费用不含税费用
-      this.sumNotIncluded = this.calculation(newVal, 'price');
-      // 计算合计  含税费用 不含税费用 含税预结算费用
-      this.sumCost();
-      // 判断 不/含税合同价是否为空  是就禁用
-      this.decideContract(newVal, this.otherTableData);
+      // 含税合同价
+      this.sumContract = this.calculation(newVal, 'taxContractPrice');
+      // 含税预结算价
+      this.sumNotIncluded = this.calculation(newVal, 'taxPreparePrice');
+     //差价
+      this.difPrice = this.calculation(newVal,'difPrice')
       // 保存原始供应商
       this.informationData.supplier = this.oldSupplier = newVal.length > 0 ? newVal[0].supplierName : '';
-    },
-    otherTableData(val) {
-      // 其他费用
-      this.otherIncluded = this.calculation(val, 'costAmount');
-      this.otherNotIncluded = this.calculation(val, 'excludingTaxAmount');
-      this.sumCost();
-      // 判断 不/含税合同价是否为空  是就禁用
-      this.decideContract(this.tableData, val);
     },
   },
   methods: {
@@ -275,9 +268,10 @@ export default {
       this.tableData = selectedData;
       this.informationData.sumIncluded = this.calculation(this.tableData, 'taxContractPrice');
       this.informationData.sumNotIncluded = this.calculation(this.tableData, 'taxPreparePrice');
-      this.sumContract = this.calculation(this.tableData, 'taxPrice');
-      this.sumNotIncluded = this.calculation(this.tableData, 'price');
-      this.decideContract(this.tableData, this.otherTableData);
+      this.informationData.difPrice = this.calculation(this.tableData,'difPrice')
+      this.sumContract = this.calculation(this.tableData, 'taxContractPrice');
+      this.sumNotIncluded = this.calculation(this.tableData, 'taxPreparePrice');
+      this.difPrice = this.calculation(this.tableData,'difPrice')
       // 保存原始供应商   判断是否为空
       this.informationData.supplier = this.oldSupplier = this.tableData.length > 0 ? this.tableData[0].supplierName : '';
       this.consignorId = this.tableData.length > 0 ? this.tableData[0].supplierId : '';

@@ -20,18 +20,24 @@
                 <!-- <span>原委托商:{{oldSupplier}}</span> -->
               </div>
               <el-row>
-                <el-col :span='14'>
+                <el-col :span='8'>
                   <el-form-item label='含税合同价:' label-width='120px'>
                     {{ sumIncluded }}
                   </el-form-item>
                 </el-col>
-                <el-col :span='10'>
+                <el-col :span='8'>
                   <el-form-item label='含税预结算价:' label-width='120px'>
                     <div style='display: flex;flex-direction: row;align-items: center;'>
                       <div>{{ sumNotIncluded }}</div>
                     </div>
                   </el-form-item>
-
+                </el-col>
+                <el-col :span='8'>
+                  <el-form-item label='差价:' label-width='120px'>
+                    <div style='display: flex;flex-direction: row;align-items: center;'>
+                      <div>{{ difPrice }}</div>
+                    </div>
+                  </el-form-item>
                 </el-col>
               </el-row>
               <el-form-item label='标题:' prop='title' label-width='120px'>
@@ -59,11 +65,14 @@
             <div class='operation'>
               <div class='total' style='margin-left: 35px'>
                 <el-row style='margin-bottom: 10px'>
-                  <el-col :span='9' style='font-size: 14px;color: #606266;font-weight: 700;'>
+                  <el-col :span='8' style='font-size: 14px;color: #606266;font-weight: 700;'>
                     含税合同价:{{ sumIncluded }}
                   </el-col>
-                  <el-col :span='9' style='font-size: 14px;color: #606266;font-weight: 700;'>
+                  <el-col :span='8' style='font-size: 14px;color: #606266;font-weight: 700;'>
                     含税预结算价:{{ sumNotIncluded }}
+                  </el-col>
+                  <el-col :span='8' style='font-size: 14px;color: #606266;font-weight: 700;'>
+                    差价:{{ difPrice }}
                   </el-col>
                 </el-row>
               </div>
@@ -211,6 +220,7 @@ export default {
       otherNotIncluded: 0,
       sumIncluded: 0,
       sumNotIncluded: 0,
+      difPrice: 0,
       sumBudget: 0,
       sumNotBudget: 0,
       oldSupplier: '', // 原供应商
@@ -250,28 +260,14 @@ export default {
     // 监听已选择运单
     tableData(val) {
       // console.log(val)
-      // 运单费用含税费用
+      // 含税合同价
       this.sumIncluded = this.calculation(val, 'taxContractPrice');
-      // 运单费用不含税费用
+      // 含税预结算价
       this.sumNotIncluded = this.calculation(val, 'taxPreparePrice');
-      // 运单费用含税预结算费用
-      this.sumBudget = this.calculation(val, 'taxPreparePrice');
-      // 运单费用不含税预结算费用
-      this.sumNotBudget = this.calculation(val, 'preparePrice');
-      // 计算合计  含税费用 不含税费用 含税预结算费用
-      this.sumCost();
-      // 判断 不/含税合同价是否为空  是就禁用
-      this.decideContract(val, this.otherTableData);
+      //差价
+      this.difPrice = this.calculation(val,'difPrice')
       // 保存原始供应商
       this.informationData.supplier = this.oldSupplier = val.length > 0 ? val[0].consignorName : '';
-    },
-    otherTableData(val) {
-      // 其他费用
-      this.otherIncluded = this.calculation(val, 'costAmount');
-      this.otherNotIncluded = this.calculation(val, 'excludingTaxAmount');
-      this.sumCost();
-      // 判断 不/含税合同价是否为空  是就禁用
-      this.decideContract(this.tableData, val);
     },
   },
   filters: {
@@ -304,9 +300,9 @@ export default {
     // 初始化数据
     init(data) {
       this.tableData = JSON.parse(JSON.stringify(data));
-      this.informationData.sumIncluded = this.calculation(this.tableData, 'taxContractPrice');
-      this.informationData.sumNotIncluded = this.calculation(this.tableData, 'taxPreparePrice');
-      this.decideContract(this.tableData, this.otherTableData);
+      this.sumIncluded = this.calculation(this.tableData, 'taxContractPrice');
+      this.sumNotIncluded = this.calculation(this.tableData, 'taxPreparePrice');
+      this.difPrice = this.calculation(this.tableData,'difPrice')
       // 保存原始供应商   判断是否为空
       this.informationData.supplier = this.oldSupplier = this.tableData.length > 0 ? this.tableData[0].consignorName : '';
       this.consignorId = this.tableData.length > 0 ? this.tableData[0].consignorId : '';
