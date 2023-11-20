@@ -612,7 +612,6 @@ export default {
         planEndDate: this.form.planTime[1] || '',
         deliveryStartDate: this.form.dealer[0] || '',
         deliveryEndDate: this.form.dealer[1] || '',
-        isReconciliation: isRecon,
         isAdd: this.form.isAdd,
       });
       this.importLoading = false;
