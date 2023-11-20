@@ -845,6 +845,7 @@
           status: '',
           page: 1,
           rows: 10,
+          type: '',
         },
         tableLoad: false,
         TableDatas: [],
