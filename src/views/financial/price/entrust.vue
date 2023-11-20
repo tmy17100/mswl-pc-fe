@@ -1380,13 +1380,18 @@
             type: 'warning',
           })
             .then(async () => {
+              this.tableLoad = true;
               let ids = '';
               this.checkTableData.forEach(rowData => {
                 ids = ids + rowData.id + ',';
               });
               ids = ids.substring(0, ids.lastIndexOf(','));
               const res = await deleteConsignorOther(ids);
-              if (res.status !== 0) return this.$message.error(res.message);
+              if (res.status !== 0) {
+                this.$message.error(res.message);
+                this.tableLoad = false;
+                return;
+              }
               this.$message.success(res.message);
               this.$refs.tableRef.clearSelection();
               this.checkTableData = []

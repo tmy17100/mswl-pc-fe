@@ -267,7 +267,7 @@
                   v-if="scope.row.status === 0 || scope.row.status === 1"
                   size="mini"
                   type="primary"
-                  @click="changeClick(scope.row.id, scope.row.status)"
+                  @click="changeClick(scope.row.id, scope.row.status, scope.row.createByName)"
                   class="yellow-bg">
                   {{ scope.row.status === 0 ? '修改' : '修改车型' }}
                 </el-button>
@@ -1140,7 +1140,7 @@
         });
       },
       // 修改
-      async changeClick(id, type) {
+      async changeClick(id, type, createByName) {
         this.editType = type;
         let res = await lineConfigDetail(id);
         if (res.status !== 0) return this.$message.error(res.message);
@@ -1257,14 +1257,14 @@
             type: 'warning',
           })
             .then(async () => {
-              console.log(this.checkTableData);
-              let ids = '';
-              this.checkTableData.forEach(rowData => {
-                if (rowData['id']) ids = ids + rowData['id'] + ',';
-              });
-              ids = ids.substring(0, ids.lastIndexOf(','));
+              this.tableLoad = true;
+              const ids = this.checkTableData.map(item => item.id).join(',');
               let res = await lineConDelete(ids);
-              if (res.status !== 0) return this.$message.error(res.message);
+              if (res.status !== 0) {
+                this.$message.error(res.message);
+                this.tableLoad = false;
+                return;
+              }
               this.$message.success(res.message);
               this.$refs.tableRef.clearSelection();
               this.checkTableData = [];

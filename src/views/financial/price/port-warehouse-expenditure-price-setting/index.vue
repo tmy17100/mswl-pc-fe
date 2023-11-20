@@ -57,7 +57,7 @@
           <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
           <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>
           <el-button size="small" class="searchBtn" @click="btnClick('add')">新增</el-button>
-          <el-button size="small" class="searchBtn" @click="btnClick('enable')">启用</el-button>
+          <el-button size="small" class="searchBtn" @click="btnClick('batchEnable')">启用</el-button>
           <el-button size="small" type="danger" @click="onClickDeletes">批量删除</el-button>
           <el-button size="small" class="resetBtn" @click="onClickStops">批量停用</el-button>
         </el-form-item>
@@ -622,13 +622,18 @@
             cancelButtonText: '取消',
             type: 'warning',
           }).then(async () => {
+            this.tableLoading = true;
             let ids = '';
             this.selectedData.forEach(rowData => {
               ids = ids + rowData['id'] + ',';
             });
             ids = ids.substring(0, ids.lastIndexOf(','));
             const { status, message } = await portWarehouseSupplierPriceSettingDelete(ids);
-            if (status !== 0) return this.$message.warning(message);
+            if (status !== 0) {
+              this.$message.warning(message);
+              this.tableLoading = false;
+              return;
+            }
             this.$refs.registerTable.clearSelection();
             this.selectedData = [];
             this.$message.success(message);

@@ -1028,7 +1028,9 @@
 
       // 新增/修改确认
       addClick() {
-        console.log(this.modifyData);
+        // console.log(this.modifyData);
+        // console.log(this.dataD);
+        // return;
         this.$refs.ruleForm.validate(async (valid) => {
           if (valid) {
             let {
@@ -1099,6 +1101,7 @@
             } else {
               //修改
               let obj = {
+                createByName: this.dataD.data['create_by_name'],
                 id: this.modifyData.id,
                 transportType: clause,
                 lineId: line.id,
@@ -1308,11 +1311,11 @@
             //   height: 24px;
             //   line-height: 24px;
             // }
-            .prepareType {
-              .el-form-item__content {
-                // line-height: 24px;
-              }
-            }
+            // .prepareType {
+            //   .el-form-item__content {
+            //     // line-height: 24px;
+            //   }
+            // }
 
             .el-icon-error {
               &:hover {

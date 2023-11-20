@@ -145,9 +145,9 @@
               @click="btnClick('edit', scope.row)"
               >修改
             </el-button>
-<!--            <el-button size="mini" class="yellow-bg" @click="recordBtn(scope.row)">-->
-<!--              补录合同-->
-<!--            </el-button>-->
+            <!--            <el-button size="mini" class="yellow-bg" @click="recordBtn(scope.row)">-->
+            <!--              补录合同-->
+            <!--            </el-button>-->
             <el-button size="mini" class="resetBtn" @click="btnClick('delete', scope.row)"
               >删除
             </el-button>
@@ -435,6 +435,7 @@
             cancelButtonText: '取消',
             type: 'warning',
           }).then(async () => {
+            this.tableLoading = true;
             // let ids = '';
             // this.selectedData.forEach(rowData => {
             //   ids = ids + rowData['id'] + ',';
@@ -442,7 +443,11 @@
             // ids = ids.substring(0, ids.lastIndexOf(','));
             const ids = this.selectedData.map(item => item.id).join(',');
             const { status, message } = await portWarehouseConsignorPriceSettingDelete(ids);
-            if (status !== 0) return this.$message.warning(message);
+            if (status !== 0) {
+              this.$message.warning(message);
+              this.tableLoading = false;
+              return;
+            }
             this.$message.success(message);
             this.$refs.registerTable.clearSelection();
             this.selectedData = [];

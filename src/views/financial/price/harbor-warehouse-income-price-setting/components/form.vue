@@ -336,6 +336,8 @@
           if (valid) {
             let data;
             if (this.form.id) {
+              // console.log(this.rowFormat);
+              // console.log(this.form);
               data = await portWarehouseConsignorPriceSettingUpdate({
                 ...this.form,
                 brandIds: this.form.brandIdList.join(','),

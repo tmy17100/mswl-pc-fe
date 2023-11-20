@@ -3398,9 +3398,9 @@ export default {
           content: '';
         }
 
-        .el-table__expand-icon > i {
-          //display: none;
-        }
+        // .el-table__expand-icon > i {
+        //   //display: none;
+        // }
 
         .el-table__expand-column {
           border-right: none;
@@ -3672,9 +3672,9 @@ export default {
           content: '';
         }
 
-        .el-table__expand-icon > i {
-          //display: none;
-        }
+        // .el-table__expand-icon > i {
+        //   //display: none;
+        // }
 
         .el-table__expand-column {
           border-right: none;
