@@ -12,6 +12,13 @@
         <el-form-item label='标题：'>
           <el-input v-model='searchForm.title' size='mini' placeholder='请输入标题' />
         </el-form-item>
+        <el-form-item label='环节：'>
+          <el-select v-model='searchForm.typeIpt' size='mini' filterable placeholder='请选择环节'
+                     value-key='id'>
+            <el-option v-for='item in typeOption' :key='item.value' :label='item.label'
+                       :value='item.value' />
+          </el-select>
+        </el-form-item>
         <el-form-item label='结算方式：'>
           <el-select v-model='searchForm.settType' size='mini' filterable placeholder='请选择结算方式'
                      value-key='id'>
@@ -97,10 +104,22 @@
         <el-table-column prop='taxPrice' label='合计金额（含税）' align='center'  width="130px"/>
         <el-table-column label='税率（%）' prop='taxRate' align='center' width="90"/>
         <el-table-column prop='deductAmount' label='抵扣费用' align='center' width='150' show-overflow-tooltip />
+        <el-table-column label='发票号' align='center' width='150' show-overflow-tooltip >
+          <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
+            <span> {{ getInvoiceNo(scope.row)}}</span>
+          </template>
+        </el-table-column>
+        <el-table-column label='发票时间' align='center' width='150' show-overflow-tooltip >
+          <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
+            <span>{{getInvoiceCreateTime(scope.row)}}</span>
+          </template>
+        </el-table-column>
+        <el-table-column label='发票金额' align='center' width='150' show-overflow-tooltip >
+          <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
+            <span>{{getInvoicePrice(scope.row)}} </span>
+          </template>
+        </el-table-column>
         <el-table-column prop='createTime' label='对账单生成时间' align='center' width='200'/>
-        <el-table-column prop='invoiceNo' label='发票号' width='140' align='center' show-overflow-tooltip />
-        <el-table-column prop='invoiceCreateTime' label='发票时间' width='140' align='center' show-overflow-tooltip />
-        <el-table-column prop='invoiceTaxPrice' label='发票金额' width='140' align='center' show-overflow-tooltip />
         <el-table-column label='状态' prop='status' align='center' :formatter='statusFormat' />
         <el-table-column prop='reconciliator' label='对账人员' width='140' align='center' show-overflow-tooltip />
         <el-table-column prop='remark' label='备注' width='140' align='center' show-overflow-tooltip />
@@ -179,7 +198,6 @@
 </template>
 
 <script>
-  import { commercialCarPriceList } from '@/service/financial';
   import SupplierWarehouseStatementInfo from './components/info';
   import SubmitReview from './components/submitReview';
   import {
@@ -241,6 +259,7 @@
           settNo: '',
           title: '',
           companyName: '',
+          typeIpt: '',
           settType: '',
           status: '',
           reconciliator: '',
@@ -309,6 +328,64 @@
             label: '已取消',
           },
         ],
+        typeOption: [
+          {
+            label: '全部',
+            value: '0',
+          },
+          {
+            label: '委托商运费',
+            value: '1',
+          },
+          {
+            label: '委托商港口费',
+            value: '2',
+          },
+          {
+            label: '暂无',
+            value: '3',
+          },
+          {
+            label: '公路供应商托运费',
+            value: '4',
+          },
+          {
+            label: '水路供应商托运费',
+            value: '5',
+          },
+          {
+            label: '港口供应商操作费',
+            value: '6',
+          },
+          {
+            label: '港口供应商燃油费',
+            value: '7',
+          },
+          {
+            label: '港口堆存费',
+            value: '8',
+          },
+          {
+            label: '提车费',
+            value: '9',
+          },
+          {
+            label: '港口库房委托商结算',
+            value: '13',
+          },
+          {
+            label: '港口库房供应商结算（库房）',
+            value: '14',
+          },
+          {
+            label: '港口库房供应商结算（港口）',
+            value: '15',
+          },
+          {
+            label: '其他费用',
+            value: '17',
+          },
+        ],
         settlement: '',
         checkTableData: [], // 列表选中数据
       };
@@ -348,6 +425,30 @@
     //  this.searchBtn();
     },
     methods: {
+      //获取发票号
+      getInvoiceNo(row){
+        if(row.invoiceManageList !== null){
+          return row.invoiceManageList.map(item =>item.invoiceNo).join(',')
+        }else {
+          return ''
+        }
+      },
+      //获取发票时间
+      getInvoiceCreateTime(row){
+        if(row.invoiceManageList !== null){
+          return row.invoiceManageList.map(item =>item.createTime).join(',')
+        }else {
+          return ''
+        }
+      },
+      //获取发票金额
+      getInvoicePrice(row){
+        if(row.invoiceManageList !== null){
+          return row.invoiceManageList.map(item =>item.taxPrice).join(',')
+        }else {
+          return ''
+        }
+      },
       async titleChange(id) {
         this.$prompt('标题', '更改标题', {
           confirmButtonText: '确定',

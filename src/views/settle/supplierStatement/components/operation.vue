@@ -10,9 +10,17 @@
         <el-input v-model='titleIpt' size='mini' style='width:140px' placeholder='请输入标题' />
       </div>
       <div class='navContainer' style='width: 240px'>
+        <p>环节：</p>
+        <el-select v-model='type' filterable size='mini' style='width:150px'
+                   placeholder='请选择环节'>
+          <el-option v-for='item in typeOption' :key='item.label' :label='item.label'
+                     :value='item.value'/>
+        </el-select>
+      </div>
+      <div class='navContainer' style='width: 240px'>
         <p>结算方式：</p>
         <el-select v-model='typeIpt' filterable size='mini' style='width:150px' placeholder='请选择结算方式'>
-          <el-option v-for='item in typeOption' :key='item.label' :label='item.label' :value='item.value' />
+          <el-option v-for='item in typeIptOption' :key='item.label' :label='item.label' :value='item.value' />
         </el-select>
       </div>
       <div class='navContainer' style='width: 240px'>
@@ -81,20 +89,23 @@
               <span>{{ scope.row.taxRate }}</span>
             </template>
           </el-table-column>
-<!--          <el-table-column label='合计含税费用' align='center'>-->
-<!--            <template slot-scope='scope'>-->
-<!--              <span >{{ scope.row.taxPrice }}</span>-->
-<!--&lt;!&ndash;              <span v-else>{{ scope.row.taxSettPrice }}</span>&ndash;&gt;-->
-<!--            </template>-->
-<!--          </el-table-column>-->
-<!--          <el-table-column prop='taxSettPrice' label='合计含税预结算费用' align='center'  width="180px"/>-->
-<!--          <el-table-column prop='settlementPrice' label='合计结算费用' align='center'  width='100'/>-->
-<!--          <el-table-column prop='otherPrice' label='其他费用' align='center' />-->
           <el-table-column prop='deductAmount' label='抵扣费用' align='center' width='150' show-overflow-tooltip />
+          <el-table-column label='发票号' align='center' width='150' show-overflow-tooltip >
+            <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
+              <span> {{ getInvoiceNo(scope.row)}}</span>
+            </template>
+          </el-table-column>
+          <el-table-column label='发票时间' align='center' width='150' show-overflow-tooltip >
+            <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
+              <span>{{getInvoiceCreateTime(scope.row)}}</span>
+            </template>
+          </el-table-column>
+          <el-table-column label='发票金额' align='center' width='150' show-overflow-tooltip >
+            <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
+              <span>{{getInvoicePrice(scope.row)}} </span>
+            </template>
+          </el-table-column>
           <el-table-column prop='createTime' label='对账单生成时间' align='center' min-width='100' />
-          <el-table-column prop='invoiceNo' label='发票号' width='140' align='center' show-overflow-tooltip />
-          <el-table-column prop='invoiceCreateTime' label='发票时间' width='140' align='center' show-overflow-tooltip />
-          <el-table-column prop='invoiceTaxPrice' label='发票金额' width='140' align='center' show-overflow-tooltip />
 <!--          <el-table-column prop='noTaxPrice' label='合计不含税费用' align='center' />-->
           <!--          <el-table-column prop='endDate' label='已付款费用' align='center' />-->
           <el-table-column prop='status' label='状态' align='center'>
@@ -906,6 +917,7 @@ export default {
       entrustIpt: '',
       titleIpt: '',
       numIpt: '',
+      type: '',
       typeIpt: '',
       stateIpt: '',
       reconciliator: '',
@@ -948,7 +960,7 @@ export default {
           label: '已取消',
         },
       ],
-      typeOption: [
+      typeIptOption: [
         {
           label: '合同价',
           value: '1',
@@ -960,6 +972,64 @@ export default {
         {
           label: '合并价格',
           value: '3',
+        },
+      ],
+      typeOption: [
+        {
+          label: '全部',
+          value: '0',
+        },
+        {
+          label: '委托商运费',
+          value: '1',
+        },
+        {
+          label: '委托商港口费',
+          value: '2',
+        },
+        {
+          label: '暂无',
+          value: '3',
+        },
+        {
+          label: '公路供应商托运费',
+          value: '4',
+        },
+        {
+          label: '水路供应商托运费',
+          value: '5',
+        },
+        {
+          label: '港口供应商操作费',
+          value: '6',
+        },
+        {
+          label: '港口供应商燃油费',
+          value: '7',
+        },
+        {
+          label: '港口堆存费',
+          value: '8',
+        },
+        {
+          label: '提车费',
+          value: '9',
+        },
+        {
+          label: '港口库房委托商结算',
+          value: '13',
+        },
+        {
+          label: '港口库房供应商结算（库房）',
+          value: '14',
+        },
+        {
+          label: '港口库房供应商结算（港口）',
+          value: '15',
+        },
+        {
+          label: '其他费用',
+          value: '17',
         },
       ],
       page: 1,
@@ -1289,6 +1359,30 @@ export default {
     this.uploadUrl1 = getImport('/platform/customer/account/checkAccountStatement');
   },
   methods: {
+    //获取发票号
+    getInvoiceNo(row){
+      if(row.invoiceManageList !== null){
+        return row.invoiceManageList.map(item =>item.invoiceNo).join(',')
+      }else {
+        return ''
+      }
+    },
+    //获取发票时间
+    getInvoiceCreateTime(row){
+      if(row.invoiceManageList !== null){
+        return row.invoiceManageList.map(item =>item.createTime).join(',')
+      }else {
+        return ''
+      }
+    },
+    //获取发票金额
+    getInvoicePrice(row){
+      if(row.invoiceManageList !== null){
+        return row.invoiceManageList.map(item =>item.taxPrice).join(',')
+      }else {
+        return ''
+      }
+    },
     async accountList() {
       const obj = {
         type: 6, // 供应商港口操作费费用结算
@@ -1317,7 +1411,7 @@ export default {
       // 动态获取表格操作栏 宽度
       this.$nextTick(() => {
         this.operationWidth = this.tableWidth('fatherTable');
-        console.log(this.operationWidth);
+        // console.log(this.operationWidth);
       });
     },
     compareDate(d1, d2) {

@@ -97,10 +97,29 @@
             <span>{{ scope.row.taxRate }}</span>
           </template>
         </el-table-column>
-        <el-table-column label='抵扣费用'prop='deductAmount'  align='center' width='150' show-overflow-tooltip />
+        <el-table-column label='抵扣费用' prop='deductAmount'  align='center' width='150' show-overflow-tooltip />
+        <el-table-column label='发票号' align='center' width='150' show-overflow-tooltip >
+          <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
+              <span>
+              {{getInvoiceNo(scope.row)}}
+              </span>
+          </template>
+        </el-table-column>
+        <el-table-column label='发票时间' align='center' width='150' show-overflow-tooltip >
+          <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
+              <span>
+              {{getInvoiceCreateTime(scope.row)}}
+              </span>
+          </template>
+        </el-table-column>
+        <el-table-column label='发票金额' align='center' width='150' show-overflow-tooltip >
+          <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
+              <span>
+              {{getInvoicePrice(scope.row)}}
+              </span>
+          </template>
+        </el-table-column>
         <el-table-column label='生成时间' prop='createTime' align='center' />
-        <el-table-column prop='invoiceId' label='发票号' width='140' align='center' show-overflow-tooltip />
-        <el-table-column prop='invoiceCreateTime' label='发票时间' width='140' align='center' show-overflow-tooltip />
         <el-table-column prop='endDate' label='已开票' align='center'>
           <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
               <span>
@@ -112,7 +131,6 @@
               </span>
           </template>
         </el-table-column>
-        <el-table-column prop='invoiceTaxPrice' label='发票金额' width='140' align='center' show-overflow-tooltip />
         <el-table-column prop='status' label='状态' align='center'>
           <div slot-scope='scope'>{{ getState(scope.row.status) }}</div>
         </el-table-column>
@@ -329,6 +347,30 @@
     //  this.searchBtn();
     },
     methods: {
+      //获取发票号
+      getInvoiceNo(row){
+        if(row.invoiceManageList !== null){
+          return row.invoiceManageList.map(item =>item.invoiceNo).join(',')
+        }else {
+          return ''
+        }
+      },
+      //获取发票时间
+      getInvoiceCreateTime(row){
+        if(row.invoiceManageList !== null){
+          return row.invoiceManageList.map(item =>item.createTime).join(',')
+        }else {
+          return ''
+        }
+      },
+      //获取发票金额
+      getInvoicePrice(row){
+        if(row.invoiceManageList !== null){
+          return row.invoiceManageList.map(item =>item.taxPrice).join(',')
+        }else {
+          return ''
+        }
+      },
       cancelPush(id) {
         this.$confirm('确定要取消推送当前数据吗？', '提示', {
           confirmButtonText: '确定',
@@ -462,6 +504,7 @@
         this.tableLoading = false;
         if (status !== 0) return this.$message.warning(message);
         this.tableData = data.records;
+        console.log(this.tableData)
         this.total = data.total;
       },
       btnClick(str, row) {

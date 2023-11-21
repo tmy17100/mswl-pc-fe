@@ -89,9 +89,29 @@
         <el-table-column prop='otherPrice' label='其他费用金额（含税）' align='center'  width="160px"/>
         <el-table-column prop='taxPrice' label='合计金额（含税）' align='center'  width="130px"/>
         <el-table-column prop='taxRate' label='税率（%）' align='center' width="90px"/>
+        <el-table-column prop='deductAmount' label='抵扣费用' align='center' width='150' show-overflow-tooltip />
+        <el-table-column label='发票号' align='center' width='150' show-overflow-tooltip >
+          <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
+              <span>
+              {{getInvoiceNo(scope.row)}}
+              </span>
+          </template>
+        </el-table-column>
+        <el-table-column label='发票时间' align='center' width='150' show-overflow-tooltip >
+          <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
+              <span>
+              {{getInvoiceCreateTime(scope.row)}}
+              </span>
+          </template>
+        </el-table-column>
+        <el-table-column label='发票金额' align='center' width='150' show-overflow-tooltip >
+          <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
+              <span>
+              {{getInvoicePrice(scope.row)}}
+              </span>
+          </template>
+        </el-table-column>
         <el-table-column label='生成时间' prop='createTime' align='center' width='150'/>
-        <el-table-column prop='invoiceNo' label='发票号' width='140' align='center' show-overflow-tooltip />
-        <el-table-column prop='invoiceCreateTime' label='发票时间' width='140' align='center' show-overflow-tooltip />
         <el-table-column prop='endDate' label='已开票' align='center'>
           <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
               <span>
@@ -294,6 +314,30 @@ export default {
     //  this.searchBtn();
   },
   methods: {
+    //获取发票号
+    getInvoiceNo(row){
+      if(row.invoiceManageList !== null){
+        return row.invoiceManageList.map(item =>item.invoiceNo).join(',')
+      }else {
+        return ''
+      }
+    },
+    //获取发票时间
+    getInvoiceCreateTime(row){
+      if(row.invoiceManageList !== null){
+        return row.invoiceManageList.map(item =>item.createTime).join(',')
+      }else {
+        return ''
+      }
+    },
+    //获取发票金额
+    getInvoicePrice(row){
+      if(row.invoiceManageList !== null){
+        return row.invoiceManageList.map(item =>item.taxPrice).join(',')
+      }else {
+        return ''
+      }
+    },
     //填写发票
     fillInInvoice(id){
       this.$refs.invoiceInformation.openDialog(id)
