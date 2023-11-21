@@ -1,5 +1,7 @@
 import fetch from '@/config/fetch';
 
+// 提交修改供应商数据申请
+export const updateSupplier = (data) => fetch(`/platform/deployFleet/updateSupplier/${data.id}/${data.supplierId}`, data, 'POST');
 
 // 提交修改数据申请
 export const commit = (data) => fetch('/platform/transportChild/update/commit', data, 'POST');
@@ -351,7 +353,7 @@ export const deliveryInfoCvGetCarByFleetId = (id) => fetch(`/platform/vehicle-de
 
 export const deliveryInfoCvGetTransportVehicle = (id) => fetch('/platform/deployFleet/getTransportVehicle', { 'id': id }, 'GET');
 
-export const deliveryInfoCvGetWaitingDeliverySupplier = (id) => fetch('/platform/deployFleet/getWaitingDeliverySupplier', {}, 'GET');
+export const deliveryInfoCvGetWaitingDeliverySupplier = (id) => fetch('/platform/deployFleet/getWaitingDeliverySupplier', {'id': id}, 'GET');
 
 export const deliveryInfoCvGetEntrustCar = (data) => fetch('/platform/deployFleet/getEntrustCar', data, 'GET');
 
