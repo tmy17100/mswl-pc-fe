@@ -25,6 +25,9 @@
         <el-form-item label='台账月:'>
           <el-input v-model='form.month' size='mini' placeholder='请输入台账月'></el-input>
         </el-form-item>
+        <el-form-item label='补结算对账编号：' label-width="130px">
+          <el-input v-model='form.actNoAdd' size='mini' placeholder='请输入补结算对账编号'  style="width: 160px"/>
+        </el-form-item>
         <el-form-item label='计划日期:'>
           <el-date-picker v-model='form.planTime[0]' size='mini' style='width:150px'
                           value-format='yyyy-MM-dd' @change='dateChange1' type='date'
@@ -155,7 +158,16 @@
             <template slot-scope='scope'>{{ scope.row.isReconciliation |isReconciliationFormat }}
             </template>
           </el-table-column>
-          <el-table-column prop='title' label='对账单标题' width='180' align='center'/>
+          <el-table-column prop='actNo' label='对账单编号' width='160px' align='center'
+                           show-overflow-tooltip/>
+          <el-table-column prop='title' label='对账单标题' width='180px' align='center'
+                           show-overflow-tooltip>
+            <template slot-scope='scope'>
+              {{ scope.row.title ? scope.row.title : '--' }}
+            </template>
+          </el-table-column>
+          <el-table-column prop='actNoAdd' label='补结算对账编号' width='160px' align='center'
+                           show-overflow-tooltip/>
         </el-table>
       </div>
       <div class='paginationContainer'>
@@ -814,7 +826,7 @@ export default {
     }
 
     .el-form-item {
-      margin-bottom: 5px;
+      margin-bottom: 12px;
     }
 
     ::v-deep {

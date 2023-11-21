@@ -95,7 +95,6 @@
           </el-table-column>
           <el-table-column prop='consignorName' align='center' label='委托商名称' width='130px'
                            show-overflow-tooltip/>
-          <el-table-column prop='accountNum' align='center' label='对账单编号' width='130px' show-overflow-tooltip/>
           <el-table-column prop='batchNumber' align='center' label='批次号' width='130px'
                            show-overflow-tooltip/>
           <el-table-column prop='waybillNo' align='center' label='运单编号' width='130px'
@@ -111,6 +110,14 @@
           <el-table-column prop='price' align='center' label='不含税单价' show-overflow-tooltip/>
           <el-table-column label='生成对账单' align='center'>
             <template slot-scope='scope'>{{ scope.row.isReconciliation ? '是' : '否' }}
+            </template>
+          </el-table-column>
+          <el-table-column prop='actNo' label='对账单编号' width='160px' align='center'
+                           show-overflow-tooltip/>
+          <el-table-column prop='title' label='对账单标题' width='180px' align='center'
+                           show-overflow-tooltip>
+            <template slot-scope='scope'>
+              {{ scope.row.title ? scope.row.title : '--' }}
             </template>
           </el-table-column>
         </el-table>

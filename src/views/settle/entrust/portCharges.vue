@@ -113,6 +113,14 @@
             <template slot-scope='scope'>{{ scope.row.isReconciliation |isReconciliationFormat }}
             </template>
           </el-table-column>
+          <el-table-column prop='actNo' label='对账单编号' width='160px' align='center'
+                           show-overflow-tooltip/>
+          <el-table-column prop='title' label='对账单标题' width='180px' align='center'
+                           show-overflow-tooltip>
+            <template slot-scope='scope'>
+              {{ scope.row.title ? scope.row.title : '--' }}
+            </template>
+          </el-table-column>
         </el-table>
       </div>
       <div class='paginationContainer' style='margin-top: 20px' >
