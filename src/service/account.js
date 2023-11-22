@@ -26,7 +26,7 @@ export const
     // 台账管理 汇总表 财务台账/财务调账
     getSummaryPageList = data => fetch('/platform/settlement/portAndWarehouse/accountCollect/getAccountCollectAll', data, 'GET'),
     // 台账管理 台账明细 查询
-    getAccountCollectDetail = data => fetch('/platform/settlement/portAndWarehouse/accountCollect/getAccountCollectDetail', data, 'GET'),
+    getAccountCollectDetail = data => fetch('/platform/settlement/accountCollect/pageList', data, 'GET'),
 
     // 台账管理 台账汇总
     pageSbmCountList = data => fetch('/platform/settlement/accountCollect/summary/summaryQuery', data, 'GET'),

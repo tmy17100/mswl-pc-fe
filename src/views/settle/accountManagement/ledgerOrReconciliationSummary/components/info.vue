@@ -82,7 +82,7 @@
 </template>
 
 <script>
-import {getAccountCollectDetail, getSummaryPageList} from '@/service/account';
+import {getAccountCollectDetail} from '@/service/account';
   import { getSessionStore } from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
 
