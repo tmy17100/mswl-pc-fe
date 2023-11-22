@@ -90,7 +90,11 @@
           <el-table-column prop='counts' label='数量' align='center'  width="90px"/>
           <el-table-column prop='settlementPrice' label='结算金额（含税）' align='center'  width="120px"/>
           <el-table-column prop='otherPrice' label='其他费用金额（含税）' align='center'  width="150px"/>
-          <el-table-column prop='taxPrice' label='合计金额（含税）' align='center'  width="120px"/>
+          <el-table-column prop='taxPrice' label='合计金额（含税）' align='center'  width="120px">
+            <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
+              <span>{{scope.row.settType === 1 ? scope.row.taxPrice: scope.row.taxSettPrice}}</span>
+            </template>
+          </el-table-column>
           <el-table-column prop='taxRate' label='税率（%）' align='center' width="90px">
             <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
               <span>{{ scope.row.taxRate }}</span>
