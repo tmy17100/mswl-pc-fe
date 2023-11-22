@@ -264,7 +264,7 @@ import {getAccountCollectDetail} from '@/service/account';
           submitType,
           summaryId
         } = this.searchForm;
-        window.location.href = `${baseUrl}/platform/settlement/portAndWarehouse/accountCollect/export?access_token=${token}&submitType=0&standingBookMonth=${standingBookMonth}&consignorName=${consignorName}&supplierName=${supplierName}&actualSbm=${actualSbm}&submitType=${submitType}&summaryId=${summaryId}`;
+        window.location.href = `${baseUrl}/platform/settlement/accountCollect/countExportXls?access_token=${token}&submitType=0&standingBookMonth=${standingBookMonth}&consignorName=${consignorName}&supplierName=${supplierName}&actualSbm=${actualSbm}&submitType=${submitType}&summaryId=${summaryId}`;
       },
     },
   };
