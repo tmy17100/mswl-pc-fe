@@ -494,6 +494,7 @@ export default {
       this.dealersIpt = ['', ''];
       this.timeIpt = ['', ''];
       this.termsIpt = '';
+      this.actNoSub = ''
     },
     // 页面查询调用方法
     searchBtn() {
@@ -510,6 +511,7 @@ export default {
         brandName: this.brandIpt, // 品牌名称
         standingBookMonth: this.monthIpt, // 台账月
         transportationTerms: this.termsIpt, // 运输方式
+        actNoSub: this.actNoSub,
         planStartDate: this.timeIpt[0] === undefined ? '' : this.timeIpt[0], // 计划日期
         planEndDate: this.timeIpt[1] === undefined ? '' : this.timeIpt[1], // 计划日期后
         deliveryStartDate: this.dealersIpt[0] === undefined ? '' : this.dealersIpt[0], // 交车日期
@@ -676,6 +678,7 @@ export default {
         deliveryStartDate: this.dealersIpt[0] === undefined ? '' : this.dealersIpt[0], // 交车日期
         deliveryEndDate: this.dealersIpt[1] === undefined ? '' : this.dealersIpt[1], // 交车日期后
         isReconciliation: this.stateIpt, // 是否生成对账书
+        actNoSub: this.actNoSub, //原结算对账单编号
         page: this.page,
         rows: this.size,
       };

@@ -761,6 +761,7 @@ export default {
         deliveryStartDate: this.dealersIpt[0] === undefined ? '' : this.dealersIpt[0], // 交车日期
         deliveryEndDate: this.dealersIpt[1] === undefined ? '' : this.dealersIpt[1], // 交车日期后
         isReconciliation: this.stateIpt, // 是否生成对账书
+        actNoSub: this.actNoSub, //原结算对账单编号
         page: this.page,
         rows: this.size,
       };

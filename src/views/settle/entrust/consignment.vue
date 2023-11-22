@@ -754,7 +754,8 @@ export default {
       this.dealersIpt = ['', ''];
       this.timeIpt = ['', ''];
       this.termsIpt = '';
-      this.isAdd = ''
+      this.isAdd = '';
+      this.actNoAdd = ''
     },
     // 页面查询调用方法
     searchBtn() {
@@ -976,6 +977,7 @@ export default {
         deliveryEndDate: this.dealersIpt[1] === undefined ? '' : this.dealersIpt[1], // 交车日期后
         isReconciliation: this.stateIpt, // 是否生成对账单
         isAdd: this.isAdd,// 是否生成补结算
+        actNoAdd: this.actNoAdd, //补结算对账单编号
         page: this.page,
         rows: this.size,
       };
@@ -1044,6 +1046,7 @@ export default {
         deliveryEndDate: this.dealersIpt[1] === undefined ? '' : this.dealersIpt[1], // 交车日期后
         isReconciliation: this.stateIpt, // 是否生成对账单
         isAdd: this.isAdd,// 是否生成补结算
+        actNoAdd: this.actNoAdd,//补结算对账编号
       };
       const {
         status,
