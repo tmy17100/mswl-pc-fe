@@ -1847,11 +1847,12 @@
           .catch(() => {});
       },
       //台账月
-      confirmBtn(id) {
+      confirmBtn(id, standingBookMonth) {
         //打开弹窗
         this.ledgerVisible = true;
+        this.standingBookMonth = standingBookMonth.slice(0, standingBookMonth.length-2) + '-' + standingBookMonth.slice(standingBookMonth.length-2, standingBookMonth.length)
         this.settlement = id;
-        this.searchBtn();
+        // this.searchBtn();
       },
 
       //关闭弹窗
@@ -1869,6 +1870,7 @@
         });
         if (status !== 0) return this.$message.warning(message);
         this.$message.success(message);
+        this.searchBtn();
         this.dialogMouthClose();
       },
       //对账查询

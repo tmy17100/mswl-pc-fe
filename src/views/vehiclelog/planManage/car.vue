@@ -1098,6 +1098,7 @@
             type: 'success'
           })
           this.supplierVisible = false;
+          this.searchBtn()
         }
         this.supplierSureLoad = false;
       },

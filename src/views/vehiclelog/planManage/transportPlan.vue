@@ -1359,7 +1359,7 @@
           </div>
         </div> -->
         <div style="display: flex; justify-content: center; margin-top: 20px">
-          <el-button size="mini" type="primary" @click="confirmBatchModify">确认</el-button>
+          <el-button size="mini" type="primary" :loading="tipSureLoading" @click="confirmBatchModify">确认</el-button>
           <el-button size="mini" type="info" @click="BatchModifyClose">取消</el-button>
         </div>
       </div>
@@ -1864,6 +1864,7 @@
         '-' +
         new Date().getDate().toString().padStart(2, '0');
       return {
+        tipSureLoading: false,
         importLoading: false,
         condition: { waybillNo: '' },
         startDate: '',
@@ -3356,8 +3357,14 @@
       },
       //批量操作确定
       async BatchModify() {
-        if (this.checkList === '') return this.$message.warning('请选择操作');
-        if (this.checkTableData.length === 0) return this.$message.warning('请选择需要操作的数据');
+        if (this.checkList === '') {
+          this.$message.warning('请选择操作');
+          return;
+        }
+        if (this.checkTableData.length === 0) {
+          this.$message.warning('请选择需要操作的数据');
+          return;
+        }
         //操作为删除批次号,删除运单号，或删除车架号时
         if (['batch_number', 'waybill_no', 'frame_number'].includes(this.checkList)) {
           // isOutStorage 0 未出库
@@ -3736,6 +3743,7 @@
       },
       // 批量操作 —— 确认
       async confirmBatchModify() {
+        this.tipSureLoading = true;
         let res = {};
         //删除接口
         switch (this.checkList) {
@@ -3761,12 +3769,17 @@
             res = await transportPlanCvUnlockBatchEntrustCar(this.tableId);
             break;
         }
-        if (res.status !== 0) return this.$message.error(res.message);
+        if (res.status !== 0) {
+          this.$message.error(res.message);
+          this.tipSureLoading = false;
+          return;
+        }
         this.$message.success(res.message);
         this.BatchModifyShow = false;
         //分页
         await this._entrustedCarPageList();
         this.$refs.selectTable.clearSelection();
+        this.tipSureLoading = false;
       },
       //弹窗关闭
       BatchModifyClose() {
