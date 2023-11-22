@@ -23,6 +23,9 @@
         <el-form-item label='品牌：'>
           <el-input v-model='searchForm.brand' size='mini' placeholder='请输入品牌' />
         </el-form-item>
+        <el-form-item label='原结算对账编号：'>
+          <el-input v-model='searchForm.actNoSub' size='mini' placeholder='请输入原结算对账编号' />
+        </el-form-item>
         <el-form-item label='是否生成对账单:'>
           <el-select v-model='searchForm.isReconciliation' size='mini' placeholder='请选择是否生成对账单'>
             <el-option label='全部' value='' />
@@ -81,8 +84,16 @@
         <el-table-column prop='difPrice' label='差价' align='center' show-overflow-tooltip/>
         <el-table-column label='是否生成对账单' prop='isReconciliation' align='center' width="150"
                          :formatter='isReconciliationFormat' />
-        <el-table-column prop='title' label='对账单标题' align='center' show-overflow-tooltip width="130"/>
-        <el-table-column label='对账单编号' prop='settNo' align='center' width="130"/>
+        <el-table-column prop='actNo' label='对账单编号' width='160px' align='center'
+                         show-overflow-tooltip/>
+        <el-table-column prop='title' label='对账单标题' width='180px' align='center'
+                         show-overflow-tooltip>
+          <template slot-scope='scope'>
+            {{ scope.row.title ? scope.row.title : '--' }}
+          </template>
+        </el-table-column>
+        <el-table-column prop='actNoSub' label='原结算对账编号' width='160px' align='center'
+                         show-overflow-tooltip/>
       </el-table>
       <div class='paginationContainer'>
         <el-pagination
@@ -138,6 +149,7 @@ export default {
         standingBookMonth: '',
         brand: '',
         isReconciliation: '',
+        actNoSub: '',
         page: 1,
         rows: 10,
       },

@@ -27,6 +27,10 @@
         <p>台账月：</p>
         <el-input v-model='monthIpt' size='mini' style='width:150px' placeholder='请输入台账月'/>
       </div>
+      <div class='navContainer' style='width: 300px'>
+        <p style="width: 130px">原结算对账编号：</p>
+        <el-input v-model='actNoSub' size='mini' style='width:170px' placeholder='请输入原结算对账编号'/>
+      </div>
       <div class='navContainer' style='width: 400px'>
         <p>计划日期：</p>
         <el-date-picker v-model='timeIpt[0]' size='mini' style='width:150px'
@@ -136,6 +140,7 @@ export default {
       entrustIpt: '', // 委托商
       brandIpt: '', // 品牌名称
       monthIpt: '', // 台账月
+      actNoSub: '',// 原结算对账编号
       dealersIpt: ['', ''], // 交车日期
       timeIpt: ['', ''], // 计划日期
       stateIpt: '', // 是否生成对账单
@@ -321,10 +326,22 @@ export default {
           name: 'isReconciliation',
         },
         {
-          id: 'th17',
-          width: '120',
+          id: 'th1',
+          width: '150',
           title: '对账单编号',
+          name: 'actNo',
+        },
+        {
+          id: 'th2',
+          width: '150',
+          title: '对账单标题',
           name: 'title',
+        },
+        {
+          id: 'th1',
+          width: '150',
+          title: '原结算对账编号',
+          name: 'actNoSub',
         },
       ],
       // 列表数据

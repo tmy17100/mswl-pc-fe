@@ -99,6 +99,7 @@
         <el-table-column prop='otherPrice' label='其他费用金额（含税）' align='center'  width="160px"/>
         <el-table-column prop='taxPrice' label='合计金额（含税）' align='center'  width="130px"/>
         <el-table-column prop='taxRate' label='税率（%）'  align='center' width="90"/>
+        <el-table-column prop='deductAmount' label='抵扣费用' align='center' width='150' show-overflow-tooltip />
         <el-table-column label='发票号' align='center' width='150' show-overflow-tooltip >
           <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
             <span> {{ getInvoiceNo(scope.row)}}</span>

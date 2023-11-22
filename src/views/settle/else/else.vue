@@ -248,6 +248,8 @@
           <el-table-column prop="isStatement" label="生成对账单" min-width="80" align="center">
             <span slot-scope="scope">{{ scope.row.isStatement === 1 ? '是' : '否' }}</span>
           </el-table-column>
+          <el-table-column prop='actNo' label='对账单编号' width='160px' align='center'
+                           show-overflow-tooltip/>
           <el-table-column prop="title" label="对账单标题" align="center" />
           <el-table-column prop="createBy" label="录入人" align="center" />
           <el-table-column prop="standingBookMonthNo" label="台账生成编号" align="center" />

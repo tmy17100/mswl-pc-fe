@@ -22,6 +22,10 @@
         <p>台账月：</p>
         <el-input v-model='monthIpt' size='mini' style='width:150px' placeholder='请输入台账月'/>
       </div>
+      <div class='navContainer' style='width: 300px'>
+        <p style="width: 130px">原结算对账编号：</p>
+        <el-input v-model='actNoSub' size='mini' style='width:170px' placeholder='请输入原结算对账编号'/>
+      </div>
       <div class='navContainer' style='width: 400px'>
         <p>计划日期：</p>
         <el-date-picker v-model='timeIpt[0]' size='mini' style='width:150px'
@@ -137,12 +141,16 @@
               {{ scope.row.isReconciliation | tableValueFormat('isReconciliation') }}
             </template>
           </el-table-column>
-          <el-table-column prop='taxPreparePrice' label='对账单标题' width='180px' align='center'
+          <el-table-column prop='actNo' label='对账单编号' width='160px' align='center'
+                           show-overflow-tooltip/>
+          <el-table-column prop='title' label='对账单标题' width='180px' align='center'
                            show-overflow-tooltip>
             <template slot-scope='scope'>
               {{ scope.row.title ? scope.row.title : '--' }}
             </template>
           </el-table-column>
+          <el-table-column prop='actNoSub' label='原结算对账编号' width='160px' align='center'
+                           show-overflow-tooltip/>
         </el-table>
       </div>
       <div class='paginationContainer'>
@@ -176,7 +184,6 @@ import checkTable from '@/components/checkTable.vue';
 import consignorResourcesCarAddAccount
   from '@/views/settle/entrust/components/consignorResourcesCarAddAccount';
 import {
-  addSettlementFreight,
   addSettlementFreightResources,
   consignmentPage
 } from '@/service/basicfile';
@@ -199,6 +206,7 @@ export default {
       entrustIpt: '', // 委托商
       brandIpt: '', // 品牌名称
       monthIpt: '', // 台账月
+      actNoSub: '', // 原结算对账编号
       dealersIpt: ['', ''], // 交车日期
       timeIpt: ['', ''], // 计划日期
       stateIpt: '', // 是否生成对账单

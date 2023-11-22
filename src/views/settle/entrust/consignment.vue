@@ -34,6 +34,10 @@
         <p>台账月：</p>
         <el-input v-model='monthIpt' size='mini' style='width:150px' placeholder='请输入台账月'/>
       </div>
+      <div class='navContainer' style='width: 300px'>
+        <p style="width: 130px">补结算对账编号：</p>
+        <el-input v-model='actNoAdd' size='mini' style='width:170px' placeholder='请输入补结算对账编号'/>
+      </div>
       <div class='navContainer' style='width: 400px'>
         <p>计划日期：</p>
         <el-date-picker v-model='timeIpt[0]' size='mini' style='width:150px'
@@ -171,14 +175,18 @@
               {{ scope.row.isReconciliation | tableValueFormat('isReconciliation') }}
             </template>
           </el-table-column>
-          <el-table-column prop='isAdd' label='是否生成补结算' width='160px' align='center'
-                           show-overflow-tooltip :formatter="isAddFormat"/>
+          <el-table-column prop='actNo' label='对账单编号' width='160px' align='center'
+                           show-overflow-tooltip/>
           <el-table-column prop='title' label='对账单标题' width='180px' align='center'
                            show-overflow-tooltip>
             <template slot-scope='scope'>
               {{ scope.row.title ? scope.row.title : '--' }}
             </template>
           </el-table-column>
+          <el-table-column prop='isAdd' label='是否生成补结算' width='160px' align='center'
+                           show-overflow-tooltip :formatter="isAddFormat"/>
+          <el-table-column prop='actNoAdd' label='补结算对账编号' width='160px' align='center'
+                           show-overflow-tooltip/>
         </el-table>
       </div>
       <div class='paginationContainer' v-if="carType === 1|| carType === 0">
@@ -309,6 +317,7 @@ export default {
       entrustIpt: '', // 委托商
       brandIpt: '', // 品牌名称
       monthIpt: '', // 台账月
+      actNoAdd: '', //补结算对账编号
       dealersIpt: ['', ''], // 交车日期
       timeIpt: ['', ''], // 计划日期
       stateIpt: '', // 是否生成对账单
@@ -411,132 +420,144 @@ export default {
       // 一级表头
       columnOne: [
         {
-          id: 'th20',
+          id: 'th3',
           width: '150',
           title: '委托商',
           name: 'consignorName',
         },
         {
-          id: 'th1',
+          id: 'th4',
           width: '150',
           title: '批次号',
           name: 'batchNumber',
         },
         {
-          id: 'th2',
+          id: 'th5',
           width: '150',
           title: '运单编号',
           name: 'waybillNo',
         },
         {
-          id: 'th3',
+          id: 'th6',
           width: '160',
           title: '车架号',
           name: 'frameNumber',
         },
         {
-          id: 'th4',
+          id: 'th7',
           width: '100',
           title: '品牌',
           name: 'brandName',
         },
         {
-          id: 'th5',
+          id: 'th8',
           width: '100',
           title: '型号',
           name: 'modelName',
         },
         {
-          id: 'th6',
+          id: 'th9',
           width: '150',
           title: '起始地',
           name: 'departurePlace',
         },
         {
-          id: 'th7',
+          id: 'th10',
           width: '150',
           title: '交车地',
           name: 'arrivePlace',
         },
         {
-          id: 'th19',
+          id: 'th11',
           width: '120',
           title: '台账月',
           name: 'standingBookMonth',
         },
         {
-          id: 'th8',
+          id: 'th12',
           width: '110',
           title: '计划日期',
           name: 'plannedDate',
         },
         // {id:'th9',width:'110', title:'发运日期', name: 'dispatchDate'},
         {
-          id: 'th10',
+          id: 'th13',
           width: '110',
           title: '交车日期',
           name: 'deliveryDate',
         },
         {
-          id: 'th11',
+          id: 'th14',
           width: '70',
           title: '运输方式',
           name: 'transportationTerms',
         },
         {
-          id: 'th12',
+          id: 'th15',
           width: '60',
           title: '税率(%)',
           name: 'taxRate',
         },
         {
-          id: 'th13',
+          id: 'th16',
           width: '80',
           title: '含税合同价',
           name: 'taxContractPrice',
         },
         {
-          id: 'th14',
+          id: 'th17',
           width: '90',
           title: '不含税合同价',
           name: 'contractPrice',
         },
         // {id:'th15',width:'90', title:'预结算方式', name: 'prepareType'},
         {
-          id: 'th15',
+          id: 'th18',
           width: '100',
           title: '含税预结算价',
           name: 'taxPreparePrice',
         },
         {
-          id: 'th16',
+          id: 'th19',
           width: '110',
           title: '不含税预结算价',
           name: 'preparePrice',
         },
         {
-          id: 'th17',
+          id: 'th20',
           width: '80',
           title: '油价联动金额',
           name: 'oilPrice',
         },
         {
-          id: 'th18',
+          id: 'th21',
           width: '130',
           title: '是否生成补结算',
           name: 'isAdd',
         },
         {
-          id: 'th19',
+          id: 'th22',
           width: '80',
           title: '生成对账单',
           name: 'isReconciliation',
         },
         {
-          id: 'th20',
-          width: '120',
+          id: 'th1',
+          width: '150',
           title: '对账单编号',
+          name: 'actNo',
+        },
+        {
+          id: 'th2',
+          width: '150',
+          title: '对账单标题',
           name: 'title',
+        },
+        {
+          id: 'th1',
+          width: '150',
+          title: '补结算对账编号',
+          name: 'actNoAdd',
         },
       ],
       // 列表数据
