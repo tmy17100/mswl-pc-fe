@@ -8,13 +8,13 @@
         <el-form-item label='标题：'>
           <el-input v-model='searchForm.title' size='mini' placeholder='请输入标题' />
         </el-form-item>
-        <el-form-item label='环节：'>
-          <el-select v-model='searchForm.typeIpt' size='mini' filterable placeholder='请选择环节'
-                     value-key='id'>
-            <el-option v-for='item in typeOption' :key='item.value' :label='item.label'
-                       :value='item.value' />
-          </el-select>
-        </el-form-item>
+<!--        <el-form-item label='环节：'>-->
+<!--          <el-select v-model='searchForm.typeIpt' size='mini' filterable placeholder='请选择环节'-->
+<!--                     value-key='id'>-->
+<!--            <el-option v-for='item in typeOption' :key='item.value' :label='item.label'-->
+<!--                       :value='item.value' />-->
+<!--          </el-select>-->
+<!--        </el-form-item>-->
         <el-form-item label='结算方式：'>
           <el-select v-model='searchForm.settType' size='mini' filterable placeholder='请选择结算方式'
                      value-key='id'>
@@ -78,9 +78,9 @@
         <el-table-column type='selection' align='center' min-width='50' />
         <el-table-column label='对账单编号' prop='settNo' align='center' width='140'/>
         <el-table-column label='标题' prop='title' align='center' />
-        <el-table-column prop='type' label='环节' width='140' align='center'>
-          <template slot-scope='scope'>{{ scope.row.type | typeFormat }}</template>
-        </el-table-column>
+<!--        <el-table-column prop='type' label='环节' width='140' align='center'>-->
+<!--          <template slot-scope='scope'>{{ scope.row.type | typeFormat }}</template>-->
+<!--        </el-table-column>-->
         <el-table-column label='结算方式' prop='settType' align='center' width="110" :formatter='settTypeFormat' />
         <el-table-column label='供应商' align='center' show-overflow-tooltip width="140">
           <template slot-scope='scope'>

@@ -838,60 +838,60 @@ export default {
       ],
       typeOption: [
         {
+          value: '',
           label: '全部',
-          value: '0',
         },
         {
+          value: 1,
           label: '委托商运费',
-          value: '1',
         },
         {
+          value: 2,
           label: '委托商港口费',
-          value: '2',
         },
         {
+          value: 3,
           label: '暂无',
-          value: '3',
         },
         {
+          value: 4,
           label: '公路供应商托运费',
-          value: '4',
         },
         {
-          label: '水路供应商托运费',
-          value: '5',
+          value: 5,
+          label: '水路供应商运费',
         },
         {
+          value: 6,
           label: '港口供应商操作费',
-          value: '6',
         },
         {
+          value: 7,
           label: '港口供应商燃油费',
-          value: '7',
         },
         {
+          value: 8,
           label: '港口堆存费',
-          value: '8',
         },
         {
+          value: 9,
           label: '提车费',
-          value: '9',
         },
         {
+          value: 13,
           label: '港口库房委托商结算',
-          value: '13',
         },
         {
-          label: '港口库房供应商结算（库房）',
-          value: '14',
+          value: 14,
+          label: '港口库房供应商结算(库房)',
         },
         {
-          label: '港口库房供应商结算（港口）',
-          value: '15',
+          value: 15,
+          label: '港口库房供应商结算(港口)',
         },
         {
+          value: 17,
           label: '其他费用',
-          value: '17',
         },
       ],
       page: 1,

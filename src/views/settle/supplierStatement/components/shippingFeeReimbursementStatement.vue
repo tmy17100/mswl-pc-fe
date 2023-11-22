@@ -9,14 +9,14 @@
         <p style='width: 60px'>标题：</p>
         <el-input v-model='titleIpt' size='mini' style='width:150px' placeholder='请输入标题'/>
       </div>
-      <div class='navContainer' style='width: 240px'>
-        <p>环节：</p>
-        <el-select v-model='type' filterable size='mini' style='width:150px'
-                   placeholder='请选择环节'>
-          <el-option v-for='item in typeOption' :key='item.label' :label='item.label'
-                     :value='item.value'/>
-        </el-select>
-      </div>
+<!--      <div class='navContainer' style='width: 240px'>-->
+<!--        <p>环节：</p>-->
+<!--        <el-select v-model='type' filterable size='mini' style='width:150px'-->
+<!--                   placeholder='请选择环节'>-->
+<!--          <el-option v-for='item in typeOption' :key='item.label' :label='item.label'-->
+<!--                     :value='item.value'/>-->
+<!--        </el-select>-->
+<!--      </div>-->
       <div class='navContainer' style='width: 240px'>
         <p>结算方式：</p>
         <el-select v-model='typeIpt' filterable size='mini' style='width:150px'
@@ -76,9 +76,9 @@
           <el-table-column prop='settNo' label='对账单编号' width='160px' align='center'/>
           <el-table-column prop='title' label='标题' width='110px' align='center'
                            show-overflow-tooltip/>
-          <el-table-column prop='type' label='环节' width='130' align='center'>
-            <template slot-scope='scope'>{{ scope.row.type | typeFormat }}</template>
-          </el-table-column>
+<!--          <el-table-column prop='type' label='环节' width='130' align='center'>-->
+<!--            <template slot-scope='scope'>{{ scope.row.type | typeFormat }}</template>-->
+<!--          </el-table-column>-->
           <el-table-column prop='settType' label='结算方式' align='center' width="150px">
             <template slot-scope='scope'>{{ scope.row.settType | settTypeFormat }}</template>
           </el-table-column>
@@ -1141,6 +1141,7 @@ export default {
       companyNameNew: '',
       numIpt: '',
       typeIpt: '',
+      type: '',
       stateIpt: '',
       reconciliator: '',
       timeIpt: ['', ''],
@@ -1198,60 +1199,60 @@ export default {
       ],
       typeOption: [
         {
+          value: '',
           label: '全部',
-          value: '0',
         },
         {
+          value: 1,
           label: '委托商运费',
-          value: '1',
         },
         {
+          value: 2,
           label: '委托商港口费',
-          value: '2',
         },
         {
+          value: 3,
           label: '暂无',
-          value: '3',
         },
         {
+          value: 4,
           label: '公路供应商托运费',
-          value: '4',
         },
         {
-          label: '水路供应商托运费',
-          value: '5',
+          value: 5,
+          label: '水路供应商运费',
         },
         {
+          value: 6,
           label: '港口供应商操作费',
-          value: '6',
         },
         {
+          value: 7,
           label: '港口供应商燃油费',
-          value: '7',
         },
         {
+          value: 8,
           label: '港口堆存费',
-          value: '8',
         },
         {
+          value: 9,
           label: '提车费',
-          value: '9',
         },
         {
+          value: 13,
           label: '港口库房委托商结算',
-          value: '13',
         },
         {
-          label: '港口库房供应商结算（库房）',
-          value: '14',
+          value: 14,
+          label: '港口库房供应商结算(库房)',
         },
         {
-          label: '港口库房供应商结算（港口）',
-          value: '15',
+          value: 15,
+          label: '港口库房供应商结算(港口)',
         },
         {
+          value: 17,
           label: '其他费用',
-          value: '17',
         },
       ],
       page: 1,
