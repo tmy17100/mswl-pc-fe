@@ -1705,7 +1705,6 @@ export default {
       this.reconciliator = '';
       this.stateIpt = '';
       this.timeIpt = ['', ''];
-      this.searchBtn()
     },
     auditClick(id) {
       this.basicId = id;

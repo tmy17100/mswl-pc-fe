@@ -2054,7 +2054,6 @@ export default {
       this.searchForm.companyName = '';
       this.searchForm.status = '';
       this.searchForm.reconciliator = '';
-      this.searchBtn()
     },
     async auditClick(id) {
       this.auditDataSelectedValue = JSON.parse(JSON.stringify(this.defaultAuditDataSelectedValue));

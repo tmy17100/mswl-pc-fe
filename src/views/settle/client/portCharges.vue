@@ -1554,7 +1554,6 @@
       },
       resetBtn() {
         this.searchForm = JSON.parse(JSON.stringify(this.defaultSearchForm));
-        this.searchBtn()
       },
       async auditClick(id) {
         this.auditDataSelectedValue = JSON.parse(JSON.stringify(this.defaultAuditDataSelectedValue));

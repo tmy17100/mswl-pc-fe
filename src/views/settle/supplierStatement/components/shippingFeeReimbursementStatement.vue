@@ -2016,7 +2016,6 @@ export default {
       this.reconciliator = '';
       this.stateIpt = '';
       this.timeIpt = ['', ''];
-      this.searchBtn()
     },
     async auditClick(id) {
       this.basicId = id;

@@ -471,7 +471,6 @@ export default {
     resetBtn() {
       this.searchForm = JSON.parse(JSON.stringify(this.defaultSearchForm));
       this.settDate = ['', ''];
-      this.searchBtn()
     },
     // 获取表格数据
     async getTableData() {
