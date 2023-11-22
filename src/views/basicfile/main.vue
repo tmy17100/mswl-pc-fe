@@ -187,6 +187,7 @@ export default {
     position: relative;
     transition: all .3s;
     height: calc(100vh - 70px);
+    overflow-x: hidden;
 
     .hiddenIcon {
       display: flex;
