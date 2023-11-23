@@ -1,5 +1,11 @@
 import fetch from '@/config/fetch';
 
+export const updateSupplierByCarIdsShip = (data) => fetch('/platform/shipDeploy/updateSupplierByCarIds', data, 'POST');
+
+export const updateSupplierByCarIds = (data) => fetch('/platform/deployFleet/updateSupplierByCarIds', data, 'POST');
+
+export const updateSupplierHC = (data) => fetch(`/platform/sys/shipVoyageNumber/updateSupplier/${data.id}/${data.supplierId}`, data, 'POST');
+
 // 提交修改供应商数据申请
 export const updateSupplier = (data) => fetch(`/platform/deployFleet/updateSupplier/${data.id}/${data.supplierId}`, data, 'POST');
 

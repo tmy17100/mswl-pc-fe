@@ -97,7 +97,7 @@
       </div>
     </div>
     <!-- 详情 -->
-    <car-info ref="carInfo" />
+    <car-info ref="carInfo" @openDialgEditSupplier="openDialgEditSupplier" />
     <!-- 分配运输车 -->
     <car-driver ref="carDriver" @getList="_vehicleDeployFleetCvPageList" />
     <!-- 新增/编辑 -->
@@ -602,9 +602,8 @@
       </div>
       <span slot="footer" class="dialog-footer">
         <el-button size="mini" @click="supplierCloseDialog">取 消</el-button>
-        <el-button size="mini" :loading="supplierSureLoad" type="primary" @click="supplierFinish"
-          >确 定</el-button
-        >
+        <el-button size="mini" :loading="supplierSureLoad" type="primary" @click="supplierFinish" v-if="supplierType == 1">确 定</el-button>
+        <el-button size="mini" :loading="supplierSureLoad" type="primary" @click="supplierFinishi" v-if="supplierType == 2">确 定</el-button>
       </span>
     </el-dialog>
   </div>
@@ -633,6 +632,7 @@
     changeDelivery,
     endListDetails,
     updateSupplier,
+    updateSupplierByCarIds,
   } from '@/service/vehiclelog';
   import { baseUrl } from '@/config/env';
   import { getSessionStore } from '@/config/mUtils';
@@ -656,6 +656,8 @@
     },
     data() {
       return {
+        activeIds: '',
+        supplierType: 1,
         supplierVisible: false,
         supplierLoading: false,
         supplierSureLoad: false,
@@ -1081,24 +1083,60 @@
       this.uploadUrl = getImport('/platform/deployFleet/batchImportDeploy'); //导入接口
     },
     methods: {
+      openDialgEditSupplier(ids) {
+        console.log(ids);
+        this.activeIds = ids;
+        this.supplierType = 2,
+        this._getHighwayParam();
+        this.supplierVisible = true;
+      },
       handleChangeSupplierId() {},
-      supplierClose() {},
+      supplierClose() {
+        this.supplierType = 1;
+        this.supplierData.supplierId = '';
+      },
       supplierCloseDialog() {
         this.supplierVisible = false;
       },
       async supplierFinish() {
         this.supplierSureLoad = true;
-        const res = await updateSupplier({id: this.activeId, supplierId: this.supplierData.supplierId});
+        const res = await updateSupplier({
+          id: this.activeId,
+          supplierId: this.supplierData.supplierId,
+        });
         // console.log(res);
         if (res.status != 0) {
           this.$message.error(res.message);
         } else {
           this.$message({
             message: res.message,
-            type: 'success'
-          })
+            type: 'success',
+          });
           this.supplierVisible = false;
-          this.searchBtn()
+          this.searchBtn();
+        }
+        this.supplierSureLoad = false;
+      },
+      async supplierFinishi() {
+        // console.log(this.activeIds);
+        // console.log(this.supplierData.supplierId);
+        this.supplierSureLoad = true;
+        const res = await updateSupplierByCarIds({ids: this.activeIds, supplierId: this.supplierData.supplierId})
+        if (res.status != 0) {
+          this.$message.error(res.message);
+        } else {
+          this.$message({
+            message: res.message,
+            type: 'success',
+          });
+          this.$nextTick(() => {
+            this.$refs.carInfo.showData();
+          })
+          
+          // this.$carInfo.carPageList();
+          this.supplierVisible = false;
+          // this.searchBtn();
+          // this._getHighwayParam();
         }
         this.supplierSureLoad = false;
       },

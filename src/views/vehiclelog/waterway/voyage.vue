@@ -1,25 +1,37 @@
 <template>
-  <div class='mainContainer'>
-    <div class='nav'>
-      <div class='navContainer' style='width: 230px'>
+  <div class="mainContainer">
+    <div class="nav">
+      <div class="navContainer" style="width: 230px">
         <p>船舶名称：</p>
-        <el-input v-model='shipIpt' size='mini' style='width:150px' placeholder='请输入船舶名称' />
+        <el-input v-model="shipIpt" size="mini" style="width: 150px" placeholder="请输入船舶名称" />
       </div>
-      <div class='navContainer' style='width: 230px'>
+      <div class="navContainer" style="width: 230px">
         <p>航次：</p>
-        <el-input v-model='voyageIpt' size='mini' style='width:150px' placeholder='请输入航次' />
+        <el-input v-model="voyageIpt" size="mini" style="width: 150px" placeholder="请输入航次" />
       </div>
-      <div class='navContainer' style='width: 230px'>
+      <div class="navContainer" style="width: 230px">
         <p>船长姓名：</p>
-        <el-input v-model='captainIpt' size='mini' style='width:150px' placeholder='请输入船长姓名' />
+        <el-input
+          v-model="captainIpt"
+          size="mini"
+          style="width: 150px"
+          placeholder="请输入船长姓名" />
       </div>
-      <div class='navContainer' style='width: 230px'>
+      <div class="navContainer" style="width: 230px">
         <p>出港港口：</p>
-        <el-input v-model='sendportIpt' size='mini' style='width:150px' placeholder='请输入出港港口' />
+        <el-input
+          v-model="sendportIpt"
+          size="mini"
+          style="width: 150px"
+          placeholder="请输入出港港口" />
       </div>
-      <div class='navContainer' style='width: 230px'>
+      <div class="navContainer" style="width: 230px">
         <p>到港港口：</p>
-        <el-input v-model='intodockIpt' size='mini' style='width:150px' placeholder='请输入到港港口' />
+        <el-input
+          v-model="intodockIpt"
+          size="mini"
+          style="width: 150px"
+          placeholder="请输入到港港口" />
       </div>
       <!-- <div class="navContainer" style="width: 400px">
         <p>发港时间：</p>
@@ -27,142 +39,184 @@
         <span style="display:inline-block;width:15px;text-align:center;font-size:18px">-</span>
         <el-date-picker v-model="endTime" size="mini" style="width:150px" value-format="yyyy-MM-dd" @change="dateChange" type="date" placeholder="结束日期"/>
       </div> -->
-      <div class='navContainer' style='width: 230px'>
+      <div class="navContainer" style="width: 230px">
         <p>状态：</p>
-        <el-select v-model='stateIpt' filterable size='mini' style='width:150px'
-                   placeholder='请选择状态'>
-          <el-option v-for='item in areaOption' :key='item.label' :label='item.label'
-                     :value='item.value' />
+        <el-select
+          v-model="stateIpt"
+          filterable
+          size="mini"
+          style="width: 150px"
+          placeholder="请选择状态">
+          <el-option
+            v-for="item in areaOption"
+            :key="item.label"
+            :label="item.label"
+            :value="item.value" />
         </el-select>
       </div>
-      <div class='navBtn'>
-        <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
-        <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
-        <el-button size='small' type='primary' @click='addBtn'>新增</el-button>
+      <div class="navBtn">
+        <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
+        <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>
+        <el-button size="small" type="primary" @click="addBtn">新增</el-button>
       </div>
     </div>
-    <div class='content'>
-      <div class='tableContainer'>
+    <div class="content">
+      <div class="tableContainer">
         <el-table
-          v-loading='tableLoad'
-          :data='TableDatas'
-          style='width: 100%'
+          v-loading="tableLoad"
+          :data="TableDatas"
+          style="width: 100%"
           border
           stripe
-          :header-cell-style="{color:'#3B3B3B','font-size':'13px','height':'48px',background:'#E8E8E8'}"
-          :cell-style="{'color':'#7F7F7F','font-size':'13px','height':'52px',}"
-        >
-          <el-table-column label='序号' align='center' width='50px'>
-            <div slot-scope='scope'>{{ scope.$index + 1 }}</div>
+          :header-cell-style="{
+            color: '#3B3B3B',
+            'font-size': '13px',
+            height: '48px',
+            background: '#E8E8E8',
+          }"
+          :cell-style="{ color: '#7F7F7F', 'font-size': '13px', height: '52px' }">
+          <el-table-column label="序号" align="center" width="50px">
+            <div slot-scope="scope">{{ scope.$index + 1 }}</div>
           </el-table-column>
-          <el-table-column prop='shipName' label='船舶名称' align='center' />
-          <el-table-column prop='voyageNumber' label='航次' align='center' />
-          <el-table-column prop='shipmasterName' label='船长姓名' align='center' />
-          <el-table-column prop='shipmasterPhone' label='船长电话' width='100' align='center' />
-          <el-table-column prop='startPortName' label='出港码头' align='center' />
-          <el-table-column prop='deliveryPortName' label='到港码头' align='center' />
-          <el-table-column prop='startTime' label='预计出港日期' width='110' :formatter='getDate'
-                           align='center' />
-          <el-table-column prop='endTime' label='预计到港日期' width='110' :formatter='getDate'
-                           align='center' />
-          <el-table-column label='状态' align='center'>
-            <div slot-scope='scope'>{{ getState(scope.row.status) }}</div>
+          <el-table-column prop="shipName" label="船舶名称" align="center" />
+          <el-table-column prop="voyageNumber" label="航次" align="center" />
+          <el-table-column prop="shipmasterName" label="船长姓名" align="center" />
+          <el-table-column prop="shipmasterPhone" label="船长电话" width="100" align="center" />
+          <el-table-column prop="startPortName" label="出港码头" align="center" />
+          <el-table-column prop="deliveryPortName" label="到港码头" align="center" />
+          <el-table-column
+            prop="startTime"
+            label="预计出港日期"
+            width="110"
+            :formatter="getDate"
+            align="center" />
+          <el-table-column
+            prop="endTime"
+            label="预计到港日期"
+            width="110"
+            :formatter="getDate"
+            align="center" />
+          <el-table-column label="状态" align="center">
+            <div slot-scope="scope">{{ getState(scope.row.status) }}</div>
           </el-table-column>
-          <el-table-column label='是否第三方' align='center'>
-            <div slot-scope='scope'>{{ scope.row.thirdParty ? '是' : '否' }}</div>
+          <el-table-column label="是否第三方" align="center">
+            <div slot-scope="scope">{{ scope.row.thirdParty ? '是' : '否' }}</div>
           </el-table-column>
-          <el-table-column label='实际供应商' align='center'>
-            <div slot-scope='scope'> {{ scope.row.thirdPartySupplier }}</div>
+          <el-table-column label="实际供应商" align="center">
+            <div slot-scope="scope">{{ scope.row.thirdPartySupplier }}</div>
           </el-table-column>
-          <el-table-column label='操作' min-width='200' align='center'>
-            <template slot-scope='scope'>
-              <div style='align-items:center;'>
-                <el-button size='mini' class='searchBtn' type='primary'
-                           @click='detailClick(scope.row.id)'>详情
+          <el-table-column label="操作" width="340" align="center">
+            <template slot-scope="scope">
+              <div style="align-items: center">
+                <el-button
+                  size="mini"
+                  class="searchBtn"
+                  type="primary"
+                  @click="detailClick(scope.row.id)"
+                  >详情
                 </el-button>
-                <el-button v-if='scope.row.status != 2' size='mini' type='primary'
-                           @click='changeClick(scope.row)'
-                           class='yellow-bg'>修改
+                <el-button
+                  v-if="scope.row.status != 2"
+                  size="mini"
+                  type="primary"
+                  @click="changeClick(scope.row)"
+                  class="yellow-bg"
+                  >修改
                 </el-button>
-                <el-button v-if='scope.row.status===1' size='mini' type='primary'
-                           @click='voyageClick(scope.row)'>航次完成
+                <el-button
+                  v-if="scope.row.status === 1"
+                  size="mini"
+                  type="primary"
+                  @click="voyageClick(scope.row)"
+                  >航次完成
                 </el-button>
-                <el-button size='mini' v-if='scope.row.status==0' type='danger'
-                           @click='deleteClick(scope.row.id)'>删除
+                <el-button
+                  size="mini"
+                  v-if="scope.row.status == 0"
+                  type="danger"
+                  @click="deleteClick(scope.row.id)"
+                  >删除
+                </el-button>
+                <el-button
+                  v-if="scope.row.status == 1 || scope.row.status == 2"
+                  size="mini"
+                  type="primary"
+                  @click="onClickEditSupplier(scope.row)"
+                  class="yellow-bg"
+                  >修改供应商
                 </el-button>
               </div>
             </template>
           </el-table-column>
         </el-table>
       </div>
-      <div class='paginationContainer'>
+      <div class="paginationContainer">
         <span>共{{ total }}条</span>
         <el-pagination
           background
-          :page-sizes='[10, 20, 30, 40]'
-          layout='sizes,prev, pager, next,jumper'
-          :total='total'
-          :current-page='page'
-          @size-change='contractSizeChange'
-          @current-change='contractCurrentChange'
-          @prev-click='contractCurrentChange'
-          @next-click='contractCurrentChange'
-        />
+          :page-sizes="[10, 20, 30, 40]"
+          layout="sizes,prev, pager, next,jumper"
+          :total="total"
+          :current-page="page"
+          @size-change="contractSizeChange"
+          @current-change="contractCurrentChange"
+          @prev-click="contractCurrentChange"
+          @next-click="contractCurrentChange" />
       </div>
     </div>
-    <el-dialog title='航次详情' :visible.sync='detailDialogVisible' width='610px' center>
-      <div class='detail'>
-        <div class='baseInfo'>
-          <div class='baseInfoTitle'>
-            <div class='line' />
+    <el-dialog title="航次详情" :visible.sync="detailDialogVisible" width="610px" center>
+      <div class="detail">
+        <div class="baseInfo">
+          <div class="baseInfoTitle">
+            <div class="line" />
             <span>基础信息</span>
           </div>
-          <div class='baseInfoContent'>
-            <div class='baseInfoContentItem'>
-              <span class='span1'>船舶名称：</span>
+          <div class="baseInfoContent">
+            <div class="baseInfoContentItem">
+              <span class="span1">船舶名称：</span>
               <span>{{ detailData.shipName }}</span>
             </div>
-            <div class='baseInfoContentItem'>
-              <span class='span1'>航次：</span>
+            <div class="baseInfoContentItem">
+              <span class="span1">航次：</span>
               <span>{{ detailData.voyageNumber }}</span>
             </div>
-            <div class='baseInfoContentItem specialItem'>
-              <div class='specialOne'>
-                <span class='span1'>船长姓名：</span>
+            <div class="baseInfoContentItem specialItem">
+              <div class="specialOne">
+                <span class="span1">船长姓名：</span>
                 <span>{{ detailData.shipmasterName }}</span>
               </div>
               <div>
-                <span class='span1'>船长电话：</span>
+                <span class="span1">船长电话：</span>
                 <span>{{ detailData.shipmasterPhone }}</span>
               </div>
             </div>
-            <div class='baseInfoContentItem specialItem'>
-              <div class='specialOne'>
-                <span class='span1'>出港码头：</span>
+            <div class="baseInfoContentItem specialItem">
+              <div class="specialOne">
+                <span class="span1">出港码头：</span>
                 <span>{{ detailData.startPortName }}</span>
               </div>
               <div>
-                <span class='span1'>到港码头：</span>
+                <span class="span1">到港码头：</span>
                 <span>{{ detailData.deliveryPortName }}</span>
               </div>
             </div>
-            <div class='baseInfoContentItem specialItem'>
-              <div class='specialOne'>
-                <span class='span1'>预计出港日期：</span>
+            <div class="baseInfoContentItem specialItem">
+              <div class="specialOne">
+                <span class="span1">预计出港日期：</span>
                 <span>{{ getDate(0, 0, detailData.startTime) }}</span>
               </div>
               <div>
-                <span class='span1'>预计到港日期：</span>
+                <span class="span1">预计到港日期：</span>
                 <span>{{ getDate(0, 0, detailData.endTime) }}</span>
               </div>
             </div>
-            <div class='baseInfoContentItem specialItem'>
-              <div class='specialOne'>
-                <span class='span1'>是否第三方：</span>
+            <div class="baseInfoContentItem specialItem">
+              <div class="specialOne">
+                <span class="span1">是否第三方：</span>
                 <span>{{ detailData.thirdParty ? '是' : '否' }}</span>
               </div>
-              <div v-if='detailData.thirdParty === 1'>
-                <span class='span1'>实际供应商：</span>
+              <div v-if="detailData.thirdParty === 1">
+                <span class="span1">实际供应商：</span>
                 <span>{{ detailData.thirdPartySupplier }}</span>
               </div>
             </div>
@@ -173,116 +227,163 @@
             </div> -->
           </div>
         </div>
-        <div class='operation'>
-          <div class='operationTitle'>
-            <div class='line' />
+        <div class="operation">
+          <div class="operationTitle">
+            <div class="line" />
             <span>操作信息</span>
           </div>
-          <div class='operationTable'>
-            <el-table :data='operationData' border>
-              <el-table-column label='操作时间' align='center' width='160px'>
-                <div slot-scope='scope'>{{ getTime(scope.row.createTime) }}</div>
+          <div class="operationTable">
+            <el-table :data="operationData" border>
+              <el-table-column label="操作时间" align="center" width="160px">
+                <div slot-scope="scope">{{ getTime(scope.row.createTime) }}</div>
               </el-table-column>
-              <el-table-column prop='operateType' label='操作类型' align='center' />
-              <el-table-column prop='operationName' label='操作人' align='center' />
-              <el-table-column prop='remark' label='备注' align='center' />
+              <el-table-column prop="operateType" label="操作类型" align="center" />
+              <el-table-column prop="operationName" label="操作人" align="center" />
+              <el-table-column prop="remark" label="备注" align="center" />
             </el-table>
           </div>
         </div>
       </div>
     </el-dialog>
-    <el-dialog :title='dialogTitle' :visible.sync='dialogVisible' width='610px' center
-               @close='dialogClose'
-               :close-on-click-modal='false' top='10vh'>
-      <div class='company'>
-        <el-form :model='companyData' label-width='95px' :rules='rules' ref='ruleForm'>
-          <div-border label='船舶信息' prop='shipInfor'>
-            <el-form-item label='船舶名称：' prop='ship' style='margin-top: 15px'>
-              <el-select filterable v-if="dialogTitle!='修改航次'" v-model='companyData.ship'
-                         size='mini' style='width:90%;'
-                         placeholder='请选择船舶名称' value-key='id'>
-                <el-option v-for='item in restaurants' :key='item.id' :label='item.name'
-                           :value='item'
-                           @click.native='voyageDataQuery(item.id)' />
+    <el-dialog
+      :title="dialogTitle"
+      :visible.sync="dialogVisible"
+      width="610px"
+      center
+      @close="dialogClose"
+      :close-on-click-modal="false"
+      top="10vh">
+      <div class="company">
+        <el-form :model="companyData" label-width="95px" :rules="rules" ref="ruleForm">
+          <div-border label="船舶信息" prop="shipInfor">
+            <el-form-item label="船舶名称：" prop="ship" style="margin-top: 15px">
+              <el-select
+                filterable
+                v-if="dialogTitle != '修改航次'"
+                v-model="companyData.ship"
+                size="mini"
+                style="width: 90%"
+                placeholder="请选择船舶名称"
+                value-key="id">
+                <el-option
+                  v-for="item in restaurants"
+                  :key="item.id"
+                  :label="item.name"
+                  :value="item"
+                  @click.native="voyageDataQuery(item.id)" />
               </el-select>
-              <el-input v-if="dialogTitle=='修改航次'" disabled :style="'width:90%'" size='mini'
-                        v-model='companyData.ship.name' />
+              <el-input
+                v-if="dialogTitle == '修改航次'"
+                disabled
+                :style="'width:90%'"
+                size="mini"
+                v-model="companyData.ship.name" />
             </el-form-item>
-            <el-form-item label='船长姓名：' prop='name'>
+            <el-form-item label="船长姓名：" prop="name">
               <el-input
                 :style="'width:90%'"
-                v-model='companyData.name'
-                placeholder='请输入船长姓名'
-                autocomplete='off'
-                size='mini'
-                :disabled="operationType"
-              />
+                v-model="companyData.name"
+                placeholder="请输入船长姓名"
+                autocomplete="off"
+                size="mini"
+                :disabled="operationType" />
             </el-form-item>
-            <el-form-item label='船长电话：' prop='tell' style='margin-bottom: 20px'>
+            <el-form-item label="船长电话：" prop="tell" style="margin-bottom: 20px">
               <el-input
                 :style="'width:90%'"
-                v-model='companyData.tell'
-                placeholder='请输入船长手机号'
-                autocomplete='off'
-                size='mini'
-                :disabled="operationType"
-              />
+                v-model="companyData.tell"
+                placeholder="请输入船长手机号"
+                autocomplete="off"
+                size="mini"
+                :disabled="operationType" />
             </el-form-item>
-            <el-form-item label='是否第三方：' prop='thirdParty'
-                          style='margin-bottom: 20px'>
-              <el-radio-group v-model='companyData.thirdParty' :disabled="operationType">
-                <el-radio :label='1'>是</el-radio>
-                <el-radio :label='0'>否</el-radio>
+            <el-form-item label="是否第三方：" prop="thirdParty" style="margin-bottom: 20px">
+              <el-radio-group v-model="companyData.thirdParty" :disabled="operationType">
+                <el-radio :label="1">是</el-radio>
+                <el-radio :label="0">否</el-radio>
               </el-radio-group>
             </el-form-item>
-            <el-form-item label='实际供应商：' prop='thirdPartySupplierId'
-                          v-if='companyData.thirdParty === 1'
-                          style='margin-top: 15px'>
-              <el-select filterable v-model='companyData.thirdPartySupplierId' size='mini'
-                         style='width:90%;'
-                         placeholder='请选择实际供应商' value-key='id' :disabled="operationType">
-                <el-option v-for='item in thirdPartySupplierOptions' :key='item.id'
-                           :label='item.name'
-                           :value='item.id'/>
+            <el-form-item
+              label="实际供应商："
+              prop="thirdPartySupplierId"
+              v-if="companyData.thirdParty === 1"
+              style="margin-top: 15px">
+              <el-select
+                filterable
+                v-model="companyData.thirdPartySupplierId"
+                size="mini"
+                style="width: 90%"
+                placeholder="请选择实际供应商"
+                value-key="id"
+                :disabled="operationType">
+                <el-option
+                  v-for="item in thirdPartySupplierOptions"
+                  :key="item.id"
+                  :label="item.name"
+                  :value="item.id" />
               </el-select>
             </el-form-item>
           </div-border>
-          <div-border label='港口信息' prop='port'>
-            <el-form-item label='起始港口：' prop='startPort' style='margin-top: 15px'>
-              <el-select filterable v-model='companyData.startPort' size='mini' style='width:90%;'
-                         placeholder='请选择起始港口名称' @change='handleSelect' value-key='id' :disabled="operationType">
-                <el-option v-for='item in startOption' :key='item.id' :label='item.supplier_name'
-                           :value='item' />
+          <div-border label="港口信息" prop="port">
+            <el-form-item label="起始港口：" prop="startPort" style="margin-top: 15px">
+              <el-select
+                filterable
+                v-model="companyData.startPort"
+                size="mini"
+                style="width: 90%"
+                placeholder="请选择起始港口名称"
+                @change="handleSelect"
+                value-key="id"
+                :disabled="operationType">
+                <el-option
+                  v-for="item in startOption"
+                  :key="item.id"
+                  :label="item.supplier_name"
+                  :value="item" />
               </el-select>
-              <span v-if="companyData.startPort!==''"
-                    style='color:#999;font-size: 12px;position:absolute;bottom:-25px;left:0;'>{{
-                  companyData.startPort.address
-                }}</span>
+              <span
+                v-if="companyData.startPort !== ''"
+                style="color: #999; font-size: 12px; position: absolute; bottom: -25px; left: 0"
+                >{{ companyData.startPort.address }}</span
+              >
             </el-form-item>
-            <el-form-item label='到达港口：' prop='endPort'>
-              <el-select filterable v-model='companyData.endPort' size='mini' style='width:90%;'
-                         placeholder='请选择到达港口名称'
-                         @change='handleSelect2' value-key='id'>
-                <el-option v-for='item in startOption' :key='item.id' :label='item.supplier_name'
-                           :value='item' />
+            <el-form-item label="到达港口：" prop="endPort">
+              <el-select
+                filterable
+                v-model="companyData.endPort"
+                size="mini"
+                style="width: 90%"
+                placeholder="请选择到达港口名称"
+                @change="handleSelect2"
+                value-key="id">
+                <el-option
+                  v-for="item in startOption"
+                  :key="item.id"
+                  :label="item.supplier_name"
+                  :value="item" />
               </el-select>
-              <span v-if="companyData.endPort!==''"
-                    style='color:#999;font-size: 12px;position:absolute;bottom:-25px;left:0;'>{{
-                  companyData.endPort.address
-                }}</span>
+              <span
+                v-if="companyData.endPort !== ''"
+                style="color: #999; font-size: 12px; position: absolute; bottom: -25px; left: 0"
+                >{{ companyData.endPort.address }}</span
+              >
             </el-form-item>
-            <el-form-item label='航次：' prop='voyage'>
+            <el-form-item label="航次：" prop="voyage">
               <div
-                style='width:100%;display: flex;align-items: center;justify-content: space-between'>
+                style="
+                  width: 100%;
+                  display: flex;
+                  align-items: center;
+                  justify-content: space-between;
+                ">
                 <el-input
                   :style="'width:80%'"
-                  v-model='companyData.voyage'
-                  placeholder='请输入航次'
-                  autocomplete='off'
-                  size='mini'
-                  :disabled='voyageDisabled'
-                />
-                <el-checkbox v-model='voyageDisabled' :disabled="operationType">锁定</el-checkbox>
+                  v-model="companyData.voyage"
+                  placeholder="请输入航次"
+                  autocomplete="off"
+                  size="mini"
+                  :disabled="voyageDisabled" />
+                <el-checkbox v-model="voyageDisabled" :disabled="operationType">锁定</el-checkbox>
               </div>
             </el-form-item>
             <!-- <el-form-item label="是否翻坝：" prop="dam" style="margin-bottom: 20px">
@@ -297,42 +398,86 @@
               </div>
             </el-form-item> -->
           </div-border>
-          <div-border label='时间信息' prop='time'>
-            <el-form-item label='预计出港日期：' prop='enterTime' style='margin-top: 15px'
-                          label-width='120px'>
+          <div-border label="时间信息" prop="time">
+            <el-form-item
+              label="预计出港日期："
+              prop="enterTime"
+              style="margin-top: 15px"
+              label-width="120px">
               <el-date-picker
-                size='mini'
-                type='datetime'
-                style='width:90%'
-                v-model='companyData.enterTime'
-                format='yyyy-MM-dd HH'
-                value-format='yyyy-MM-dd HH:mm:ss'
-                placeholder='请选择预计出港日期'
-                @change='dateCalculation'
-                :disabled="operationType"
-              />
+                size="mini"
+                type="datetime"
+                style="width: 90%"
+                v-model="companyData.enterTime"
+                format="yyyy-MM-dd HH"
+                value-format="yyyy-MM-dd HH:mm:ss"
+                placeholder="请选择预计出港日期"
+                @change="dateCalculation"
+                :disabled="operationType" />
             </el-form-item>
-            <el-form-item label='预计到港日期：' prop='sendTime' style='margin-bottom: 20px'
-                          label-width='120px'>
+            <el-form-item
+              label="预计到港日期："
+              prop="sendTime"
+              style="margin-bottom: 20px"
+              label-width="120px">
               <el-date-picker
-                size='mini'
-                type='datetime'
-                style='width:90%'
-                v-model='companyData.sendTime'
-                format='yyyy-MM-dd HH'
-                value-format='yyyy-MM-dd HH:mm:ss'
-                placeholder='请选择到港日期'
-                :disabled="operationType"
-              />
+                size="mini"
+                type="datetime"
+                style="width: 90%"
+                v-model="companyData.sendTime"
+                format="yyyy-MM-dd HH"
+                value-format="yyyy-MM-dd HH:mm:ss"
+                placeholder="请选择到港日期"
+                :disabled="operationType" />
             </el-form-item>
           </div-border>
-          <div class='btnContainer'>
-            <el-button size='medium' class='searchBtn' :loading='addLoad' @click='addClick'>确认
+          <div class="btnContainer">
+            <el-button size="medium" class="searchBtn" :loading="addLoad" @click="addClick"
+              >确认
             </el-button>
-            <el-button size='medium' class='resetBtn' @click='dialogClose'>关闭</el-button>
+            <el-button size="medium" class="resetBtn" @click="dialogClose">关闭</el-button>
           </div>
         </el-form>
       </div>
+    </el-dialog>
+    <!-- 修改供应商弹窗 -->
+    <el-dialog
+      title="修改供应商"
+      :visible.sync="supplierVisible"
+      @close="supplierClose"
+      center
+      width="500px">
+      <div class="p30 pb0">
+        <el-form
+          :model="supplierData"
+          label-width="100px"
+          :rules="supplierRules"
+          ref="supplierForm">
+          <el-form-item label="供应商：" prop="port">
+            <el-select
+              v-model="supplierData.supplierId"
+              class="w300"
+              @change="handleChangeSupplierId"
+              filterable
+              clearable
+              size="mini"
+              value-key="id"
+              placeholder="请选择供应商">
+              <el-option
+                v-for="item in thirdPartySupplierOptions"
+                :key="item.id"
+                :label="item.name"
+                :value="item.id"></el-option>
+            </el-select>
+          </el-form-item>
+        </el-form>
+      </div>
+      <span slot="footer" class="dialog-footer">
+        <el-button size="mini" @click="supplierCloseDialog">取 消</el-button>
+        <el-button size="mini" :loading="supplierSureLoad" type="primary" @click="supplierFinish"
+          >确 定</el-button
+        >
+      </span>
     </el-dialog>
   </div>
 </template>
@@ -352,6 +497,7 @@
     voyageNumberGenerate,
     shipVoyageNumberUpdate,
     voyageFinish,
+    updateSupplierHC,
   } from '@/service/vehiclelog';
   import { getParam } from '@/service/getData';
   import { formatDateTime } from '@/config/mUtils';
@@ -365,13 +511,20 @@
       const validateTell = (rule, value, callback) => {
         if (value === '') {
           callback(new Error('请输入船长手机号'));
-        } else if (!(/^[1][3,4,5,7,8,9][0-9]{9}$/).test(value)) {
+        } else if (!/^[1][3,4,5,7,8,9][0-9]{9}$/.test(value)) {
           callback(new Error('请输入正确的手机号'));
         } else {
           callback();
         }
       };
       return {
+        supplierVisible: false,
+        supplierData: {
+          supplierId: '',
+        },
+        nameOption: [],
+        supplierSureLoad: false,
+        activeRowId: '',  // 激活的id
         shipIpt: '',
         voyageIpt: '',
         captainIpt: '',
@@ -381,7 +534,7 @@
         endTime: '',
         // timeIpt:'',
         stateIpt: '',
-        operationType:true,
+        operationType: true,
         areaOption: [
           {
             value: '',
@@ -534,7 +687,7 @@
     },
     computed: {
       getState() {
-        return function(state) {
+        return function (state) {
           switch (state) {
             case 0:
               return '待出发';
@@ -546,7 +699,7 @@
         };
       },
       getTime() {
-        return function(time) {
+        return function (time) {
           return formatDateTime(time, 'yyyy-mm-dd hh:ii:ss');
         };
       },
@@ -556,17 +709,36 @@
       this.getThirdPartySupplier();
     },
     methods: {
+      supplierClose() {},
+      handleChangeSupplierId() {},
+      supplierCloseDialog() {
+        this.supplierVisible = false;
+      },
+      async supplierFinish() {
+        this.supplierSureLoad = true;
+        // console.log(this.activeRowId);
+        // console.log(this.supplierData.supplierId);
+        const res = await updateSupplierHC({id: this.activeRowId, supplierId: this.supplierData.supplierId})
+        // console.log(res);
+        setTimeout(() => {
+          if (res.status != 0) {
+            this.$message.error(res.message);
+          } else {
+            this.$message.success(res.message);
+            this.searchBtn()
+            this.supplierVisible = false;
+          }
+          this.supplierSureLoad = false;
+        }, 1000);
+        
+      },
       async getThirdPartySupplier() {
-        const {
-          status,
-          message,
-          data,
-        } = await highwayLineSelectWaterSupplier();
+        const { status, message, data } = await highwayLineSelectWaterSupplier();
         if (status !== 0) return this.$message.warning(message);
         this.thirdPartySupplierOptions = data;
       },
       async init() {
-       // await this._shipVoyageNumberPageList();
+        // await this._shipVoyageNumberPageList();
         const res = await supplierPublicSelectPort();
         if (res.status !== 0) {
           this.$message.error(res.message);
@@ -577,22 +749,20 @@
       },
       async _shipVoyageNumberPageList() {
         this.tableLoad = true;
-        const res = await shipVoyageNumberPageList(
-          {
-            shipName: this.shipIpt,
-            shipmasterName: this.captainIpt,
-            voyageNumber: this.voyageIpt,
-            // leavePortName:this.sendportIpt,
-            startPortName: this.sendportIpt,
-            // arrivalPortName:this.intodockIpt,
-            deliveryPortName: this.intodockIpt,
-            // startTime:this.startTime,
-            // endTime:this.endTime,
-            status: this.stateIpt,
-            rows: this.size,
-            page: this.page,
-          },
-        );
+        const res = await shipVoyageNumberPageList({
+          shipName: this.shipIpt,
+          shipmasterName: this.captainIpt,
+          voyageNumber: this.voyageIpt,
+          // leavePortName:this.sendportIpt,
+          startPortName: this.sendportIpt,
+          // arrivalPortName:this.intodockIpt,
+          deliveryPortName: this.intodockIpt,
+          // startTime:this.startTime,
+          // endTime:this.endTime,
+          status: this.stateIpt,
+          rows: this.size,
+          page: this.page,
+        });
         this.tableLoad = false;
         if (res.status !== 0) return this.$message.error(res.message);
         this.TableDatas = res.data.records;
@@ -600,7 +770,7 @@
       },
       // 结束时间
       dateChange(val) {
-        if (this.endTime && this.startTime && (this.endTime <= this.startTime)) {
+        if (this.endTime && this.startTime && this.endTime <= this.startTime) {
           if (val == this.endTime) this.endTime = '';
           if (val == this.startTime) this.startTime = '';
           return this.$message.warning('结束日期必须大于开始日期！');
@@ -622,8 +792,16 @@
           return this.$message.warning('起始港口与到达港口不能相同！');
         }
         this.companyData.startPort = item;
-        if (this.companyData.endPort.coordinate && this.companyData.voyage === '' || !this.voyageDisabled) {
-          if (!item.coordinate || item.coordinate == '' || !this.companyData.endPort.coordinate || this.companyData.endPort.coordinate == '') {
+        if (
+          (this.companyData.endPort.coordinate && this.companyData.voyage === '') ||
+          !this.voyageDisabled
+        ) {
+          if (
+            !item.coordinate ||
+            item.coordinate == '' ||
+            !this.companyData.endPort.coordinate ||
+            this.companyData.endPort.coordinate == ''
+          ) {
             return false;
           }
           const res = await voyageNumberGenerate({
@@ -645,8 +823,16 @@
           return this.$message.warning('起始港口与到达港口不能相同！');
         }
         this.companyData.endPort = item;
-        if (this.companyData.startPort.coordinate && this.companyData.voyage === '' || !this.voyageDisabled) {
-          if (!item.coordinate || item.coordinate == '' || !this.companyData.startPort.coordinate || this.companyData.startPort.coordinate == '') {
+        if (
+          (this.companyData.startPort.coordinate && this.companyData.voyage === '') ||
+          !this.voyageDisabled
+        ) {
+          if (
+            !item.coordinate ||
+            item.coordinate == '' ||
+            !this.companyData.startPort.coordinate ||
+            this.companyData.startPort.coordinate == ''
+          ) {
             return false;
           }
           const res = await voyageNumberGenerate({
@@ -698,50 +884,55 @@
           arrivePortId: this.companyData.endPort.id,
         };
         const res = await dateCalculatio(data);
-        if (res.data != null) {//计算日期
-          var dateItem = new Date(this.companyData.enterTime);	//使用当天时间戳减去以前的时间毫秒（小时*分*秒*毫秒）
-          if (res.data.timeUnit == '时') {//时间相加
-            let startDay = dateItem.getFullYear() + '-' +
-              (dateItem.getMonth() + 1).toString()
-                .padStart(2, '0') + '-' +
-              dateItem.getDate()
-                .toString()
-                .padStart(2, '0') + ' ' +
-              (dateItem.getHours() + res.data.estimateTime).toString()
-                .padStart(2, '0') + ':' +
-              dateItem.getMinutes()
-                .toString()
-                .padStart(2, '0') + ':' +
-              dateItem.getSeconds()
-                .toString()
-                .padStart(2, '0');
+        if (res.data != null) {
+          //计算日期
+          var dateItem = new Date(this.companyData.enterTime); //使用当天时间戳减去以前的时间毫秒（小时*分*秒*毫秒）
+          if (res.data.timeUnit == '时') {
+            //时间相加
+            let startDay =
+              dateItem.getFullYear() +
+              '-' +
+              (dateItem.getMonth() + 1).toString().padStart(2, '0') +
+              '-' +
+              dateItem.getDate().toString().padStart(2, '0') +
+              ' ' +
+              (dateItem.getHours() + res.data.estimateTime).toString().padStart(2, '0') +
+              ':' +
+              dateItem.getMinutes().toString().padStart(2, '0') +
+              ':' +
+              dateItem.getSeconds().toString().padStart(2, '0');
             this.companyData.sendTime = startDay;
           } else {
             let number = '';
             if (res.data.timeUnit == '天') {
               number = res.data.estimateTime;
-            } else if (res.data.timeUnit == '周') {//周转换为天数
+            } else if (res.data.timeUnit == '周') {
+              //周转换为天数
               number = res.data.estimateTime * 7;
             }
-            let startDay = dateItem.getFullYear() + '-' +
-              (dateItem.getMonth() + 1).toString()
-                .padStart(2, '0') + '-' +
-              (dateItem.getDate() + number).toString()
-                .padStart(2, '0') + ' ' +
-              dateItem.getHours()
-                .toString()
-                .padStart(2, '0') + ':' +
-              dateItem.getMinutes()
-                .toString()
-                .padStart(2, '0') + ':' +
-              dateItem.getSeconds()
-                .toString()
-                .padStart(2, '0');
+            let startDay =
+              dateItem.getFullYear() +
+              '-' +
+              (dateItem.getMonth() + 1).toString().padStart(2, '0') +
+              '-' +
+              (dateItem.getDate() + number).toString().padStart(2, '0') +
+              ' ' +
+              dateItem.getHours().toString().padStart(2, '0') +
+              ':' +
+              dateItem.getMinutes().toString().padStart(2, '0') +
+              ':' +
+              dateItem.getSeconds().toString().padStart(2, '0');
             this.companyData.sendTime = startDay;
           }
         } else {
           this.companyData.sendTime = '';
         }
+      },
+      onClickEditSupplier(row) {
+        console.log(row);
+        this.supplierData.supplierId = row.supplierId;
+        this.activeRowId = row.id;
+        this.supplierVisible = true;
       },
       // 修改
       async changeClick(item) {
@@ -786,7 +977,7 @@
           thirdParty: Number(item.thirdParty),
           thirdPartySupplierId: item.thirdPartySupplierId,
         };
-        item.status===0?this.operationType=false:this.operationType=true;
+        item.status === 0 ? (this.operationType = false) : (this.operationType = true);
         this.dialogTitle = '修改航次';
         this.dialogVisible = true;
         const res3 = await getParam({ categoryCd: 'voyage_dam' });
@@ -807,16 +998,18 @@
         const h = this.$createElement;
         await this.$msgbox({
           title: '提示',
-          message: h(Vue.component('messagebox-date-picker', {
-            data() {
-              return {
-                value: handoverTime,
-              };
-            },
-            render() {
-              const h = this.$createElement;
-              return h('div', { style: { 'text-align': 'center' } }, ['实际完成时间：',
-                h('el-date-picker', {
+          message: h(
+            Vue.component('messagebox-date-picker', {
+              data() {
+                return {
+                  value: handoverTime,
+                };
+              },
+              render() {
+                const h = this.$createElement;
+                return h('div', { style: { 'text-align': 'center' } }, [
+                  '实际完成时间：',
+                  h('el-date-picker', {
                     props: { value: this.value },
                     on: {
                       input: val => {
@@ -830,10 +1023,11 @@
                       type: 'date',
                       disabled: !!row.handoverTimeFlag,
                     },
-                  },
-                )]);
-            },
-          })),
+                  }),
+                ]);
+              },
+            }),
+          ),
           confirmButtonText: '确定',
           cancelButtonText: '取消',
           beforeClose: async (action, instance, done) => {
@@ -882,7 +1076,7 @@
         this.dialogTitle = '添加航次';
         this.dialogVisible = true;
         this.voyageDisabled = true;
-        this.operationType=false;
+        this.operationType = false;
         this.companyData = {
           ship: '',
           voyage: '',
@@ -918,7 +1112,8 @@
       addClick() {
         this.$refs.ruleForm.validate(async valid => {
           if (valid) {
-            if (!this.bjDate(this.companyData.enterTime, this.companyData.sendTime)) return this.$message.warning('结束时间不得小于开始时间！');
+            if (!this.bjDate(this.companyData.enterTime, this.companyData.sendTime))
+              return this.$message.warning('结束时间不得小于开始时间！');
             this.addLoad = true;
             const obj = {
               id: this.companyData.id,
@@ -945,7 +1140,10 @@
               thirdParty: this.companyData.thirdParty,
               thirdPartySupplierId: this.companyData.thirdPartySupplierId,
             };
-            const res = this.dialogTitle === '添加航次' ? await shipVoyageNumberAdd(obj) : await shipVoyageNumberUpdate(obj);
+            const res =
+              this.dialogTitle === '添加航次'
+                ? await shipVoyageNumberAdd(obj)
+                : await shipVoyageNumberUpdate(obj);
             this.addLoad = false;
             if (res.status !== 0) return this.$message.error(res.message);
             this.$message.success(res.message);
@@ -1000,8 +1198,7 @@
             this.page = 1;
             await this._shipVoyageNumberPageList();
           })
-          .catch(() => {
-          });
+          .catch(() => {});
       },
       // 出港码头
       // startPort(row) {
@@ -1025,7 +1222,7 @@
       // },
       // 获取时间年月日
       getDate(row, elem, column) {
-        if (typeof (column) == 'string') {
+        if (typeof column == 'string') {
           return column.substring(0, 13);
         } else {
           return '';
@@ -1035,8 +1232,7 @@
   };
 </script>
 
-
-<style lang='scss' scoped>
+<style lang="scss" scoped>
   .mainContainer {
     width: 100%;
     padding: 20px 15px 0 25px;
@@ -1185,7 +1381,8 @@
         flex-direction: column;
 
         ::v-deep {
-          .el-table td, .el-table th {
+          .el-table td,
+          .el-table th {
             padding: 0;
           }
 
@@ -1273,7 +1470,7 @@
     .el-dialog__title {
       line-height: 24px;
       font-size: 14px;
-      color: #FFFFFF;
+      color: #ffffff;
     }
 
     .el-dialog__headerbtn {
