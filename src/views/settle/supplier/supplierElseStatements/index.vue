@@ -549,9 +549,9 @@ methods: {
       page: this.searchForm.page,
       rows: this.searchForm.rows,
     };
-    this.tableLoad = true;
+    this.tableLoading = true;
     const res = await accountList(obj);
-    this.tableLoad = false;
+    this.tableLoading = false;
     if (res.status !== 0) {
       this.$message.error(res.message);
       return;
@@ -630,7 +630,7 @@ methods: {
         this.$refs.SupplierElseStatementInfo.dialogOpen(row.id);
         break;
       case 'submitReview':
-        this.submitReview(row.id);
+        this.submitReview(row.id,row.reconciliator);
         break;
       case 'cancelReview':
         this.cancelReview(row.id,row.reconciliator);
@@ -640,7 +640,8 @@ methods: {
         break;
     }
   },
-  submitReview(id) {
+  submitReview(id,reconciliator) {
+    this.reconciliator = reconciliator
     this.$confirm('确认提交审核么？', '提示', {
       confirmButtonText: '确定',
       cancelButtonText: '取消',
@@ -654,7 +655,7 @@ methods: {
           isDetailedList: 0,
           id,
           type: 14,
-          reconciliator: this.tableData[0].reconciliator
+          reconciliator: this.reconciliator
         });
         if (status !== 0) return this.$message.warning(message);
         this.$message.success(message);

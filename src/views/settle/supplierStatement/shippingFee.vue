@@ -363,7 +363,7 @@
                     v-if="scope.row.status === 0 || scope.row.status === -1"
                     size="mini"
                     type="primary"
-                    @click="auditClick(scope.row.id)"
+                    @click="auditClick(scope.row.id,scope.row.reconciliator)"
                   >提交审核
                   </el-button>
                   <el-button
@@ -2843,8 +2843,9 @@ export default {
       this.stateIpt = '';
       this.timeIpt = ['', ''];
     },
-    async auditClick(id) {
+    async auditClick(id,reconciliator) {
       this.basicId = id;
+      this.reconciliator = reconciliator
       this.$confirm('确认提交审核么？', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
@@ -2855,7 +2856,7 @@ export default {
             id: this.basicId,
             isDetailedList: this.isSalesList,
             type: this.planType,
-            reconciliator: this.TableDatas[0].reconciliator,
+            reconciliator: this.reconciliator,
           });
           if (status !== 0) this.$message.warning(message);
           this.$message.success(message);

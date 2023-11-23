@@ -131,7 +131,7 @@
                 <el-button size='mini' class='searchBtn' type='primary' @click='detailClick(scope.row.id)'>详情
                 </el-button>
                 <el-button v-if='scope.row.status === 0 || scope.row.status === -1' size='mini' type='primary'
-                  @click='auditClick(scope.row.id)'>提交审核
+                  @click='auditClick(scope.row.id,scope.row.reconciliator)'>提交审核
                 </el-button>
                 <el-button v-if='scope.row.status === 1' size='mini' type='danger'
                   @click='disableClick(scope.row.id,scope.row.reconciliator)'>取消审核
@@ -1793,8 +1793,9 @@ export default {
       this.stateIpt = '';
       this.timeIpt = ['', ''];
     },
-    auditClick(id) {
+    auditClick(id,reconciliator) {
       this.basicId = id;
+      this.reconciliator = reconciliator
       this.$confirm('确认提交审核么？', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
@@ -1808,7 +1809,7 @@ export default {
             id: this.basicId,
             isDetailedList: this.isSalesList,
             type: 7,
-            reconciliator: this.TableDatas[0].reconciliator
+            reconciliator: this.reconciliator
           });
           if (status !== 0) this.$message.warning(message);
           this.$message.success(message);

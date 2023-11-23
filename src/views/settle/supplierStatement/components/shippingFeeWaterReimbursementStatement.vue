@@ -34,7 +34,7 @@
         <p style='width: 120px'>对账单生成时间：</p>
         <el-date-picker v-model='timeIpt[0]' size='mini' style='width:150px'
                         value-format='yyyy-MM-dd'
-                        @change='dateChange' type='dare' placeholder='开始日期'/>
+                        @change='dateChange' type='date' placeholder='开始日期'/>
         <span style='display:inline-block;width:15px;text-align:center;font-size:18px'>-</span>
         <el-date-picker v-model='timeIpt[1]' size='mini' style='width:150px'
                         value-format='yyyy-MM-dd'
@@ -147,7 +147,7 @@
                   <el-button v-has=' "pc_reckoning_supplier_freight_submit" '
                              v-if=' scope.row.status === 0 || scope.row.status === -1 ' size='mini'
                              type='primary'
-                             @click=' auditClick(scope.row.id) '>提交审核
+                             @click=' auditClick(scope.row.id,scope.row.reconciliator) '>提交审核
                   </el-button>
                   <el-button v-has=' "pc_reckoning_supplier_freight_unapprove" '
                              v-if=' scope.row.status === 1 '
@@ -2020,8 +2020,9 @@ export default {
       this.stateIpt = '';
       this.timeIpt = ['', ''];
     },
-    async auditClick(id) {
+    async auditClick(id,reconciliator) {
       this.basicId = id;
+      this.reconciliator = reconciliator
       this.$confirm('确认提交审核么？', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
@@ -2035,7 +2036,7 @@ export default {
             id: this.basicId,
             isDetailedList: this.isSalesList,
             type: this.planType,
-            reconciliator: this.TableDatas[0].reconciliator
+            reconciliator: this.reconciliator
           });
           if (status !== 0) this.$message.warning(message);
           this.$message.success(message);
