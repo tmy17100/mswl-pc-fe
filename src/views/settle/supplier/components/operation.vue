@@ -164,7 +164,7 @@
             <template slot-scope='scope'>{{ scope.row.isReconciliation|isReconciliationFormat }}
             </template>
           </el-table-column>
-          <el-table-column prop='actNo' label='对账单编号' width='160px' align='center'
+          <el-table-column prop='settNo' label='对账单编号' width='160px' align='center'
                            show-overflow-tooltip/>
           <el-table-column prop='title' label='对账单标题' width='180px' align='center'
                            show-overflow-tooltip>

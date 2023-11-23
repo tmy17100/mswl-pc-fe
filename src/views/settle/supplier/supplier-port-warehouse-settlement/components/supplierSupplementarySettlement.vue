@@ -85,7 +85,7 @@
         <el-table-column prop='difPrice' label='差价' align='center' show-overflow-tooltip/>
         <el-table-column label='是否生成对账单' prop='isReconciliation' align='center' width="150"
                          :formatter='isReconciliationFormat' />
-        <el-table-column prop='actNo' label='对账单编号' width='160px' align='center'
+        <el-table-column prop='settNo' label='对账单编号' width='160px' align='center'
                          show-overflow-tooltip/>
         <el-table-column prop='title' label='对账单标题' width='180px' align='center'
                          show-overflow-tooltip>
