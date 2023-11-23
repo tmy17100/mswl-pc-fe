@@ -702,13 +702,14 @@ export default {
           carList: this.searchForm.frameNumber.length > 0 ? this.searchForm.frameNumber.split(',') : [],
           consignorName: this.searchForm.consignorName,
           supplierName: this.searchForm.supplierName,
-          standingBookMonth: this.searchForm.standingBookMonth,
+          standingBookMonthStr: this.searchForm.standingBookMonthStr,
           isAccount: this.searchForm.isAccount,
           isAdjust: this.searchForm.isAdjust,
           settType: this.searchForm.settType,
           brandName: this.searchForm.brandName,
           typeStrs: this.searchForm.typeStrs,
           isContactPrice: this.searchForm.isContactPrice,
+          frameNumber: this.searchForm.frameNumber,
         }), // 这里放请求数据
         headers: {
           'Content-Type': 'application/json',
