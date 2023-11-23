@@ -81,7 +81,7 @@
           style="width: 150px"
           value-format="yyyy-MM-dd"
           @change="dateChange"
-          type="dare"
+          type="date"
           placeholder="开始日期"/>
         <span
           style="
