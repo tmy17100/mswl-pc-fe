@@ -315,6 +315,7 @@ export default {
         },
       ],
       priceType: [
+        {value: '0', lable: '收入'},
         {value: '1', lable: '公路运费'},
         {value: '2', lable: '水路运费'},
         {value: '3', lable: '装船费'},
@@ -749,13 +750,16 @@ export default {
     // 价格刷新
     async priceRefreshBtn() {
       if (!this.searchForm.typeStrs) return this.$message.warning('费用类型不能为空');
+      this.tableLoading = true
       let {
         data,
         status,
         message
       } = await getPriceRefresh({
-        typeStrs: this.searchForm.typeStrs
+        typeStrs: this.searchForm.typeStrs,
+        frameNumber: this.searchForm.frameNumber
       })
+      this.tableLoading = false
       if (status !== 0) return this.$message.warning(message);
       // 表格刷新
       await this.getTableData();
@@ -763,6 +767,7 @@ export default {
     // 实际结算价格刷新
     async refreshActualSettlementPrice() {
       if (!this.searchForm.typeStrs) return this.$message.warning('费用类型不能为空');
+      this.tableLoading = true
       let {
         data,
         status,
@@ -772,6 +777,7 @@ export default {
         supplierName: this.searchForm.supplierName,
         typeStrs: this.searchForm.typeStrs
       })
+      this.tableLoading = false
       if (status !== 0) return this.$message.warning(message);
       // 表格刷新
       await this.getTableData();
