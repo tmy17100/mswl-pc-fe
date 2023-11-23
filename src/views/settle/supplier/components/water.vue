@@ -494,6 +494,7 @@ export default {
         isReconciliation: isRecon,
         title: this.form.title,
         isAdd: this.form.isAdd,
+        actNoAdd: this.form.actNoAdd,
         page,
         rows,
       });

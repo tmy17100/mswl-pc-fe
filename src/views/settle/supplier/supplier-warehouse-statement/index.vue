@@ -559,9 +559,9 @@
           page: this.searchForm.page,
           rows: this.searchForm.rows,
         };
-        this.tableLoad = true;
+        this.tableLoading = true;
         const res = await accountList(obj);
-        this.tableLoad = false;
+        this.tableLoading = false;
         if (res.status !== 0) {
           this.$message.error(res.message);
           return;

@@ -161,8 +161,8 @@
             <el-button v-if=' scope.row.isSend === 1 ' size='mini' type='primary'
                        @click='cancelPush(scope.row.id) '>取消推送
             </el-button>
-            <!--            <el-button size='mini' type='info' @click='btnClick("delete", scope.row)'>删除
-                        </el-button>-->
+            <el-button size='mini' type='info' @click='btnClick("delete", scope.row)'>删除
+            </el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -545,9 +545,9 @@ export default {
         page: this.searchForm.page,
         rows: this.searchForm.rows,
       };
-      this.tableLoad = true;
+      this.tableLoading = true;
       const res = await accountList(obj);
-      this.tableLoad = false;
+      this.tableLoading = false;
       if (res.status !== 0) {
         this.$message.error(res.message);
         return;

@@ -294,6 +294,7 @@ export default {
         dealer: ['', ''], // 交车日期
         isRecon: '', // 是否生成账单
         isAdd: '', // 是否生成补结算
+        actNoAdd: '',
         title:'',
         page: 1,
         rows: 10,
@@ -422,8 +423,9 @@ export default {
         isAdd: this.form.isAdd,
         title:this.form.title,
       }
+      this.importLoading = true
       window.exportExcel(`${baseUrl}/platform/settlement/supplierLine/exportXls?access_token=${token}`, exportParams, '供应商公路托运费结算');
-
+      this.importLoading = false
     },
     // 分页查询
     async _supplierLinePageList(supplierType) {
@@ -452,6 +454,7 @@ export default {
         deliveryEndDate: this.form.dealer[1] || '',
         isReconciliation: isRecon,
         isAdd: this.form.isAdd,
+        actNoAdd: this.form.actNoAdd,
         page,
         rows,
       });
@@ -625,6 +628,7 @@ export default {
         deliveryStartDate: this.form.dealer[0] || '',
         deliveryEndDate: this.form.dealer[1] || '',
         isAdd: this.form.isAdd,
+        actNoAdd: this.form.actNoAdd,
       });
       this.importLoading = false;
       if (status !== 0) return this.$message.warning(message);

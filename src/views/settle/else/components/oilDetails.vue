@@ -84,7 +84,7 @@
                 <el-table-column prop='waybillNo' label='运单号' min-width='120' align='center' show-overflow-tooltip />
                 <el-table-column prop='brandName' label='品牌' align='center' show-overflow-tooltip />
                 <el-table-column prop='modelName' label='型号' align='center' show-overflow-tooltip />
-                <el-table-column prop='startName' label='起始地' min-width='150' align='center' show-overflow-tooltip/>
+                <el-table-column prop='departurePlace' label='起始地' min-width='150' align='center' show-overflow-tooltip/>
                 <el-table-column prop='arrivePlace' label='交车地' min-width='150' align='center' show-overflow-tooltip/>
                 <el-table-column prop='departurePort' label='起始港' min-width='150' align='center' show-overflow-tooltip />
                 <el-table-column prop='arrivePort' label='目的港' min-width='150' align='center' show-overflow-tooltip />

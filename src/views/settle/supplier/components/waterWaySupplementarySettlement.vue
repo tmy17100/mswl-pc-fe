@@ -408,6 +408,7 @@ export default {
         endTimeEnd: this.form.endTime[1] || '',
         isReconciliation: isRecon,
         title: this.form.title,
+        actNoSub: this.form.actNoSub,
         page,
         rows,
       });
@@ -506,6 +507,7 @@ export default {
         endTimeEnd: this.form.endTime[1] || '',
         isReconciliation: '',
         title: this.form.title,
+        actNoSub: this.form.actNoSub,
       });
       this.tableLoad = false;
       if (res.status !== 0) return this.$message.error(res.message);

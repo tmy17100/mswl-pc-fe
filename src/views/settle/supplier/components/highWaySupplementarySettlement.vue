@@ -363,6 +363,7 @@ export default {
         deliveryStartDate: this.form.dealer[0] || '',
         deliveryEndDate: this.form.dealer[1] || '',
         isReconciliation: isRecon,
+        actNoSub: this.form.actNoSub,
         page,
         rows,
       });
@@ -446,6 +447,7 @@ export default {
         deliveryStartDate: this.form.dealer[0] || '',
         deliveryEndDate: this.form.dealer[1] || '',
         isReconciliation: '',
+        actNoSub: this.form.actNoSub,
       });
       this.tableLoad = false;
       if (res.status !== 0) return this.$message.error(res.message);
