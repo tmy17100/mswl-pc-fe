@@ -143,7 +143,7 @@
                   @click='invoiceReturn(scope.row.id,scope.row.reconciliator)'>退回
                 </el-button>
                 <el-button v-if='scope.row.status === 0' size='mini' type='primary'
-                  @click='titleChange(scope.row.id)'>更改标题
+                  @click='titleChange(scope.row.id,scope.row.reconciliator)'>更改标题
                 </el-button>
                 <el-button v-if='scope.row.status === 3' size='mini' class='yellow-bg' type='primary'
                   @click='collectionClick(scope.row.id)'>催收开票
@@ -1649,7 +1649,7 @@ export default {
     invoiceReturn(id,reconciliator) {
       this.$refs.statementReturnedRef.dialogOpen(id,reconciliator);
     },
-    async titleChange(id) {
+    async titleChange(id,reconciliator) {
       this.$prompt('标题', '更改标题', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
@@ -1662,7 +1662,7 @@ export default {
           } = await changeTitle({
             id,
             title: value,
-            reconciliator: this.TableDatas[0].reconciliator
+            reconciliator
           });
           if (status !== 0) return this.$message.warning(message);
           this.$message.success(message);

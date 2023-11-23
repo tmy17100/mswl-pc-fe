@@ -157,7 +157,7 @@
                   @click='fillInInvoice(scope.row.id)'>填写发票
                 </el-button>
                 <el-button v-if='scope.row.status === 0' size='mini' type='primary'
-                  @click='titleChange(scope.row.id)'>更改标题
+                  @click='titleChange(scope.row.id,scope.row.reconciliator)'>更改标题
                 </el-button>
                 <el-button v-if=' scope.row.status >= 2 ' size='mini' type='primary'
                            @click='dataPush(scope.row.id,scope.row.reconciliator) '>推送
@@ -1771,7 +1771,7 @@ export default {
       }).catch(() => {
       });
     },
-    async titleChange(id) {
+    async titleChange(id,reconciliator) {
       this.$prompt('标题', '更改标题', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
@@ -1784,7 +1784,7 @@ export default {
           } = await changeTitle({
             id,
             title: value,
-            reconciliator: this.TableDatas[0].reconciliator
+            reconciliator
           });
           if (status !== 0) return this.$message.warning(message);
           this.$message.success(message);

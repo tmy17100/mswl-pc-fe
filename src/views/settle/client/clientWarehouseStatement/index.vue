@@ -153,7 +153,7 @@
               取消审核
             </el-button>
             <el-button v-if='scope.row.status === 0' size='mini' type='primary'
-                       @click='titleChange(scope.row.id)'>更改标题
+                       @click='titleChange(scope.row.id,scope.row.reconciliator)'>更改标题
             </el-button>
             <el-button v-if=' scope.row.status >= 2 ' size='mini' type='primary'
                        @click='dataPush(scope.row.id,scope.row.reconciliator) '>推送
@@ -401,7 +401,7 @@
         }).catch(() => {
         });
       },
-      async titleChange(id) {
+      async titleChange(id,reconciliator) {
         this.$prompt('标题', '更改标题', {
           confirmButtonText: '确定',
           cancelButtonText: '取消',
@@ -414,7 +414,7 @@
             } = await changeTitle({
               id,
               title: value,
-              reconciliator: this.tableData[0].reconciliator
+              reconciliator
             });
             if (status !== 0) return this.$message.warning(message);
             this.$message.success(message);
