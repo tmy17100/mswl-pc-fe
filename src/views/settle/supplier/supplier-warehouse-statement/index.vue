@@ -655,7 +655,7 @@
             break;
         }
       },
-      submitReview(id) {
+      submitReview(id,reconciliator) {
         this.$confirm('确认提交审核么？', '提示', {
           confirmButtonText: '确定',
           cancelButtonText: '取消',
@@ -669,7 +669,7 @@
               isDetailedList: 0,
               id,
               type: 14,
-              reconciliator: this.tableData[0].reconciliator
+              reconciliator
             });
             if (status !== 0) return this.$message.warning(message);
             this.$message.success(message);

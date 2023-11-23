@@ -379,7 +379,7 @@
                     v-if="scope.row.status === 3"
                     size="mini"
                     type="primary"
-                    @click="invoiceClick(scope.row.id)"
+                    @click="invoiceClick(scope.row.id,scope.row.reconciliator)"
                   >寄送发票
                   </el-button>
                   <el-button
@@ -413,7 +413,7 @@
                     v-if="scope.row.status === 2"
                     size="mini"
                     type="primary"
-                    @click="fillInInvoice(scope.row.id)"
+                    @click="fillInInvoice(scope.row.id,scope.row.reconciliator)"
                   >填写发票
                   </el-button>
                   <el-button
@@ -2815,8 +2815,8 @@ export default {
       this.invoiceVisible = false;
       this.$refs.ruleForm.resetFields();
     },
-    invoiceClick(id) {
-      this.$refs.sendInvoiceRef.invoiceOpen(id);
+    invoiceClick(id,reconciliator) {
+      this.$refs.sendInvoiceRef.invoiceOpen(id,reconciliator);
     },
     async changeClick(id) {
       const {status, data, message} = await accountDetail(id);
@@ -3187,8 +3187,8 @@ export default {
       }
       return returnStr;
     },
-    fillInInvoice(id) {
-      this.$refs.invoiceInformation.openDialog(id);
+    fillInInvoice(id,reconciliator) {
+      this.$refs.invoiceInformation.openDialog(id,reconciliator);
     },
     addContractPrice(id) {
       this.$refs.addContractPrice.openDialog(id, this.planType);

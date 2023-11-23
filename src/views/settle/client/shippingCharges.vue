@@ -299,7 +299,7 @@
                     v-if="scope.row.status === 0 || scope.row.status === -1"
                     size="mini"
                     type="primary"
-                    @click="auditClick(scope.row.id)"
+                    @click="auditClick(scope.row.id,scope.row.reconciliator)"
                     >提交审核
                   </el-button>
                   <el-button
@@ -2791,7 +2791,7 @@
         this.searchForm.status = '';
         this.searchForm.reconciliator = '';
       },
-      async auditClick(id) {
+      async auditClick(id,reconciliator) {
         console.log(id);
         this.auditDataSelectedValue = JSON.parse(
           JSON.stringify(this.defaultAuditDataSelectedValue),
@@ -2801,6 +2801,7 @@
         this.auditData = data;
         this.basicId = id;
         this.auditData.id = id;
+        this.auditData.reconciliator = reconciliator
         this.purchaserId = data.purchaserId;
         this.auditVisible = true;
         this.$nextTick(() => {
@@ -2820,7 +2821,7 @@
               id: this.basicId,
               isDetailedList: this.isSalesList,
               type: this.searchForm.type,
-              reconciliator: this.TableDatas[0].reconciliator,
+              reconciliator: this.auditData.reconciliator,
               ...this.auditDataSelectedValue,
             });
             this.submitLoading = false;

@@ -139,13 +139,13 @@
                                   添加对账单
                                 </el-button>-->
                 <el-button v-if='scope.row.status === 3' v-has="'pc_reckoning_supplier_depository_send_invoice'" size='mini' type='primary'
-                  @click='invoiceClick(scope.row.id)'>寄送发票
+                  @click='invoiceClick(scope.row.id,scope.row.reconciliator)'>寄送发票
                 </el-button>
                 <el-button v-if='scope.row.status === 5' v-has="'pc_reckoning_supplier_depository_settlement'" size='mini' type='primary'
                   @click='invoiceReceived(scope.row)'>确认收票
                 </el-button>
                 <el-button v-if='scope.row.status === 5' v-has="'pc_reckoning_supplier_depository_return'" size='mini' type='danger'
-                  @click='invoiceReturn(scope.row.id)'>退回
+                  @click='invoiceReturn(scope.row.id,scope.row.reconciliator)'>退回
                 </el-button>
                 <el-button v-if='scope.row.status === 3' size='mini' class='yellow-bg' type='primary'
                   @click='collectionClick(scope.row.id)'>催收开票
@@ -154,7 +154,7 @@
                   @click='deleteClick(scope.row.id,scope.row.reconciliator)'>删除
                 </el-button>
                 <el-button v-if='scope.row.status === 2' v-has="'pc_reckoning_supplier_depository_fillin'" size='mini' type='primary'
-                  @click='fillInInvoice(scope.row.id)'>填写发票
+                  @click='fillInInvoice(scope.row.id,scope.row.reconciliator)'>填写发票
                 </el-button>
                 <el-button v-if='scope.row.status === 0' size='mini' type='primary'
                   @click='titleChange(scope.row.id,scope.row.reconciliator)'>更改标题
@@ -1577,8 +1577,8 @@ export default {
       this.invoiceVisible = false;
       this.$refs.ruleForm.resetFields();
     },
-    invoiceClick(id) {
-      this.$refs.sendInvoiceRef.invoiceOpen(id);
+    invoiceClick(id,reconciliator) {
+      this.$refs.sendInvoiceRef.invoiceOpen(id,reconciliator);
     },
     invoiceReceived(row) {
       this.$confirm('您确认已经收票么？', '提示', {
@@ -1599,8 +1599,8 @@ export default {
 
         });
     },
-    invoiceReturn(id) {
-      this.$refs.statementReturnedRef.dialogOpen(id);
+    invoiceReturn(id,reconciliator) {
+      this.$refs.statementReturnedRef.dialogOpen(id,reconciliator);
     },
     async titleChange(id,reconciliator) {
       this.$prompt('标题', '更改标题', {
@@ -1927,8 +1927,8 @@ export default {
       }
       return returnStr;
     },
-    fillInInvoice(id) {
-      this.$refs.invoiceInformation.openDialog(id);
+    fillInInvoice(id,reconciliator) {
+      this.$refs.invoiceInformation.openDialog(id,reconciliator);
     },
     // 导出数据
     exportData() {

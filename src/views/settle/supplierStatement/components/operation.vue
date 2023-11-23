@@ -140,7 +140,7 @@
                                      添加对账单
                                    </el-button>-->
                   <el-button v-has='"pc_reckoning_supplier_port_sendInvoice"' v-if='scope.row.status === 3' size='mini'
-                    type='primary' @click='invoiceClick(scope.row.id)'>寄送发票
+                    type='primary' @click='invoiceClick(scope.row.id,scope.row.reconciliator)'>寄送发票
                   </el-button>
                   <el-button v-has='"pc_reckoning_supplier_port_confirmReceipt"' v-if='scope.row.status === 5' size='mini'
                     type='primary' @click='invoiceReceived(scope.row)'>确认收票
@@ -156,7 +156,7 @@
                     @click='deleteClick(scope.row.id,scope.row.reconciliator)'>删除
                   </el-button>
                   <el-button v-has='"pc_reckoning_supplier_port_fillInInvoicet"' v-if='scope.row.status === 2' size='mini'
-                    type='primary' @click='fillInInvoice(scope.row.id)'>填写发票
+                    type='primary' @click='fillInInvoice(scope.row.id,scope.row.reconciliator)'>填写发票
                   </el-button>
                   <el-button v-if='scope.row.status === 0' size='mini' type='primary'
                     @click='titleChange(scope.row.id,scope.row.reconciliator)'>更改标题
@@ -1732,8 +1732,8 @@ export default {
       if (status !== 0) return this.$message.warning(message);
       this.infoInvoice = data;
     },
-    invoiceClick(id) {
-      this.$refs.sendInvoiceRef.invoiceOpen(id);
+    invoiceClick(id,reconciliator) {
+      this.$refs.sendInvoiceRef.invoiceOpen(id,reconciliator);
     },
     /**
      * 核对对账单
@@ -2094,8 +2094,8 @@ export default {
       if (status !== 0) return this.$message.warning(message);
       this.tableData2 = data ? data.records : [];
     },
-    fillInInvoice(id) {
-      this.$refs.invoiceInformation.openDialog(id);
+    fillInInvoice(id,reconciliator) {
+      this.$refs.invoiceInformation.openDialog(id,reconciliator);
     },
     cancelPush(id) {
       this.$confirm('确定要取消推送当前数据吗？', '提示', {

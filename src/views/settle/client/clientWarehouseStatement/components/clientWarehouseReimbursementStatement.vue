@@ -502,7 +502,7 @@ export default {
           this.cancelReview(row.id,row.reconciliator);
           break;
         case 'delete':
-          this.deleteData(row.id,row.reconciliator);
+            this.deleteData(row.id,row.reconciliator);
           break;
       }
     },

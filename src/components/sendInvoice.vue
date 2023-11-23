@@ -116,7 +116,8 @@
               status,
               message,
             } = await sendInvoice({
-              ...this.invoiceData
+              ...this.invoiceData,
+              reconciliator: this.invoiceData.reconciliator
             });
             this.buttonLoading = false;
             if (status !== 0) return this.$message.warning(message);

@@ -199,14 +199,13 @@
         this.dialogVisible = true;
         this.basicId = id;
         this.formData.reconciliator = reconciliator
-        // console.log(this.formData);
       },
       // 关闭弹出框
       dialogClose() {
         this.dialogVisible = false;
         this.form.formData = [];
         // console.log(this.formData);
-        console.log(JSON.parse(JSON.stringify(this.formData)));
+        // console.log(JSON.parse(JSON.stringify(this.formData)));
         this.form.formData.push(JSON.parse(JSON.stringify(this.formData)));
         // console.log(this.form.formData);
         this.$emit('getList');
@@ -222,6 +221,7 @@
             } = await addInvoiceManually({
               id: this.basicId,
               invoiceManageList: this.form.formData,
+              reconciliator: this.formData.reconciliator
             });
             if (status !== 0) return this.$message.warning(message);
             this.$message.success(message);

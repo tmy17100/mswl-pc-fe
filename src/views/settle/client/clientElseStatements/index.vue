@@ -147,7 +147,7 @@
                         size='mini' type='primary' @click=' fillInInvoice(scope.row.id) '>填写发票
             </el-button>
             <el-button v-if='scope.row.status === 3' size='mini' type='primary'
-                       @click='invoiceClick(scope.row.id)'>寄送发票
+                       @click='invoiceClick(scope.row.id,scope.row.reconciliator)'>寄送发票
             </el-button>
             <el-button v-if='scope.row.status === 5' v-has="'pc_reckoning_supplier_depository_settlement'" size='mini' type='primary'
                        @click='invoiceReceived(scope.row)'>确认收票
@@ -348,8 +348,8 @@ export default {
       this.searchBtn();
     },
     //寄送发票
-    invoiceClick(id){
-      this.$refs.sendInvoiceRef.invoiceOpen(id);
+    invoiceClick(id,reconciliator){
+      this.$refs.sendInvoiceRef.invoiceOpen(id,reconciliator);
       this.searchBtn();
     },
     //确认收票
@@ -505,7 +505,7 @@ export default {
       switch (str) {
         case 'info':
           console.log(row.id);
-          this.$refs.clientElseStatementInfoRef.dialogOpen(row.id,row.reconciliator);
+          this.$refs.clientElseStatementInfoRef.dialogOpen(row.id);
           break;
         case 'submitReview':
           this.$refs.submitReviewRef.dialogOpen(row.id,row.reconciliator);

@@ -120,7 +120,7 @@
                   <el-button size='mini' class='searchBtn' type='primary' @click=' detailClick(scope.row.id) '>详情
                   </el-button>
                   <el-button v-if=' scope.row.status === 0 || scope.row.status === -1 ' size='mini' type='primary'
-                             @click=' auditClick(scope.row.id) '>提交审核
+                             @click=' auditClick(scope.row.id,scope.row.reconciliator) '>提交审核
                   </el-button>
                   <el-button v-if=' scope.row.status === 1 ' size='mini' type='danger'
                              @click=' disableClick(scope.row.id,scope.row.reconciliator) '>取消审核
@@ -1531,18 +1531,18 @@ export default {
           return '合并价格';
       }
     },
-    async printInvoice(id) {
-      const {
-        status,
-        message,
-        data,
-      } = await getInvoiceList(id);
-      if (status !== 0) return this.$message.warning(message);
-      this.$message.success(message);
-      const a = document.createElement('a');
-      a.href = `2,${data.id}`;
-      a.click();
-    },
+    // async printInvoice(id) {
+    //   const {
+    //     status,
+    //     message,
+    //     data,
+    //   } = await getInvoiceList(id);
+    //   if (status !== 0) return this.$message.warning(message);
+    //   this.$message.success(message);
+    //   const a = document.createElement('a');
+    //   a.href = `2,${data.id}`;
+    //   a.click();
+    // },
     async getInvoiceList(id) {
       const {
         data,
@@ -2055,7 +2055,7 @@ export default {
       this.searchForm.status = '';
       this.searchForm.reconciliator = '';
     },
-    async auditClick(id) {
+    async auditClick(id,reconciliator) {
       this.auditDataSelectedValue = JSON.parse(JSON.stringify(this.defaultAuditDataSelectedValue));
       const {
         status,
@@ -2065,6 +2065,7 @@ export default {
       if (status !== 0) return this.$message.error(message);
       this.auditData = data;
       this.auditData.id = id
+      this.auditData.reconciliator = reconciliator
       this.purchaserId = data.purchaserId;
       this.auditVisible = true;
       this.$nextTick(() => {
@@ -2087,7 +2088,7 @@ export default {
             id: this.auditData.id,
             isDetailedList: this.isSalesList,
             type: this.searchForm.type,
-            reconciliator: this.TableDatas[0].reconciliator,
+            reconciliator: this.auditData.reconciliator,
             ...this.auditDataSelectedValue,
           });
           this.submitLoading = false;

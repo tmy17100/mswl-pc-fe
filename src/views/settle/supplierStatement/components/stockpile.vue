@@ -134,7 +134,7 @@
                                   添加对账单
                                 </el-button>-->
                 <el-button v-if='scope.row.status === 3 && portSettlementFlag' size='mini' type='primary'
-                  @click='invoiceClick(scope.row.id)'>寄送发票
+                  @click='invoiceClick(scope.row.id,scope.row.reconciliator)'>寄送发票
                 </el-button>
                 <el-button v-if='scope.row.status === 5 && settlementFlag' size='mini' type='primary'
                   @click='invoiceReceived(scope.row)'>确认收票
@@ -152,7 +152,7 @@
                   @click='deleteClick(scope.row.id,scope.row.reconciliator)'>删除
                 </el-button>
                 <el-button v-if='scope.row.status === 2 && portSettlementFlag' size='mini' type='primary'
-                  @click='fillInInvoice(scope.row.id)'>填写发票
+                  @click='fillInInvoice(scope.row.id,scope.row.reconciliator)'>填写发票
                 </el-button>
                 <el-button v-if=' scope.row.status >= 2 ' size='mini' type='primary'
                            @click='dataPush(scope.row.id,scope.row.reconciliator) '>推送
@@ -1624,8 +1624,8 @@ export default {
       this.invoiceVisible = false;
       this.$refs.ruleForm.resetFields();
     },
-    invoiceClick(id) {
-      this.$refs.sendInvoiceRef.invoiceOpen(id);
+    invoiceClick(id,reconciliator) {
+      this.$refs.sendInvoiceRef.invoiceOpen(id,reconciliator);
     },
     invoiceReceived(row) {
       this.$confirm('您确认已经收票么？', '提示', {
@@ -1975,8 +1975,8 @@ export default {
       }
       return returnStr;
     },
-    fillInInvoice(id) {
-      this.$refs.invoiceInformation.openDialog(id);
+    fillInInvoice(id,reconciliator) {
+      this.$refs.invoiceInformation.openDialog(id,reconciliator);
     },
     cancelPush(id) {
       this.$confirm('确定要取消推送当前数据吗？', '提示', {
