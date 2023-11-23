@@ -1,5 +1,11 @@
 <template>
-  <el-dialog title="详情" :visible.sync="detailDialogVisible" width="1050px" center top="10vh">
+  <el-dialog
+    title="详情"
+    :visible.sync="detailDialogVisible"
+    @close="handleCloseDetail"
+    width="1050px"
+    center
+    top="10vh">
     <div class="detail" v-loading="detailDialogLoading">
       <div class="baseInfo">
         <div class="baseInfoTitle">
@@ -169,6 +175,7 @@
           <el-table
             ref="multipleTable"
             :data="carData"
+            :row-key="(item) => item.id"
             border
             class="w100"
             @selection-change="handleSelectionChange">
@@ -346,14 +353,14 @@
       this.defaultForm = JSON.parse(JSON.stringify(this.queryForm));
     },
     methods: {
+      handleCloseDetail() {
+        this.$refs.multipleTable.clearSelection();
+      },
       onClickEditSupplier() {
-        // console.log(this.multipleSelection);
         const ids = this.multipleSelection.map(item => item.id).join(',');
-        // console.log(ids);
         this.$emit('openDialgEditSupplier', ids);
       },
       handleSelectionChange(val) {
-        console.log(val);
         this.multipleSelection = val;
       },
       // 格式化起始地
@@ -390,7 +397,6 @@
         await this.carPageList();
         this.$refs.multipleTable.clearSelection();
         this.detailDialogLoading = false;
-        
       },
       async openDialog(id) {
         this.multipleSelection = [];
@@ -438,7 +444,9 @@
           data: { records, total },
         } = await vehicleDetailPageList(this.queryForm);
         if (status !== 0) return this.$message.error(message);
+        
         this.total = total;
+        console.log(records);
         this.carData = records;
       },
       // 详情 —— 分页大小改变
