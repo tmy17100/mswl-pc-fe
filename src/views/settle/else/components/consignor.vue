@@ -1,5 +1,5 @@
 <template>
-  <div class='supplier-highWay' >
+  <div class='supplier-highWay'>
     <div class='nav'>
       <el-form :model='form' label-width='85px' :inline='true' class='demo-form-inline flex1'>
         <el-form-item label='委托商:'>
@@ -18,6 +18,11 @@
         </el-form-item>
       </el-form>
     </div>
+    <el-row>
+      <el-col :span='24' style='text-align: end;font-size: 14px!important;' class='exportButton'>
+        <span @click='exportData'>导出数据</span>
+      </el-col>
+    </el-row>
     <div class='content'>
       <div class='tableContainer'>
         <el-table
@@ -28,6 +33,7 @@
           ref='multipleTable'
           row-key='id'
           @selection-change='selectionChange'
+          :reserve-selection='true'
           :header-cell-style="{color:'#3B3B3B','font-size':'13px','height':'48px',background:'#E8E8E8'}"
           :cell-style="{height:'42px',}">
           <el-table-column type='selection' align='center' width='50px'
@@ -85,9 +91,12 @@ import billOil from "@/views/settle/else/components/billOil.vue";
 import changeOil from "@/views/settle/else/components/editOil.vue";
 import OilDetails from "@/views/settle/else/components/oilDetails.vue";
 import {getPage, oilDelete} from "@/service/contract";
+import ImportStatement from "@/views/settle/entrust/components/import-statement.vue";
+import {getSessionStore} from "@/config/mUtils";
+import {baseUrl} from "@/config/env";
 
 export default {
-  components: {OilDetails, changeOil, billOil,},
+  components: {ImportStatement, OilDetails, changeOil, billOil,},
   data() {
     return {
       form: {
@@ -100,8 +109,9 @@ export default {
       },
       total: 0,
       tableLoad: false,
+      importLoading: false,
       TableDatas: [],
-      selectedData: [],
+      selectedData: [],// 列表选中数据
     };
   },
   filters:{
@@ -120,14 +130,6 @@ export default {
     this.searchBtn();
   },
   methods: {
-    // 委托商/供应商 切换
-    typeFun(val) {
-      this.carType = val;
-      this.$nextTick(() => {
-        this.dataOne = [];
-        this.total = 0;
-      });
-    },
     btnClick(str, row) {
       switch (str) {
         case 'delete':
@@ -207,13 +209,30 @@ export default {
     referClick(row){
       this.$refs.billOil.dialogOpen(row)
     },
-    selectionChange(selectionRow) {
-      this.selectedData = selectionRow;
+    selectionChange(selection) {
+      this.selectedData = selection;
     },
+    //清空列表选中数据
     clearSelectedData() {
-      this.selectedData = [];
       this.$refs.multipleTable.clearSelection();
-      this.searchBtn();
+      this.selectedData = [];
+      this.getPage();
+    },
+    //导出数据
+    exportData(){
+      let token = getSessionStore('token');
+      let exportItems = [];
+      if (this.selectedData.length > 0) {
+        exportItems = this.selectedData.map(item => item.id);
+      } else {
+        exportItems = this.selectedData.map(item => item.id);
+      }
+      const idString = exportItems.join(',')
+      window.exportExcel(`${baseUrl}/platform/oilPriceCost/export?access_token=${token}`, {
+        ...this.form,
+        id: idString
+      }, '委托商油价费用');
+      this.clearSelectedData();
     },
   },
 };
