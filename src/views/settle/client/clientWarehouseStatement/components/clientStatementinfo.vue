@@ -193,7 +193,7 @@ export default {
       invoiceManageList: [], // 发票
       settlementSearchForm: {
         id: '',
-        type: 13,
+        type: 26,
         rows: 10,
         page: 1,
       },
@@ -201,7 +201,7 @@ export default {
       settlementDataTotal: 0,
       otherSettlementSearchForm: {
         id: '',
-        type: 13,
+        type: 26,
         rows: 10,
         page: 1,
       },

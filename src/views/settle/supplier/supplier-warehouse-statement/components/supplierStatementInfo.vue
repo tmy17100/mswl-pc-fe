@@ -190,7 +190,7 @@ export default {
       operationData: [],
       settlementSearchForm: {
         id: '',
-        type: 14,
+        type: 27,
         rows: 10,
         page: 1,
       },
@@ -198,7 +198,7 @@ export default {
       settlementDataTotal: 0,
       otherSettlementSearchForm: {
         id: '',
-        type: 14,
+        type: 27,
         rows: 10,
         page: 1,
       },
