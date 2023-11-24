@@ -2,7 +2,6 @@ import { MessageBox } from 'element-ui';
 import { baseUrl } from './env';
 import router from '../router';
 
-
 let status = 0;
 // 当前ip
 const url_type = window.location.host;
@@ -10,7 +9,7 @@ const url_type = window.location.host;
 // let  new_baseUrl = baseUrl;
 // if(url_type == '172.20.28.50:81'){
 export default async (url = '', data = {}, type = 'GET', method = 'fetch') => {
-  console.log(url_type);
+  // console.log(url_type);
   let token;
   if (window.sessionStorage.getItem('token')) {
     token = window.sessionStorage.getItem('token');
@@ -32,14 +31,13 @@ export default async (url = '', data = {}, type = 'GET', method = 'fetch') => {
     return;
   }
   type = type.toUpperCase();
-  console.log(url);
+  // console.log(url);
 
   if (type === 'GET') {
     let dataStr = ''; // 数据拼接字符串
-    Object.keys(data)
-      .forEach((key) => {
-        dataStr += `${key}=${data[key]}&`;
-      });
+    Object.keys(data).forEach(key => {
+      dataStr += `${key}=${data[key]}&`;
+    });
 
     if (dataStr !== '') {
       dataStr = dataStr.substr(0, dataStr.lastIndexOf('&'));
@@ -142,7 +140,8 @@ async function http(url, data, type, method, token) {
             if (typeof obj !== 'object') {
               obj = JSON.parse(obj);
             }
-            if (obj.state && obj.msg) { // 表明调用第三方接口出异常
+            if (obj.state && obj.msg) {
+              // 表明调用第三方接口出异常
               obj.status = obj.state;
               obj.message = obj.msg;
             }

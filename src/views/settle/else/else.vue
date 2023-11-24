@@ -253,6 +253,7 @@
           <el-table-column prop="title" label="对账单标题" align="center" />
           <el-table-column prop="createBy" label="录入人" align="center" />
           <el-table-column prop="standingBookMonthNo" label="台账生成编号" align="center" />
+          <el-table-column prop="settlementPersonnel" label="结算人员" align="center" />
           <el-table-column label="操作" width="530" align="center">
             <template slot-scope="scope">
               <el-button size="mini" type="primary" @click="detailClick(scope.row.id)"
@@ -523,6 +524,11 @@
                 <el-col :span="12">
                   <el-form-item label="费用金额:">
                     <span>{{ detailData.costAmount }}元</span>
+                  </el-form-item>
+                </el-col>
+                <el-col :span="12">
+                  <el-form-item label="结算人员:">
+                    <span>{{ detailData.settlementPersonnel }}</span>
                   </el-form-item>
                 </el-col>
               </el-row>
@@ -1794,6 +1800,8 @@
           rate: row.taxRate,
           costTypeId: row.costTypeId, //费用类型ID
           companynameId: row.companyId, //公司ID
+          offlineNumber: row.offlineNumber,
+          settlementPersonnel: row.settlementPersonnel,
         };
         this.$set(this.modifyData, 'img', array);
         switch (row.companyType) {
