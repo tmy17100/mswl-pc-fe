@@ -361,16 +361,16 @@ export default {
     // 导出数据
     exportData() {
       let token = getSessionStore('token');
-      const exportParams = {
-        supplierName: this.searchForm.supplierName,
-        name: this.searchForm.name,
-        settlementType: this.searchForm.settlementType,
-        standingBookMonth: this.searchForm.standingBookMonth,
-        brand: this.searchForm.brand,
-        isReconciliation: this.searchForm.isReconciliation,
-      } ;
-      window.exportExcel(`${baseUrl}/platform/settlement/supplierPortAndWarehouse/add/exportExcel?access_token=${token}`, exportParams, '供应商港口操作费补结算');
-
+      const {
+        supplierName,
+        name,
+        settlementType,
+        standingBookMonth,
+        brand,
+        isReconciliation,
+        actNoSub,
+      } = this.searchForm;
+      window.location.href = `${baseUrl}/platform/settlement/supplierPortAndWarehouse/add/exportExcel?access_token=${token}&supplierName=${supplierName}&name=${name}&settlementType=${settlementType}&standingBookMonth=${standingBookMonth}&brand=${brand}&isReconciliation=${isReconciliation}&actNoSub=${actNoSub}`;
     },
   },
 };

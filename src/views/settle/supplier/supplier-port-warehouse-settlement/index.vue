@@ -396,8 +396,10 @@
           standingBookMonth,
           brand,
           isReconciliation,
+          isAdd,
+          actNoAdd,
         } = this.searchForm;
-        window.location.href = `${baseUrl}/platform/settlement/supplierPortAndWarehouse/exportExcel?access_token=${token}&supplierName=${supplierName}&name=${name}&settlementType=${settlementType}&standingBookMonth=${standingBookMonth}&brand=${brand}&isReconciliation=${isReconciliation}`;
+        window.location.href = `${baseUrl}/platform/settlement/supplierPortAndWarehouse/exportExcel?access_token=${token}&supplierName=${supplierName}&name=${name}&settlementType=${settlementType}&standingBookMonth=${standingBookMonth}&brand=${brand}&isReconciliation=${isReconciliation}&isAdd=${isAdd}&actNoAdd=${actNoAdd}`;
       },
     },
   };
