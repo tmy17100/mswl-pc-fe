@@ -751,7 +751,7 @@ export default {
     // 价格刷新
     async priceRefreshBtn() {
       if (!this.searchForm.typeStrs) return this.$message.warning('费用类型不能为空');
-      this.tableLoading = true
+      this.loading = true
       let {
         data,
         status,
@@ -760,7 +760,7 @@ export default {
         typeStrs: this.searchForm.typeStrs,
         frameNumber: this.searchForm.frameNumber
       })
-      this.tableLoading = false
+      this.loading = false
       if (status !== 0) return this.$message.warning(message);
       // 表格刷新
       await this.getTableData();
@@ -768,7 +768,7 @@ export default {
     // 实际结算价格刷新
     async refreshActualSettlementPrice() {
       if (!this.searchForm.typeStrs) return this.$message.warning('费用类型不能为空');
-      this.tableLoading = true
+      this.loading = true
       let {
         data,
         status,
@@ -778,7 +778,7 @@ export default {
         supplierName: this.searchForm.supplierName,
         typeStrs: this.searchForm.typeStrs
       })
-      this.tableLoading = false
+      this.loading = false
       if (status !== 0) return this.$message.warning(message);
       // 表格刷新
       await this.getTableData();
