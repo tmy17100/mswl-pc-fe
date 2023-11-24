@@ -265,6 +265,7 @@
                 </el-button>
                 <el-button
                   v-if="scope.row.status === 0 || scope.row.status === 1"
+                  :loading="editBtnLoading"
                   size="mini"
                   type="primary"
                   @click="changeClick(scope.row.id, scope.row.status, scope.row.createByName)"
@@ -315,7 +316,7 @@
 
     <el-dialog title="详情" :visible.sync="detailDialogVisible" width="800px" center>
       <div class="detail">
-        <div class="baseInfo">
+        <div class="baseInfo" v-loading="detailDialogLoad">
           <div class="baseInfoTitle">
             <div class="line" />
             <span>基础信息</span>
@@ -832,6 +833,8 @@
     },
     data() {
       return {
+        detailDialogLoad: false,
+        editBtnLoading: false,
         importLoading: false,
         priceType: 0, //0:运输线路价格设置 1:港口作业单价设置
         form: {
@@ -1100,6 +1103,7 @@
       // 详情
       async detailClick(id) {
         this.detailDialogVisible = true;
+        this.detailDialogLoad = true;
         let res = await lineConfigDetail(id);
         if (res.status !== 0) return this.$message.error(res.message);
         this.detailData = res.data;
@@ -1121,6 +1125,7 @@
           if (res2.status !== 0) return this.$message.error(res2.message);
           this.contractDataList = res2.data;
         }
+        this.detailDialogLoad = false;
       },
       //详情-补录合同-删除
       deleteTableClick(row) {
@@ -1142,6 +1147,7 @@
       },
       // 修改
       async changeClick(id, type, createByName) {
+        this.editBtnLoading = true;
         this.editType = type;
         let res = await lineConfigDetail(id);
         if (res.status !== 0) return this.$message.error(res.message);
@@ -1154,7 +1160,9 @@
           this.$refs.LinePriceAdd.getDetail();
         });
         this.addType = false;
+        this.editBtnLoading = false;
         this.addflag = true;
+        
       },
       // 启用
       enableClick(row) {

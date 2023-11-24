@@ -70,7 +70,7 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
     exceedContract = r => require.ensure([], () => r(require('./views/settle/otherBills/exceedContract.vue')), 'exceedContract'),
     deferInvoicing = r => require.ensure([], () => r(require('./views/settle/otherBills/deferInvoicing.vue')), 'deferInvoicing'),
 
-    accountDetails = r => require.ensure([], () => r(require('./views/settle/accountManagement/accountDetails/index')), 'accountDetails'),
+    accountDetails = r => require.ensure([], () => r(require('./views/settle/accountManagement/accountDetails/index.vue')), 'accountDetails'),
     financeAccount = r => require.ensure([], () => r(require('./views/settle/accountManagement/financeAccount/index')), 'financeAccount'),
     ledgerSummary = r => require.ensure([], () => r(require('./views/settle/accountManagement/ledgerOrReconciliationSummary/index')), 'ledgerSummary'),
     financeReconciliation = r => require.ensure([], () => r(require('./views/settle/accountManagement/financeReconciliation/index')), 'financeReconciliation'),
