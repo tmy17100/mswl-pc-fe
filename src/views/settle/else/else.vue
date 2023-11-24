@@ -531,6 +531,12 @@
                     <span>{{ detailData.settlementPersonnel }}</span>
                   </el-form-item>
                 </el-col>
+                <!-- offlineNumber -->
+                <el-col :span="12">
+                  <el-form-item label="线下审批号:">
+                    <span>{{ detailData.offlineNumber }}</span>
+                  </el-form-item>
+                </el-col>
               </el-row>
             </el-form>
           </div>
@@ -1252,6 +1258,7 @@
                 taxRate: this.modifyData.rate, //税率
                 settlementPersonnel: this.modifyData.settlementPersonnel,
                 attachmentIdStr: this.modifyData.attachmentIdStr || '', //附件id
+                offlineNumber: this.modifyData.offlineNumber,
               };
               await this.othernewInvoices(data);
             } else {
@@ -1271,6 +1278,7 @@
                     settlementPersonnel: this.modifyData.settlementPersonnel,
                     attachmentIdStr: this.modifyData.attachmentIdStr || '', //附件id
                     id: this.ids,
+                    offlineNumber: this.modifyData.offlineNumber,
                   };
                   this.otherinvoicingModifications(data);
                 } else {
@@ -1287,6 +1295,7 @@
                     settlementPersonnel: this.modifyData.settlementPersonnel,
                     attachmentIdStr: this.modifyData.attachmentIdStr || '', //附件id
                     id: this.ids,
+                    offlineNumber: this.modifyData.offlineNumber
                   };
                   this.otherinvoicingModifications(data);
                 }
@@ -1305,6 +1314,7 @@
                     settlementPersonnel: this.modifyData.settlementPersonnel,
                     attachmentIdStr: this.modifyData.attachmentIdStr || '', //附件id
                     id: this.ids,
+                    offlineNumber: this.modifyData.offlineNumber,
                   };
                   this.otherinvoicingModifications(data);
                 } else {
@@ -1321,12 +1331,14 @@
                     settlementPersonnel: this.modifyData.settlementPersonnel,
                     attachmentIdStr: this.modifyData.attachmentIdStr || '', //附件id
                     id: this.ids,
+                    offlineNumber: this.modifyData.offlineNumber
                   };
                   this.otherinvoicingModifications(data);
                 }
               }
               this.searchBtn();
             }
+            this.searchBtn();
           } else {
             return false;
           }
