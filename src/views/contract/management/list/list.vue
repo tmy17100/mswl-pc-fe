@@ -1,24 +1,30 @@
 <template>
-  <div class='contract-list' v-loading='importLoading'>
-    <div class='nav'>
-      <el-form :model='form' label-width='80px' :inline='true' class='demo-form-inline flex1'>
-        <el-form-item label='合同编号:'>
-          <el-input v-model='form.codeNumber' size='mini' placeholder='请输入合同编号'></el-input>
+  <div class="contract-list" v-loading="importLoading">
+    <div class="nav">
+      <el-form :model="form" label-width="80px" :inline="true" class="demo-form-inline flex1">
+        <el-form-item label="合同编号:">
+          <el-input v-model="form.codeNumber" size="mini" placeholder="请输入合同编号"></el-input>
         </el-form-item>
-        <el-form-item label='合同名称:'>
-          <el-input v-model='form.contractName' size='mini' placeholder='请输入合同名称'></el-input>
+        <el-form-item label="合同名称:">
+          <el-input v-model="form.contractName" size="mini" placeholder="请输入合同名称"></el-input>
         </el-form-item>
-        <el-form-item label='合同类型:'>
-          <el-select v-model='form.type' filterable size='mini' placeholder='全部'>
-            <el-option v-for='(item,index) in contactTypeList' :label='item.typeName'
-                       :value='item.typeId' :key='`${index}a`'></el-option>
+        <el-form-item label="合同类型:">
+          <el-select v-model="form.type" filterable size="mini" placeholder="全部">
+            <el-option
+              v-for="(item, index) in contactTypeList"
+              :label="item.typeName"
+              :value="item.typeId"
+              :key="`${index}a`"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label='签订单位:'>
-          <el-input v-model='form.companyName' size='mini' placeholder='请输入合同签订公司'></el-input>
+        <el-form-item label="签订单位:">
+          <el-input
+            v-model="form.companyName"
+            size="mini"
+            placeholder="请输入合同签订公司"></el-input>
         </el-form-item>
-        <el-form-item label='承办人:'>
-          <el-input v-model='form.addPeopleName' size='mini' placeholder='请输入承办人'></el-input>
+        <el-form-item label="承办人:">
+          <el-input v-model="form.addPeopleName" size="mini" placeholder="请输入承办人"></el-input>
         </el-form-item>
         <!-- <el-form-item label="签约人:">
           <el-input v-model="form.signatoryName" size="mini" placeholder="请输入签约人"></el-input>
@@ -60,72 +66,104 @@
         <!--          </el-date-picker>-->
         <!--&lt;!&ndash;          placeholder="请选择有效期开始时间"&ndash;&gt;-->
         <!--        </el-form-item>-->
-        <el-form-item label='有无合同附件:'>
-          <el-select v-model='form.isFile' filterable size='mini' placeholder='全部'>
-            <el-option label='全部' value=''></el-option>
-            <el-option label='没有' value='0'></el-option>
-            <el-option label='有' value='1'></el-option>
+        <el-form-item label="有无合同附件:">
+          <el-select v-model="form.isFile" filterable size="mini" placeholder="全部">
+            <el-option label="全部" value=""></el-option>
+            <el-option label="没有" value="0"></el-option>
+            <el-option label="有" value="1"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label='状态:'>
-          <el-select v-model='form.status' filterable size='mini' placeholder='全部'>
-            <el-option label='全部' value=''></el-option>
-            <el-option label='待开始' value='0'></el-option>
-            <el-option label='执行中' value='1'></el-option>
-            <el-option label='已结束' value='2'></el-option>
-            <el-option label='已取消' value='3'></el-option>
+        <el-form-item label="状态:">
+          <el-select v-model="form.status" filterable size="mini" placeholder="全部">
+            <el-option label="全部" value=""></el-option>
+            <el-option label="待开始" value="0"></el-option>
+            <el-option label="执行中" value="1"></el-option>
+            <el-option label="已结束" value="2"></el-option>
+            <el-option label="已取消" value="3"></el-option>
           </el-select>
         </el-form-item>
 
         <el-form-item>
-          <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
-          <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
-          <el-button size='small' type='primary' @click='addBtn'>新增</el-button>
+          <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
+          <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>
+          <el-button size="small" type="primary" @click="addBtn">新增</el-button>
+          <el-upload
+            ref="upload"
+            style="display: inline-block; margin-left: 10px;"
+            :action="uploadUrlCR"
+            :auto-upload="true"
+            :show-file-list="false"
+            :data="uploadDataCR"
+            :on-success="planOnSuccessCR"
+            :before-upload="beforeUploadCR">
+            <el-button size="small" type="primary">导入合同关系</el-button>
+          </el-upload>
         </el-form-item>
-
       </el-form>
     </div>
-    <div class='content'>
-      <div style='display: flex;justify-content: flex-end;'>
+    <div class="content">
+      <div style="display: flex; justify-content: flex-end">
         <!-- <span style="cursor:pointer;font-size: 16px;margin-right: 20px;color: rgba(51, 136, 255, 1);display: flex;align-items: center;" @click="exportData">导出数据</span> -->
-        <span class='el-icon-download el-icon--right'
-              style='cursor:pointer;font-size: 16px;margin-right: 20px;color: rgba(51, 136, 255, 1);display: flex;align-items: center;'
-              @click='download'>模板下载</span>
-        <span style='cursor: pointer'>
+        <span
+          class="el-icon-download el-icon--right"
+          style="
+            cursor: pointer;
+            font-size: 16px;
+            margin-right: 20px;
+            color: rgba(51, 136, 255, 1);
+            display: flex;
+            align-items: center;
+          "
+          @click="download"
+          >模板下载</span
+        >
+        <span style="cursor: pointer">
           <el-upload
-            ref='upload'
-            class='upload-demo'
-            style='color: rgba(51, 136, 255, 1);'
-            :action='uploadUrl1'
-            :auto-upload='true'
-            :show-file-list='false'
-            :data='uploadData1'
-            :on-success='planOnSuccess'
-            :before-upload='beforeUpload'>
-            <i class='el-icon-upload el-icon--right'>批量导入</i>
+            ref="upload"
+            class="upload-demo"
+            style="color: rgba(51, 136, 255, 1)"
+            :action="uploadUrl1"
+            :auto-upload="true"
+            :show-file-list="false"
+            :data="uploadData1"
+            :on-success="planOnSuccess"
+            :before-upload="beforeUpload">
+            <i class="el-icon-upload el-icon--right">批量导入</i>
           </el-upload>
         </span>
       </div>
-      <div class='tableContainer'>
+      <div class="tableContainer">
         <el-table
-          v-loading='tableLoad'
-          :data='TableDatas'
-          style='width: 100%'
+          v-loading="tableLoad"
+          :data="TableDatas"
+          style="width: 100%"
           border
           stripe
-          :header-cell-style="{color:'#3B3B3B','font-size':'13px','height':'48px',background:'#E8E8E8'}"
-          :cell-style="{'color':'#7F7F7F','font-size':'13px','height':'52px',}"
-        >
-          <el-table-column label='序号' align='center' width='50px' type='index'
-                           :index='(index)=>{return  this.form.rows * (this.form.page - 1) + index + 1;}'>
+          :header-cell-style="{
+            color: '#3B3B3B',
+            'font-size': '13px',
+            height: '48px',
+            background: '#E8E8E8',
+          }"
+          :cell-style="{ color: '#7F7F7F', 'font-size': '13px', height: '52px' }">
+          <el-table-column
+            label="序号"
+            align="center"
+            width="50px"
+            type="index"
+            :index="
+              index => {
+                return this.form.rows * (this.form.page - 1) + index + 1;
+              }
+            ">
           </el-table-column>
-          <el-table-column prop='codeNumber' label='合同编号' width='100' align='center' />
-          <el-table-column prop='contractName' label='合同名称' min-width='120' align='center' />
-          <el-table-column prop='typeName' label='合同类型' align='center' />
-          <el-table-column prop='companyType' label='签约单位类型' width='100' align='center'>
-            <template slot-scope='scope'>{{ scope.row.companyType |companyTypeFormat }}</template>
+          <el-table-column prop="codeNumber" label="合同编号" width="100" align="center" />
+          <el-table-column prop="contractName" label="合同名称" min-width="120" align="center" />
+          <el-table-column prop="typeName" label="合同类型" align="center" />
+          <el-table-column prop="companyType" label="签约单位类型" width="100" align="center">
+            <template slot-scope="scope">{{ scope.row.companyType | companyTypeFormat }}</template>
           </el-table-column>
-          <el-table-column prop='companyName' label='签订单位' min-width='150' align='center' />
+          <el-table-column prop="companyName" label="签订单位" min-width="150" align="center" />
           <!-- <el-table-column prop="companyName" label="签订单位" min-width="150" align="center">
             <template slot-scope="scope">
              <el-badge value="危" class="item">
@@ -138,99 +176,129 @@
               </div>
             </template>
           </el-table-column> -->
-          <el-table-column prop='addPeopleName' label='承办人' align='center'></el-table-column>
-          <el-table-column prop='createTime' label='签记时间' align='center' width='150'>
-            <template slot-scope='scope'>
-              {{ scope.row.createTime |formatTime }}
+          <el-table-column prop="addPeopleName" label="承办人" align="center"></el-table-column>
+          <el-table-column prop="createTime" label="签记时间" align="center" width="150">
+            <template slot-scope="scope">
+              {{ scope.row.createTime | formatTime }}
             </template>
           </el-table-column>
           <!-- <el-table-column prop="SignatoryTime" label="签约日期" align="center"/> -->
-          <el-table-column prop='validityStart' label='有效期' align='center' width='180'>
-            <template slot-scope='scope'>
-              {{ scope.row.startDate |validityDady }}--{{ scope.row.endDate |validityDady }}
+          <el-table-column prop="validityStart" label="有效期" align="center" width="180">
+            <template slot-scope="scope">
+              {{ scope.row.startDate | validityDady }}--{{ scope.row.endDate | validityDady }}
             </template>
           </el-table-column>
-          <el-table-column prop='status' label='状态' align='center'>
-            <template slot-scope='scope'>
-              {{ scope.row.status |status }}
+          <el-table-column prop="status" label="状态" align="center">
+            <template slot-scope="scope">
+              {{ scope.row.status | status }}
             </template>
           </el-table-column>
 
-          <el-table-column label='操作' align='center'
-                           :min-width="operationWidth==0 ? '230px' : `${operationWidth}px`">
-            <template slot-scope='scope'>
-              <div style='align-items:center;' ref='operationWidth' class='caozuo'>
-                <el-button size='mini' class='searchBtn' type='primary'
-                           @click='detailClick(scope.row)'>详情
+          <el-table-column
+            label="操作"
+            align="center"
+            :min-width="operationWidth == 0 ? '230px' : `${operationWidth}px`">
+            <template slot-scope="scope">
+              <div style="align-items: center" ref="operationWidth" class="caozuo">
+                <el-button
+                  size="mini"
+                  class="searchBtn"
+                  type="primary"
+                  @click="detailClick(scope.row)"
+                  >详情
                 </el-button>
-                <el-button v-if="statusShow(scope.row,'修改')" size='mini' type='primary'
-                           @click='changeClick(scope.row)' class='yellow-bg'>修改
+                <el-button
+                  v-if="statusShow(scope.row, '修改')"
+                  size="mini"
+                  type="primary"
+                  @click="changeClick(scope.row)"
+                  class="yellow-bg"
+                  >修改
                 </el-button>
                 <!--                <el-button v-if="statusShow(scope.row,'合同完成')" size='mini' type='danger'
                                            @click='completeClick(scope.row)'>合同完成
                                 </el-button>-->
-                <el-button v-if="statusShow(scope.row,'合同变更')" size='mini' type='danger'
-                           @click='bianClick(scope.$index, scope.row)'>合同变更
+                <el-button
+                  v-if="statusShow(scope.row, '合同变更')"
+                  size="mini"
+                  type="danger"
+                  @click="bianClick(scope.$index, scope.row)"
+                  >合同变更
                 </el-button>
-                <el-button v-if="statusShow(scope.row,'终止合同')" size='mini' type='danger'
-                           @click='stopClick(scope.row)'>终止合同
+                <el-button
+                  v-if="statusShow(scope.row, '终止合同')"
+                  size="mini"
+                  type="danger"
+                  @click="stopClick(scope.row)"
+                  >终止合同
                 </el-button>
                 <!-- <el-button v-if="statusShow(scope.row,'取消审核')"   size="small" class="resetBtn" @click="cancelApproval(scope.row)">取消审核</el-button> -->
-                <el-button v-if="statusShow(scope.row,'履约保证金')" size='mini' type='danger'
-                           @click='bond2Click(scope.row)'>履约保证金
+                <el-button
+                  v-if="statusShow(scope.row, '履约保证金')"
+                  size="mini"
+                  type="danger"
+                  @click="bond2Click(scope.row)"
+                  >履约保证金
                 </el-button>
-                <el-button size='mini' type='danger' v-if='scope.row.status==2'
-                           @click='contractDelete(scope.row.id)'>删除
+                <el-button
+                  size="mini"
+                  type="danger"
+                  v-if="scope.row.status == 2"
+                  @click="contractDelete(scope.row.id)"
+                  >删除
                 </el-button>
-                <el-button size='mini' type='primary' v-if='scope.row.status==0'
-                           @click='enable(scope.row.id)'>启用
+                <el-button
+                  size="mini"
+                  type="primary"
+                  v-if="scope.row.status == 0"
+                  @click="enable(scope.row.id)"
+                  >启用
                 </el-button>
               </div>
             </template>
           </el-table-column>
         </el-table>
       </div>
-      <div class='paginationContainer'>
+      <div class="paginationContainer">
         <el-pagination
           background
-          :page-sizes='[10, 20, 30, 40]'
-          layout='total, sizes, prev, pager, next, jumper'
-          :total='total'
-          @size-change='contractSizeChange'
-          @current-change='contractCurrentChange'
-          :current-page.sync='form.page'
-          :page-size='form.rows'
-        />
+          :page-sizes="[10, 20, 30, 40]"
+          layout="total, sizes, prev, pager, next, jumper"
+          :total="total"
+          @size-change="contractSizeChange"
+          @current-change="contractCurrentChange"
+          :current-page.sync="form.page"
+          :page-size="form.rows" />
       </div>
     </div>
 
-    <el-dialog title='详情' :visible.sync='detailDialogVisible' width='623px' center>
-      <div class='detail'>
-        <div class='baseInfo'>
-          <div class='baseInfoTitle'>
-            <div class='line' />
+    <el-dialog title="详情" :visible.sync="detailDialogVisible" width="623px" center>
+      <div class="detail">
+        <div class="baseInfo">
+          <div class="baseInfoTitle">
+            <div class="line" />
             <span>基础信息</span>
-            <p>{{ detailData.status|status }}</p>
+            <p>{{ detailData.status | status }}</p>
           </div>
-          <div class='baseInfoContent'>
-            <el-form :model='detailData' label-position='left'>
-              <el-form-item label='合同编号:'>
+          <div class="baseInfoContent">
+            <el-form :model="detailData" label-position="left">
+              <el-form-item label="合同编号:">
                 <span>{{ detailData.codeNumber }}</span>
               </el-form-item>
-              <el-form-item label='签约单位:'>
+              <el-form-item label="签约单位:">
                 <span>{{ detailData.companyName }}</span>
               </el-form-item>
-              <el-form-item label='合同名称:'>
+              <el-form-item label="合同名称:">
                 <span>{{ detailData.contractName }}</span>
               </el-form-item>
               <el-row>
-                <el-col :span='12'>
-                  <el-form-item label='合同类型:'>
+                <el-col :span="12">
+                  <el-form-item label="合同类型:">
                     <span>{{ detailData.typeName }}</span>
                   </el-form-item>
                 </el-col>
-                <el-col :span='12'>
-                  <el-form-item label='紧急程度:'>
+                <el-col :span="12">
+                  <el-form-item label="紧急程度:">
                     <span>{{ detailData.urgent | urgentFormat }}</span>
                   </el-form-item>
                 </el-col>
@@ -241,109 +309,122 @@
                     <div class="center-f">{{detailData.totalYearName}}</div>
                   </el-form-item>
                 </el-col> -->
-                <el-col :span='24'>
-                  <el-form-item label='有效期:'>
-                    <div class='center-f'>
-                      {{ detailData.startDate |validityDady }}--{{ detailData.endDate |validityDady
+                <el-col :span="24">
+                  <el-form-item label="有效期:">
+                    <div class="center-f">
+                      {{ detailData.startDate | validityDady }}--{{
+                        detailData.endDate | validityDady
                       }}
                     </div>
                   </el-form-item>
                 </el-col>
               </el-row>
 
-
-              <el-form-item label='主要内容:'>
-
-                <div class='center-f'>{{ detailData.content }}</div>
+              <el-form-item label="主要内容:">
+                <div class="center-f">{{ detailData.content }}</div>
               </el-form-item>
-
-
             </el-form>
           </div>
-          <div class='operation'
-               v-if='detailData && detailData.attachments && detailData.attachments.length > 0'>
-            <div class='operationTitle'>
-              <div class='line' />
+          <div
+            class="operation"
+            v-if="detailData && detailData.attachments && detailData.attachments.length > 0">
+            <div class="operationTitle">
+              <div class="line" />
               <span>附件信息</span>
             </div>
-            <div class='baseInfoContent' style='padding: 0 23px 10px 23px;'>
-              <div style='display: flex;width: 100%' v-if='detailData.powerType !== 0'>
-                <el-form :model='detailData' label-position='left' style='width: 100%'>
+            <div class="baseInfoContent" style="padding: 0 23px 10px 23px">
+              <div style="display: flex; width: 100%" v-if="detailData.powerType !== 0">
+                <el-form :model="detailData" label-position="left" style="width: 100%">
                   <!--                  <span
                                       style='font-weight: 700;margin: 10px 10px;cursor: pointer;display: block;width: 150px;text-decoration: underline'>查看附件人</span>-->
-                  <el-row :gutter='10' style='width: 100%'
-                          v-for='(item,index) in detailData.attachments'
-                          :key='`${index}cvg`'>
-                    <el-col :span='13'
-                            style='white-space: nowrap;overflow: hidden;text-overflow: ellipsis;'>
+                  <el-row
+                    :gutter="10"
+                    style="width: 100%"
+                    v-for="(item, index) in detailData.attachments"
+                    :key="`${index}cvg`">
+                    <el-col
+                      :span="13"
+                      style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">
                       {{ item.attachmentName }}
                     </el-col>
-                    <el-col :span='7'>{{ item.uploadTime }}</el-col>
-                    <el-col :span='2'>
-                      <i class='el-icon-zoom-in pointer'
-                         @click='handlePictureCardPreview(item,index)'
-                         v-if="item.attachmentName.substring(item.attachmentName.indexOf('.')) == '.jpeg'
-                          || item.attachmentName.substring(item.attachmentName.indexOf('.')) == '.png'
-                          || item.attachmentName.substring(item.attachmentName.indexOf('.')) == '.gif'
-                          || item.attachmentName.substring(item.attachmentName.indexOf('.')) == '.pdf'" />
+                    <el-col :span="7">{{ item.uploadTime }}</el-col>
+                    <el-col :span="2">
+                      <i
+                        class="el-icon-zoom-in pointer"
+                        @click="handlePictureCardPreview(item, index)"
+                        v-if="
+                          item.attachmentName.substring(item.attachmentName.indexOf('.')) ==
+                            '.jpeg' ||
+                          item.attachmentName.substring(item.attachmentName.indexOf('.')) ==
+                            '.png' ||
+                          item.attachmentName.substring(item.attachmentName.indexOf('.')) ==
+                            '.gif' ||
+                          item.attachmentName.substring(item.attachmentName.indexOf('.')) == '.pdf'
+                        " />
                     </el-col>
-                    <el-col :span='2'>
-                      <i class='el-icon-download pointer' @click='downloadClick(item.id)' />
+                    <el-col :span="2">
+                      <i class="el-icon-download pointer" @click="downloadClick(item.id)" />
                     </el-col>
                   </el-row>
                 </el-form>
               </div>
-              <div v-else
-                   style='font-weight: 700;margin: 10px 10px;cursor: pointer;display: block;width: 150px;'>
+              <div
+                v-else
+                style="
+                  font-weight: 700;
+                  margin: 10px 10px;
+                  cursor: pointer;
+                  display: block;
+                  width: 150px;
+                ">
                 暂无权限
               </div>
             </div>
           </div>
-          <div class='operation' v-if='detailData.margin&&detailData.marginType'>
-            <div class='operationTitle'>
-              <div class='line' />
+          <div class="operation" v-if="detailData.margin && detailData.marginType">
+            <div class="operationTitle">
+              <div class="line" />
               <span>履约保证金</span>
             </div>
             <!--            :icon="activity.icon"-->
-            <div class='baseInfoContent'>
-              <el-form :model='detailData' label-position='left'>
-                <el-form-item label='履约保证金金额:'>
+            <div class="baseInfoContent">
+              <el-form :model="detailData" label-position="left">
+                <el-form-item label="履约保证金金额:">
                   {{ detailData.margin }}
                 </el-form-item>
-                <el-form-item label='缴纳方式:'>
+                <el-form-item label="缴纳方式:">
                   {{ detailData.marginType }}
                 </el-form-item>
               </el-form>
             </div>
           </div>
-          <div class='operation'>
-            <div class='operationTitle'>
-              <div class='line' />
+          <div class="operation">
+            <div class="operationTitle">
+              <div class="line" />
               <span>其他信息</span>
             </div>
-            <div class='baseInfoContent'>
-              <el-form :model='detailData' label-position='left'>
-
+            <div class="baseInfoContent">
+              <el-form :model="detailData" label-position="left">
                 <el-row>
-                  <el-col :span='12'>
-                    <el-form-item label='承办人:'>
+                  <el-col :span="12">
+                    <el-form-item label="承办人:">
                       <span>{{ detailData.addPeopleName }}</span>
                     </el-form-item>
                   </el-col>
                 </el-row>
                 <el-row>
-                  <el-col :span='12'>
+                  <el-col :span="12">
                     <!--                    <el-form-item label="签约人:">-->
 
                     <!--                      <div class="center-f">{{detailData.signatoryName}}</div>-->
                     <!--                    </el-form-item>-->
-                    <el-form-item label='登记时间:'>
-                      <span>{{ detailData.createTime |formatTime }}</span>
+                    <el-form-item label="登记时间:">
+                      <span>{{ detailData.createTime | formatTime }}</span>
                     </el-form-item>
                   </el-col>
-                  <el-col :span='12'>
-                    <el-form-item label='签约日期:'>
-                      <div class='center-f'>{{ detailData.createTime |formatTime }}</div>
+                  <el-col :span="12">
+                    <el-form-item label="签约日期:">
+                      <div class="center-f">{{ detailData.createTime | formatTime }}</div>
                     </el-form-item>
                   </el-col>
                 </el-row>
@@ -360,8 +441,8 @@
                 <!--                    </el-form-item>-->
                 <!--                  </el-col>-->
                 <!--                </el-row>-->
-                <el-form-item label='办理完结时间:'>
-                  <div class='center-f'>{{ detailData.overTime }}</div>
+                <el-form-item label="办理完结时间:">
+                  <div class="center-f">{{ detailData.overTime }}</div>
                 </el-form-item>
                 <!--                <el-row>-->
                 <!--                  <el-col :span="12">-->
@@ -375,38 +456,44 @@
                 <!--                    </el-form-item>-->
                 <!--                  </el-col>-->
                 <!--                </el-row>-->
-
-
               </el-form>
             </div>
           </div>
-          <div class='operation'>
-            <div class='operationTitle'>
-              <div class='line' />
+          <div class="operation">
+            <div class="operationTitle">
+              <div class="line" />
               <span>操作记录</span>
             </div>
             <!--            :icon="activity.icon"-->
-            <div class='baseInfoContent'>
-              <el-table :data='detailData.operateRecordList' border>
-                <el-table-column prop='createTime' label='操作时间' align='center' width='160px' />
-                <el-table-column prop='operateType' label='操作类型' align='center' />
-                <el-table-column prop='operationName' label='操作人' align='center' />
-                <el-table-column prop='remark' label='备注' align='center' />
+            <div class="baseInfoContent">
+              <el-table :data="detailData.operateRecordList" border>
+                <el-table-column prop="createTime" label="操作时间" align="center" width="160px" />
+                <el-table-column prop="operateType" label="操作类型" align="center" />
+                <el-table-column prop="operationName" label="操作人" align="center" />
+                <el-table-column prop="remark" label="备注" align="center" />
               </el-table>
             </div>
           </div>
         </div>
-
       </div>
-
     </el-dialog>
-    <el-dialog title='合同变更' :visible.sync='changShow' width='700px' center @close='dialogClose(1)'>
-      <div class='chang'>
-        <div class='baseInfo'>
-          <div class='baseInfoContent'>
-            <el-form :model='changeData' label-width='150px' label-position='right' :rules='rule2'
-                     ref='changeRuleForm' class='demo-ruleForm'>
-              <div class='yang'>
+    <el-dialog
+      title="合同变更"
+      :visible.sync="changShow"
+      width="700px"
+      center
+      @close="dialogClose(1)">
+      <div class="chang">
+        <div class="baseInfo">
+          <div class="baseInfoContent">
+            <el-form
+              :model="changeData"
+              label-width="150px"
+              label-position="right"
+              :rules="rule2"
+              ref="changeRuleForm"
+              class="demo-ruleForm">
+              <div class="yang">
                 <!--                <div-border label='基础信息' prop='plan'>
 
                                   <el-form-item label='合同编号:' style='margin-top: 15px'>
@@ -476,152 +563,172 @@
                                     <el-input v-model='changeData.mode' size='mini'></el-input>
                                   </el-form-item>
                                 </div-border>-->
-                <div-border label='上传附件'>
-                  <el-form-item label='查看附件人：' prop='img' style='margin-top:15px; '
-                                label-width='50px'>
+                <div-border label="上传附件">
+                  <el-form-item
+                    label="查看附件人："
+                    prop="img"
+                    style="margin-top: 15px"
+                    label-width="50px">
                     <!--                    <div>fasdf</div>-->
-                    <div class='imgUp'>
-
+                    <div class="imgUp">
                       <el-upload
-                        ref='upload'
-                        class='upload-demo'
-                        accept='image/*,.pdf'
-                        :action='uploadUrl'
-                        :auto-upload='true'
-                        :before-upload='beforeAvatarUpload'
-                        :show-file-list='false'
-                        :data='uploadData'
-                        :on-change='uploadChange'
-                        :on-success='(res) => uploadImgFun(res, 2)'
-                        :file-list='changeData.img'
-                        :limit='1'
-                      >
+                        ref="upload"
+                        class="upload-demo"
+                        accept="image/*,.pdf"
+                        :action="uploadUrl"
+                        :auto-upload="true"
+                        :before-upload="beforeAvatarUpload"
+                        :show-file-list="false"
+                        :data="uploadData"
+                        :on-change="uploadChange"
+                        :on-success="res => uploadImgFun(res, 2)"
+                        :file-list="changeData.img"
+                        :limit="1">
                         <!--                    <i class="el-icon-plus"/>-->
-                        <el-button size='small' type='primary'>点击上传</el-button>
-                        <div slot='tip' style='margin-top: 6px;margin-left: 10px'>支持扩展名：.pdf .jpg
-                          .jpeg .png
+                        <el-button size="small" type="primary">点击上传</el-button>
+                        <div slot="tip" style="margin-top: 6px; margin-left: 10px">
+                          支持扩展名：.pdf .jpg .jpeg .png
                         </div>
                       </el-upload>
-                      <div v-for='(item,index) in changeData.img'>
-                        <div class='upload'>
+                      <div v-for="(item, index) in changeData.img">
+                        <div class="upload">
                           <div
-                            style='white-space:nowrap; text-overflow:ellipsis;overflow:hidden;width: 360px'>
+                            style="
+                              white-space: nowrap;
+                              text-overflow: ellipsis;
+                              overflow: hidden;
+                              width: 360px;
+                            ">
                             {{ item.name }}
                           </div>
                           <div>
-                            <i class='el-icon-loading' v-if="item.status !=='success'"></i>
-                            <i class='el-icon-zoom-in'
-                               @click='handlePictureCardPreview2(item,index)'
-                               v-if="item.name.substring(item.name.indexOf('.')) == '.jpeg'
-                               || item.name.substring(item.name.indexOf('.')) == '.jpg'
-                               || item.name.substring(item.name.indexOf('.')) == '.png'
-                               || item.name.substring(item.name.indexOf('.')) == '.gif'
-                               || item.name.substring(item.name.indexOf('.')) == '.pdf'"></i>
-                            <i class='el-icon-upload2' @click='uploadClick(item,index)'></i>
-                            <i class='el-icon-delete' @click='handleRemove(item,index)'></i></div>
+                            <i class="el-icon-loading" v-if="item.status !== 'success'"></i>
+                            <i
+                              class="el-icon-zoom-in"
+                              @click="handlePictureCardPreview2(item, index)"
+                              v-if="
+                                item.name.substring(item.name.indexOf('.')) == '.jpeg' ||
+                                item.name.substring(item.name.indexOf('.')) == '.jpg' ||
+                                item.name.substring(item.name.indexOf('.')) == '.png' ||
+                                item.name.substring(item.name.indexOf('.')) == '.gif' ||
+                                item.name.substring(item.name.indexOf('.')) == '.pdf'
+                              "></i>
+                            <i class="el-icon-upload2" @click="uploadClick(item, index)"></i>
+                            <i class="el-icon-delete" @click="handleRemove(item, index)"></i>
+                          </div>
                         </div>
                       </div>
                     </div>
                   </el-form-item>
                 </div-border>
               </div>
-              <div class='btnContainer'>
-                <el-button size='medium' class='searchBtn' @click='chan2Click'>确认</el-button>
-                <el-button size='medium' class='resetBtn' @click='dialogClose(1)'>关闭</el-button>
+              <div class="btnContainer">
+                <el-button size="medium" class="searchBtn" @click="chan2Click">确认</el-button>
+                <el-button size="medium" class="resetBtn" @click="dialogClose(1)">关闭</el-button>
               </div>
             </el-form>
           </div>
         </div>
       </div>
-
     </el-dialog>
 
-    <el-dialog title='终止合同' :visible.sync='stopShow' width='700px' center @close='dialogClose(2)'>
-      <div class='chang'>
-        <div class='baseInfo'>
-          <div class='baseInfoContent'>
-            <el-form :model='termination' label-width='150px' label-position='right' :rules='rule3'
-                     ref='stopRuleForm' class='demo-ruleForm'>
-              <div-border label='基础信息' prop='plan'>
-                <div class='yang'>
-                  <el-form-item label='合同编号:' style='margin-top: 15px'>
+    <el-dialog
+      title="终止合同"
+      :visible.sync="stopShow"
+      width="700px"
+      center
+      @close="dialogClose(2)">
+      <div class="chang">
+        <div class="baseInfo">
+          <div class="baseInfoContent">
+            <el-form
+              :model="termination"
+              label-width="150px"
+              label-position="right"
+              :rules="rule3"
+              ref="stopRuleForm"
+              class="demo-ruleForm">
+              <div-border label="基础信息" prop="plan">
+                <div class="yang">
+                  <el-form-item label="合同编号:" style="margin-top: 15px">
                     {{ termination.number }}
                   </el-form-item>
-                  <el-form-item label='合同名称'>
+                  <el-form-item label="合同名称">
                     {{ termination.name }}
                   </el-form-item>
-                  <el-form-item label='签订单位:'>
-                    <el-badge value='危' class='item'>
+                  <el-form-item label="签订单位:">
+                    <el-badge value="危" class="item">
                       <div>
                         {{ termination.company }}
                       </div>
-
                     </el-badge>
-
                   </el-form-item>
-                  <el-form-item label='合同类型:'>
+                  <el-form-item label="合同类型:">
                     {{ termination.type }}
                   </el-form-item>
-                  <el-form-item label='起止日期:'>
-                    {{ termination.validity[0] |validityDady
-                    }}--{{ termination.validity[1] |validityDady }}
+                  <el-form-item label="起止日期:">
+                    {{ termination.validity[0] | validityDady }}--{{
+                      termination.validity[1] | validityDady
+                    }}
                   </el-form-item>
-                  <el-form-item label='主要内容:'>
+                  <el-form-item label="主要内容:">
                     {{ termination.center }}
                   </el-form-item>
-
-
                 </div>
-
-
               </div-border>
-              <div-border label='终止原因' prop='plan'>
-                <el-form-item prop='reason' style='margin-top:15px; ' label-width='60px'>
+              <div-border label="终止原因" prop="plan">
+                <el-form-item prop="reason" style="margin-top: 15px" label-width="60px">
                   <el-input
-                    type='textarea'
-                    :autosize='{ minRows: 8, maxRows: 12}'
-                    placeholder='请输入终止原因'
-                    v-model='termination.reason' size='mini' style='width: 85%'>
+                    type="textarea"
+                    :autosize="{ minRows: 8, maxRows: 12 }"
+                    placeholder="请输入终止原因"
+                    v-model="termination.reason"
+                    size="mini"
+                    style="width: 85%">
                   </el-input>
                 </el-form-item>
               </div-border>
-              <div class='btnContainer'>
-                <el-button size='medium' class='searchBtn' @click='Click2'>确认</el-button>
-                <el-button size='medium' class='resetBtn' @click='dialogClose(2)'>关闭</el-button>
+              <div class="btnContainer">
+                <el-button size="medium" class="searchBtn" @click="Click2">确认</el-button>
+                <el-button size="medium" class="resetBtn" @click="dialogClose(2)">关闭</el-button>
               </div>
             </el-form>
           </div>
         </div>
       </div>
-
     </el-dialog>
 
-    <el-dialog title='添加履约保证金' :visible.sync='bondFlag' width='700px' center
-               @close='dialogClose(3)'>
-      <div class='chang'>
-        <div class='baseInfo'>
-          <div class='baseInfoContent'>
-            <el-form :model='bondData' label-width='150px' label-position='right' :rules='rule4'
-                     ref='bondRuleForm' class='demo-ruleForm'>
-              <div-border label='基础信息' prop='plan'>
-                <div class='yang'>
-                  <el-form-item label='合同编号:' style='margin-top: 15px'>
+    <el-dialog
+      title="添加履约保证金"
+      :visible.sync="bondFlag"
+      width="700px"
+      center
+      @close="dialogClose(3)">
+      <div class="chang">
+        <div class="baseInfo">
+          <div class="baseInfoContent">
+            <el-form
+              :model="bondData"
+              label-width="150px"
+              label-position="right"
+              :rules="rule4"
+              ref="bondRuleForm"
+              class="demo-ruleForm">
+              <div-border label="基础信息" prop="plan">
+                <div class="yang">
+                  <el-form-item label="合同编号:" style="margin-top: 15px">
                     {{ bondData.number }}
                   </el-form-item>
-                  <el-form-item label='合同名称'>
+                  <el-form-item label="合同名称">
                     {{ bondData.name }}
                   </el-form-item>
-                  <el-form-item label='履约保证金额' style='margin-top:15px' prop='bond'>
-                    <el-input v-model='bondData.bond' size='mini'></el-input>
+                  <el-form-item label="履约保证金额" style="margin-top: 15px" prop="bond">
+                    <el-input v-model="bondData.bond" size="mini"></el-input>
                   </el-form-item>
-                  <el-form-item label='缴纳方式' prop='mode'>
-                    <el-input v-model='bondData.mode' size='mini'></el-input>
+                  <el-form-item label="缴纳方式" prop="mode">
+                    <el-input v-model="bondData.mode" size="mini"></el-input>
                   </el-form-item>
-
-
                 </div>
-
-
               </div-border>
               <!--              <div-border label="上传附件" prop="plan">-->
               <!--                <el-form-item prop="img" style="margin-top:15px; " label-width="60px">-->
@@ -661,39 +768,37 @@
               <!--                  </div>-->
               <!--                </el-form-item>-->
               <!--              </div-border>-->
-              <div class='btnContainer'>
-                <el-button size='medium' class='searchBtn' @click='bondClick'>确认</el-button>
-                <el-button size='medium' class='resetBtn' @click='dialogClose(3)'>关闭</el-button>
+              <div class="btnContainer">
+                <el-button size="medium" class="searchBtn" @click="bondClick">确认</el-button>
+                <el-button size="medium" class="resetBtn" @click="dialogClose(3)">关闭</el-button>
               </div>
             </el-form>
           </div>
         </div>
       </div>
-
     </el-dialog>
-    <el-dialog :visible.sync='dialogVisible' append-to-body title='图片查看' center>
-      <img width='100%' :src='dialogImageUrl' alt=''>
+    <el-dialog :visible.sync="dialogVisible" append-to-body title="图片查看" center>
+      <img width="100%" :src="dialogImageUrl" alt="" />
     </el-dialog>
-    <el-dialog :title='dialogTitle' :visible.sync='addflag' width='700px' center
-               @close='dialogClose(4)'>
-      <add @addclose='addshow' :dilog-number='dilogNumber' ref='contractAdd' :id='modifyId'></add>
+    <el-dialog
+      :title="dialogTitle"
+      :visible.sync="addflag"
+      width="700px"
+      center
+      @close="dialogClose(4)">
+      <add @addclose="addshow" :dilog-number="dilogNumber" ref="contractAdd" :id="modifyId"></add>
     </el-dialog>
-    <PDFPreview ref='PDFPreviewRef' />
+    <PDFPreview ref="PDFPreviewRef" />
   </div>
 </template>
 
 <script>
-  import {
-    baseUrl,
-    baseImgUrl,
-  } from '@/config/env';
+  import { baseUrl, baseImgUrl } from '@/config/env';
   import add from './add';
   import { getSessionStore } from '@/config/mUtils';
   import steps from '@/components/steps';
   import divBorder from '@/components/divBorder';
-  import {
-    formatTime,
-  } from '@/config/mUtils';
+  import { formatTime } from '@/config/mUtils';
   import { getParam } from '@/service/getData';
   import { getImport } from '@/service/getIP';
   import {
@@ -703,8 +808,11 @@
     contractDetail,
     contractAdd,
     contractAddBond,
-    contractUpdateStatus, contractTypeSelectList, enableContract, contractChange, contractStop,
-
+    contractUpdateStatus,
+    contractTypeSelectList,
+    enableContract,
+    contractChange,
+    contractStop,
   } from '@/service/contract';
   import $ from 'jquery';
   import PDFPreview from '@/components/PDFPreview';
@@ -726,20 +834,19 @@
           contractNumber: '',
           companyName: '',
           createTimes: '',
-          createEmpName: '',//承办人
-          signatoryName: '',//签约人
-          signatoryData: '',//签约日期
-          validityTime: '',//有效期开始时间
+          createEmpName: '', //承办人
+          signatoryName: '', //签约人
+          signatoryData: '', //签约日期
+          validityTime: '', //有效期开始时间
           isFile: '',
           status: '',
           page: 1,
           rows: 10,
-
         },
         total: 0,
         tableLoad: false,
         TableDatas: [],
-        modifyId: '',//修改id
+        modifyId: '', //修改id
         //详情显示
         detailDialogVisible: false,
         detailData: {},
@@ -770,15 +877,15 @@
           number: '',
           company: '',
           name: '',
-          degree: '',//紧急程度
-          bidPrice: '',//年度标总额
+          degree: '', //紧急程度
+          bidPrice: '', //年度标总额
           // validity:'',//有效期
           startDate: '', // 起始日期
           endDate: '', // 结束日期
-          center: '',//主要内容
-          reason: '',//变更原因
-          bond: '',//履约保证金
-          mode: '',//缴纳方式
+          center: '', //主要内容
+          reason: '', //变更原因
+          bond: '', //履约保证金
+          mode: '', //缴纳方式
           img: [],
         },
         changShow: false,
@@ -787,8 +894,8 @@
           number: '',
           company: '',
           name: '',
-          validity: '',//有效期
-          center: '',//主要内容
+          validity: '', //有效期
+          center: '', //主要内容
           type: '',
           reason: '',
         },
@@ -796,11 +903,13 @@
         // 1 为添加 2 修改
         dilogNumber: 1,
         dialogVisible: false,
-        dialogImageUrl: '',//图片查看
+        dialogImageUrl: '', //图片查看
         uploadUrl: '',
         uploadData: { fileType: '1' },
-        uploadUrl1: '',//导入地址
+        uploadUrl1: '', //导入地址
         uploadData1: { mFile: '' },
+        uploadDataCR: { file: '' },
+        uploadUrlCR: '',
         addflag: false,
         stepData: [
           {
@@ -830,8 +939,8 @@
         ],
         stopShow: false,
         bondData: {
-          bond: '',//履约保证金
-          mode: '',//缴纳方式
+          bond: '', //履约保证金
+          mode: '', //缴纳方式
           name: '',
           number: '',
           enclosure: [],
@@ -839,8 +948,8 @@
         bondFlag: false,
         bonddiv: false,
         baseImgUrl: baseImgUrl + '/',
-        uploadFlag: false,//替换
-        uploadIndex: '',//替换索引
+        uploadFlag: false, //替换
+        uploadIndex: '', //替换索引
         contactTypeList: [],
         bondId: '',
         rule2: {
@@ -900,11 +1009,12 @@
           },
         },
         rule4: {
-          bond: [{
-            required: true,
-            message: '请输入履约保证金额',
-            trigger: 'blur',
-          },
+          bond: [
+            {
+              required: true,
+              message: '请输入履约保证金额',
+              trigger: 'blur',
+            },
             {
               pattern: /^([0-9]+\.?[0-9]*|-[0-9]+\.?[0-9]*)$/,
               message: '请输入数字',
@@ -927,7 +1037,7 @@
     },
     computed: {
       stepState() {
-        return function(state) {
+        return function (state) {
           switch (state) {
             case '':
               return 'wait';
@@ -939,12 +1049,8 @@
         };
       },
       statusShow() {
-        return function(row, label) {
-          let {
-            isMargin,
-            examineStatus,
-            status,
-          } = row;
+        return function (row, label) {
+          let { isMargin, examineStatus, status } = row;
           // status  0:待审核 1：已通过 2：已结束 3：已取消
           // examineStatus 审核状态 0：待审核 1：已通过 2：已拒绝
           //isMargin   //是否填写了履约保证 0：否 1：是
@@ -971,18 +1077,15 @@
               return status === 0;
             case '履约保证金':
               return isMargin !== 1 && status !== 2 && status !== 3;
-
           }
 
           // return true
-
         };
       },
     },
     filters: {
       formatTime(val) {
         return formatTime(val, 'yyyy-mm-dd hh:ii:ss');
-
       },
       validityDady(val) {
         return formatTime(val, 'yyyy-mm-dd');
@@ -1042,6 +1145,7 @@
     },
     created() {
       this.uploadUrl1 = getImport('/platform/contractAffairs/batchImportContract');
+      this.uploadUrlCR = getImport('/platform/contractual/relationship/importRSIExcel');
       this.$nextTick(() => {
         this._contractPageList();
         this.init();
@@ -1056,17 +1160,12 @@
           type: 'warning',
         })
           .then(async () => {
-            const {
-              status,
-              message,
-            } = await enableContract(id);
+            const { status, message } = await enableContract(id);
             if (status !== 0) return this.$message.error(message);
             this.$message.success(message);
             await this._contractPageList();
           })
-          .catch(() => {
-
-          });
+          .catch(() => {});
       },
       contractDelete(id) {
         this.$confirm('此操作将永久删除合同, 是否继续?', '提示', {
@@ -1080,20 +1179,14 @@
             this.$message.success(res.message);
             await this._contractPageList();
           })
-          .catch(() => {
-
-          });
+          .catch(() => {});
       },
       init() {
         this.uploadUrl = baseUrl + '/web/attachmentFtp/upload';
       },
       async _contractPageList() {
         this.tableLoad = true;
-        let {
-          createTimes,
-          signatoryData,
-          validityTime,
-        } = this.form;
+        let { createTimes, signatoryData, validityTime } = this.form;
         let res = await contractPageList({
           ...this.form,
           start_createTime: createTimes ? createTimes[0] : createTimes,
@@ -1125,7 +1218,7 @@
       async _contractTypeSelectList() {
         let res = await contractTypeSelectList({ contractTypeName: '' });
         if (res.status !== 0) return this.$message.error(res.message);
-        this.contactTypeList = res.data.map((item) => {
+        this.contactTypeList = res.data.map(item => {
           return {
             typeName: item.contract_name,
             typeId: item.id,
@@ -1142,7 +1235,6 @@
         }
         this.form.page = 1;
         this.form.rows = 10;
-
       },
       addBtn() {
         // 1 为添加 2 修改
@@ -1166,13 +1258,15 @@
       async detailClick(row) {
         this.detailDialogVisible = true;
         this.detailData = await this._contractDetail(row.id);
-        this.stepData = this.detailData.contractExamineAffairsList ? this.detailData.contractExamineAffairsList.map((item) => {
-          return {
-            title: `${item.authorName} ${item.typeDesc}`,
-            time: item.createTime,
-            remark: item.remark,
-          };
-        }) : this.stepData;
+        this.stepData = this.detailData.contractExamineAffairsList
+          ? this.detailData.contractExamineAffairsList.map(item => {
+              return {
+                title: `${item.authorName} ${item.typeDesc}`,
+                time: item.createTime,
+                remark: item.remark,
+              };
+            })
+          : this.stepData;
         console.log(this.detailData);
         let array = [];
         if (this.detailData.attachmentList) {
@@ -1199,7 +1293,6 @@
           this.$refs.contractAdd._modifyDetail();
           this.$refs.contractAdd._getParam();
         });
-
       },
       completeClick(row) {
         this.$confirm('确认合同完成了吗！', '提示', {
@@ -1213,8 +1306,7 @@
             this.$message.success(res.message);
             await this._contractPageList();
           })
-          .catch(() => {
-          });
+          .catch(() => {});
       },
       addshow(val) {
         this.addflag = val;
@@ -1235,10 +1327,7 @@
                 submitParams.attachmentIdStr += item.response.data.id + ',';
               }
             });
-            const {
-              status,
-              message,
-            } = await contractChange(submitParams);
+            const { status, message } = await contractChange(submitParams);
             if (status !== 0) return this.$message.warning(message);
             this.$message.success(message);
             this.dialogClose(1);
@@ -1261,8 +1350,8 @@
           case 3:
             this.bondFlag = false;
             this.bondData = {
-              bond: '',//履约保证金
-              mode: '',//缴纳方式
+              bond: '', //履约保证金
+              mode: '', //缴纳方式
               name: '',
               number: '',
               enclosure: [],
@@ -1273,19 +1362,18 @@
             // this.addflag = false
             this.$refs.contractAdd.dialogClose();
             break;
-
         }
-
       },
       uploadImgFun(res, index) {
         if (res.status == 0) {
           this.$message.success(res.message);
-          if (this.uploadFlag) {//如果为替换，得到索引值进行替换
-            this.dialogImageUrlList.splice(this.uploadIndex, 1, { 'id': res.data.id });
+          if (this.uploadFlag) {
+            //如果为替换，得到索引值进行替换
+            this.dialogImageUrlList.splice(this.uploadIndex, 1, { id: res.data.id });
             console.log(this.dialogImageUrlList);
             this.uploadFlag = false;
           } else {
-            this.dialogImageUrlList.push({ 'id': res.data.id });
+            this.dialogImageUrlList.push({ id: res.data.id });
             console.log(this.dialogImageUrlList);
           }
         } else {
@@ -1296,7 +1384,12 @@
       handlePictureCardPreview(item, index) {
         console.log(item);
         let token = getSessionStore('token');
-        this.dialogImageUrl = baseImgUrl + '/web/attachmentFtp/download?attachmentId=' + (item.id || item.response.data.id) + '&access_token=' + token;
+        this.dialogImageUrl =
+          baseImgUrl +
+          '/web/attachmentFtp/download?attachmentId=' +
+          (item.id || item.response.data.id) +
+          '&access_token=' +
+          token;
         if (item.attachmentName.substring(item.attachmentName.indexOf('.')) == '.pdf') {
           this.$nextTick(() => {
             this.$refs.PDFPreviewRef.loadPDF(item.id || item.response.data.id);
@@ -1309,8 +1402,16 @@
       handlePictureCardPreview2(item, index) {
         console.log(item);
         let token = getSessionStore('token');
-        this.dialogImageUrl = baseImgUrl + '/web/attachmentFtp/download?attachmentId=' + (item.id || item.response.data.id) + '&access_token=' + token;
-        if (item.response.data.attachmentType === 'pdf' || item.response.data.attachmentType === 'PDF') {
+        this.dialogImageUrl =
+          baseImgUrl +
+          '/web/attachmentFtp/download?attachmentId=' +
+          (item.id || item.response.data.id) +
+          '&access_token=' +
+          token;
+        if (
+          item.response.data.attachmentType === 'pdf' ||
+          item.response.data.attachmentType === 'PDF'
+        ) {
           this.$nextTick(() => {
             this.$refs.PDFPreviewRef.loadPDF(item.id || item.response.data.id);
           });
@@ -1336,13 +1437,11 @@
         } else {
           this.changeData.img = fileList;
         }
-        if (Object.keys(file)
-          .includes('response')) {
+        if (Object.keys(file).includes('response')) {
           if (file.response.status == -1) {
             this.changeData.img.splice(this.changeData.img.indexOf(file), 1);
           }
         }
-
       },
       uploadChange2(file, fileList) {
         if (this.uploadFlag) {
@@ -1351,13 +1450,11 @@
         } else {
           this.bondData.enclosure = fileList;
         }
-        if (Object.keys(file)
-          .includes('response')) {
+        if (Object.keys(file).includes('response')) {
           if (file.response.status == -1) {
             this.bondData.enclosure.splice(this.bondData.enclosure.indexOf(file), 1);
           }
         }
-
       },
       //合同变更图片删除
       handleRemove(item, index) {
@@ -1372,14 +1469,12 @@
         this.uploadIndex = index;
         this.uploadFlag = true;
         this.$refs.upload.$refs['upload-inner'].handleClick();
-
       },
       //履约保证金  外部上传方法，替换
       uploadClick2(item, index) {
         this.uploadIndex = index;
         this.uploadFlag = true;
         this.$refs.upload2.$refs['upload-inner'].handleClick();
-
       },
       // 合同变更显示
       bianClick(index, row) {
@@ -1389,12 +1484,7 @@
       },
       async bond2Click(row) {
         this.bondFlag = true;
-        let {
-          codeNumber,
-          attachmentList,
-          id,
-          contractName,
-        } = await this._contractDetail(row.id);
+        let { codeNumber, attachmentList, id, contractName } = await this._contractDetail(row.id);
         this.bondData.name = contractName;
         this.bondData.number = codeNumber;
         this.bondId = id;
@@ -1423,8 +1513,6 @@
             await this._contractPageList();
             this.$refs.stopRuleForm.resetFields();
             this.stopShow = false;
-
-
           } else {
             return false;
           }
@@ -1432,7 +1520,7 @@
       },
       //保证金确认
       bondClick() {
-        this.$refs.bondRuleForm.validate(async (valid) => {
+        this.$refs.bondRuleForm.validate(async valid => {
           if (valid) {
             //附件id用逗号隔开
             let fileId = '';
@@ -1442,12 +1530,8 @@
               } else {
                 fileId += item.response ? item.response.data.id + ',' : item.id + ',';
               }
-
             });
-            let {
-              bond,
-              mode,
-            } = this.bondData;
+            let { bond, mode } = this.bondData;
             let res = await contractAddBond({
               id: this.bondId,
               margin: bond,
@@ -1460,8 +1544,6 @@
             await this._contractPageList();
             this.$refs.bondRuleForm.resetFields();
             this.dialogClose(3);
-
-
           } else {
             return false;
           }
@@ -1504,8 +1586,7 @@
             this.$message.success(res.message);
             await this._contractPageList();
           })
-          .catch(() => {
-          });
+          .catch(() => {});
       },
       cancelApproval(row) {
         this.$confirm('确认要取消审核了吗！', '提示', {
@@ -1519,14 +1600,13 @@
             this.$message.success(res.message);
             await this._contractPageList();
           })
-          .catch(() => {
-          });
+          .catch(() => {});
       },
       //详情附件下载
       downloadClick(id) {
         let token = getSessionStore('token');
-        window.location.href = baseUrl + '/web/attachmentFtp/download?attachmentId=' + id + '&access_token=' +
-          token;
+        window.location.href =
+          baseUrl + '/web/attachmentFtp/download?attachmentId=' + id + '&access_token=' + token;
       },
       //模板下载
       download() {
@@ -1551,9 +1631,32 @@
           },
         });
       },
+      planOnSuccessCR(res) {
+        this.importLoading = false;
+        // if (res.status !== 0) return this.$message.error(res.message);
+        // this.$message.success(res.message);
+        // this.TableDatas = res.data;
+        // this._contractPageList();
+        this.$alert(res.message, '提示', {
+          confirmButtonText: '关闭',
+          callback: async () => {
+            this.TableDatas = res.data;
+            await this._contractPageList();
+          },
+        });
+      },
       beforeUpload(file) {
         if (file.name.split('.')[1] == 'xls' || file.name.split('.')[1] == 'xlsx') {
           this.uploadData1.mFile = file.name;
+          this.importLoading = true;
+        } else {
+          this.$message.error('请选择excel文件导入！！！');
+          return false;
+        }
+      },
+      beforeUploadCR(file) {
+        if (file.name.split('.')[1] == 'xls' || file.name.split('.')[1] == 'xlsx') {
+          this.uploadDataCR.file = file.name;
           this.importLoading = true;
         } else {
           this.$message.error('请选择excel文件导入！！！');
@@ -1581,9 +1684,17 @@
         //  &validityEnd=${validityTime[1]}&status=${status}&contractName=${contractName}
         //  `
         window.location.href = `${baseUrl}/platform/contractAffairs/export?access_token=${token}&contractNumber=${contractNumber}
-       &companyName=${companyName}&typeId=${type}&createEmpName=${createEmpName}&signatoryName=${signatoryName}&start_createTime=${createTimes[0] ? createTimes[0] : ''}
-       &end_createTime=${createTimes[1] ? createTimes[1] : ''}&start_signatoryTime=${signatoryData[0] ? signatoryData[0] : ''}&end_signatoryTime=${signatoryData[1] ? signatoryData[1] : ''}&validityStart=${validityTime[0] ? validityTime[0] : ''}
-       &validityEnd=${validityTime[1] ? validityTime[1] : ''}&status=${status}&contractName=${contractName}
+       &companyName=${companyName}&typeId=${type}&createEmpName=${createEmpName}&signatoryName=${signatoryName}&start_createTime=${
+          createTimes[0] ? createTimes[0] : ''
+        }
+       &end_createTime=${createTimes[1] ? createTimes[1] : ''}&start_signatoryTime=${
+          signatoryData[0] ? signatoryData[0] : ''
+        }&end_signatoryTime=${signatoryData[1] ? signatoryData[1] : ''}&validityStart=${
+          validityTime[0] ? validityTime[0] : ''
+        }
+       &validityEnd=${
+         validityTime[1] ? validityTime[1] : ''
+       }&status=${status}&contractName=${contractName}
        `;
         // console.log(a)
       },
@@ -1596,16 +1707,13 @@
           // })
           let divDom = $('.caozuo');
           // 保存按钮最大数
-          let max = $(divDom[0])
-            .children().length;
+          let max = $(divDom[0]).children().length;
           //保存最大数所在div索引
           let divIndex = 0;
           divDom.each((index, item) => {
-            if ($(item)
-              .children().length >= max) {
+            if ($(item).children().length >= max) {
               // 如果大于就重新赋值
-              max = $(item)
-                .children().length;
+              max = $(item).children().length;
               divIndex = index;
             }
           });
@@ -1614,8 +1722,7 @@
             .children()
             .each((index, item) => {
               // console.log($(item).innerWidth())
-              this.operationWidth += $(item)
-                .innerWidth() + 15;
+              this.operationWidth += $(item).innerWidth() + 15;
             });
         });
         // console.log(this.operationWidth)
@@ -1624,8 +1731,7 @@
   };
 </script>
 
-
-<style lang='scss' scoped>
+<style lang="scss" scoped>
   .contract-list {
     /*width:100%;*/
     padding: 20px 15px 0 25px;
@@ -1701,7 +1807,6 @@
     }
 
     ::v-deep .detail {
-
       .line {
         width: 12px;
         height: 32px;
@@ -1825,7 +1930,6 @@
 
           .yang {
             .el-form-item {
-
               margin-bottom: 15px;
 
               .el-form-item__label {
@@ -1833,14 +1937,12 @@
                 /*color: #060606;*/
               }
 
-
               .el-input {
                 width: 372px;
               }
 
               .el-textarea {
                 width: 372px;
-
               }
 
               .el-range-editor {
@@ -1849,11 +1951,10 @@
             }
 
             .bond {
-              color: #3388FF;
+              color: #3388ff;
               text-align: end;
               display: flex;
               justify-content: flex-end;
-
             }
 
             .bond div:hover {
@@ -1868,13 +1969,11 @@
             }
 
             .icon-close:hover {
-              color: #3388FF;;
+              color: #3388ff;
             }
-
           }
 
           .imgUp {
-
             .upload-demo {
               display: flex;
             }
@@ -1892,9 +1991,7 @@
               i:hover {
                 color: #00e1ff;
               }
-
             }
-
           }
         }
       }
@@ -1915,7 +2012,6 @@
   }
 
   ::v-deep {
-
     span.el-icon-download.el-icon--right {
       font-size: 16px;
       text-decoration: underline;
@@ -1934,7 +2030,7 @@
     .el-dialog__title {
       line-height: 24px;
       font-size: 14px;
-      color: #FFFFFF;
+      color: #ffffff;
     }
 
     .el-dialog__headerbtn {
@@ -1952,6 +2048,5 @@
       max-height: 70vh;
       color: #606266;
     }
-
   }
 </style>
