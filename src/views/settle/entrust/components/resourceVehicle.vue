@@ -600,6 +600,7 @@ export default {
         deliveryStartDate: this.dealersIpt[0] === undefined ? '' : this.dealersIpt[0], // 交车日期
         deliveryEndDate: this.dealersIpt[1] === undefined ? '' : this.dealersIpt[1], // 交车日期后
         isReconciliation: '', // 是否生成对账单
+        actNoSub: this.actNoSub, //原结算对账编号
       };
       this.tableLoading = true
       const res = await addSettlementFreightResources(data)
