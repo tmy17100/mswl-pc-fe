@@ -26,6 +26,10 @@
         <p style="width: 130px">原结算对账编号：</p>
         <el-input v-model='actNoSub' size='mini' style='width:170px' placeholder='请输入原结算对账编号'/>
       </div>
+      <div class='navContainer' style='width: 300px'>
+        <p style="width: 130px">原结算对账标题：</p>
+        <el-input v-model='titleSub' size='mini' style='width:170px' placeholder='请输入原结算对账标题'/>
+      </div>
       <div class='navContainer' style='width: 400px'>
         <p>计划日期：</p>
         <el-date-picker v-model='timeIpt[0]' size='mini' style='width:150px'
@@ -151,6 +155,8 @@
           </el-table-column>
           <el-table-column prop='actNoSub' label='原结算对账编号' width='160px' align='center'
                            show-overflow-tooltip/>
+          <el-table-column prop='titleSub' label='原结算对账标题' width='160px' align='center'
+                           show-overflow-tooltip/>
         </el-table>
       </div>
       <div class='paginationContainer'>
@@ -207,6 +213,7 @@ export default {
       brandIpt: '', // 品牌名称
       monthIpt: '', // 台账月
       actNoSub: '', // 原结算对账编号
+      titleSub: '', //原结算对账标题
       dealersIpt: ['', ''], // 交车日期
       timeIpt: ['', ''], // 计划日期
       stateIpt: '', // 是否生成对账单
@@ -595,6 +602,7 @@ export default {
         brandName: this.brandIpt, // 品牌名称
         standingBookMonth: this.monthIpt, // 台账月
         transportationTerms: this.termsIpt, // 运输方式
+        titleSub: this.titleSub,
         planStartDate: this.timeIpt[0] === undefined ? '' : this.timeIpt[0], // 计划日期
         planEndDate: this.timeIpt[1] === undefined ? '' : this.timeIpt[1], // 计划日期后
         deliveryStartDate: this.dealersIpt[0] === undefined ? '' : this.dealersIpt[0], // 交车日期
@@ -763,6 +771,7 @@ export default {
         deliveryEndDate: this.dealersIpt[1] === undefined ? '' : this.dealersIpt[1], // 交车日期后
         isReconciliation: this.stateIpt, // 是否生成对账书
         actNoSub: this.actNoSub, //原结算对账单编号
+        titleSub: this.titleSub,
         page: this.page,
         rows: this.size,
       };

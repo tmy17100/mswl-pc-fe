@@ -28,6 +28,9 @@
         <el-form-item label='原结算对账编号：' label-width="130px">
           <el-input v-model='form.actNoSub' size='mini' placeholder='请输入原结算对账编号'  style="width: 170px"/>
         </el-form-item>
+        <el-form-item label='原结算对账标题：' label-width="130px">
+          <el-input v-model='form.titleSub' size='mini' placeholder='请输入原结算对账标题' />
+        </el-form-item>
         <el-form-item label='计划日期:'>
           <el-date-picker v-model='form.planTime[0]' size='mini' style='width:150px'
                           value-format='yyyy-MM-dd' @change='dateChange1' type='date'
@@ -148,6 +151,8 @@
           </el-table-column>
           <el-table-column prop='actNoSub' label='原结算对账编号' width='160px' align='center'
                            show-overflow-tooltip/>
+          <el-table-column prop='titleSub' label='原结算对账标题' width='160px' align='center'
+                           show-overflow-tooltip/>
         </el-table>
       </div>
       <div class='paginationContainer'>
@@ -216,6 +221,7 @@ export default {
         dealer: ['', ''], // 交车日期
         isRecon: '', // 是否生成账单
         title:'',
+        titleSub: '',
         page: 1,
         rows: 10,
       },
@@ -364,6 +370,7 @@ export default {
         deliveryEndDate: this.form.dealer[1] || '',
         isReconciliation: isRecon,
         actNoSub: this.form.actNoSub,
+        titleSub: this.form.titleSub,
         page,
         rows,
       });
@@ -448,6 +455,7 @@ export default {
         deliveryEndDate: this.form.dealer[1] || '',
         isReconciliation: '',
         actNoSub: this.form.actNoSub,
+        titleSub: this.form.titleSub,
       });
       this.tableLoad = false;
       if (res.status !== 0) return this.$message.error(res.message);

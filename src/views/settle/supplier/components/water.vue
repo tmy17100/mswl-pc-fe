@@ -30,6 +30,9 @@
         <el-form-item label='补结算对账编号：' label-width="130px">
           <el-input v-model='form.actNoAdd' size='mini' placeholder='请输入补结算对账编号'  style="width: 170px"/>
         </el-form-item>
+        <el-form-item label='补结算对账标题： ' label-width="130px">
+          <el-input v-model='form.titleAdd' size='mini' placeholder='请输入补结算对账标题' />
+        </el-form-item>
         <el-form-item label='计划日期:'>
           <el-date-picker v-model='form.planTime[0]' size='mini' style='width:150px'
                           value-format='yyyy-MM-dd' @change='dateChange1' type='date'
@@ -222,6 +225,8 @@
           </el-table-column>
           <el-table-column prop='actNoAdd' label='补结算对账编号' width='160px' align='center'
                            show-overflow-tooltip/>
+          <el-table-column prop='titleAdd' label='补结算对账标题' width='160px' align='center'
+                           show-overflow-tooltip/>
         </el-table>
       </div>
       <div class='paginationContainer'>
@@ -337,6 +342,7 @@ export default {
         isRecon: '', // 是否生成账单
         isAdd: '', // 是否生成补结算
         actNoAdd: '',//补结算对账编号
+        titleAdd: '',
         firstTransportation: '',
         title:'',//对账单标题
         page: 1,
@@ -495,6 +501,7 @@ export default {
         title: this.form.title,
         isAdd: this.form.isAdd,
         actNoAdd: this.form.actNoAdd,
+        titleAdd: this.form.titleAdd,
         page,
         rows,
       });
@@ -681,6 +688,7 @@ export default {
         deliveryStartDate: this.form.dealer[0] || '',
         deliveryEndDate: this.form.dealer[1] || '',
         isAdd: this.form.isAdd,
+        titleAdd: this.form.titleAdd,
       });
       this.importLoading = false;
       if (status !== 0) return this.$message.warning(message);

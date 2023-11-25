@@ -38,6 +38,10 @@
         <p style="width: 130px">补结算对账编号：</p>
         <el-input v-model='actNoAdd' size='mini' style='width:170px' placeholder='请输入补结算对账编号'/>
       </div>
+      <div class='navContainer' style='width: 300px'>
+        <p style="width: 130px">补结算对账标题：</p>
+        <el-input v-model='titleAdd' size='mini' style='width:170px' placeholder='请输入补结算对账标题'/>
+      </div>
       <div class='navContainer' style='width: 400px'>
         <p>计划日期：</p>
         <el-date-picker v-model='timeIpt[0]' size='mini' style='width:150px'
@@ -187,6 +191,8 @@
                            show-overflow-tooltip :formatter="isAddFormat"/>
           <el-table-column prop='actNoAdd' label='补结算对账编号' width='160px' align='center'
                            show-overflow-tooltip/>
+          <el-table-column prop='titleAdd' label='补结算对账标题' width='160px' align='center'
+                           show-overflow-tooltip/>
         </el-table>
       </div>
       <div class='paginationContainer' v-if="carType === 1|| carType === 0">
@@ -318,6 +324,7 @@ export default {
       brandIpt: '', // 品牌名称
       monthIpt: '', // 台账月
       actNoAdd: '', //补结算对账编号
+      titleAdd: '', //补结算对账标题
       dealersIpt: ['', ''], // 交车日期
       timeIpt: ['', ''], // 计划日期
       stateIpt: '', // 是否生成对账单
@@ -559,6 +566,12 @@ export default {
           title: '补结算对账编号',
           name: 'actNoAdd',
         },
+        {
+          id: 'th1',
+          width: '150',
+          title: '补结算对账标题',
+          name: 'titleAdd',
+        },
       ],
       // 列表数据
       dataOne: [],
@@ -756,6 +769,7 @@ export default {
       this.termsIpt = '';
       this.isAdd = '';
       this.actNoAdd = ''
+      this.titleAdd = ''
     },
     // 页面查询调用方法
     searchBtn() {
@@ -978,6 +992,7 @@ export default {
         isReconciliation: this.stateIpt, // 是否生成对账单
         isAdd: this.isAdd,// 是否生成补结算
         actNoAdd: this.actNoAdd, //补结算对账单编号
+        titleAdd: this.titleAdd,//补结算对账标题
         page: this.page,
         rows: this.size,
       };
@@ -1047,6 +1062,7 @@ export default {
         isReconciliation: this.stateIpt, // 是否生成对账单
         isAdd: this.isAdd,// 是否生成补结算
         actNoAdd: this.actNoAdd,//补结算对账编号
+        titleAdd: this.titleAdd,//补结算对账标题
       };
       const {
         status,

@@ -26,6 +26,9 @@
         <el-form-item label='原结算对账编号：' label-width="130px">
           <el-input v-model='searchForm.actNoSub' size='mini' placeholder='请输入原结算对账编号'  style="width: 170px"/>
         </el-form-item>
+        <el-form-item label='原结算对账标题：' label-width="130px">
+          <el-input v-model='searchForm.titleSub' size='mini' placeholder='请输入原结算对账标题' />
+        </el-form-item>
         <el-form-item label='是否生成对账单:'>
           <el-select v-model='searchForm.isReconciliation' size='mini' placeholder='请选择是否生成对账单'>
             <el-option label='全部' value='' />
@@ -95,6 +98,8 @@
         </el-table-column>
         <el-table-column prop='actNoSub' label='原结算对账编号' width='160px' align='center'
                          show-overflow-tooltip/>
+        <el-table-column prop='titleSub' label='原结算对账标题' width='160px' align='center'
+                         show-overflow-tooltip/>
       </el-table>
       <div class='paginationContainer'>
         <el-pagination
@@ -152,6 +157,7 @@ export default {
         brand: '',
         isReconciliation: '',
         actNoSub: '',
+        titleSub: '',
         page: 1,
         rows: 10,
       },
@@ -369,8 +375,9 @@ export default {
         brand,
         isReconciliation,
         actNoSub,
+        titleSub,
       } = this.searchForm;
-      window.location.href = `${baseUrl}/platform/settlement/supplierPortAndWarehouse/add/exportExcel?access_token=${token}&supplierName=${supplierName}&name=${name}&settlementType=${settlementType}&standingBookMonth=${standingBookMonth}&brand=${brand}&isReconciliation=${isReconciliation}&actNoSub=${actNoSub}`;
+      window.location.href = `${baseUrl}/platform/settlement/supplierPortAndWarehouse/add/exportExcel?access_token=${token}&supplierName=${supplierName}&name=${name}&settlementType=${settlementType}&standingBookMonth=${standingBookMonth}&brand=${brand}&isReconciliation=${isReconciliation}&actNoSub=${actNoSub}&titleSub=${titleSub}`;
     },
   },
 };

@@ -21,6 +21,9 @@
         <el-form-item label='原结算对账编号：' label-width="130px">
           <el-input v-model='form.actNoSub' size='mini' placeholder='请输入原结算对账编号'  style="width: 170px"/>
         </el-form-item>
+        <el-form-item label='原结算对账标题：' label-width="130px">
+          <el-input v-model='form.titleSub' size='mini' placeholder='请输入原结算对账标题' />
+        </el-form-item>
         <el-form-item label='作业时间:'>
           <el-date-picker
             v-model='operationDate'
@@ -148,6 +151,8 @@
           </el-table-column>
           <el-table-column prop='actNoSub' label='原结算对账编号' width='160px' align='center'
                            show-overflow-tooltip/>
+          <el-table-column prop='titleSub' label='原结算对账标题' width='160px' align='center'
+                           show-overflow-tooltip/>
         </el-table>
       </div>
       <div class='paginationContainer'>
@@ -220,6 +225,7 @@ export default {
         voyageNumber: '', // 品牌
         isReconciliation: '', // 是否生成账单
         actNoSub: '', // 原结算对账编号
+        titleSub: '',
         page: 1,
         rows: 10,
       },
