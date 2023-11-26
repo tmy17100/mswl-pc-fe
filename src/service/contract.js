@@ -101,6 +101,8 @@ export const contractTypeSelectList = (data) => fetch('/platform/contractType/se
  * */
 // 其他费用分页查询
 export const otherExpenses = (data) => fetch('/platform/othercost/pageList', data, 'GET');
+// 其他费用-生成台账
+export const generateAccount = (data) => fetch('/platform/otherCost/standingBook/generateAccount', data, 'POST');
 // 其他费用审核查询
 export const otherAudit = (data) => fetch('/platform/othercost/auditPageList', data, 'GET');
 // 新增

@@ -150,6 +150,7 @@
         <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>
         <el-button size="small" type="primary" @click="addBtn">添加</el-button>
         <el-button size="small" type="primary" @click="createBtn">生成对账单</el-button>
+        <el-button size="small" type="primary" @click="standingBookBtn">生成台账</el-button>
         <!--        <el-button size='mini' type='primary' @click='exportClick'>导出</el-button>-->
         <!--        <span @click='download' class='pointer'>模板下载</span>-->
       </div>
@@ -821,7 +822,7 @@
     getReconciliation,
     settlementId,
     addStandingBookMonth,
-    addAttachment, cancelRefer,
+    addAttachment, cancelRefer, generateAccount,
   } from '@/service/contract';
   import { highwayLineSelectList, highwayLineSelectWaterSupplier } from '@/service/financial';
   import { assignVehicle, supplierListSelectPort } from '@/service/vehiclelog';
@@ -835,6 +836,7 @@
   import consignorAccount from '@/views/settle/entrust/components/consignorAccount.vue';
   import elseAddAccount from '@/views/settle/else/components/elseAddAccount.vue';
   import refuteResourcesCarAccount from '@/views/settle/supplier/components/refuteResourcesCarAccount.vue';
+  import {generateAccountByDifference} from "@/service/account";
 
   export default {
     components: {
@@ -1155,7 +1157,7 @@
     computed: {},
     created() {
       this.searchBtn();
-      this.feeIds();
+    this.feeIds();
       let token = getSessionStore('token');
       this.importUrl = baseUrl + `/platform/othercost/import?access_token=${token}`;
     },
@@ -1727,6 +1729,38 @@
           this.importShow = false;
           this.$refs.multipleTable.clearSelection()
         });
+      },
+      //生成台账
+    async  standingBookBtn(){
+      const id = this.checkTableData.map(item => item.id)
+      const idString = id.join(',')
+      this.importLoading = true
+      const {
+        status,
+        message,
+      } = await generateAccount({
+        id: idString,
+        page: this.page,
+        row: this.size,
+        costNum: this.shipIpt, //费用编号
+        companyType: this.voyageIpt, //公司类型
+        companyName: this.numberIpt, //公司名称
+        costTypeId: this.batchIpt, //费用类型
+        // isReconciliation: this.isReconciliation, // 审核状态
+        startTime: this.timeIpt[0] === undefined ? '' : this.timeIpt[0], //开始时间
+        endTime: this.timeIpt[1] === undefined ? '' : this.timeIpt[1], //结束时间
+        isStatement: this.typeIpt, //是否生成对账单
+        isStandingBook: this.isStandingBook,
+        settlementPersonnel: this.settlementPersonnel,
+        createBy: this.createBy,
+        standingBookMonth: this.standingBookMonthi,
+        auditType: this.auditTypei,
+        code: this.code,
+      });
+        this.importLoading = false
+        if (status !== 0) return this.$message.warning(message)
+        this.$message.success(message);
+        this.$refs.multipleTable.clearSelection()
       },
       // 多选事件触发
       handleCurrentChange1(val) {
