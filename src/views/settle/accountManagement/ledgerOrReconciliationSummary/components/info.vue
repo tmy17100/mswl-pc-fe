@@ -37,7 +37,38 @@
             style='width: 100%'
             border
             :header-cell-style='headerCellStyle'
+            :span-method='objectSpanMethods'
+            v-if="this.plate === 3"
+          >
+            <el-table-column prop='standingBookMonth' label='台账月' align='center' min-width='100px' />
+            <el-table-column prop='consignorName' label='委托商' align='center' min-width='240px' />
+            <el-table-column prop='costTypeNamec' label='费用类型' align='center' min-width='100px'>
+              <template slot-scope='scope'>
+                {{ getType(scope.row.costTypeNamec) }}
+              </template>
+            </el-table-column>
+            <el-table-column prop='costNumc' label='费用数量' align='center' min-width='100px' />
+            <el-table-column prop='costAmountc' label='费用金额' align='center' min-width='100px' />
+            <el-table-column prop='taxRateC' label='税率' align='center' min-width='100px' />
+            <el-table-column prop='offlineNumber' label='线下审批号' align='center' min-width='100px' />
+            <el-table-column prop='supplierName' label='供应商' align='center' min-width='100px' />
+            <el-table-column prop='costTypeNameS' label='费用类型' align='center' min-width='100px'>
+              <template slot-scope='scope'>
+                {{ getType(scope.row.costTypeNameS) }}
+              </template>
+            </el-table-column>
+            <el-table-column prop='costNumS' label='费用数量' align='center' min-width='100px' />
+            <el-table-column prop='costAmountS' label='费用金额' align='center' min-width='100px' />
+            <el-table-column prop='taxRateS' label='税率' align='center' min-width='100px' />
+          </el-table>
+          <el-table
+            v-loading='tableLoading'
+            :data='tableData'
+            style='width: 100%'
+            border
+            :header-cell-style='headerCellStyle'
             :span-method='objectSpanMethod'
+            v-else
           >
             <el-table-column prop='standingBookMonth' label='台账月' align='center'
                              min-width='100px' />
@@ -123,7 +154,7 @@ import {getAccountCollectDetail, getAccountPageList} from '@/service/account';
       };
     },
     methods: {
-      dialogOpen(submitType, rowId,plate) {
+      dialogOpen(submitType, rowId, plate) {
         submitType ? this.dialogTitle = '财务调账--汇总表' : this.dialogTitle = '财务台账--汇总表';
         this.searchForm.submitType = submitType;
         this.searchForm.summaryId = rowId;
@@ -167,6 +198,51 @@ import {getAccountCollectDetail, getAccountPageList} from '@/service/account';
       // 重置
       resetBtn() {
         this.searchForm = JSON.parse(JSON.stringify(this.defaultSearchForm));
+      },
+      // 合并相同列-板块3
+      objectSpanMethods({
+                         row,
+                         column,
+                         rowIndex,
+                         columnIndex,
+                       }) {
+        // data ：需要修改的列数和列的属性 第一列从0开始
+        const data = [
+          {
+            columnIndex: 0,
+            value: 'standingBookMonth',
+          },
+          {
+            columnIndex: 1,
+            value: 'consignorName',
+          },
+          {
+            columnIndex: 2,
+            value: 'srRate',
+          },
+          {
+            columnIndex: 3,
+            value: 'consignorNum',
+          },
+          {
+            columnIndex: 4,
+            value: 'taxSrPrice',
+          },
+          {
+            columnIndex: 7,
+            value: 'loadingUnloadingNum',
+          },
+        ];
+        for (let index = 0; index < data.length; index++) {
+          if (columnIndex === data[index].columnIndex) {
+            const _row = this.filterData(this.tableData, data[index].value)[rowIndex];
+            const _col = _row > 0 ? 1 : 0;
+            return {
+              rowspan: _row,
+              colspan: _col,
+            };
+          }
+        }
       },
       // 合并相同列
       objectSpanMethod({
@@ -249,6 +325,10 @@ import {getAccountCollectDetail, getAccountPageList} from '@/service/account';
               total,
             },
           } = await getAccountPageList(this.from);
+          if (status !== 0) return this.$message.warning(message);
+          this.tableLoading = false;
+          this.tableData = records;
+          this.total = total;
         }else {
           const {
             status,
@@ -258,11 +338,11 @@ import {getAccountCollectDetail, getAccountPageList} from '@/service/account';
               total,
             },
           } = await getAccountCollectDetail(this.searchForm);
+          if (status !== 0) return this.$message.warning(message);
+          this.tableLoading = false;
+          this.tableData = records;
+          this.total = total;
         }
-        if (status !== 0) return this.$message.warning(message);
-        this.tableLoading = false;
-        this.tableData = records;
-        this.total = total;
       },
       contractSizeChange(row) {
         this.searchForm.rows = row;
