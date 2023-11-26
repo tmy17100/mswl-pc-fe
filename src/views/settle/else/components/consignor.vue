@@ -60,6 +60,8 @@
               </el-button>
               <el-button v-if="scope.row.isReconciliation === null"  size='mini' type='primary' @click='referClick(scope.row)'>提交对账
               </el-button>
+              <el-button v-if="scope.row.isReconciliation === 1" size="mini" type="primary" @click="cancelReferClick(scope.row.id)">取消对账
+              </el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -90,7 +92,7 @@
 import billOil from "@/views/settle/else/components/billOil.vue";
 import changeOil from "@/views/settle/else/components/editOil.vue";
 import OilDetails from "@/views/settle/else/components/oilDetails.vue";
-import {getPage, oilDelete} from "@/service/contract";
+import {cancelReconciliation, cancelRefer, getPage, oilDelete} from "@/service/contract";
 import ImportStatement from "@/views/settle/entrust/components/import-statement.vue";
 import {getSessionStore} from "@/config/mUtils";
 import {baseUrl} from "@/config/env";
@@ -211,6 +213,21 @@ export default {
     },
     selectionChange(selection) {
       this.selectedData = selection;
+    },
+    //取消对账
+    cancelReferClick(id){
+      this.$confirm('确定要取消对账吗？', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning',
+      })
+        .then(async () => {
+          let res = await cancelReconciliation(id);
+          if (res.status !== 0) return this.$message.error(res.message);
+          this.$message.success(res.message);
+          this.searchBtn();
+        })
+        .catch(() => {});
     },
     //清空列表选中数据
     clearSelectedData() {

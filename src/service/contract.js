@@ -167,6 +167,9 @@ export const getDetail = (id) => fetch('/platform/oilPriceCost/detail', id, 'GET
 export const oilEdit = (data)=> fetch(`/platform/oilPriceCost/edit?id=${data.id}&title=${data.title}`, {}, 'POST');
 //删除
 export const oilDelete = (data) => fetch('/platform/oilPriceCost/delete', data, 'POST');
+//取消对账
+export const cancelReconciliation = (id) => fetch(`/platform/oilPriceCost/cancel/${id}`, {}, 'POST');
+
 //提交对账-查询
 export const getReconciliationList = (data) => fetch('/platform/oilPriceCost/getReconciliation', data, 'GET');
 //提交对账
