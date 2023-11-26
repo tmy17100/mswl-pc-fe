@@ -42,8 +42,12 @@
           :header-cell-style='headerCellStyle'
         >
           <el-table-column type='index' label='序号' align='center' />
-          <el-table-column prop='plate' label='板块' align='center' />
-          <el-table-column prop='type' label='类别' align='center' />
+          <el-table-column label='板块' align='center' >
+            <span slot-scope="scope">{{ scope.row.plate | getPlateType }}</span>
+          </el-table-column>
+          <el-table-column label='类别' align='center'>
+            <span slot-scope="scope">{{ scope.row.type | getType }}</span>
+          </el-table-column>
           <el-table-column prop='ledgerNumber' label='台账编号' align='center' />
           <el-table-column prop='title' label='标题' align='center' />
 <!--          <el-table-column prop='ledgerNumber' label='数量' align='center' />-->
@@ -174,6 +178,28 @@ import {editTheLedgerCode, pageSbmCountList} from '@/service/account';
         }
 
       };
+    },
+    filters:{
+      getPlateType(val) {
+        switch (val) {
+          case 1:
+            return '运输';
+          case 2:
+            return '库房及其他';
+          case 3:
+            return '其他费用';
+        }
+      },
+      getType(val) {
+        switch (val) {
+          case 1:
+            return '提交台账';
+          case 2:
+            return '更正台账';
+          case 3:
+            return '调整台账';
+        }
+      },
     },
     watch: {
       $route(to, from) {
