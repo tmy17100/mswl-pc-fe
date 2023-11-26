@@ -67,22 +67,22 @@
           type="date"
           placeholder="结束日期" />
       </div>
-      <div class="navContainer" style="width: 270px">
-        <p>是否生成对账单：</p>
-        <el-select
-          v-model="isReconciliation"
-          filterable
-          clearable
-          size="mini"
-          style="width: 150px"
-          placeholder="请选择是否生成对账单">
-          <el-option
-            v-for="item in auditOptions"
-            :key="item.val"
-            :label="item.label"
-            :value="item.val" />
-        </el-select>
-      </div>
+<!--      <div class="navContainer" style="width: 270px">-->
+<!--        <p>是否生成对账单：</p>-->
+<!--        <el-select-->
+<!--          v-model="isReconciliation"-->
+<!--          filterable-->
+<!--          clearable-->
+<!--          size="mini"-->
+<!--          style="width: 150px"-->
+<!--          placeholder="请选择是否生成对账单">-->
+<!--          <el-option-->
+<!--            v-for="item in auditOptions"-->
+<!--            :key="item.val"-->
+<!--            :label="item.label"-->
+<!--            :value="item.val" />-->
+<!--        </el-select>-->
+<!--      </div>-->
       <div class="navContainer" style="width: 240px">
         <p>生成对账单：</p>
         <el-select v-model="typeIpt" filterable size="mini" style="width: 150px">
@@ -966,7 +966,7 @@
         batchIpt: '',
         numberIpt: '',
         chassisIpt: '',
-        isReconciliation: '',
+        // isReconciliation: '',
         typeIpt: '',
         isStandingBook: '',
         settlementPersonnel: '',
@@ -1589,7 +1589,7 @@
           companyType: this.voyageIpt, //公司类型
           companyName: this.numberIpt, //公司名称
           costTypeId: this.batchIpt, //费用类型
-          isReconciliation: this.isReconciliation, // 审核状态
+          // isReconciliation: this.isReconciliation, // 审核状态
           startTime: this.timeIpt[0] === undefined ? '' : this.timeIpt[0], //开始时间
           endTime: this.timeIpt[1] === undefined ? '' : this.timeIpt[1], //结束时间
           isStatement: this.typeIpt, //是否生成对账单
@@ -1725,6 +1725,7 @@
             this.$refs.accountState.init(this.checkTableData);
           });
           this.importShow = false;
+          this.$refs.multipleTable.clearSelection()
         });
       },
       // 多选事件触发
