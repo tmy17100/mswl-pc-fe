@@ -99,11 +99,11 @@
             background
             :page-sizes='[10, 20, 30, 40]'
             layout='total, sizes, prev, pager, next, jumper'
-            :total='total'
+            :total='cabinTotal'
             @size-change='contractSizeChange'
             @current-change='contractCurrentChange'
-            :current-page.sync='searchForm.page'
-            :page-size='searchForm.rows'
+            :current-page.sync='page'
+            :page-size='rows'
           />
         </div>
       </div>
@@ -128,8 +128,6 @@ import {getAccountCollectDetail, getAccountPageList} from '@/service/account';
           companyType: '',
           submitType: 0,
           standingBookMonth: '',
-          page: 1,
-          rows: 10,
         },
         searchForm: {
           actualSbm: '',
@@ -138,8 +136,6 @@ import {getAccountCollectDetail, getAccountPageList} from '@/service/account';
           standingBookMonth: '',
           consignorName: '',
           supplierName: '',
-          page: 1,
-          rows: 10,
         },
         defaultSearchForm: {},
         tableLoading: false,
@@ -150,7 +146,10 @@ import {getAccountCollectDetail, getAccountPageList} from '@/service/account';
           'height': '48px',
           'background': '#E8E8E8',
         },
-        total: 0,
+        page: 1,
+        rows: 10,
+        cabinTotal: 0,
+        plate: ''
       };
     },
     methods: {
@@ -166,7 +165,7 @@ import {getAccountCollectDetail, getAccountPageList} from '@/service/account';
       dialogClose() {
         this.dialogVisible = false;
         this.tableData = [];
-        this.total = 0;
+        this.cabinTotal = 0;
       },
       getType(type) {
         switch (type) {
@@ -217,25 +216,17 @@ import {getAccountCollectDetail, getAccountPageList} from '@/service/account';
             value: 'consignorName',
           },
           {
-            columnIndex: 2,
-            value: 'srRate',
-          },
-          {
-            columnIndex: 3,
-            value: 'consignorNum',
-          },
-          {
-            columnIndex: 4,
-            value: 'taxSrPrice',
+            columnIndex: 6,
+            value: 'offlineNumber',
           },
           {
             columnIndex: 7,
-            value: 'loadingUnloadingNum',
+            value: 'supplierName',
           },
         ];
         for (let index = 0; index < data.length; index++) {
           if (columnIndex === data[index].columnIndex) {
-            const _row = this.filterData(this.tableData, data[index].value)[rowIndex];
+            const _row = this.filterDatas(this.tableData, data[index].value)[rowIndex];
             const _col = _row > 0 ? 1 : 0;
             return {
               rowspan: _row,
@@ -243,6 +234,31 @@ import {getAccountCollectDetail, getAccountPageList} from '@/service/account';
             };
           }
         }
+      },
+      // 根据是否有相同数据返回一个如[2,0,3,0,0]格式的数组(公共的)
+      filterDatas(arr, value) {
+        let spanOneArr = [];
+        let concatOne = 0;
+        arr.forEach((item, index) => {
+          if (index === 0) {
+            spanOneArr.push(1);
+          } else {
+            if (item['standingBookMonth'] !== arr[index - 1]['standingBookMonth']) {
+              spanOneArr.push(1);
+              concatOne = index;
+            }
+            // name 修改
+            else if  (item['offlineNumber'] !== arr[index - 1]['offlineNumber']) {
+              spanOneArr.push(1);
+              concatOne = index;
+            }
+            else {
+              spanOneArr.push(1);
+              concatOne = index;
+            }
+          }
+        });
+        return spanOneArr;
       },
       // 合并相同列
       objectSpanMethod({
@@ -320,37 +336,43 @@ import {getAccountCollectDetail, getAccountPageList} from '@/service/account';
           const {
             status,
             message,
-            data: {
-              records,
-              total,
-            },
-          } = await getAccountPageList(this.from);
+            data,
+          } = await getAccountPageList({
+            ...this.from,
+            page: this.page,
+            rows: this.rows
+          });
           if (status !== 0) return this.$message.warning(message);
           this.tableLoading = false;
-          this.tableData = records;
-          this.total = total;
+          this.$nextTick(() => {
+            this.tableData = data
+            this.cabinTotal = data.total;
+          });
         }else {
           const {
             status,
             message,
-            data: {
-              records,
-              total,
-            },
-          } = await getAccountCollectDetail(this.searchForm);
+            data
+          } = await getAccountCollectDetail({
+            ...this.searchForm,
+            page: this.page,
+            rows: this.rows
+          });
           if (status !== 0) return this.$message.warning(message);
           this.tableLoading = false;
-          this.tableData = records;
-          this.total = total;
+          this.$nextTick(() => {
+            this.$set(this, 'tableData', data);
+          });
+          this.cabinTotal = data.total;
         }
       },
       contractSizeChange(row) {
-        this.searchForm.rows = row;
-        this.searchForm.page = 1;
+        this.rows = row;
+        this.page = 1;
         this.getTableData();
       },
       contractCurrentChange(page) {
-        this.searchForm.page = page;
+        this.page = page;
         this.getTableData();
       },
       // 导出数据
