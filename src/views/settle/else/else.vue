@@ -253,7 +253,7 @@
                            show-overflow-tooltip/>
           <el-table-column prop="title" label="对账单标题" align="center" />
           <el-table-column prop="createBy" label="录入人" align="center" />
-          <el-table-column prop="standingBookMonthNo" label="台账生成编号" align="center" />
+          <el-table-column prop="code" label="台账生成编号" align="center" width="130"/>
           <el-table-column prop="settlementPersonnel" label="结算人员" align="center" />
           <el-table-column label="操作" width="530" align="center">
             <template slot-scope="scope">
