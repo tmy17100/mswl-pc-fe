@@ -217,7 +217,7 @@ import {editTheLedgerCode, pageSbmCountList} from '@/service/account';
       btnClick(str, row) {
         switch (str) {
           case 'info':
-            this.$refs.infoRef.dialogOpen(this.searchForm.submitType, row.id);
+            this.$refs.infoRef.dialogOpen(this.searchForm.submitType, row.id, row.plate);
             break;
           case 'edit':
             this.dialogVisible = true;

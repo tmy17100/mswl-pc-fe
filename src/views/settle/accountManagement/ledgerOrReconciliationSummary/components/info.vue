@@ -82,7 +82,7 @@
 </template>
 
 <script>
-import {getAccountCollectDetail} from '@/service/account';
+import {getAccountCollectDetail, getAccountPageList} from '@/service/account';
   import { getSessionStore } from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
 
@@ -92,6 +92,14 @@ import {getAccountCollectDetail} from '@/service/account';
       return {
         dialogVisible: false,
         dialogTitle: '',
+        from: {
+          companyName: '',
+          companyType: '',
+          submitType: 0,
+          standingBookMonth: '',
+          page: 1,
+          rows: 10,
+        },
         searchForm: {
           actualSbm: '',
           summaryId: '',
@@ -115,10 +123,11 @@ import {getAccountCollectDetail} from '@/service/account';
       };
     },
     methods: {
-      dialogOpen(submitType, rowId) {
+      dialogOpen(submitType, rowId,plate) {
         submitType ? this.dialogTitle = '财务调账--汇总表' : this.dialogTitle = '财务台账--汇总表';
         this.searchForm.submitType = submitType;
         this.searchForm.summaryId = rowId;
+        this.plate = plate
         this.defaultSearchForm = JSON.parse(JSON.stringify(this.searchForm));
         this.dialogVisible = true;
         this.searchBtn();
@@ -231,14 +240,25 @@ import {getAccountCollectDetail} from '@/service/account';
       // 获取表格数据
       async getTableData() {
         this.tableLoading = true;
-        const {
-          status,
-          message,
-          data: {
-            records,
-            total,
-          },
-        } = await getAccountCollectDetail(this.searchForm);
+        if(this.plate === 3){
+          const {
+            status,
+            message,
+            data: {
+              records,
+              total,
+            },
+          } = await getAccountPageList(this.from);
+        }else {
+          const {
+            status,
+            message,
+            data: {
+              records,
+              total,
+            },
+          } = await getAccountCollectDetail(this.searchForm);
+        }
         if (status !== 0) return this.$message.warning(message);
         this.tableLoading = false;
         this.tableData = records;
@@ -256,15 +276,24 @@ import {getAccountCollectDetail} from '@/service/account';
       // 导出数据
       exportData() {
         let token = getSessionStore('token');
-        const {
-          standingBookMonth,
-          consignorName,
-          supplierName,
-          actualSbm,
-          submitType,
-          summaryId
-        } = this.searchForm;
-        window.location.href = `${baseUrl}/platform/settlement/accountCollect/countExportXls?access_token=${token}&submitType=0&standingBookMonth=${standingBookMonth}&consignorName=${consignorName}&supplierName=${supplierName}&actualSbm=${actualSbm}&submitType=${submitType}&summaryId=${summaryId}`;
+        if(this.plate === 3){
+          const {
+            standingBookMonth,
+            companyType,
+            companyName,
+          } = this.from;
+          window.location.href = `${baseUrl}/platform/otherCost/standingBook/exportXls?access_token=${token}&standingBookMonth=${standingBookMonth}&companyType=${companyType}&companyName=${companyName}`;
+        }else {
+          const {
+            standingBookMonth,
+            consignorName,
+            supplierName,
+            actualSbm,
+            submitType,
+            summaryId
+          } = this.searchForm;
+          window.location.href = `${baseUrl}/platform/settlement/accountCollect/countExportXls?access_token=${token}&submitType=0&standingBookMonth=${standingBookMonth}&consignorName=${consignorName}&supplierName=${supplierName}&actualSbm=${actualSbm}&submitType=${submitType}&summaryId=${summaryId}`;
+        }
       },
     },
   };

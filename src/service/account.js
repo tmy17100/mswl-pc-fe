@@ -27,6 +27,7 @@ export const
     getSummaryPageList = data => fetch('/platform/settlement/portAndWarehouse/accountCollect/getAccountCollectAll', data, 'GET'),
     // 台账管理 台账明细 查询
     getAccountCollectDetail = data => fetch('/platform/settlement/accountCollect/pageList', data, 'GET'),
+    getAccountPageList = data => fetch('/platform/otherCost/standingBook/pageList', data, 'GET'),
 
     // 台账管理 台账汇总
     pageSbmCountList = data => fetch('/platform/settlement/accountCollect/summary/summaryQuery', data, 'GET'),
