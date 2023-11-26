@@ -59,7 +59,7 @@
               </el-button>
               <el-button size='mini' type='danger' @click='btnClick("deleted", scope.row)'>删除
               </el-button>
-              <el-button v-if="scope.row.isReconciliation === null" size='mini' type='primary' @click='referClick(scope.row)'>提交对账
+              <el-button v-if="scope.row.isReconciliation === null ||scope.row.isReconciliation === 0" size='mini' type='primary' @click='referClick(scope.row)'>提交对账
               </el-button>
               <el-button v-if="scope.row.isReconciliation === 1" size="mini" type="primary" @click="cancelReferClick(scope.row.id)">取消对账
               </el-button>
