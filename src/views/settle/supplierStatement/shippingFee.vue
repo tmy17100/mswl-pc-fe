@@ -166,6 +166,7 @@
             'font-size': '13px',
             height: '52px',
           }"
+          row-key="id"
           :expand-row-keys="expands"
           @selection-change="selectionDataChange">
           <el-table-column type="selection" align="center" width="50px"/>

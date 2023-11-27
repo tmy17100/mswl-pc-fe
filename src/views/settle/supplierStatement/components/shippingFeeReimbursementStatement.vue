@@ -68,6 +68,7 @@
         <el-table v-loading='tableLoad' :data='TableDatas' style='width: 100%' max-height='600px'
                   ref='listTable' border
                   stripe
+                  row-key="id"
                   :header-cell-style="{ color: '#3B3B3B', 'font-size': '13px', 'height': '48px', background: '#E8E8E8' }"
                   :cell-style="{ 'color': '#7F7F7F', 'font-size': '13px', 'height': '52px', }"
                   :expand-row-keys='expands'
