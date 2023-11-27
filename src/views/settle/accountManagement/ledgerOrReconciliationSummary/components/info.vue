@@ -41,7 +41,9 @@
             v-if="this.plate === 3"
           >
             <el-table-column prop='standingBookMonth' label='台账月' align='center' min-width='100px' />
-            <el-table-column prop='companyName' label='委托商' align='center' min-width='240px' />
+            <el-table-column prop='companyName' label='委托商' align='center' min-width='240px' >
+              <span slot-scope="scope">{{ scope.row.companyType === 0? scope.row.companyName: null }}</span>
+            </el-table-column>
             <el-table-column prop='costTypeName' label='费用类型' align='center' min-width='100px'>
               <template slot-scope='scope'>
                 {{ getType(scope.row.costTypeNamec) }}
@@ -51,7 +53,9 @@
             <el-table-column prop='costAmount' label='费用金额' align='center' min-width='100px' />
             <el-table-column prop='taxRate' label='税率' align='center' min-width='100px' />
             <el-table-column prop='offlineNumber' label='线下审批号' align='center' min-width='100px' />
-            <el-table-column prop='companyName' label='供应商' align='center' min-width='100px' />
+            <el-table-column prop='companyName' label='供应商' align='center' min-width='100px' >
+              <span slot-scope="scope">{{ scope.row.companyType === 1? scope.row.companyName: null }}</span>
+            </el-table-column>
             <el-table-column prop='costTypeName' label='费用类型' align='center' min-width='100px'>
               <template slot-scope='scope'>
                 {{ getType(scope.row.costTypeNameS) }}
@@ -342,26 +346,25 @@ import {getAccountCollectDetail, getAccountPageList} from '@/service/account';
       async getTableData() {
         this.tableLoading = true;
         if(this.plate === 3){
-          const {
-            status,
-            message,
-            data,
-          } = await getAccountPageList({
+          const res = await getAccountPageList({
             ...this.from,
             page: this.page,
             rows: this.rows
           });
-          if (status !== 0) return this.$message.warning(message);
+          if (res.status !== 0) return this.$message.warning(res.message);
           this.tableLoading = false;
           this.$nextTick(() => {
-            this.tableData = data
-            this.cabinTotal = data.total;
+            this.$set(this, 'tableData', res.data);
+            this.cabinTotal = res.total;
           });
         }else {
           const {
             status,
             message,
-            data
+            data:[
+              records,
+              total
+            ],
           } = await getAccountCollectDetail({
             ...this.searchForm,
             page: this.page,
@@ -370,9 +373,9 @@ import {getAccountCollectDetail, getAccountPageList} from '@/service/account';
           if (status !== 0) return this.$message.warning(message);
           this.tableLoading = false;
           this.$nextTick(() => {
-            this.$set(this, 'tableData', data);
+            this.$set(this, 'tableData', records);
+            this.cabinTotal = total;
           });
-          this.cabinTotal = data.total;
         }
       },
       contractSizeChange(row) {
