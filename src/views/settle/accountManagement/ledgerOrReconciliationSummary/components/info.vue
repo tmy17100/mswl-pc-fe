@@ -41,25 +41,25 @@
             v-if="this.plate === 3"
           >
             <el-table-column prop='standingBookMonth' label='台账月' align='center' min-width='100px' />
-            <el-table-column prop='consignorName' label='委托商' align='center' min-width='240px' />
-            <el-table-column prop='costTypeNamec' label='费用类型' align='center' min-width='100px'>
+            <el-table-column prop='companyName' label='委托商' align='center' min-width='240px' />
+            <el-table-column prop='costTypeName' label='费用类型' align='center' min-width='100px'>
               <template slot-scope='scope'>
                 {{ getType(scope.row.costTypeNamec) }}
               </template>
             </el-table-column>
-            <el-table-column prop='costNumc' label='费用数量' align='center' min-width='100px' />
-            <el-table-column prop='costAmountc' label='费用金额' align='center' min-width='100px' />
-            <el-table-column prop='taxRateC' label='税率' align='center' min-width='100px' />
+            <el-table-column prop='costNum' label='费用数量' align='center' min-width='100px' />
+            <el-table-column prop='costAmount' label='费用金额' align='center' min-width='100px' />
+            <el-table-column prop='taxRate' label='税率' align='center' min-width='100px' />
             <el-table-column prop='offlineNumber' label='线下审批号' align='center' min-width='100px' />
-            <el-table-column prop='supplierName' label='供应商' align='center' min-width='100px' />
-            <el-table-column prop='costTypeNameS' label='费用类型' align='center' min-width='100px'>
+            <el-table-column prop='companyName' label='供应商' align='center' min-width='100px' />
+            <el-table-column prop='costTypeName' label='费用类型' align='center' min-width='100px'>
               <template slot-scope='scope'>
                 {{ getType(scope.row.costTypeNameS) }}
               </template>
             </el-table-column>
-            <el-table-column prop='costNumS' label='费用数量' align='center' min-width='100px' />
-            <el-table-column prop='costAmountS' label='费用金额' align='center' min-width='100px' />
-            <el-table-column prop='taxRateS' label='税率' align='center' min-width='100px' />
+            <el-table-column prop='costNum' label='费用数量' align='center' min-width='100px' />
+            <el-table-column prop='costAmount' label='费用金额' align='center' min-width='100px' />
+            <el-table-column prop='taxRate' label='税率' align='center' min-width='100px' />
           </el-table>
           <el-table
             v-loading='tableLoading'
@@ -200,33 +200,38 @@ import {getAccountCollectDetail, getAccountPageList} from '@/service/account';
       },
       // 合并相同列-板块3
       objectSpanMethods({
-                         row,
-                         column,
-                         rowIndex,
-                         columnIndex,
-                       }) {
+                          row,
+                          column,
+                          rowIndex,
+                          columnIndex,
+                        }) {
         // data ：需要修改的列数和列的属性 第一列从0开始
         const data = [
           {
             columnIndex: 0,
             value: 'standingBookMonth',
+            anotherValue: 'offlineNumber',
           },
           {
             columnIndex: 1,
-            value: 'consignorName',
+            value: 'companyName',
+            anotherValue: null, // or another value if applicable
           },
           {
             columnIndex: 6,
             value: 'offlineNumber',
+            anotherValue: null, // or another value if applicable
           },
           {
             columnIndex: 7,
-            value: 'supplierName',
+            value: 'companyName',
+            anotherValue: null, // or another value if applicable
           },
         ];
+
         for (let index = 0; index < data.length; index++) {
           if (columnIndex === data[index].columnIndex) {
-            const _row = this.filterDatas(this.tableData, data[index].value)[rowIndex];
+            const _row = this.filterDatas(this.tableData, data[index].value, data[index].anotherValue)[rowIndex];
             const _col = _row > 0 ? 1 : 0;
             return {
               rowspan: _row,
@@ -236,23 +241,27 @@ import {getAccountCollectDetail, getAccountPageList} from '@/service/account';
         }
       },
       // 根据是否有相同数据返回一个如[2,0,3,0,0]格式的数组(公共的)
-      filterDatas(arr, value) {
+      // 根据是否有相同数据返回一个如[2,0,3,0,0]格式的数组(公共的)
+      filterDatas(arr, value1, value2) {
         let spanOneArr = [];
         let concatOne = 0;
+
         arr.forEach((item, index) => {
           if (index === 0) {
             spanOneArr.push(1);
           } else {
-            if (item['standingBookMonth'] !== arr[index - 1]['standingBookMonth']) {
+            if (item[value1] !== arr[index - 1][value1]) {
               spanOneArr.push(1);
               concatOne = index;
             }
             // name 修改
-            else if  (item['offlineNumber'] !== arr[index - 1]['offlineNumber']) {
-              spanOneArr.push(1);
-              concatOne = index;
-            }
-            else {
+            else if (
+              item[value1] === arr[index - 1][value1] &&
+              item[value2] === arr[index - 1][value2]
+            ) {
+              spanOneArr[concatOne] += 1;
+              spanOneArr.push(0);
+            } else {
               spanOneArr.push(1);
               concatOne = index;
             }
