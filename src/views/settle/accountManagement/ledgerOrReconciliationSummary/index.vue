@@ -51,7 +51,8 @@
           <el-table-column prop='ledgerNumber' label='台账编号' align='center' />
           <el-table-column prop='title' label='标题' align='center' />
           <el-table-column prop='count' label='数量' align='center' />
-          <el-table-column prop='price' label='金额' align='center' />
+          <el-table-column prop='srPrice' label='应收金额' align='center' />
+          <el-table-column prop='zcPrice' label='应付金额' align='center' />
           <el-table-column prop='createBy' label='提交人' align='center' />
 <!--          <el-table-column prop='ledgerNumber' label='数量' align='center' />-->
 <!--          <el-table-column prop='ledgerNumber' label='金额' align='center' />-->
