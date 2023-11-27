@@ -41,29 +41,17 @@
             v-if="this.plate === 3"
           >
             <el-table-column prop='standingBookMonth' label='台账月' align='center' min-width='100px' />
-            <el-table-column prop='companyName' label='委托商' align='center' min-width='240px' >
-              <span slot-scope="scope">{{ scope.row.companyType === 0? scope.row.companyName: null }}</span>
-            </el-table-column>
-            <el-table-column prop='costTypeName' label='费用类型' align='center' min-width='100px'>
-              <template slot-scope='scope'>
-                {{ getType(scope.row.costTypeNamec) }}
-              </template>
-            </el-table-column>
-            <el-table-column prop='costNum' label='费用数量' align='center' min-width='100px' />
-            <el-table-column prop='costAmount' label='费用金额' align='center' min-width='100px' />
-            <el-table-column prop='taxRate' label='税率' align='center' min-width='100px' />
+            <el-table-column prop='consignorName' label='委托商' align='center' min-width='240px' />
+            <el-table-column prop='costTypeNameC' label='费用类型' align='center' min-width='100px'/>
+            <el-table-column prop='costNumC' label='费用数量' align='center' min-width='100px' />
+            <el-table-column prop='costAmountC' label='费用金额' align='center' min-width='100px' />
+            <el-table-column prop='taxRateC' label='税率' align='center' min-width='100px'/>
             <el-table-column prop='offlineNumber' label='线下审批号' align='center' min-width='100px' />
-            <el-table-column prop='companyName' label='供应商' align='center' min-width='100px' >
-              <span slot-scope="scope">{{ scope.row.companyType === 1? scope.row.companyName: null }}</span>
-            </el-table-column>
-            <el-table-column prop='costTypeName' label='费用类型' align='center' min-width='100px'>
-              <template slot-scope='scope'>
-                {{ getType(scope.row.costTypeNameS) }}
-              </template>
-            </el-table-column>
-            <el-table-column prop='costNum' label='费用数量' align='center' min-width='100px' />
-            <el-table-column prop='costAmount' label='费用金额' align='center' min-width='100px' />
-            <el-table-column prop='taxRate' label='税率' align='center' min-width='100px' />
+            <el-table-column prop='supplierName' label='供应商' align='center' min-width='100px' />
+            <el-table-column prop='costTypeNameS' label='费用类型' align='center' min-width='100px'/>
+            <el-table-column prop='costNumS' label='费用数量' align='center' min-width='100px' />
+            <el-table-column prop='costAmountS' label='费用金额' align='center' min-width='100px' />
+            <el-table-column prop='taxRateS' label='税率' align='center' min-width='100px' />
           </el-table>
           <el-table
             v-loading='tableLoading'
@@ -130,7 +118,6 @@ import {getAccountCollectDetail, getAccountPageList} from '@/service/account';
         from: {
           companyName: '',
           companyType: '',
-          submitType: 0,
           standingBookMonth: '',
         },
         searchForm: {
@@ -214,22 +201,18 @@ import {getAccountCollectDetail, getAccountPageList} from '@/service/account';
           {
             columnIndex: 0,
             value: 'standingBookMonth',
-            anotherValue: 'offlineNumber',
           },
           {
             columnIndex: 1,
-            value: 'companyName',
-            anotherValue: null,
+            value: 'consignorName',
           },
           {
             columnIndex: 6,
             value: 'offlineNumber',
-            anotherValue: null,
           },
           {
             columnIndex: 7,
-            value: 'companyName',
-            anotherValue: null,
+            value: 'supplierName',
           },
         ];
 
@@ -245,23 +228,17 @@ import {getAccountCollectDetail, getAccountPageList} from '@/service/account';
         }
       },
       // 根据是否有相同数据返回一个如[2,0,3,0,0]格式的数组(公共的)
-      filterDatas(arr, value1, value2) {
+      filterDatas(arr, value) {
         let spanOneArr = [];
         let concatOne = 0;
-
         arr.forEach((item, index) => {
           if (index === 0) {
             spanOneArr.push(1);
           } else {
-            if (item[value1] !== arr[index - 1][value1]) {
+            if (item['standingBookMonth'] !== arr[index - 1]['standingBookMonth']) {
               spanOneArr.push(1);
               concatOne = index;
-            }
-            // name 修改
-            else if (
-              item[value1] === arr[index - 1][value1] &&
-              item[value2] === arr[index - 1][value2]
-            ) {
+            } else if (item[value] === arr[index - 1][value]) {
               spanOneArr[concatOne] += 1;
               spanOneArr.push(0);
             } else {
@@ -343,20 +320,21 @@ import {getAccountCollectDetail, getAccountPageList} from '@/service/account';
       },
       // 获取表格数据
       async getTableData() {
-        this.tableLoading = true;
         if(this.plate === 3){
+          this.tableLoading = true;
           const res = await getAccountPageList({
             ...this.from,
             page: this.page,
             rows: this.rows
           });
-          if (res.status !== 0) return this.$message.warning(res.message);
           this.tableLoading = false;
+          if (res.status !== 0) return this.$message.warning(res.message);
           this.$nextTick(() => {
             this.$set(this, 'tableData', res.data);
             this.total = res.total;
           });
         }else {
+          this.tableLoading = true;
           const {
             status,
             message,
@@ -366,8 +344,8 @@ import {getAccountCollectDetail, getAccountPageList} from '@/service/account';
             page: this.page,
             rows: this.rows
           });
-          if (status !== 0) return this.$message.warning(message);
           this.tableLoading = false;
+          if (status !== 0) return this.$message.warning(message);
           this.$nextTick(() => {
             this.$set(this, 'tableData', data.records);
             this.total = data.total;
