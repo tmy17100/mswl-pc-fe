@@ -276,9 +276,12 @@
                           @click="$router.push('/settle/exceedContract')"
                           >补结算管理</span
                         >
-                        页面中，下次结算可以选择是否抵消当前超出费用！</span>
+                        页面中，下次结算可以选择是否抵消当前超出费用！</span
+                      >
                     </div>
-                    <i class="el-icon-warning" style="color: red; font-size: 18px; margin-right: 5px" />
+                    <i
+                      class="el-icon-warning"
+                      style="color: red; font-size: 18px; margin-right: 5px" />
                   </el-tooltip>
                   <el-button
                     v-if="scope.row.status === 0 || scope.row.status === -1"
@@ -299,7 +302,7 @@
                     v-if="scope.row.status === 0 || scope.row.status === -1"
                     size="mini"
                     type="primary"
-                    @click="auditClick(scope.row.id,scope.row.reconciliator)"
+                    @click="auditClick(scope.row.id, scope.row.reconciliator)"
                     >提交审核
                   </el-button>
                   <el-button
@@ -2791,7 +2794,7 @@
         this.searchForm.status = '';
         this.searchForm.reconciliator = '';
       },
-      async auditClick(id,reconciliator) {
+      async auditClick(id, reconciliator) {
         console.log(id);
         this.auditDataSelectedValue = JSON.parse(
           JSON.stringify(this.defaultAuditDataSelectedValue),
@@ -2801,7 +2804,7 @@
         this.auditData = data;
         this.basicId = id;
         this.auditData.id = id;
-        this.auditData.reconciliator = reconciliator
+        this.auditData.reconciliator = reconciliator;
         this.purchaserId = data.purchaserId;
         this.auditVisible = true;
         this.$nextTick(() => {

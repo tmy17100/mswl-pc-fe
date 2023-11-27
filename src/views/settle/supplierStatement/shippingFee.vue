@@ -307,7 +307,7 @@
             align="center"
             show-overflow-tooltip/>
           <!--          <el-table-column prop='operateRecord.operationName' label='操作人' width='140' align='center' show-overflow-tooltip />-->
-          <el-table-column label="操作" width="425" align="center">
+          <el-table-column label="操作" width="425" align="center" fixed="right">
             <template slot-scope="scope">
               <div>
                 <div

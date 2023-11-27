@@ -58,6 +58,7 @@
     <div class='content'>
       <div class='tableContainer'>
         <el-table v-loading='tableLoad' :data='TableDatas' style='width: 100%' max-height='600px' ref='listTable' border
+          row-key="id"
           stripe :header-cell-style="{ color: '#3B3B3B', 'font-size': '13px', 'height': '48px', background: '#E8E8E8' }"
           :cell-style="{ 'color': '#7F7F7F', 'font-size': '13px', 'height': '52px', }" :expand-row-keys='expands'
            @selection-change='selectionDataChange'>
@@ -118,7 +119,7 @@
           <el-table-column prop='reconciliator' label='对账人员' width='140' align='center' show-overflow-tooltip />
           <el-table-column prop='remark' label='备注' width='140' align='center' show-overflow-tooltip />
 <!--          <el-table-column prop='operateRecord.operationName' label='操作人' width='140' align='center' show-overflow-tooltip />-->
-          <el-table-column label='操作' width='425' align='center'>
+          <el-table-column label='操作' width='425' align='center' fixed="right">
             <!-- childrenType 100：子数据 0：父数据-->
             <template slot-scope='scope'>
               <div>

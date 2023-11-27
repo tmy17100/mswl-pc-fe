@@ -118,7 +118,7 @@
         <el-table-column prop='reconciliator' label='对账人员' width='140' align='center' show-overflow-tooltip />
         <el-table-column prop='remark' label='备注' width='140' align='center' show-overflow-tooltip />
         <!--        <el-table-column prop='operateRecord.operationName' label='操作人' width='140' align='center' show-overflow-tooltip />-->
-        <el-table-column label='操作' width='360' align='center'>
+        <el-table-column label='操作' width='360' align='center' fixed="right">
           <template slot-scope='scope'>
             <!--            <el-tooltip placement='bottom' effect='light'>
                           <div slot='content'>

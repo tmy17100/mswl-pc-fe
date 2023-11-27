@@ -203,11 +203,11 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
     clientPortWarehouseSettlement = r => require.ensure([], () => r(require('./views/settle/client-port-warehouse-settlement/index')), 'clientPortWarehouseSettlement'),
     supplierPortWarehouseSettlement = r => require.ensure([], () => r(require('./views/settle/supplier/supplier-port-warehouse-settlement/index')), 'supplierPortWarehouseSettlement'),
     portWarehouseLedger = r => require.ensure([], () => r(require('./views/settle/accountManagement/portWarehouseLedger/index')), 'portWarehouseLedger'),
-    clientWarehouseStatement = r => require.ensure([], () => r(require('./views/settle/client/clientWarehouseStatement/index')), 'clientWarehouseStatement'),
+    clientWarehouseStatement = r => require.ensure([], () => r(require('./views/settle/client/clientWarehouseStatement/index.vue')), 'clientWarehouseStatement'),
     clientElseStatements = r => require.ensure([], () => r(require('./views/settle/client/clientElseStatements/index.vue')), 'clientElseStatements'),
 
 
-    supplierWarehouseStatement = r => require.ensure([], () => r(require('./views/settle/supplier/supplier-warehouse-statement/index')), 'supplierWarehouseStatement'),
+    supplierWarehouseStatement = r => require.ensure([], () => r(require('./views/settle/supplier/supplier-warehouse-statement/index.vue')), 'supplierWarehouseStatement'),
     // 库房 END
 
     // 回单 START

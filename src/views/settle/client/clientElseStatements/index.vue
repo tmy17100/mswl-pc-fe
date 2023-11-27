@@ -8,7 +8,7 @@
         <el-form-item label='标题：' label-width='60px'>
           <el-input v-model='searchForm.title' size='mini' placeholder='请输入标题' />
         </el-form-item>
-        <el-form-item label='委托商：'label-width='70px'>
+        <el-form-item label='委托商：' label-width='70px'>
           <el-input v-model='searchForm.companyName' size='mini' placeholder='请输入委托商' />
         </el-form-item>
         <el-form-item label='对账单生成时间：' label-width='130px'>
@@ -132,7 +132,7 @@
         <el-table-column prop='reconciliator' label='对账人员' width='140' align='center' show-overflow-tooltip />
         <el-table-column prop='remark' label='备注' width='140' align='center' show-overflow-tooltip />
 <!--        <el-table-column prop='operateRecord.operationName' label='操作人' width='140' align='center' show-overflow-tooltip />-->
-        <el-table-column label='操作' width='490' align='center'>
+        <el-table-column label='操作' width='490' align='center' fixed="right">
           <template slot-scope='scope'>
             <el-button size='mini' class='searchBtn' type='primary'
                        @click='btnClick("info", scope.row)'>详情

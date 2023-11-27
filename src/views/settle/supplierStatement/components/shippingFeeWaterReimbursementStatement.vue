@@ -71,6 +71,7 @@
                   :header-cell-style="{ color: '#3B3B3B', 'font-size': '13px', 'height': '48px', background: '#E8E8E8' }"
                   :cell-style="{ 'color': '#7F7F7F', 'font-size': '13px', 'height': '52px', }"
                   :expand-row-keys='expands'
+                  row-key="id"
                   @selection-change='selectionDataChange'>
           <el-table-column type='selection' align='center' width='50px'/>
           <el-table-column prop='settNo' label='对账单编号' width='160px' align='center'/>
@@ -121,7 +122,7 @@
                            show-overflow-tooltip/>
           <el-table-column prop='remark' label='备注' width='140' align='center'
                            show-overflow-tooltip/>
-          <el-table-column label='操作' width='425' align='center'>
+          <el-table-column label='操作' width='425' align='center' fixed="right">
             <template slot-scope='scope'>
               <div>
                 <div

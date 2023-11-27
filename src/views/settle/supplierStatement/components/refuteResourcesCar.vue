@@ -119,7 +119,7 @@
           <el-table-column prop='reconciliator' label='对账人员' width='140' align='center' show-overflow-tooltip />
           <el-table-column prop='remark' label='备注' width='140' align='center' show-overflow-tooltip />
 <!--          <el-table-column prop='operateRecord.operationName' label='操作人' width='140' align='center' show-overflow-tooltip />-->
-          <el-table-column label='操作' :width='operationWidth ? operationWidth : 425' align='center'>
+          <el-table-column label='操作' :width='operationWidth ? operationWidth : 425' align='center' fixed="right">
             <!-- childrenType 100：子数据 0：父数据-->
             <template slot-scope='scope'>
               <div style='display:flex;align-items:center;padding-left: 10px;justify-content: center;'

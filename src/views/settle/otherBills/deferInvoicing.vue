@@ -53,7 +53,7 @@
               {{ scope.row.status === 0 ? '未开票' : '已开票' }}
             </template>
           </el-table-column>
-          <el-table-column label='操作' width='210' align='center'>
+          <el-table-column label='操作' width='210' align='center' fixed="right">
             <template slot-scope='scope'>
               <el-button size='mini' class='searchBtn' @click='detailsClick'>详情</el-button>
             </template>

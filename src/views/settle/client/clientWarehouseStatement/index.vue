@@ -141,7 +141,7 @@
         <el-table-column prop='reconciliator' label='对账人员' width='140' align='center' show-overflow-tooltip />
         <el-table-column prop='remark' label='备注' width='140' align='center' show-overflow-tooltip />
 <!--        <el-table-column prop='operateRecord.operationName' label='操作人' width='140' align='center' show-overflow-tooltip />-->
-        <el-table-column label='操作' width='490' align='center'>
+        <el-table-column label='操作' width='490' align='center' fixed="right">
           <template slot-scope='scope'>
             <el-button size='mini' class='searchBtn' type='primary'
                        @click='btnClick("info", scope.row)'>详情

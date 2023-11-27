@@ -122,7 +122,7 @@
         <el-table-column prop='createTime' label='对账单生成时间' align='center' width='200'/>
         <el-table-column label='状态' prop='status' align='center' :formatter='statusFormat' />
         <el-table-column prop='reconciliator' label='对账人员' width='140' align='center' show-overflow-tooltip />
-        <el-table-column label='操作' width='360' align='center'>
+        <el-table-column label='操作' width='360' align='center' fixed="right">
           <template slot-scope='scope'>
             <!--            <el-tooltip placement='bottom' effect='light'>
                           <div slot='content'>
