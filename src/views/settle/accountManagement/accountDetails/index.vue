@@ -206,6 +206,10 @@
           </el-table-column>
           <el-table-column prop='ledgeNumber' label='提交台账批次' align='center'
                            min-width='100px'/>
+          <el-table-column prop='TZTZBatch' label='调整台账批次' align='center'
+                           min-width='100px'/>
+          <el-table-column prop='RYJSBatch' label='燃油结算批次' align='center'
+                           min-width='100px'/>
           <el-table-column label='操作' width='150px' align='center'>
             <template slot-scope="scope">
               <el-button size='small' type='primary' @click='submitBtn(scope.row)'>提交调账
