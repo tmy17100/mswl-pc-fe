@@ -103,7 +103,7 @@
             background
             :page-sizes='[10, 20, 30, 40]'
             layout='total, sizes, prev, pager, next, jumper'
-            :total='cabinTotal'
+            :total='total'
             @size-change='contractSizeChange'
             @current-change='contractCurrentChange'
             :current-page.sync='page'
@@ -152,7 +152,7 @@ import {getAccountCollectDetail, getAccountPageList} from '@/service/account';
         },
         page: 1,
         rows: 10,
-        cabinTotal: 0,
+        total: 0,
         plate: ''
       };
     },
@@ -169,7 +169,7 @@ import {getAccountCollectDetail, getAccountPageList} from '@/service/account';
       dialogClose() {
         this.dialogVisible = false;
         this.tableData = [];
-        this.cabinTotal = 0;
+        this.total = 0;
       },
       getType(type) {
         switch (type) {
@@ -354,16 +354,13 @@ import {getAccountCollectDetail, getAccountPageList} from '@/service/account';
           this.tableLoading = false;
           this.$nextTick(() => {
             this.$set(this, 'tableData', res.data);
-            this.cabinTotal = res.total;
+            this.total = res.total;
           });
         }else {
           const {
             status,
             message,
-            data:[
-              records,
-              total
-            ],
+            data
           } = await getAccountCollectDetail({
             ...this.searchForm,
             page: this.page,
@@ -372,8 +369,8 @@ import {getAccountCollectDetail, getAccountPageList} from '@/service/account';
           if (status !== 0) return this.$message.warning(message);
           this.tableLoading = false;
           this.$nextTick(() => {
-            this.$set(this, 'tableData', records);
-            this.cabinTotal = total;
+            this.$set(this, 'tableData', data.records);
+            this.total = data.total;
           });
         }
       },
