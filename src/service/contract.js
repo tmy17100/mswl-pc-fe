@@ -1,5 +1,8 @@
 import fetch from '@/config/fetch';
 
+
+export const updatePersonnel = (data) => fetch('/platform/othercost/updatePersonnel', data, 'POST');
+
 /**
  * 合同类型配置
  */
@@ -24,9 +27,9 @@ export const priceReviewUpdate = (data) => fetch('/platform/busi/priceReview/upd
 // 新增
 export const priceReviewAdd = (data) => fetch('/platform/busi/priceReview/add', data, 'POST');
 //详情查询
-export const priceReviewDetail = (id) => fetch(`/platform/busi/priceReview/detail`, id, 'GET');
+export const priceReviewDetail = (id) => fetch('/platform/busi/priceReview/detail', id, 'GET');
 //取消申请
-export const priceReviewCancelApplyFor = (id) => fetch(`/platform/busi/priceReview/cancelApplyFor`, id, 'GET');
+export const priceReviewCancelApplyFor = (id) => fetch('/platform/busi/priceReview/cancelApplyFor', id, 'GET');
 
 /**
  * 日常考核

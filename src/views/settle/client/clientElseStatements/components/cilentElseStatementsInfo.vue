@@ -155,6 +155,7 @@
                   <template slot-scope='scope'>{{ scope.row.costTime | timeFormat }}
                   </template>
                 </el-table-column>
+                <el-table-column prop='standingBookMonth' label='台账月' align='center' />
                 <el-table-column prop='taxRate' label='税率(%)' align='center' />
                 <el-table-column prop='costAmount' label='含税价' align='center' />
                 <el-table-column prop='excludingTaxAmount' label='不含税价' align='center' />

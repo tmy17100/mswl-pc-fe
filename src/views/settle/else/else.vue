@@ -67,22 +67,22 @@
           type="date"
           placeholder="结束日期" />
       </div>
-<!--      <div class="navContainer" style="width: 270px">-->
-<!--        <p>是否生成对账单：</p>-->
-<!--        <el-select-->
-<!--          v-model="isReconciliation"-->
-<!--          filterable-->
-<!--          clearable-->
-<!--          size="mini"-->
-<!--          style="width: 150px"-->
-<!--          placeholder="请选择是否生成对账单">-->
-<!--          <el-option-->
-<!--            v-for="item in auditOptions"-->
-<!--            :key="item.val"-->
-<!--            :label="item.label"-->
-<!--            :value="item.val" />-->
-<!--        </el-select>-->
-<!--      </div>-->
+      <!--      <div class="navContainer" style="width: 270px">-->
+      <!--        <p>是否生成对账单：</p>-->
+      <!--        <el-select-->
+      <!--          v-model="isReconciliation"-->
+      <!--          filterable-->
+      <!--          clearable-->
+      <!--          size="mini"-->
+      <!--          style="width: 150px"-->
+      <!--          placeholder="请选择是否生成对账单">-->
+      <!--          <el-option-->
+      <!--            v-for="item in auditOptions"-->
+      <!--            :key="item.val"-->
+      <!--            :label="item.label"-->
+      <!--            :value="item.val" />-->
+      <!--        </el-select>-->
+      <!--      </div>-->
       <div class="navContainer" style="width: 240px">
         <p>生成对账单：</p>
         <el-select v-model="typeIpt" filterable size="mini" style="width: 150px">
@@ -249,13 +249,17 @@
           <el-table-column prop="isStatement" label="生成对账单" min-width="80" align="center">
             <span slot-scope="scope">{{ scope.row.isStatement === 1 ? '是' : '否' }}</span>
           </el-table-column>
-          <el-table-column prop='actNo' label='对账单编号' width='160px' align='center'
-                           show-overflow-tooltip/>
+          <el-table-column
+            prop="actNo"
+            label="对账单编号"
+            width="160px"
+            align="center"
+            show-overflow-tooltip />
           <el-table-column prop="title" label="对账单标题" align="center" />
           <el-table-column prop="createBy" label="录入人" align="center" />
-          <el-table-column prop="code" label="台账生成编号" align="center" width="130"/>
+          <el-table-column prop="code" label="台账生成编号" align="center" width="130" />
           <el-table-column prop="settlementPersonnel" label="结算人员" align="center" />
-          <el-table-column label="操作" width="530" align="center">
+          <el-table-column label="操作" width="530" align="center" fixed="right">
             <template slot-scope="scope">
               <el-button size="mini" type="primary" @click="detailClick(scope.row.id)"
                 >详情
@@ -297,7 +301,7 @@
                 size="mini"
                 type="primary"
                 @click="cancelReferClick(scope.row.id)"
-              >取消对账
+                >取消对账
               </el-button>
               <el-button
                 size="mini"
@@ -307,6 +311,12 @@
               </el-button>
               <el-button size="mini" type="primary" @click="addAttachmentClick(scope.row)"
                 >添加附件
+              </el-button>
+              <el-button
+                size="mini"
+                type="primary"
+                @click="onClickEditSettlementPersonnel(scope.row)"
+                >修改结算人员
               </el-button>
             </template>
           </el-table-column>
@@ -422,7 +432,8 @@
                 type="text"
                 placeholder="请输入内容"
                 v-model="modifyData.settlementPersonnel"
-                size="mini" />
+                size="mini"
+                :disabled="dialogTitle == '添加其他费用' ? false : true" />
             </el-form-item>
           </div-border>
           <div-border label="上传附件" :is-need="true">
@@ -804,6 +815,17 @@
         </div>
       </el-form>
     </el-dialog>
+    <el-dialog title="修改结算人员" :visible.sync="dialogFormVisibleEditSP" width="600px" @close="handleCloseEditSP">
+      <el-form :model="formEditSP" label-width="90px" style="margin-top: 20px;" :rules="rulesEditSP" ref="formEditSP">
+        <el-form-item label="结算人员" prop="settlementPersonnel">
+          <el-input v-model="formEditSP.settlementPersonnel" autocomplete="off"></el-input>
+        </el-form-item>
+      </el-form>
+      <div slot="footer" class="btnContainer">
+        <el-button @click="dialogFormVisibleEditSP = false" size="medium">取 消</el-button>
+        <el-button type="primary" @click="onClickSureEditSP" size="medium" :loading="loadingSureEditSP">确 定</el-button>
+      </div>
+    </el-dialog>
   </div>
 </template>
 
@@ -822,7 +844,10 @@
     getReconciliation,
     settlementId,
     addStandingBookMonth,
-    addAttachment, cancelRefer, generateAccount,
+    addAttachment,
+    cancelRefer,
+    generateAccount,
+    updatePersonnel,
   } from '@/service/contract';
   import { highwayLineSelectList, highwayLineSelectWaterSupplier } from '@/service/financial';
   import { assignVehicle, supplierListSelectPort } from '@/service/vehiclelog';
@@ -836,7 +861,7 @@
   import consignorAccount from '@/views/settle/entrust/components/consignorAccount.vue';
   import elseAddAccount from '@/views/settle/else/components/elseAddAccount.vue';
   import refuteResourcesCarAccount from '@/views/settle/supplier/components/refuteResourcesCarAccount.vue';
-  import {generateAccountByDifference} from "@/service/account";
+  import { generateAccountByDifference } from '@/service/account';
 
   export default {
     components: {
@@ -849,6 +874,17 @@
     },
     data() {
       return {
+        rulesEditSP: {
+          settlementPersonnel: [
+            { required: true, message: '请输入结算人员', trigger: 'blur' }
+          ],
+        },
+        loadingSureEditSP: false,
+        formEditSP: {
+          id: '',
+          settlementPersonnel: '',
+        },
+        dialogFormVisibleEditSP: false,
         id: '',
         uploadUrl: baseUrl + '/web/attachmentFtp/upload',
         uploadData: {
@@ -1157,7 +1193,7 @@
     computed: {},
     created() {
       this.searchBtn();
-    this.feeIds();
+      this.feeIds();
       let token = getSessionStore('token');
       this.importUrl = baseUrl + `/platform/othercost/import?access_token=${token}`;
     },
@@ -1167,6 +1203,31 @@
       });
     },
     methods: {
+      handleCloseEditSP() {
+        this.$refs.formEditSP.resetFields();
+      },
+      async onClickSureEditSP() {
+        this.loadingSureEditSP = true;
+        // console.log(this.formEditSP);
+        const res = await updatePersonnel(this.formEditSP);
+        console.log(res);
+        if (res.status !=0) {
+          this.$message.error(res.message);
+          this.loadingSureEditSP = false;
+        } else {
+          this.$message.success(res.message);
+          this.loadingSureEditSP = false;
+          this.searchBtn();
+          this.dialogFormVisibleEditSP = false;
+        }
+      },
+      onClickEditSettlementPersonnel(row) {
+        // console.log('id: ', row.id);
+        // console.log('settlementPersonnel: ', row.settlementPersonnel);
+        this.formEditSP.id = row.id;
+        this.formEditSP.settlementPersonnel = row.settlementPersonnel;
+        this.dialogFormVisibleEditSP = true;
+      },
       handleChange(id, idx) {
         this.id = idx;
       },
@@ -1297,7 +1358,7 @@
                     settlementPersonnel: this.modifyData.settlementPersonnel,
                     attachmentIdStr: this.modifyData.attachmentIdStr || '', //附件id
                     id: this.ids,
-                    offlineNumber: this.modifyData.offlineNumber
+                    offlineNumber: this.modifyData.offlineNumber,
                   };
                   this.otherinvoicingModifications(data);
                 }
@@ -1333,7 +1394,7 @@
                     settlementPersonnel: this.modifyData.settlementPersonnel,
                     attachmentIdStr: this.modifyData.attachmentIdStr || '', //附件id
                     id: this.ids,
-                    offlineNumber: this.modifyData.offlineNumber
+                    offlineNumber: this.modifyData.offlineNumber,
                   };
                   this.otherinvoicingModifications(data);
                 }
@@ -1727,40 +1788,37 @@
             this.$refs.accountState.init(this.checkTableData);
           });
           this.importShow = false;
-          this.$refs.multipleTable.clearSelection()
+          this.$refs.multipleTable.clearSelection();
         });
       },
       //生成台账
-    async  standingBookBtn(){
-      const id = this.checkTableData.map(item => item.id)
-      const idString = id.join(',')
-      this.importLoading = true
-      const {
-        status,
-        message,
-      } = await generateAccount({
-        id: idString,
-        page: this.page,
-        row: this.size,
-        costNum: this.shipIpt, //费用编号
-        companyType: this.voyageIpt, //公司类型
-        companyName: this.numberIpt, //公司名称
-        costTypeId: this.batchIpt, //费用类型
-        // isReconciliation: this.isReconciliation, // 审核状态
-        startTime: this.timeIpt[0] === undefined ? '' : this.timeIpt[0], //开始时间
-        endTime: this.timeIpt[1] === undefined ? '' : this.timeIpt[1], //结束时间
-        isStatement: this.typeIpt, //是否生成对账单
-        isStandingBook: this.isStandingBook,
-        settlementPersonnel: this.settlementPersonnel,
-        createBy: this.createBy,
-        standingBookMonth: this.standingBookMonthi,
-        auditType: this.auditTypei,
-        code: this.code,
-      });
-        this.importLoading = false
-        if (status !== 0) return this.$message.warning(message)
+      async standingBookBtn() {
+        const id = this.checkTableData.map(item => item.id);
+        const idString = id.join(',');
+        this.importLoading = true;
+        const { status, message } = await generateAccount({
+          id: idString,
+          page: this.page,
+          row: this.size,
+          costNum: this.shipIpt, //费用编号
+          companyType: this.voyageIpt, //公司类型
+          companyName: this.numberIpt, //公司名称
+          costTypeId: this.batchIpt, //费用类型
+          // isReconciliation: this.isReconciliation, // 审核状态
+          startTime: this.timeIpt[0] === undefined ? '' : this.timeIpt[0], //开始时间
+          endTime: this.timeIpt[1] === undefined ? '' : this.timeIpt[1], //结束时间
+          isStatement: this.typeIpt, //是否生成对账单
+          isStandingBook: this.isStandingBook,
+          settlementPersonnel: this.settlementPersonnel,
+          createBy: this.createBy,
+          standingBookMonth: this.standingBookMonthi,
+          auditType: this.auditTypei,
+          code: this.code,
+        });
+        this.importLoading = false;
+        if (status !== 0) return this.$message.warning(message);
         this.$message.success(message);
-        this.$refs.multipleTable.clearSelection()
+        this.$refs.multipleTable.clearSelection();
       },
       // 多选事件触发
       handleCurrentChange1(val) {
@@ -1889,7 +1947,7 @@
         this.billSearch();
       },
       //取消对账
-      cancelReferClick(id){
+      cancelReferClick(id) {
         this.$confirm('确定要取消对账吗？', '提示', {
           confirmButtonText: '确定',
           cancelButtonText: '取消',
@@ -1907,7 +1965,10 @@
       confirmBtn(id, standingBookMonth) {
         //打开弹窗
         this.ledgerVisible = true;
-        this.standingBookMonth = standingBookMonth.slice(0, standingBookMonth.length-2) + '-' + standingBookMonth.slice(standingBookMonth.length-2, standingBookMonth.length)
+        this.standingBookMonth =
+          standingBookMonth.slice(0, standingBookMonth.length - 2) +
+          '-' +
+          standingBookMonth.slice(standingBookMonth.length - 2, standingBookMonth.length);
         this.settlement = id;
         // this.searchBtn();
       },

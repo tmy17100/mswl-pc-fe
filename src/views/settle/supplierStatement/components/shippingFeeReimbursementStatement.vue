@@ -475,6 +475,7 @@
                     </template>
                   </el-table-column>
                   <el-table-column prop='taxRate' label='税率(%)' align='center'/>
+                  <el-table-column prop='standingBookMonth' label='台账月' align='center' width="90px"/>
                   <el-table-column prop='taxContractPrice' label='含税合同价' align='center' show-overflow-tooltip/>
                   <el-table-column prop='taxPreparePrice' label='含税预结算价' align='center'
                                    show-overflow-tooltip/>

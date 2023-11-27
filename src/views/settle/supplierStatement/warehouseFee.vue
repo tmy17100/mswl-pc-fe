@@ -306,6 +306,7 @@
                   <el-table-column prop='waybillNo' align='center' label='运单编号' width='130px' show-overflow-tooltip />
                   <el-table-column prop='frameNumber' align='center' label='车架号' width='130px' show-overflow-tooltip />
                   <el-table-column prop='taxRate' align='center' label='税率' show-overflow-tooltip />
+                  <el-table-column prop='standingBookMonth' align='center' label='台账月' show-overflow-tooltip />
                   <el-table-column prop='taxPrice' align='center' label='含税单价' show-overflow-tooltip />
                   <el-table-column prop='price' align='center' label='不含税单价' show-overflow-tooltip />
                   <el-table-column prop='taxAdjustPrice' label='含税调整金额' align='center' show-overflow-tooltip />

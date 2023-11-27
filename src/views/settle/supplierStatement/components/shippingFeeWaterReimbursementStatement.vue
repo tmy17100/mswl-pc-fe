@@ -465,6 +465,7 @@
                   <el-table-column prop='frameNumber' label='车架号' width='130' align='center'/>
                   <el-table-column prop='brandName' label='品牌' align='center'/>
                   <el-table-column prop='modelName' label='型号' align='center'/>
+                  <el-table-column prop='standingBookMonth' label='台账月' align='center'/>
                   <el-table-column prop='plannedDate' label='计划日期' align='center'>
                     <template slot-scope='scope'>{{ scope.row.plannedDate |formatTime }}
                     </template>
