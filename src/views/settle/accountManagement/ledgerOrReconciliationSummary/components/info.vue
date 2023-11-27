@@ -59,6 +59,25 @@
             style='width: 100%'
             border
             :header-cell-style='headerCellStyle'
+            v-else-if="this.plate === 2"
+          >
+            <el-table-column prop='standingBookMonth' label='台账月' align='center' min-width='100px' />
+            <el-table-column prop='consignorName' label='委托商' align='center' min-width='240px' />
+            <el-table-column prop='srRate' label='收入税率' align='center' min-width='100px'/>
+            <el-table-column prop='taxSrPrice' label='收入总金额' align='center' min-width='100px'/>
+            <el-table-column prop='consignorNum' label='收入运费数量' align='center' min-width='100px' />
+            <el-table-column prop='workType' label='费用类型' align='center' min-width='100px' />
+            <el-table-column prop='supplierName' label='供应商' align='center' min-width='100px' />
+            <el-table-column prop='ZcRate' label='支出税率' align='center' min-width='100px'/>
+            <el-table-column prop='taxZcPrice' label='支出总金额' align='center' min-width='100px' />
+            <el-table-column prop='supplierNum' label='供应商数量' align='center' min-width='100px' />
+          </el-table>
+          <el-table
+            v-loading='tableLoading'
+            :data='tableData'
+            style='width: 100%'
+            border
+            :header-cell-style='headerCellStyle'
             :span-method='objectSpanMethod'
             v-else
           >
@@ -105,7 +124,7 @@
 </template>
 
 <script>
-import {getAccountCollectDetail, getAccountPageList} from '@/service/account';
+import {getAccountCoDetail, getAccountCollectDetail, getAccountPageList} from '@/service/account';
   import { getSessionStore } from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
 
@@ -116,8 +135,8 @@ import {getAccountCollectDetail, getAccountPageList} from '@/service/account';
         dialogVisible: false,
         dialogTitle: '',
         from: {
-          companyName: '',
-          companyType: '',
+          consignorName: '',
+          supplierName: '',
           standingBookMonth: '',
           summaryId: ''
         },
@@ -151,6 +170,7 @@ import {getAccountCollectDetail, getAccountPageList} from '@/service/account';
         this.searchForm.summaryId = rowId;
         this.from.summaryId = rowId
         this.plate = plate
+        console.log(this.plate)
         this.defaultSearchForm = JSON.parse(JSON.stringify(this.searchForm));
         this.dialogVisible = true;
         this.searchBtn();
@@ -367,6 +387,19 @@ import {getAccountCollectDetail, getAccountPageList} from '@/service/account';
             this.tableData = res.data.records
             this.total = res.data.total;
           });
+        }else if (this.plate === 2) {
+          this.tableLoading = true;
+          const res = await getAccountCoDetail({
+            ...this.from,
+            page: this.page,
+            rows: this.rows
+          });
+          this.tableLoading = false;
+          if (res.status !== 0) return this.$message.warning(res.message);
+          this.$nextTick(() => {
+            this.tableData = res.data.records
+            this.total = res.data.total;
+          });
         }else {
           this.tableLoading = true;
           const {
@@ -402,6 +435,14 @@ import {getAccountCollectDetail, getAccountPageList} from '@/service/account';
           window.exportExcel(`${baseUrl}/platform/otherCost/standingBook/exportXls?access_token=${token}`, {
             ...this.from,
           }, '财务台账汇总表');
+        }else if (this.plate === 2) {
+          const {
+            standingBookMonth,
+            consignorName,
+            supplierName,
+            summaryId
+          } = this.from;
+          window.location.href = `${baseUrl}/platform/settlement/portAndWarehouse/accountCollect/export?access_token=${token}&standingBookMonth=${standingBookMonth}&consignorName=${consignorName}&supplierName=${supplierName}&summaryId=${summaryId}`;
         }else {
           const {
             standingBookMonth,
