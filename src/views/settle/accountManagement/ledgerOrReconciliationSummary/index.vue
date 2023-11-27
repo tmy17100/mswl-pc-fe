@@ -253,8 +253,8 @@ import {editTheLedgerCode, pageSbmCountList} from '@/service/account';
             total,
           },
         } = await pageSbmCountList(this.searchForm);
-        if (status !== 0) return this.$message.warning(message);
         this.tableLoading = false;
+        if (status !== 0) return this.$message.warning(message);
         this.tableData = records;
         this.total = total;
       },

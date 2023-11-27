@@ -42,16 +42,16 @@
           >
             <el-table-column prop='standingBookMonth' label='台账月' align='center' min-width='100px' />
             <el-table-column prop='consignorName' label='委托商' align='center' min-width='240px' />
-            <el-table-column prop='costTypeNameC' label='费用类型' align='center' min-width='100px'/>
-            <el-table-column prop='costNumC' label='费用数量' align='center' min-width='100px' />
-            <el-table-column prop='costAmountC' label='费用金额' align='center' min-width='100px' />
-            <el-table-column prop='taxRateC' label='税率' align='center' min-width='100px'/>
+            <el-table-column prop='srCostTypeName' label='收入费用类型' align='center' min-width='100px'/>
+            <el-table-column prop='zcCostTypeName' label='支出费用类型' align='center' min-width='100px'/>
+            <el-table-column prop='srCostNum' label='收入费用数量' align='center' min-width='100px' />
+            <el-table-column prop='zcCostNum' label='收入费用数量' align='center' min-width='100px' />
+            <el-table-column prop='srTaxRate' label='收入税率' align='center' min-width='100px'/>
+            <el-table-column prop='zcTaxRate' label='支出税率' align='center' min-width='100px'/>
+            <el-table-column prop='srCostAmount' label='收入费用金额' align='center' min-width='100px' />
+            <el-table-column prop='zcCostAmount' label='支出费用金额' align='center' min-width='100px' />
             <el-table-column prop='offlineNumber' label='线下审批号' align='center' min-width='100px' />
             <el-table-column prop='supplierName' label='供应商' align='center' min-width='100px' />
-            <el-table-column prop='costTypeNameS' label='费用类型' align='center' min-width='100px'/>
-            <el-table-column prop='costNumS' label='费用数量' align='center' min-width='100px' />
-            <el-table-column prop='costAmountS' label='费用金额' align='center' min-width='100px' />
-            <el-table-column prop='taxRateS' label='税率' align='center' min-width='100px' />
           </el-table>
           <el-table
             v-loading='tableLoading'
@@ -119,6 +119,7 @@ import {getAccountCollectDetail, getAccountPageList} from '@/service/account';
           companyName: '',
           companyType: '',
           standingBookMonth: '',
+          summaryId: ''
         },
         searchForm: {
           actualSbm: '',
@@ -148,6 +149,7 @@ import {getAccountCollectDetail, getAccountPageList} from '@/service/account';
         submitType ? this.dialogTitle = '财务调账--汇总表' : this.dialogTitle = '财务台账--汇总表';
         this.searchForm.submitType = submitType;
         this.searchForm.summaryId = rowId;
+        this.from.summaryId = rowId
         this.plate = plate
         this.defaultSearchForm = JSON.parse(JSON.stringify(this.searchForm));
         this.dialogVisible = true;
@@ -207,11 +209,43 @@ import {getAccountCollectDetail, getAccountPageList} from '@/service/account';
             value: 'consignorName',
           },
           {
+            columnIndex: 2,
+            value: 'srCostTypeName',
+          },
+          {
+            columnIndex: 3,
+            value: 'zcCostTypeName',
+          },
+          {
+            columnIndex: 4,
+            value: 'srCostNum',
+          },
+          {
+            columnIndex: 5,
+            value: 'zcCostNum',
+          },
+          {
             columnIndex: 6,
-            value: 'offlineNumber',
+            value: 'srTaxRate',
           },
           {
             columnIndex: 7,
+            value: 'zcTaxRate',
+          },
+          {
+            columnIndex: 8,
+            value: 'srCostAmount',
+          },
+          {
+            columnIndex: 9,
+            value: 'zcCostAmount',
+          },
+          {
+            columnIndex: 10,
+            value: 'offlineNumber',
+          },
+          {
+            columnIndex: 11,
             value: 'supplierName',
           },
         ];
@@ -330,8 +364,8 @@ import {getAccountCollectDetail, getAccountPageList} from '@/service/account';
           this.tableLoading = false;
           if (res.status !== 0) return this.$message.warning(res.message);
           this.$nextTick(() => {
-            this.$set(this, 'tableData', res.data);
-            this.total = res.total;
+            this.tableData = res.data.records
+            this.total = res.data.total;
           });
         }else {
           this.tableLoading = true;
@@ -347,7 +381,7 @@ import {getAccountCollectDetail, getAccountPageList} from '@/service/account';
           this.tableLoading = false;
           if (status !== 0) return this.$message.warning(message);
           this.$nextTick(() => {
-            this.$set(this, 'tableData', data.records);
+            this.tableData = data.records
             this.total = data.total;
           });
         }
@@ -365,12 +399,9 @@ import {getAccountCollectDetail, getAccountPageList} from '@/service/account';
       exportData() {
         let token = getSessionStore('token');
         if(this.plate === 3){
-          const {
-            standingBookMonth,
-            companyType,
-            companyName,
-          } = this.from;
-          window.location.href = `${baseUrl}/platform/otherCost/standingBook/exportXls?access_token=${token}&standingBookMonth=${standingBookMonth}&companyType=${companyType}&companyName=${companyName}`;
+          window.exportExcel(`${baseUrl}/platform/otherCost/standingBook/exportXls?access_token=${token}`, {
+            ...this.from,
+          }, '财务台账汇总表');
         }else {
           const {
             standingBookMonth,
