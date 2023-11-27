@@ -219,17 +219,17 @@ import {getAccountCollectDetail, getAccountPageList} from '@/service/account';
           {
             columnIndex: 1,
             value: 'companyName',
-            anotherValue: null, // or another value if applicable
+            anotherValue: null,
           },
           {
             columnIndex: 6,
             value: 'offlineNumber',
-            anotherValue: null, // or another value if applicable
+            anotherValue: null,
           },
           {
             columnIndex: 7,
             value: 'companyName',
-            anotherValue: null, // or another value if applicable
+            anotherValue: null,
           },
         ];
 
@@ -244,7 +244,6 @@ import {getAccountCollectDetail, getAccountPageList} from '@/service/account';
           }
         }
       },
-      // 根据是否有相同数据返回一个如[2,0,3,0,0]格式的数组(公共的)
       // 根据是否有相同数据返回一个如[2,0,3,0,0]格式的数组(公共的)
       filterDatas(arr, value1, value2) {
         let spanOneArr = [];
