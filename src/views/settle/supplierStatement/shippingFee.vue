@@ -222,7 +222,7 @@
               </el-tooltip>
             </div>
           </el-table-column>
-          <el-table-column prop='counts' label='数量' align='center'  width="90px"/>
+          <!-- <el-table-column prop='counts' label='数量' align='center'  width="90px"/> -->
           <el-table-column
             prop="settlementPrice"
             label="结算金额（含税）"
