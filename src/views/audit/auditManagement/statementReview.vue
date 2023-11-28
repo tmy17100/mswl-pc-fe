@@ -74,6 +74,7 @@
         <el-table
           v-loading='tableLoad'
           :data='TableData'
+          ref="listTable"
           style='width: 100%'
           border
           stripe
@@ -84,7 +85,10 @@
           background: '#E8E8E8'
           }"
           :cell-style="{'color':'#7F7F7F','font-size':'13px','height':'52px',}"
+          :reserve-selection='true'
+          @selection-change='selectionDataChange'
         >
+          <el-table-column type='selection' align='center' min-width='50' />
           <el-table-column label='序号' align='center' width='50px' type='index'/>
           <el-table-column label='对账单编号' prop='settNo' align='center' show-overflow-tooltip/>
           <el-table-column label='标题' prop='title' align='center' show-overflow-tooltip/>
@@ -99,7 +103,7 @@
               {{ scope.row.settType === 1 ? '合同价' : '预结算价' }}
             </template>
           </el-table-column>
-          <el-table-column label='供应商' align='center' show-overflow-tooltip width='240px'>
+          <el-table-column label='供应商' align='center' show-overflow-tooltip width='150px'>
             <div slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
               {{ scope.row.companyNameNew }}
               <!-- 判断委托商是否 与原委托商相同  不同则展示         -->
@@ -113,13 +117,13 @@
           </el-table-column>
           <el-table-column label='数量' prop='num' align='center' show-overflow-tooltip/>
           <el-table-column label='运费金额（含税）' prop='settlementPrice' align='center'
-                           show-overflow-tooltip width='240px'/>
+                           show-overflow-tooltip width='140px'/>
           <el-table-column label='油价联动金额' prop='oilPrice' align='center' show-overflow-tooltip
-                           width='240px'/>
+                           width='100px'/>
           <el-table-column label='其他费用金额（含税）' prop='otherPrice' align='center'
-                           show-overflow-tooltip width='240px'/>
+                           show-overflow-tooltip width='140px'/>
           <el-table-column label='合计金额（含税）' prop='taxPrice' align='center'
-                           show-overflow-tooltip width='240px'/>
+                           show-overflow-tooltip width='140px'/>
           <el-table-column label='税率' prop='taxRate' align='center' show-overflow-tooltip/>
           <el-table-column label='账单生成时间' prop='createTime' align='center'
                            show-overflow-tooltip/>
@@ -550,6 +554,7 @@ export default {
         page: 1,
         rows: 10,
       },
+      checkTableData: [], // 列表选中数据
     };
   },
   watch: {
@@ -667,6 +672,9 @@ export default {
       this.detailDialogVisible = false;
       this.activeName = 'first';
     },
+    selectionDataChange(selection) {
+      this.checkTableData = selection;
+    },
     async detailClick(id, type) {
       this.basicType = type;
       const {
@@ -719,7 +727,9 @@ export default {
     // 导出数据
     exportData() {
       let token = getSessionStore('token');
+      const ids = this.checkTableData.map(item => item.id);
       const exportParams = {
+        id: ids,
         type: this.queryForm.type,
         settType: this.queryForm.settType,
         settNo: this.queryForm.settNo,
@@ -730,7 +740,13 @@ export default {
         status: this.queryForm.status,
         // reconciliator: this.queryForm.reconciliator,
       };
-      window.exportExcel(baseUrl + `/platform/customer/accountPrice/export?access_token=${token}`, exportParams, '对账单复核');
+      window.exportExcel(baseUrl + `/platform/customer/accountPrice/exportStatementReview?access_token=${token}`, exportParams, '对账单复核');
+      this.clearCheckTableData()
+    },
+    clearCheckTableData() {
+      this.$refs.listTable.clearSelection();
+      this.checkTableData = [];
+      this.getStatementAuditList();
     },
     // 结算费用条数
     detailSizeChange(size) {
