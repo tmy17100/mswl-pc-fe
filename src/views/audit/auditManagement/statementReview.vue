@@ -128,7 +128,7 @@
                            show-overflow-tooltip/>
           <el-table-column label='发票金额' prop='invoiceTaxPrice' align='center'
                            show-overflow-tooltip/>
-          <el-table-column label='税率' prop='invoiceTaxRate' align='center' show-overflow-tooltip/>
+          <el-table-column label='发票税率' prop='invoiceTaxRate' align='center' show-overflow-tooltip/>
           <el-table-column label='状态' prop='status' align='center' show-overflow-tooltip>
             <template slot-scope='scope'>
               {{ scope.row.status | accountStatus }}
