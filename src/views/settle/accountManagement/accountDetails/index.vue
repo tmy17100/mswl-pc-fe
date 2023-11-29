@@ -176,7 +176,7 @@
                            min-width='180px'/>
           <el-table-column prop='arrivePlacePort' label='交车地' align='center' min-width='180px'/>
           <el-table-column prop='plannedDate2' label='计划/作业时间' align='center'
-                           min-width='100px'>
+                           min-width='100px'/>
             <el-table-column prop='deliveryDate2' label='交车时间' align='center'
                              min-width='100px'>
             <template slot-scope='scope'>
@@ -211,8 +211,8 @@
           </el-table-column>
           <el-table-column prop='ledgeNumber' label='提交台账批次' align='center'
                            min-width='100px'/>
-          <el-table-column prop='TZTZBatch' label='调整台账批次' align='center'
-                           min-width='100px'/>
+<!--          <el-table-column prop='TZTZBatch' label='调整台账批次' align='center'
+                           min-width='100px'/>-->
           <el-table-column prop='RYJSBatch2' label='燃油结算批次' align='center'
                            min-width='100px'/>
           <el-table-column label='操作' width='150px' align='center'>
