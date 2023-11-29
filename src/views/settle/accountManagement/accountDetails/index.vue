@@ -130,6 +130,7 @@
           <el-table-column prop='arrivePort' label='交车港' align='center' min-width='100px'/>
           <el-table-column prop='arrivePlace' label='交车地' align='center' min-width='180px'/>
           <el-table-column prop='plannedDate' label='计划时间' align='center' min-width='100px'/>
+          <el-table-column prop='deliveryDate1' label='计划时间' align='center' min-width='100px'/>
           <el-table-column prop='transType' label='运输方式' align='center' min-width='100px'>
             <template slot-scope='scope'>
               {{
@@ -148,6 +149,8 @@
                            min-width='140px'/>
           <el-table-column prop='freightSettNo' label='收入对账单号' align='center'
                            min-width='120px'/>
+          <el-table-column prop='RYJSBatch1' label='燃油结算批次' align='center'
+                           min-width='120px'/>
           <el-table-column prop='taxActualPrice' label='实际结算含税运费' align='center'
                            min-width='140px'/>
           <el-table-column prop='actualSettType' label='实际结算方式' align='center'
@@ -162,7 +165,7 @@
                            min-width='100px'/>
           <el-table-column prop='zxPriceDiffer' label='装卸费差额' align='center'
                            min-width='100px'/>
-          <el-table-column prop='isAdjustIncome' label='是否提交收入调账' align='center'
+          <el-table-column prop='TZTZBatch1' label='收入调账批次' align='center'
                            min-width='100px'>
             <template slot-scope='scope'>
               {{ scope.row.isAdjustIncome ? '是' : '否' }}
@@ -174,6 +177,8 @@
           <el-table-column prop='arrivePlacePort' label='交车地' align='center' min-width='180px'/>
           <el-table-column prop='plannedDate2' label='计划/作业时间' align='center'
                            min-width='100px'>
+            <el-table-column prop='deliveryDate2' label='交车时间' align='center'
+                             min-width='100px'>
             <template slot-scope='scope'>
               {{ scope.row.plannedDate2 ? scope.row.plannedDate2.substring(0, 10) : '--' }}
             </template>
@@ -198,7 +203,7 @@
               {{ scope.row.isAccount  ? '是' : '否' }}
             </template>
           </el-table-column>
-          <el-table-column prop='isAdjust' label='是否提交支出调账' align='center'
+          <el-table-column prop='TZTZBatch2' label='支出调账批次' align='center'
                            min-width='100px'>
             <template slot-scope='scope'>
               {{ scope.row.isAdjust   ? '是' : '否' }}
@@ -208,7 +213,7 @@
                            min-width='100px'/>
           <el-table-column prop='TZTZBatch' label='调整台账批次' align='center'
                            min-width='100px'/>
-          <el-table-column prop='RYJSBatch' label='燃油结算批次' align='center'
+          <el-table-column prop='RYJSBatch2' label='燃油结算批次' align='center'
                            min-width='100px'/>
           <el-table-column label='操作' width='150px' align='center'>
             <template slot-scope="scope">
