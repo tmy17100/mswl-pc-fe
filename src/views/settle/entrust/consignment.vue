@@ -559,7 +559,7 @@
   import ImportStatement from '@/views/settle/entrust/components/import-statement';
   import ConventionalCar from '@/views/settle/entrust/components/conventionalCar.vue';
   import ResourceVehicle from '@/views/settle/entrust/components/resourceVehicle.vue';
-  import { format } from 'echarts/lib/export';
+  // import { format } from 'echarts/lib/export';
 
   export default {
     components: {
