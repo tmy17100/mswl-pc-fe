@@ -229,9 +229,16 @@
           status,
           message,
         } = await getAccountDetail({
-          standingBookMonth: this.searchForm.standingBookMonth
+          standingBookMonth: this.searchForm.standingBookMonth,
+          waybillNo: this.searchForm.waybillNo,
+          frameNumber: this.searchForm.frameNumber,
+          consignorName: this.searchForm.consignorName,
+          supplierName: this.searchForm.supplierName,
+          isAdjust: this.searchForm.isAdjust,
+          brandName: this.searchForm.brandName,
+          typeStr: this.searchForm.typeStr,
+          isContactPrice: this.searchForm.isContactPrice
         });
-        console.log(this.searchForm.standingBookMonth)
         if (status !== 0) return this.$message.warning(message);
         this.$message.success(message);
         this.tableData = data.records;
