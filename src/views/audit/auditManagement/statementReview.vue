@@ -729,7 +729,7 @@ export default {
       let token = getSessionStore('token');
       const ids = this.checkTableData.map(item => item.id);
       const exportParams = {
-        id: ids,
+        ids: ids,
         type: this.queryForm.type,
         settType: this.queryForm.settType,
         settNo: this.queryForm.settNo,
