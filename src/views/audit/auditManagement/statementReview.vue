@@ -519,6 +519,13 @@ export default {
         { label: '提车费', value: 9, },
         { label: '委托商托运费对账单', value: 13, },
         { label: '供应商商托运费对账单', value: 14, },
+        { label: '常规车补结算对账单', value: 21, },
+        { label: '资源车补结算对账单', value: 22, },
+        { label: '港口库房补结算对账单', value: 26, },
+        { label: '公路补结算对账单', value: 23, },
+        { label: '水路补结算对账单', value: 24, },
+        { label: '操作费补结算对账单', value: 25, },
+        { label: '港口库房补结算对账单', value: 27, },
       ],
       total: 0,
       tableLoad: false,
@@ -599,6 +606,27 @@ export default {
           break;
         case 14:
           returnStr = '供应商托运费对账单';
+          break;
+        case 21:
+          returnStr = '常规车补结算对账单';
+          break;
+        case 22:
+          returnStr = '资源车补结算对账单';
+          break;
+        case 26:
+          returnStr = '港口库房补结算对账单';
+          break;
+        case 23:
+          returnStr = '公路补结算对账单';
+          break;
+        case 24:
+          returnStr = '水路补结算对账单';
+          break;
+        case 25:
+          returnStr = '操作费补结算对账单';
+          break;
+        case 27:
+          returnStr = '港口库房补结算对账单';
           break;
         default:
           returnStr = '--';
@@ -726,11 +754,32 @@ export default {
     },
     // 导出数据
     exportData() {
+      let flg = false;
+      if(this.checkTableData.length > 0) {
+        let temp = this.checkTableData[0].type;
+        this.checkTableData.forEach(item => {
+          if(item.type !== temp){
+            return flg = true;
+          }
+        })
+      }
+      if(flg) {
+        return this.$message.warning("只能选择同一环节数据！");
+      }
       let token = getSessionStore('token');
       const ids = this.checkTableData.map(item => item.id);
+      const types = this.checkTableData.map(item => item.type)
+      const typeArr = types.reduce((acc, cur) => {
+        const array = acc.find((item) => item.type === cur.type);
+        if (!array) {
+          acc.push(cur);
+        }
+        return acc;
+      }, []);
+      const type = typeArr.join(',')
       const exportParams = {
         ids: ids,
-        type: this.queryForm.type,
+        type: type,
         settType: this.queryForm.settType,
         settNo: this.queryForm.settNo,
         title: this.queryForm.title,
