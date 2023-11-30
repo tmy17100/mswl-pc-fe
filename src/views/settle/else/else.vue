@@ -213,8 +213,8 @@
             type="selection"
             align="center"
             width="50px"
-            :selectable="selectable"
             :reserve-selection="true" />
+<!--            :selectable="selectable"-->
           <el-table-column label="序号" align="center" width="50px" type="index" />
           <el-table-column prop="costNum" label="费用编号" align="center" show-overflow-tooltip />
           <el-table-column prop="standingBookMonth" label="台账月" align="center" />
@@ -1759,15 +1759,15 @@
       },
       //生成对账单
       createBtn() {
-        if (this.checkTableData.length <= 0)
-          return this.$message.warning('请至少选择一条结算数据！');
+        debugger
+        if (this.checkTableData.length <= 0) return this.$message.warning('请至少选择一条结算数据！');
         let companyFlag = false; // 公司名称
         let taxFlag = false; // 税率
         let reconciliationFlag = false; // 是否生成对账单
         if (this.checkTableData.length > 0) {
-          const { consignorId, taxRate } = this.checkTableData[0];
+          const { companyId, taxRate } = this.checkTableData[0];
           this.checkTableData.forEach(item => {
-            if (item.consignorId !== consignorId) {
+            if (item.companyId !== companyId) {
               companyFlag = true;
             }
             if (item.taxRate !== taxRate) {
@@ -1823,26 +1823,26 @@
       // 多选事件触发
       handleCurrentChange1(val) {
         this.checkTableData = val;
-        let Waybill = '';
-        if (val.length > 0) {
-          const array = val.filter((item, index) => {
-            // 取第一行
-            if (index === 0) Waybill = item.companyName;
-            // 赛选不等于第一行的数据
-            return Waybill !== item.companyName;
-          });
-          // 筛选  供应商相同数据
-          this.checkTableData = val.filter(item => Waybill === item.companyName);
-          // 与第一行不相等的数据
-          array.forEach(value => {
-            // 只有使用表格原数据，才会生效   从表格原数据中赛选
-            this.$message.warning('只能选择相同的公司');
-            this.$refs.multipleTable.toggleRowSelection(
-              this.TableDatas.find(item => value.id === item.id),
-              false,
-            );
-          });
-        }
+        // let Waybill = '';
+        // if (val.length > 0) {
+        //   const array = val.filter((item, index) => {
+        //     // 取第一行
+        //     if (index === 0) Waybill = item.companyName;
+        //     // 赛选不等于第一行的数据
+        //     return Waybill !== item.companyName;
+        //   });
+        //   // 筛选  供应商相同数据
+        //   this.checkTableData = val.filter(item => Waybill === item.companyName);
+        //   // 与第一行不相等的数据
+        //   array.forEach(value => {
+        //     // 只有使用表格原数据，才会生效   从表格原数据中赛选
+        //     this.$message.warning('只能选择相同的公司');
+        //     this.$refs.multipleTable.toggleRowSelection(
+        //       this.TableDatas.find(item => value.id === item.id),
+        //       false,
+        //     );
+        //   });
+        // }
       },
       handleCurrentChangeAll(val) {
         this.checkTableData = val;
