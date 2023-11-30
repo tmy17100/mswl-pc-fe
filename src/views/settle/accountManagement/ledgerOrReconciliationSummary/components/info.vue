@@ -133,17 +133,18 @@ import {getAccountCoDetail, getAccountCollectDetail, getAccountPageList} from '@
     data() {
       return {
         dialogVisible: false,
-        dialogTitle: '',
+        dialogTitle: '财务台账--汇总表',
         from: {
           consignorName: '',
           supplierName: '',
           standingBookMonth: '',
-          summaryId: ''
+          summaryId: '',
+          submitType: ''
         },
         searchForm: {
           actualSbm: '',
           summaryId: '',
-          submitType: 0,
+          submitType: '',
           standingBookMonth: '',
           consignorName: '',
           supplierName: '',
@@ -164,13 +165,18 @@ import {getAccountCoDetail, getAccountCollectDetail, getAccountPageList} from '@
       };
     },
     methods: {
-      dialogOpen(submitType, rowId, plate) {
-        submitType ? this.dialogTitle = '财务调账--汇总表' : this.dialogTitle = '财务台账--汇总表';
-        this.searchForm.submitType = submitType;
+      dialogOpen(type, rowId, plate) {
+        // type ? this.dialogTitle = '财务调账--汇总表' : this.dialogTitle = '财务台账--汇总表';
+        if (type === 1 ){
+          this.searchForm.submitType = 0
+          this.from.submitType = 0
+        }else if (type === 3 ) {
+          this.searchForm.submitType = 1
+          this.from.submitType = 1
+        }
         this.searchForm.summaryId = rowId;
         this.from.summaryId = rowId
         this.plate = plate
-        console.log(this.plate)
         this.defaultSearchForm = JSON.parse(JSON.stringify(this.searchForm));
         this.dialogVisible = true;
         this.searchBtn();

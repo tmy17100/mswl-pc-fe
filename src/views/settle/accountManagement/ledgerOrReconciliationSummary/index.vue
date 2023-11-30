@@ -118,7 +118,7 @@ import {editTheLedgerCode, pageSbmCountList} from '@/service/account';
           type: '',
           ledgerNumber: '',
           title: '',
-          submitType: 0,
+          submitType: '',
           page: 1,
           rows: 10,
         },
@@ -207,13 +207,13 @@ import {editTheLedgerCode, pageSbmCountList} from '@/service/account';
     },
     watch: {
       $route(to, from) {
-        this.searchForm.submitType = this.$route.meta.submitType;
+        // this.searchForm.submitType = this.$route.meta.submitType;
         this.defaultSearchForm = JSON.parse(JSON.stringify(this.searchForm));
         this.searchBtn();
       },
     },
     mounted() {
-      this.searchForm.submitType = this.$route.meta.submitType;
+      // this.searchForm.submitType = this.$route.meta.submitType;
       this.defaultSearchForm = JSON.parse(JSON.stringify(this.searchForm));
       this.searchBtn();
     },
@@ -221,7 +221,7 @@ import {editTheLedgerCode, pageSbmCountList} from '@/service/account';
       btnClick(str, row) {
         switch (str) {
           case 'info':
-            this.$refs.infoRef.dialogOpen(this.searchForm.submitType, row.id, row.plate);
+            this.$refs.infoRef.dialogOpen(row.type, row.id, row.plate);
             break;
           case 'edit':
             this.dialogVisible = true;
