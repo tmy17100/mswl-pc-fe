@@ -509,22 +509,22 @@ export default {
       ],
       typeOption: [
         { label: '全部', value: '', },
-        { label: '委托商常规车对账单', value: 1, },
-        { label: '委托商资源车对账单', value: 10, },
+        { label: '委托商常规车托运费对账单', value: 1, },
         { label: '委托商港口费用对账单', value: 2, },
-        { label: '委托商其他费用对账单', value: 16, },
         { label: '公路供应商托运费对账单', value: 4, },
         { label: '水路供应商托运费对账单', value: 5, },
         { label: '港口供应商操作费', value: 6, },
         { label: '港口供应商燃油费', value: 7, },
         { label: '港口堆存费', value: 8, },
         { label: '提车费', value: 9, },
+        { label: '委托商资源车托运费对账单', value: 10, },
         { label: '过驳费（资源车）', value: 12, },
         { label: '委托商港口库房对账单', value: 13, },
         { label: '供应商港口库房对账单', value: 14, },
+        { label: '委托商其他费用对账单', value: 16, },
         { label: '供应商其他费用对账单', value: 17, },
-        { label: '委托商常规车补结算对账单', value: 21, },
-        { label: '委托商资源车补结算对账单', value: 22, },
+        { label: '委托商常规车托运费补结算对账单', value: 21, },
+        { label: '委托商资源车托运费补结算对账单', value: 22, },
         { label: '委托商港口库房补结算对账单', value: 26, },
         { label: '供应商公路补结算对账单', value: 23, },
         { label: '供应商水路补结算对账单', value: 24, },
@@ -582,7 +582,7 @@ export default {
       let returnStr = '';
       switch (value) {
         case 1:
-          returnStr = '委托商常规车对账单';
+          returnStr = '委托商常规车托运费对账单';
           break;
         case 2:
           returnStr = '委托商港口费用对账单';
@@ -606,16 +606,16 @@ export default {
           returnStr = '提车费';
           break;
         case 10:
-          returnStr = '委托商资源车对账单';
+          returnStr = '委托商资源车托运费对账单';
           break;
         case 12:
           returnStr = '过驳费（资源车）';
           break;
         case 13:
-          returnStr = '委托商托运费对账单';
+          returnStr = '委托商港口库房对账单';
           break;
         case 14:
-          returnStr = '供应商托运费对账单';
+          returnStr = '供应商港口库房对账单';
           break;
         case 16:
           returnStr = '委托商其他费用对账单';
@@ -624,25 +624,25 @@ export default {
           returnStr = '供应商其他费用对账单';
           break;
         case 21:
-          returnStr = '常规车补结算对账单';
+          returnStr = '委托商常规车托运费补结算对账单';
           break;
         case 22:
-          returnStr = '资源车补结算对账单';
+          returnStr = '委托商资源车托运费补结算对账单';
           break;
         case 26:
-          returnStr = '港口库房补结算对账单';
+          returnStr = '委托商港口库房补结算对账单';
           break;
         case 23:
-          returnStr = '公路补结算对账单';
+          returnStr = '供应商公路补结算对账单';
           break;
         case 24:
-          returnStr = '水路补结算对账单';
+          returnStr = '供应商水路补结算对账单';
           break;
         case 25:
-          returnStr = '操作费补结算对账单';
+          returnStr = '供应商操作费补结算对账单';
           break;
         case 27:
-          returnStr = '港口库房补结算对账单';
+          returnStr = '供应商港口库房补结算对账单';
           break;
         default:
           returnStr = '--';
