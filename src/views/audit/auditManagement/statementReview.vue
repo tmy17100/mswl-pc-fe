@@ -783,7 +783,6 @@ export default {
         return this.$message.warning("只能选择同一环节数据！");
       }
       let token = getSessionStore('token');
-      const ids = this.checkTableData.map(item => item.id);
       const types = this.checkTableData.map(item => item.type)
       const typeArr = types.reduce((acc, cur) => {
         const array = acc.find((item) => item.type === cur.type);
@@ -793,8 +792,9 @@ export default {
         return acc;
       }, []);
       const type = typeArr.join(',')
+      const ids = this.checkTableData.map(item => item.id);
       const exportParams = {
-        ids: ids,
+        ids,
         type: type,
         settType: this.queryForm.settType,
         settNo: this.queryForm.settNo,
