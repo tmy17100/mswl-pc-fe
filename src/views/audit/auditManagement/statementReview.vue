@@ -13,7 +13,7 @@
       </div>
       <div class='navContainer' style='width: 240px'>
         <p>供应商：</p>
-        <el-input v-model='queryForm.companyNameNew' size='mini' style='width:150px'
+        <el-input v-model='queryForm.companyName' size='mini' style='width:150px'
                   placeholder='请输入供应商'/>
       </div>
       <div class='navContainer' style='width: 240px'>
@@ -103,17 +103,17 @@
               {{ scope.row.settType === 1 ? '合同价' : '预结算价' }}
             </template>
           </el-table-column>
-          <el-table-column label='供应商' align='center' show-overflow-tooltip width='150px'>
-            <div slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
-              {{ scope.row.companyNameNew }}
-              <!-- 判断委托商是否 与原委托商相同  不同则展示         -->
-              <el-tooltip v-if='scope.row.companyNameNew !==scope.row.companyNameOld'
-                          :content='`原结算单位：${scope.row.companyNameOld}`' placement='bottom'
-                          effect='light'>
-                <img v-if='scope.row.companyNameOld' alt=''
-                     :src="require('@/assets/images/warnning.png')"/>
-              </el-tooltip>
-            </div>
+          <el-table-column label='供应商' prop="companyName" align='center' show-overflow-tooltip width='150px'>
+<!--            <div slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>-->
+<!--              {{ scope.row.companyNameNew }}-->
+<!--              &lt;!&ndash; 判断委托商是否 与原委托商相同  不同则展示         &ndash;&gt;-->
+<!--              <el-tooltip v-if='scope.row.companyNameNew !==scope.row.companyNameOld'-->
+<!--                          :content='`原结算单位：${scope.row.companyNameOld}`' placement='bottom'-->
+<!--                          effect='light'>-->
+<!--                <img v-if='scope.row.companyNameOld' alt=''-->
+<!--                     :src="require('@/assets/images/warnning.png')"/>-->
+<!--              </el-tooltip>-->
+<!--            </div>-->
           </el-table-column>
           <el-table-column label='数量' prop='num' align='center' show-overflow-tooltip/>
           <el-table-column label='运费金额（含税）' prop='settlementPrice' align='center'
@@ -199,16 +199,20 @@
                   <span>{{ detailData.title }}</span>
                 </div>
                 <div class='baseInfoContentItem'>
-                  <span class='span1'>委托商：</span>
-                  <span>{{ detailData.companyNameOld }}</span>
+                  <span class='span1'>公司名称：</span>
+                  <span>{{ detailData.companyNameNew }}</span>
                   <el-tooltip v-if='detailData.companyNameOld != detailData.companyNameNew'
                               placement='bottom' effect='light'>
                     <div slot='content'>
-                      <span style='color: #999;'>原委托商名称：{{ detailData.companyNameNew }}</span>
+                      <span style='color: #999;'>原公司名称：{{ detailData.companyNameOld }}</span>
                     </div>
                     <i class='el-icon-warning'
                        style='color: red;font-size: 18px;margin-right: 5px;'/>
                   </el-tooltip>
+                </div>
+                <div class='baseInfoContentItem'>
+                  <span class='span1'>公司类型：</span>
+                  <span>{{ detailData.type |getCompanyType}}</span>
                 </div>
                 <div class='baseInfoContentItem'>
                   <span class='span1'>结算方式：</span>
@@ -283,6 +287,45 @@
                   :data='detailTable'
                   border
                   script
+                  v-if="detailData.type === 13 || detailData.type === 14 || detailData.type === 16 || detailData.type === 17"
+                >
+                  <el-table-column prop='brand' label='品牌' align='center'
+                                   show-overflow-tooltip/>
+                  <el-table-column prop='standingBookMonth' label='台账月' min-width='100'
+                                   align='center' show-overflow-tooltip/>
+                  <el-table-column label='结算方式' min-width='100'
+                                   align='center' show-overflow-tooltip >
+                    <template slot-scope='scope'>
+                      {{ scope.row.settlementType === 1 ? '合同价' : '预结算价' }}
+                    </template>
+                  </el-table-column>
+                  <el-table-column prop="name" label='港口/库房名称' min-width='100'
+                                   align='center' show-overflow-tooltip>
+                  </el-table-column>
+                  <el-table-column prop="taskNum" label='作业数量' min-width='100'
+                                   align='center' show-overflow-tooltip>
+                  </el-table-column>
+                  <el-table-column prop="taskType" label='作业类型' min-width='100'
+                                   align='center' show-overflow-tooltip>
+                  </el-table-column>
+                  <el-table-column prop="taxRate" label="税率(%)" width="160px" align="center" />
+                  <el-table-column prop="taxPrice" label="含税金额" width="160px" align="center" />
+                  <el-table-column prop="price" label="不含税金额" width="160px" align="center" />
+                  <el-table-column v-if='settlement === 1' prop='taxContractPrice'
+                                   label='含税合同价'
+                                   align='center' show-overflow-tooltip/>
+                  <el-table-column v-else prop='taxPreparePrice' label='含税预结算价' align='center'
+                                   show-overflow-tooltip/>
+                  <el-table-column v-if='settlement === 1' prop='contractPrice' label='不含税合同价'
+                                   align='center' show-overflow-tooltip/>
+                  <el-table-column v-else prop='preparePrice' label='不含税预结算价' align='center'
+                                   show-overflow-tooltip/>
+                </el-table>
+                <el-table
+                  :data='detailTable'
+                  border
+                  script
+                  v-else
                 >
                   <el-table-column prop='batchNumber' label='批次号' min-width='100' align='center'
                                    show-overflow-tooltip/>
@@ -557,7 +600,7 @@ export default {
       queryForm: {
         settNo: '',
         title: '',
-        companyNameNew: '',
+        companyName: '',
         type: '',
         settType: '',
         status: '',
@@ -665,6 +708,60 @@ export default {
       }
       return returnStr;
     },
+    getCompanyType(val) {
+      switch (val) {
+        case 1:
+          return '委托商';
+        case 2:
+          return '委托商';
+        case 10:
+          return '委托商';
+        case 13:
+          return '委托商';
+        case 16:
+          return '委托商';
+        case 21:
+          return '委托商';
+        case 22:
+          return '委托商';
+        case 26:
+          return '委托商';
+        case 4:
+          return '供应商';
+        case 5:
+          return '供应商';
+        case 6:
+          return '供应商';
+        case 7:
+          return '供应商';
+        case 8:
+          return '供应商';
+        case 9:
+          return '供应商';
+        case 14:
+          return '供应商';
+        case 17:
+          return '供应商';
+        case 23:
+          return '供应商';
+        case 24:
+          return '供应商';
+        case 25:
+          return '供应商';
+        case 27:
+          return '供应商';
+      }
+    },
+    getSettlementType(val){
+      switch (val) {
+        case 0:
+          return ''
+        case 1:
+          return '合同价'
+        case 2:
+          return '预结算价'
+      }
+    }
   },
   computed: {
     stepState() {
@@ -759,7 +856,7 @@ export default {
       this.queryForm = {
         settNo: '',
         title: '',
-        companyNameNew: '',
+        companyName: '',
         type: '',
         settType: '',
         status: '',
@@ -799,7 +896,7 @@ export default {
         settType: this.queryForm.settType,
         settNo: this.queryForm.settNo,
         title: this.queryForm.title,
-        companyName: this.queryForm.companyNameNew,
+        companyName: this.queryForm.companyName,
         // startTime: this.queryForm.createTime[0] ? this.queryForm.createTime[0] : '',
         // endTime: this.queryForm.createTime[1] ? this.queryForm.createTime[1] : '',
         status: this.queryForm.status,
