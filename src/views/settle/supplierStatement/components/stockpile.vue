@@ -154,12 +154,12 @@
                 <el-button v-if='scope.row.status === 2 && portSettlementFlag' size='mini' type='primary'
                   @click='fillInInvoice(scope.row.id,scope.row.reconciliator)'>填写发票
                 </el-button>
-                <el-button v-if=' scope.row.status >= 2 ' size='mini' type='primary'
-                           @click='dataPush(scope.row.id,scope.row.reconciliator) '>推送
-                </el-button>
-                <el-button v-if=' scope.row.isSend === 1 ' size='mini' type='primary'
-                           @click='cancelPush(scope.row.id) '>取消推送
-                </el-button>
+<!--                <el-button v-if=' scope.row.status >= 2 ' size='mini' type='primary'-->
+<!--                           @click='dataPush(scope.row.id,scope.row.reconciliator) '>推送-->
+<!--                </el-button>-->
+<!--                <el-button v-if=' scope.row.isSend === 1 ' size='mini' type='primary'-->
+<!--                           @click='cancelPush(scope.row.id) '>取消推送-->
+<!--                </el-button>-->
               </div>
             </template>
           </el-table-column>
