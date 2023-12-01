@@ -103,7 +103,7 @@
               {{ scope.row.settType === 1 ? '合同价' : '预结算价' }}
             </template>
           </el-table-column>
-          <el-table-column label='供应商' prop="companyName" align='center' show-overflow-tooltip width='150px'>
+          <el-table-column label='公司名称' prop="companyName" align='center' show-overflow-tooltip width='150px'>
 <!--            <div slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>-->
 <!--              {{ scope.row.companyNameNew }}-->
 <!--              &lt;!&ndash; 判断委托商是否 与原委托商相同  不同则展示         &ndash;&gt;-->
@@ -293,33 +293,17 @@
                                    show-overflow-tooltip/>
                   <el-table-column prop='standingBookMonth' label='台账月' min-width='100'
                                    align='center' show-overflow-tooltip/>
-                  <el-table-column label='结算方式' min-width='100'
-                                   align='center' show-overflow-tooltip >
-                    <template slot-scope='scope'>
-                      {{ scope.row.settlementType === 1 ? '合同价' : '预结算价' }}
-                    </template>
-                  </el-table-column>
+                  <el-table-column label='结算类型' prop='settlementType' align='center'
+                                   :formatter='settlementTypeFormat' />
                   <el-table-column prop="name" label='港口/库房名称' min-width='100'
-                                   align='center' show-overflow-tooltip>
-                  </el-table-column>
+                                   align='center' show-overflow-tooltip/>
                   <el-table-column prop="taskNum" label='作业数量' min-width='100'
-                                   align='center' show-overflow-tooltip>
-                  </el-table-column>
+                                   align='center' show-overflow-tooltip/>
                   <el-table-column prop="taskType" label='作业类型' min-width='100'
-                                   align='center' show-overflow-tooltip>
-                  </el-table-column>
+                                   align='center' show-overflow-tooltip/>
                   <el-table-column prop="taxRate" label="税率(%)" width="160px" align="center" />
                   <el-table-column prop="taxPrice" label="含税金额" width="160px" align="center" />
                   <el-table-column prop="price" label="不含税金额" width="160px" align="center" />
-                  <el-table-column v-if='settlement === 1' prop='taxContractPrice'
-                                   label='含税合同价'
-                                   align='center' show-overflow-tooltip/>
-                  <el-table-column v-else prop='taxPreparePrice' label='含税预结算价' align='center'
-                                   show-overflow-tooltip/>
-                  <el-table-column v-if='settlement === 1' prop='contractPrice' label='不含税合同价'
-                                   align='center' show-overflow-tooltip/>
-                  <el-table-column v-else prop='preparePrice' label='不含税预结算价' align='center'
-                                   show-overflow-tooltip/>
                 </el-table>
                 <el-table
                   :data='detailTable'
@@ -356,14 +340,18 @@
                                     </el-table-column>-->
                   <el-table-column prop='standingBookMonth' label='台账月' min-width='100'
                                    align='center' show-overflow-tooltip/>
-                  <el-table-column v-if='settlement === 1' prop='taxContractPrice'
+                  <el-table-column v-if="detailData.type === 2" prop='taxPrice' label='含税费用' min-width='100'
+                                   align='center' show-overflow-tooltip/>
+                  <el-table-column v-if="detailData.type === 2" prop='price' label='不含税费用' min-width='100'
+                                   align='center' show-overflow-tooltip/>
+                  <el-table-column v-if='settlement === 1 && detailData.type !== 2' prop='taxContractPrice'
                                    label='含税合同价'
                                    align='center' show-overflow-tooltip/>
-                  <el-table-column v-else prop='taxPreparePrice' label='含税预结算价' align='center'
+                  <el-table-column v-if='settlement === 2 && detailData.type !== 2'prop='taxPreparePrice' label='含税预结算价' align='center'
                                    show-overflow-tooltip/>
-                  <el-table-column v-if='settlement === 1' prop='contractPrice' label='不含税合同价'
+                  <el-table-column v-if='settlement === 1 && detailData.type !== 2' prop='contractPrice' label='不含税合同价'
                                    align='center' show-overflow-tooltip/>
-                  <el-table-column v-else prop='preparePrice' label='不含税预结算价' align='center'
+                  <el-table-column v-if='settlement === 2 && detailData.type !== 2' prop='preparePrice' label='不含税预结算价' align='center'
                                    show-overflow-tooltip/>
                 </el-table>
               </div>
@@ -786,6 +774,14 @@ export default {
     this.getStatementAuditList();
   },
   methods: {
+    settlementTypeFormat(row, column, cellValue) {
+      switch (cellValue) {
+        case 0:
+          return '库房';
+        case 1:
+          return '港口';
+      }
+    },
     async getStatementAuditList() {
       this.tableLoad = true;
       const res = await getStatementAuditReexamineList({
