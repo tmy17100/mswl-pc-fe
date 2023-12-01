@@ -20,7 +20,7 @@
           <el-input v-model='searchForm.name' size='mini' placeholder='请输入港口/库房名称' />
         </el-form-item>
         <el-form-item label='作业类型：'>
-          <el-select v-model='searchForm.workType' filterable size='mini' placeholder='请选择作业类型'>
+          <el-select v-model='searchForm.workTypeId' filterable size='mini' placeholder='请选择作业类型'>
             <el-option label='全部' value=''></el-option>
             <el-option v-for='item in taskTypeOptions' :key='item.id' :label='item.workType'
                        :value='item.id' />
