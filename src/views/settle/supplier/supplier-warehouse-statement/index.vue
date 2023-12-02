@@ -164,7 +164,7 @@
             <el-button v-if='scope.row.status === 5' v-has="'pc_reckoning_supplier_depository_settlement'" size='mini' type='primary'
                        @click='invoiceReceived(scope.row)'>确认收票
             </el-button>
-            <el-button v-if=' scope.row.status >= 2 ' size='mini' type='primary'
+            <el-button v-if='scope.row.status >= 2 && (!scope.row.isSend || scope.row.isSend == 0)' size='mini' type='primary'
                        @click='dataPush(scope.row.id,scope.row.reconciliator) '>推送
             </el-button>
             <el-button v-if=' scope.row.isSend === 1 ' size='mini' type='primary'
@@ -213,7 +213,7 @@
     changeTitle, cancellation, dataPush
   } from '@/service/getData';
   import { getSessionStore } from '@/config/mUtils';
-  import { baseUrl } from '@/config/env'; 
+  import { baseUrl } from '@/config/env';
   import invoiceInformation from "@/components/invoiceInformation";
   import SendInvoice from '@/components/sendInvoice';
   import supplierWarehouseReimbursementStatement
