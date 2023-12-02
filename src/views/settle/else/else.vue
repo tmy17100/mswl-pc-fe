@@ -137,12 +137,12 @@
             :value="item.value" />
         </el-select>
       </div>
-      <div class="navContainer" style="width: 250px">
-        <p>台账生成编号：</p>
+      <div class="navContainer" style="width: 280px">
+        <p style="width: 100px">台账生成编号：</p>
         <el-input
           v-model="code"
           size="mini"
-          style="width: 150px"
+          style="width: 180px"
           placeholder="请输入台账生成编号" />
       </div>
       <div class="navBtn">
@@ -379,7 +379,7 @@
                 v-model="modifyData.costTypeName"
                 style="width: 100%"
                 filterable
-                placeholder="请选择公司名称"
+                placeholder="请选择费用类型"
                 size="mini"
                 value-key="typeId">
                 <el-option
@@ -435,6 +435,27 @@
                 size="mini"
                 :disabled="dialogTitle == '添加其他费用' ? false : true" />
             </el-form-item>
+          </div-border>
+          <div-border label="合同设置" divStyle="margin-top: 10px">
+            <el-row>
+              <el-col :span="24">
+                <el-form-item label="合同设置：">
+                  <el-row>
+                    <el-col :span="12">
+                      <span class="set-up" @click="contractBtn">设置</span>
+                    </el-col>
+                  </el-row>
+                  <el-row v-if="modifyData.companyName || modifyData.codeNumber">
+                    <el-col :span="24">
+                      <span class="item-span">合同名称：{{ modifyData.companyName }}</span>
+                    </el-col>
+                    <el-col :span="15">
+                      <span class="item-span">合同编号：{{ modifyData.codeNumber }}</span>
+                    </el-col>
+                  </el-row>
+                </el-form-item>
+              </el-col>
+            </el-row>
           </div-border>
           <div-border label="上传附件" :is-need="true">
             <el-form-item style="margin-top: 15px">
@@ -826,6 +847,89 @@
         <el-button type="primary" @click="onClickSureEditSP" size="medium" :loading="loadingSureEditSP">确 定</el-button>
       </div>
     </el-dialog>
+    <el-dialog
+      :title="dialogContratTitle"
+      :visible.sync="addVisible"
+      :close-on-click-modal="false"
+      append-to-body
+      width="910px">
+      <div class="navContract">
+        <div class="navContainer">
+          <p>合同编号：</p>
+          <el-input
+            v-model="addData.codeNumber"
+            size="mini"
+            style="width: 150px"
+            placeholder="请输入合同编号" />
+        </div>
+        <div class="navContainer">
+          <p>合同名称：</p>
+          <el-input
+            v-model="addData.contractName"
+            size="mini"
+            style="width: 150px"
+            placeholder="请输入合同名称" />
+        </div>
+        <div class="navContainer">
+          <p>签约单位：</p>
+          <el-input
+            v-model="addData.companyName"
+            size="mini"
+            style="width: 150px"
+            placeholder="请输入签约单位" />
+        </div>
+        <div class="navBtn">
+          <el-button size="small" class="searchBtn" @click="_contractPageList">查询</el-button>
+          <el-button size="small" class="resetBtn" @click="resetContractBtn = false">重置</el-button>
+          <el-button size="small" class="searchBtn" @click="contractConfirm">确定</el-button>
+        </div>
+      </div>
+      <el-table
+        :data="contractData"
+        highlight-current-row
+        border
+        ref="contractTable"
+        @current-change="contractChange"
+        v-loading="contractLoad"
+        :header-cell-style="{
+          color: '#3B3B3B',
+          'font-weight': '700',
+          padding: '0px',
+          'font-size': '13px',
+          height: '35px',
+          background: '#E8E8E8',
+        }"
+        :cell-style="{ color: '#7F7F7F', 'font-size': '13px' }">
+        <el-table-column type="index" width="50" />
+        <el-table-column property="codeNumber" label="合同编号" min-width="150" align="center" />
+        <el-table-column property="contractName" label="合同名称" min-width="150" align="center" />
+        <el-table-column property="typeName" label="合同类型" min-width="100" align="center" />
+        <el-table-column property="companyName" label="签约单位" min-width="150" align="center" />
+        <el-table-column
+          property="startDate"
+          label="开始日期"
+          min-width="100"
+          :formatter="getDate"
+          align="center" />
+        <el-table-column
+          property="endDate"
+          label="结束日期"
+          min-width="100"
+          :formatter="getDate"
+          align="center" />
+      </el-table>
+      <div style="margin-top: 20px">
+        <el-pagination
+          background
+          :page-sizes="[10, 20, 30, 40]"
+          layout="total, sizes, prev, pager, next, jumper"
+          :total="total"
+          @size-change="addContractSizeChange"
+          @current-change="addContractCurrentChange"
+          :current-page.sync="page"
+          :page-size="rows" />
+      </div>
+    </el-dialog>
   </div>
 </template>
 
@@ -847,9 +951,13 @@
     addAttachment,
     cancelRefer,
     generateAccount,
-    updatePersonnel,
+    updatePersonnel, getContract,
   } from '@/service/contract';
-  import { highwayLineSelectList, highwayLineSelectWaterSupplier } from '@/service/financial';
+  import {
+    contractPageList,
+    highwayLineSelectList,
+    highwayLineSelectWaterSupplier
+  } from '@/service/financial';
   import { assignVehicle, supplierListSelectPort } from '@/service/vehiclelog';
   import { changeTitle, customerInfoSelectList, selectListBySourceId } from '@/service/getData';
   import divBorder from '@/components/divBorder';
@@ -982,8 +1090,15 @@
         stepData: [],
         companyList: [],
         modifyData: {
+          companyId: {
+            id: '',
+            name: '',
+          },
+          contractId: '', //合同id
+          companyName: '', // 合同名称
+          codeNumber: '', // 合同编号
           companyTypeId: '', //公司类型
-          companyId: '', //公司名称
+          // companyId: '', //公司名称
           content: '', //费用说明
           costTypeName: '', //费用类型
           startTime: '', //有效期
@@ -1056,6 +1171,7 @@
           },
         ],
         page: 1,
+        rows: 10,
         size: 10,
         total: 0,
         tableLoad: false,
@@ -1160,6 +1276,17 @@
           id: '',
           standingBookMoth: '',
         },
+        contractLoad: false,
+        contractData: [],
+        selectContract: {
+          codeNumber: '',
+          companyName: '',
+          startDate: '',
+          endDate: '',
+        },
+        dialogContratTitle: '合同设置',
+        addVisible: false,
+        addData: {},
       };
     },
     checkTableData(val) {
@@ -1322,10 +1449,10 @@
                 settlementPersonnel: this.modifyData.settlementPersonnel,
                 attachmentIdStr: this.modifyData.attachmentIdStr || '', //附件id
                 offlineNumber: this.modifyData.offlineNumber,
+                contractCode: this.selectContract.codeNumber,
               };
               await this.othernewInvoices(data);
             } else {
-              console.log(this.modifyData);
               if (this.modifyData.companyId.id === undefined) {
                 if (this.modifyData.costTypeName.typeName === undefined) {
                   const data = {
@@ -1747,7 +1874,7 @@
           this.shipIpt
         }&companyType=${this.voyageIpt}&companyName=${this.numberIpt}&costTypeId=${
           this.batchIpt
-        }&auditType=${this.auditIp}&startTime=${
+        }&startTime=${
           this.timeIpt[0] === undefined ? '' : this.timeIpt[0]
         }&endTime=${this.timeIpt[1] === undefined ? '' : this.timeIpt[1]}&isStatement=${
           this.typeIpt
@@ -1937,7 +2064,74 @@
           this.dialogClose();
         });
       },
-
+      // 合同设置 —— 分页查询
+      async _contractPageList() {
+        let obj = {
+          ...this.addData,
+          page: this.page,
+          rows: this.rows,
+          companyId: this.modifyData.companyId.id,
+        };
+        this.contractLoad = true;
+        let res = await getContract(obj);
+        this.contractLoad = false;
+        if (res.status !== 0) return this.$message.error(res.message);
+        this.contractData = res.data.records;
+        this.total = res.data.total || 0;
+        if (this.modifyData.contractId && this.addData.length > 0) {
+          this.addData.forEach(item => {
+            if (item.id === this.modifyData.contractId) {
+              this.$refs.contractTable.setCurrentRow(item);
+            }
+          });
+        }
+      },
+      //合同设置-重置
+      resetContractBtn() {
+        for (let key in this.addData) {
+          this.addData[key] = '';
+        }
+      },
+      //添加合同
+      contractBtn(){
+        if (!this.modifyData.companyId || this.modifyData.companyId === '') {
+          return this.$message.error('请选择公司！');
+        }
+        this.selectContract = '';
+        this._contractPageList();
+        this.addVisible = true;
+      },
+      // 合同设置 —— 确认
+      contractConfirm() {
+        if (!this.selectContract.id || this.selectContract.id === '') {
+          return this.$message.warning('请选择合同！');
+        }
+        this.modifyData.contractId = this.selectContract.id;
+        this.modifyData.codeNumber = this.selectContract.codeNumber;
+        this.modifyData.companyName = this.selectContract.contractName;
+        if (this.selectContract.startDate)
+          this.modifyData.startTime = this.selectContract.startDate;
+        if (this.selectContract.endDate) this.modifyData.endTime = this.selectContract.endDate;
+        this.addVisible = false;
+      },
+      addContractSizeChange(rows) {
+        this.rows = rows;
+      },
+      addContractCurrentChange(page) {
+        this.page = page;
+      },
+      // 合同编号 —— 选中数据
+      contractChange(val) {
+        this.selectContract = val;
+      },
+      // 时间长度处理
+      getDate(row, column, cellValue) {
+        if (cellValue) {
+          return cellValue.substring(0, 10);
+        } else {
+          return '';
+        }
+      },
       //提交对账
       referClick(row) {
         this.billDialogVisible = true;
@@ -2429,5 +2623,102 @@
 
   .el-pagination {
     padding: 5px 3px;
+  }
+  .set-up {
+    color: #3187ff;
+    position: absolute;
+    padding-right: 10px;
+    height: 24px;
+    line-height: 24px;
+    right: 10px;
+    top: calc(50% - 12px);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .navContainer {
+    display: inline-block;
+    width: 230px;
+    text-align: center;
+
+    p {
+      display: inline-block;
+      width: 70px;
+    }
+  }
+
+  ::v-deep {
+    .el-table th.require > div::before {
+      content: '*';
+      color: red;
+    }
+
+    .el-input.is-disabled .el-input__inner {
+      background-color: #fff;
+      cursor: pointer;
+    }
+
+    .el-table__body tr.current-row > td {
+      background-color: #409eff;
+      color: #fff !important;
+    }
+
+    .cell .el-form-item {
+      padding: 0 2px;
+    }
+
+    .el-dialog__header {
+      padding: 9px 20px 9px;
+      background: #335483;
+      text-align: center;
+    }
+
+    .el-dialog__headerbtn {
+      top: 0px;
+      height: 42px;
+      line-height: 42px;
+      right: 10px;
+      font-size: 20px;
+
+      .el-dialog__close {
+        color: #fff;
+        font-size: 25px;
+      }
+    }
+
+    .el-dialog__title {
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .el-dialog__body {
+      padding: 20px !important;
+      max-height: 60vh;
+      overflow-y: auto;
+    }
+
+    .el-pagination {
+      text-align: left !important;
+    }
+
+    .el-dialog__footer {
+      text-align: right !important;
+    }
+
+    .el-form-item__content {
+      line-height: 40px;
+    }
+
+    .cell .el-radio {
+      margin-right: 0px;
+      float: left;
+      left: 10px;
+    }
+
+    .el-radio:last-child {
+      margin-top: 3px;
+    }
   }
 </style>

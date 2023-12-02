@@ -114,6 +114,8 @@ export const othernewInvoice = (data) => fetch('/platform/othercost/insert', dat
 export const otherinvoicingModification = (data) => fetch('/platform/othercost/update', data, 'POST');
 // 审核
 export const toExamine = (data) => fetch(`/platform/othercost/auditPageList`, data, 'GET');
+//添加合同-查询
+export const getContract = (data) => fetch(`/platform/othercost/getContract`, data, 'GET');
 // 取消审核
 export const cancelAudit = (id) => fetch(`/platform/othercost/cancelApplyFor/${id}`, {}, 'POST');
 // 删除
