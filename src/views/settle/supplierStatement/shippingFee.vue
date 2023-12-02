@@ -753,12 +753,8 @@
                     show-overflow-tooltip />
                 </el-table>
                 <el-table v-else :data="detailTable1" v-loading="detailTable1Loading" border script>
-                  <el-table-column
-                    prop="batchNumber"
-                    label="批次号"
-                    width="130"
-                    align="center"
-                    show-overflow-tooltip />
+                  <el-table-column prop="consignorName" label="委托商" align="center" width="200" show-overflow-tooltip />
+                  <el-table-column prop="batchNumber" label="批次号" align="center" show-overflow-tooltip />
                   <el-table-column prop="waybillNo" label="运单号" width="100" align="center" />
                   <el-table-column prop="frameNumber" label="车架号" width="130" align="center" />
                   <el-table-column prop="brandName" label="品牌" align="center" />
