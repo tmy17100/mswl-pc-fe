@@ -116,14 +116,35 @@
 <!--            </div>-->
           </el-table-column>
           <el-table-column label='数量' prop='num' align='center' show-overflow-tooltip/>
-          <el-table-column label='运费金额（含税）' prop='settlementPrice' align='center'
-                           show-overflow-tooltip width='140px'/>
-          <el-table-column label='油价联动金额' prop='oilPrice' align='center' show-overflow-tooltip
-                           width='100px'/>
-          <el-table-column label='其他费用金额（含税）' prop='otherPrice' align='center'
-                           show-overflow-tooltip width='140px'/>
-          <el-table-column label='合计金额（含税）' prop='taxPrice' align='center'
-                           show-overflow-tooltip width='140px'/>
+          <el-table-column label='运费金额（含税）'  align='center'
+                           show-overflow-tooltip width='140px'>
+            <template slot-scope='scope'>
+              {{ scope.row.type >= 21 ? '' : scope.row.settlementPrice }}
+            </template>
+          </el-table-column>
+          <el-table-column label='油价联动金额'  align='center' show-overflow-tooltip
+                           width='100px'>
+            <template slot-scope='scope'>
+              {{ scope.row.type >= 21 ? '' : scope.row.oilPrice }}
+            </template>
+          </el-table-column>
+          <el-table-column label='其他费用金额（含税）' align='center'
+                           show-overflow-tooltip width='140px'>
+            <template slot-scope='scope'>
+              {{ scope.row.type >= 21 ? '' : scope.row.otherPrice }}
+            </template>
+          </el-table-column>
+          <el-table-column label='合计金额（含税）' align='center'
+                           show-overflow-tooltip width='140px'>
+            <template slot-scope='scope'>
+              {{ scope.row.type >= 21 ? '' : scope.row.taxPrice }}
+            </template>
+          </el-table-column>
+          <el-table-column label='差价'  align='center' width='140px'>
+            <template slot-scope='scope'>
+              {{ scope.row.type >= 21 ? scope.row.taxPrice : '' }}
+            </template>
+          </el-table-column>
           <el-table-column label='税率' prop='taxRate' align='center' show-overflow-tooltip/>
           <el-table-column label='账单生成时间' prop='createTime' align='center'
                            show-overflow-tooltip/>
@@ -219,7 +240,21 @@
                   <span v-show='detailData.settType===1'>合同价</span>
                   <span v-show='detailData.settType===2'>预结算价</span>
                 </div>
-                <div class='baseInfoContentItem specialItem'>
+                <div class='baseInfoContentItem specialItem' v-if="detailData.type >= 21">
+                  <div class='specialOne' style="width: 250px">
+                    <span class='span1'>差价：</span>
+                    <span>{{ detailData.taxPrice || 0}}元</span>
+                  </div>
+                  <div style="width: 250px">
+                    <span class='span1'>合同价：</span>
+                    <span>{{ detailData.settlementPrice  || 0 }}元</span>
+                  </div>
+                  <div style="width: 250px">
+                    <span class='span1'>预结算价：</span>
+                    <span>{{ detailData.taxSettPrice || 0}}元</span>
+                  </div>
+                </div>
+                <div class='baseInfoContentItem specialItem' v-else>
                   <div class='specialOne'>
                     <span class='span1'>合计含税费用：</span>
                     <span>{{
