@@ -339,7 +339,7 @@
                 </el-col>
                 <el-col :span="12">
                   <el-form-item label="合同编号:">
-                    <span>{{ detailData.contract_code }}</span>
+                    <span>{{ detailData.contract_Code }}</span>
                   </el-form-item>
                 </el-col>
               </el-row>
@@ -1162,7 +1162,7 @@
         this.addType = false;
         this.editBtnLoading = false;
         this.addflag = true;
-        
+
       },
       // 启用
       enableClick(row) {
