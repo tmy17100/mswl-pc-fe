@@ -107,6 +107,7 @@
             width="55"
             :reserve-selection="true"></el-table-column>
           <el-table-column label="序号" align="center" width="50px" type="index" />
+          <el-table-column prop="contractCode" label="合同编号" align="center" width="150px" />
           <el-table-column prop="portName" label="港口名称" align="center" />
           <el-table-column label="作业类型" align="center">
             <div slot-scope="scope">{{ getWorkType(scope.row.workType) }}</div>
@@ -473,6 +474,27 @@
                     style="width: 100%"
                     value-format="yyyy-MM-dd HH:mm:ss"
                     placeholder="请选择有效结束时间" />
+                </el-form-item>
+              </el-col>
+            </el-row>
+          </div-border>
+          <div-border label="合同设置" divStyle="margin-top: 10px">
+            <el-row>
+              <el-col :span="24">
+                <el-form-item label="合同设置：">
+                  <el-row>
+                    <el-col :span="12">
+                      <span class="set-up" @click="contractBtn">设置</span>
+                    </el-col>
+                  </el-row>
+                  <el-row v-if="companyData.companyName || companyData.codeNumber">
+                    <el-col :span="24">
+                      <span class="item-span">合同名称：{{ companyData.companyName }}</span>
+                    </el-col>
+                    <el-col :span="15">
+                      <span class="item-span">合同编号：{{ companyData.codeNumber }}</span>
+                    </el-col>
+                  </el-row>
                 </el-form-item>
               </el-col>
             </el-row>
@@ -1035,6 +1057,92 @@
         </div>
       </div-border>
     </el-dialog>
+    <!-- 添加合同 -->
+    <el-dialog
+      :title="dialogContratTitle"
+      :visible.sync="addVisible"
+      :close-on-click-modal="false"
+      append-to-body
+      width="910px">
+      <div class="navContract">
+        <div class="navContainer">
+          <p>合同编号：</p>
+          <el-input
+            v-model="addData.codeNumber"
+            size="mini"
+            style="width: 150px"
+            placeholder="请输入合同编号" />
+        </div>
+        <div class="navContainer">
+          <p>合同名称：</p>
+          <el-input
+            v-model="addData.contractName"
+            size="mini"
+            style="width: 150px"
+            placeholder="请输入合同名称" />
+        </div>
+        <div class="navContainer">
+          <p>签约单位：</p>
+          <el-input
+            v-model="addData.companyName"
+            size="mini"
+            style="width: 150px"
+            placeholder="请输入签约单位" />
+        </div>
+        <div class="navBtn">
+          <el-button size="small" class="searchBtn" @click="contractPageList">查询</el-button>
+          <el-button size="small" class="resetBtn" @click="resetContractBtn = false"
+          >重置</el-button
+          >
+          <el-button size="small" class="searchBtn" @click="contractConfirm">确定</el-button>
+        </div>
+      </div>
+      <el-table
+        :data="contractData"
+        highlight-current-row
+        border
+        ref="contractTable"
+        @current-change="contractChange"
+        v-loading="contractLoad"
+        :header-cell-style="{
+          color: '#3B3B3B',
+          'font-weight': '700',
+          padding: '0px',
+          'font-size': '13px',
+          height: '35px',
+          background: '#E8E8E8',
+        }"
+        :cell-style="{ color: '#7F7F7F', 'font-size': '13px' }">
+        <el-table-column type="index" width="50" />
+        <el-table-column property="codeNumber" label="合同编号" min-width="150" align="center" />
+        <el-table-column property="contractName" label="合同名称" min-width="150" align="center" />
+        <el-table-column property="typeName" label="合同类型" min-width="100" align="center" />
+        <el-table-column property="companyName" label="签约单位" min-width="150" align="center" />
+        <el-table-column
+          property="startDate"
+          label="开始日期"
+          min-width="100"
+          :formatter="getDate"
+          align="center" />
+        <el-table-column
+          property="endDate"
+          label="结束日期"
+          min-width="100"
+          :formatter="getDate"
+          align="center" />
+      </el-table>
+      <div style="margin-top: 20px">
+        <el-pagination
+          background
+          :page-sizes="[10, 20, 30, 40]"
+          layout="total, sizes, prev, pager, next, jumper"
+          :total="total"
+          @size-change="contractSizeChangeAll"
+          @current-change="contractCurrentChangeOne"
+          :current-page.sync="page"
+          :page-size="rows" />
+      </div>
+    </el-dialog>
   </div>
 </template>
 
@@ -1152,7 +1260,18 @@
         modelMap: new Map(),
         brandMap: new Map(),
         addressOption: [],
-        companyData: { priceType: 1 },
+        companyData: {
+          priceType: 1,
+          // 新增/修改弹窗页面数据
+          name: {
+            id: '',
+            name: '',
+            supplier_id: ''
+          },
+          companyId: '', // 合同id
+          companyName: '', // 合同名称
+          codeNumber: '', // 合同编号
+          },
         rules: {
           name: [
             {
@@ -1273,8 +1392,13 @@
         page1: 1,
         //每页显示多少条数据
         rows1: 10,
+        rows: 10,
         contractLoad: false,
         contractData: [],
+        dialogContratTitle: '添加合同',
+        addVisible: false,
+        addData: {},
+        supplierId: '',
         selectContract: {
           codeNumber: '',
           companyName: '',
@@ -1415,6 +1539,63 @@
       },
     },
     methods: {
+      // 合同设置 —— 分页查询
+      async contractPageList() {
+        const obj = {
+          ...this.addData,
+          page: this.page,
+          rows: this.rows,
+          id: this.companyData.name.supplier_id
+        };
+        this.contractLoad = true;
+        let res = await contractPageList(obj);
+        this.contractLoad = false;
+        if (res.status !== 0) return this.$message.error(res.message);
+        this.contractData = res.data.records;
+        this.total = res.data.total || 0;
+        if (this.companyData.companyId && this.addData.length > 0) {
+          this.addData.forEach(item => {
+            if (item.id === this.companyData.companyId) {
+              this.$refs.contractTable.setCurrentRow(item);
+            }
+          });
+        }
+      },
+      //合同设置-重置
+      resetContractBtn() {
+        for (let key in this.addData) {
+          this.addData[key] = '';
+        }
+      },
+      contractBtn() {
+        if (!this.companyData.name || this.companyData.name === '') {
+          return this.$message.error('请选择港口！');
+        }
+        this.selectContract = '';
+        this.contractPageList();
+        this.addVisible = true;
+      },
+      // 合同设置 —— 确认
+      contractConfirm() {
+        if (!this.selectContract.id || this.selectContract.id === '') {
+          return this.$message.warning('请选择合同！');
+        }
+        this.companyData.companyId = this.selectContract.id;
+        this.companyData.codeNumber = this.selectContract.codeNumber;
+        this.companyData.companyName = this.selectContract.contractName;
+        if (this.selectContract.startDate)
+          this.companyData.startTime = this.selectContract.startDate;
+        if (this.selectContract.endDate) this.companyData.endTime = this.selectContract.endDate;
+        this.addVisible = false;
+      },
+      contractSizeChangeAll(rows) {
+        this.rows = rows;
+        this.contractPageList();
+      },
+      contractCurrentChangeOne(page) {
+        this.page = page;
+        this.contractPageList();
+      },
       async batchEnable() {
         if (this.checkTableData === null || this.checkTableData.length === 0)
           return this.$message.warning('请选择数据后启用！');
@@ -1517,6 +1698,7 @@
           return {
             supplier_name: item.supplier_name,
             id: item.id,
+            supplier_id: item.supplier_id
           };
         });
       },
@@ -1647,6 +1829,9 @@
               }),
               startDate: this.companyData.start,
               endDate: this.companyData.end,
+              contractId: this.selectContract.id,
+              contractCode: this.selectContract.codeNumber,
+              contractName: this.selectContract.contractName
             };
             if (this.dialogTitle == '修改港口价格') {
               obj.status = this.companyData.status;
