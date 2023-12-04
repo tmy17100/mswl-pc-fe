@@ -323,6 +323,7 @@
                     v-if="scope.row.status === 0 || scope.row.status === -1"
                     size="mini"
                     type="info"
+                    :loading="loadingDeleteBtn"
                     @click="deleteClick(scope.row.id, scope.row.reconciliator)"
                     >删除
                   </el-button>
@@ -1880,6 +1881,7 @@
     },
     data() {
       return {
+        loadingDeleteBtn: false,
         pickerOptions: {
           shortcuts: [
             {
@@ -2636,17 +2638,37 @@
           confirmButtonText: '确定',
           cancelButtonText: '取消',
           type: 'warning',
+          beforeClose: async (action, instance, done) => {
+            if (action === 'confirm') {
+              instance.confirmButtonLoading = true;
+              instance.confirmButtonText = '删除中...';
+              const { status, message } = await accountDelete(id, reconciliator);
+              if (status === 0) {
+                this.$message.success(message);
+                this.searchBtn();
+              } else {
+                this.$message.error(message);
+              }
+              instance.confirmButtonLoading = false;
+              done();
+            } else {
+              done();
+            }
+          }
         })
           .then(async () => {
-            const { status, message } = await accountDelete(id, reconciliator);
-            if (status === 0) {
-              this.$message.success(message);
-              this.searchBtn();
-            } else {
-              this.$message.error(message);
-            }
+            // this.tableLoad = true;
+            // const { status, message } = await accountDelete(id, reconciliator);
+            // if (status === 0) {
+            //   this.$message.success(message);
+            //   this.searchBtn();
+            // } else {
+            //   this.$message.error(message);
+            // }
           })
-          .catch(() => {});
+          .catch(() => {
+            // this.tableLoad = false;
+          });
       },
       async editTableClick(id) {
         const { data, status, message } = await infoInvoice(id);
