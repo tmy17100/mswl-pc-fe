@@ -107,8 +107,8 @@
             width="55"
             :reserve-selection="true"></el-table-column>
           <el-table-column label="序号" align="center" width="50px" type="index" />
-          <el-table-column prop="contractCode" label="合同编号" align="center" width="150px" />
           <el-table-column prop="portName" label="港口名称" align="center" />
+          <el-table-column prop="contractCode" label="合同编号" align="center" />
           <el-table-column label="作业类型" align="center">
             <div slot-scope="scope">{{ getWorkType(scope.row.workType) }}</div>
           </el-table-column>
@@ -207,6 +207,14 @@
             <div class="baseInfoContentItem">
               <span class="span1">作业类型：</span>
               <span>{{ getWorkType(detailData.workType) }}</span>
+            </div>
+            <div class="baseInfoContentItem">
+              <span class="span1">合同名称：</span>
+              <span>{{ detailData.contractName }}</span>
+            </div>
+            <div class="baseInfoContentItem">
+              <span class="span1">合同编号：</span>
+              <span>{{ detailData.contractCode }}</span>
             </div>
             <div class="baseInfoContentItem">
               <span class="span1">适配车型：</span>

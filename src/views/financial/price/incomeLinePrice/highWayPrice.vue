@@ -288,6 +288,20 @@
                 </el-col>
               </el-row>
               <el-row>
+                <el-col :span="24">
+                  <el-form-item label="合同名称:">
+                    <span>{{ detailData.contractName }}</span>
+                  </el-form-item>
+                </el-col>
+              </el-row>
+              <el-row>
+                <el-col :span="24">
+                  <el-form-item label="合同编号:">
+                    <span>{{ detailData.contractCode }}</span>
+                  </el-form-item>
+                </el-col>
+              </el-row>
+              <el-row>
                 <el-col :span="12">
                   <el-form-item label="起运地:">
                     <span v-if="!detailData.startPortId">{{ detailData.startPosition }}</span>
