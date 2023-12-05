@@ -147,7 +147,7 @@
                            min-width='100px'/>
           <el-table-column prop='taxMdglPrice' label='含税末端公路运费' align='center'
                            min-width='140px'/>
-          <el-table-column prop='freightSettNo' label='收入对账单号' align='center'
+          <el-table-column prop='freightSettNo' label='收入对账单编号' align='center'
                            min-width='120px'/>
           <el-table-column prop='RYJSBatch1' label='燃油结算批次' align='center'
                            min-width='120px'/>
@@ -167,9 +167,7 @@
                            min-width='100px'/>
           <el-table-column prop='TZTZBatch1' label='收入调账批次' align='center'
                            min-width='100px'>
-            <template slot-scope='scope'>
-              {{ scope.row.isAdjustIncome ? '是' : '否' }}
-            </template>
+
           </el-table-column>
           <el-table-column prop='supplierName' label='供应商' align='center' min-width='180px'/>
           <el-table-column prop='departurePlacePort' label='起始地' align='center'
@@ -205,9 +203,7 @@
           </el-table-column>
           <el-table-column prop='TZTZBatch2' label='支出调账批次' align='center'
                            min-width='100px'>
-            <template slot-scope='scope'>
-              {{ scope.row.isAdjust   ? '是' : '否' }}
-            </template>
+
           </el-table-column>
           <el-table-column prop='ledgeNumber' label='提交台账批次' align='center'
                            min-width='100px'/>
@@ -783,9 +779,7 @@ export default {
         status,
         message
       } = await refreshActualSettlementPrice({
-        consignorName: this.searchForm.consignorName,
-        supplierName: this.searchForm.supplierName,
-        typeStrs: this.searchForm.typeStrs
+        ...this.searchForm,
       })
       this.loading = false
       if (status !== 0) return this.$message.warning(message);
