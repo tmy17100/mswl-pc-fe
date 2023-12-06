@@ -123,7 +123,7 @@
                            show-overflow-tooltip/>
           <el-table-column prop='standingBookMonth' label='台账月' align='center' width='100'
                            show-overflow-tooltip/>
-          <el-table-column prop='receiptManageNumber' label='交单批次编号' align='center' width='130'
+          <el-table-column prop='receiptNumber' label='交单批次编号' align='center' width='130'
                            show-overflow-tooltip/>
           <el-table-column prop='plannedDate' label='计划日期' align='center' width='100%'>
             <template slot-scope='scope'>{{ scope.row.plannedDate|formatTime }}</template>

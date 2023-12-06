@@ -1,40 +1,15 @@
 <template>
   <div class="mainContainer" v-loading="importLoading">
     <div class="tabs">
-      <div @click="typeFun(0)" style="width: 200px" class="left" :class="{ active: carType === 0 }">
-        常规车
-      </div>
-      <div
-        @click="typeFun(1)"
-        style="width: 200px"
-        class="center"
-        :class="{ active: carType === 1 }">
-        资源车
-      </div>
-      <div
-        @click="typeFun(2)"
-        style="width: 350px"
-        class="center"
-        :class="{ active: carType === 2 }">
-        常规车补结算
-      </div>
-      <div
-        @click="typeFun(7)"
-        style="width: 350px"
-        class="right"
-        :class="{ active: carType === 7 }">
-        资源车补结算
-      </div>
+      <div @click="typeFun(0)" style="width: 200px" class="left" :class="{ active: carType === 0 }">常规车</div>
+      <div @click="typeFun(1)" style="width: 200px" class="center" :class="{ active: carType === 1 }">资源车</div>
+      <div @click="typeFun(2)" style="width: 350px" class="center" :class="{ active: carType === 2 }">常规车补结算</div>
+      <div @click="typeFun(7)" style="width: 350px" class="right" :class="{ active: carType === 7 }">资源车补结算</div>
     </div>
-
     <div class="nav" v-if="carType === 0 || carType === 1">
       <div class="navContainer" style="width: 230px">
         <p>委托商：</p>
-        <el-input
-          v-model="entrustIpt"
-          size="mini"
-          style="width: 150px"
-          placeholder="请输入委托商" />
+        <el-input v-model="entrustIpt" size="mini" style="width: 150px" placeholder="请输入委托商" />
       </div>
       <div class="navContainer" style="width: 230px">
         <p>批次号：</p>
@@ -42,24 +17,12 @@
       </div>
       <div class="navContainer" style="width: 230px">
         <p>运单编号：</p>
-        <el-input
-          v-model="waybillIpt"
-          size="mini"
-          style="width: 150px"
-          placeholder="请输入运单编号" />
+        <el-input v-model="waybillIpt" size="mini" style="width: 150px" placeholder="请输入运单编号" />
       </div>
       <div class="navContainer" style="width: 230px" v-if="carType === 0">
         <p>车架号：</p>
-        <el-input
-          v-model="chassisIpt"
-          size="mini"
-          style="width: 150px"
-          placeholder="请输入车架号"
-          @paste.native.capture.prevent="
-            value => {
-              return searchCopyFormat(value, 'chassisIpt');
-            }
-          " />
+        <el-input v-model="chassisIpt" size="mini" style="width: 150px" placeholder="请输入车架号" @paste.native.capture.prevent="
+            value => {return searchCopyFormat(value, 'chassisIpt')}" />
       </div>
       <div class="navContainer" style="width: 230px">
         <p>品牌：</p>
@@ -71,63 +34,31 @@
       </div>
       <div class="navContainer" style="width: 300px">
         <p style="width: 130px">补结算对账编号：</p>
-        <el-input
-          v-model="actNoAdd"
-          size="mini"
-          style="width: 170px"
-          placeholder="请输入补结算对账编号" />
+        <el-input v-model="actNoAdd" size="mini" style="width: 170px" placeholder="请输入补结算对账编号" />
       </div>
       <div class="navContainer" style="width: 300px">
         <p style="width: 130px">补结算对账标题：</p>
-        <el-input
-          v-model="titleAdd"
-          size="mini"
-          style="width: 170px"
-          placeholder="请输入补结算对账标题" />
+        <el-input v-model="titleAdd" size="mini" style="width: 170px" placeholder="请输入补结算对账标题" />
       </div>
       <div class="navContainer" style="width: 400px">
         <p>计划日期：</p>
         <el-date-picker
-          v-model="timeIpt[0]"
-          size="mini"
-          style="width: 150px"
-          value-format="yyyy-MM-dd"
-          @change="dateChange1"
-          type="date"
-          placeholder="开始日期" />
-        <span style="display: inline-block; width: 15px; text-align: center; font-size: 18px"
-          >-</span
-        >
+          v-model="timeIpt[0]" size="mini" style="width: 150px"
+          value-format="yyyy-MM-dd" @change="dateChange1" type="date" placeholder="开始日期" />
+        <span style="display: inline-block; width: 15px; text-align: center; font-size: 18px">-</span>
         <el-date-picker
-          v-model="timeIpt[1]"
-          size="mini"
-          style="width: 150px"
-          value-format="yyyy-MM-dd"
-          @change="dateChange1"
-          type="date"
-          placeholder="结束日期" />
+          v-model="timeIpt[1]" size="mini" style="width: 150px" value-format="yyyy-MM-dd"
+          @change="dateChange1" type="date" placeholder="结束日期" />
       </div>
       <div class="navContainer" style="width: 400px">
         <p>交车日期：</p>
         <el-date-picker
-          v-model="dealersIpt[0]"
-          size="mini"
-          style="width: 150px"
-          value-format="yyyy-MM-dd"
-          @change="dateChange2"
-          type="date"
-          placeholder="开始日期" />
-        <span style="display: inline-block; width: 15px; text-align: center; font-size: 18px"
-          >-</span
-        >
+          v-model="dealersIpt[0]" size="mini" style="width: 150px" value-format="yyyy-MM-dd"
+          @change="dateChange2" type="date" placeholder="开始日期" />
+        <span style="display: inline-block; width: 15px; text-align: center; font-size: 18px">-</span>
         <el-date-picker
-          v-model="dealersIpt[1]"
-          size="mini"
-          style="width: 150px"
-          value-format="yyyy-MM-dd"
-          @change="dateChange2"
-          type="date"
-          placeholder="结束日期" />
+          v-model="dealersIpt[1]" size="mini" style="width: 150px"
+          value-format="yyyy-MM-dd" @change="dateChange2" type="date" placeholder="结束日期" />
       </div>
       <div class="navContainer" style="width: 230px" v-if="carType === 0">
         <p>运输方式：</p>
@@ -230,177 +161,55 @@
             background: '#E8E8E8',
           }"
           :cell-style="{ color: '#3b3b3b', 'font-size': '13px', height: '35px' }"
-          :row-key="
-            row => {
-              return row.id;
-            }
-          ">
-          <el-table-column
-            type="selection"
-            align="center"
-            width="50px"
-            :selectable="
-              row => {
-                return row.isReconciliation !== 1;
-              }
-            " />
-          <el-table-column
-            prop="consignorName"
-            label="委托商"
-            width="160px"
-            align="center"
-            show-overflow-tooltip />
-          <el-table-column
-            prop="batchNumber"
-            label="批次号"
-            width="160px"
-            align="center"
-            show-overflow-tooltip />
-          <el-table-column
-            prop="waybillNo"
-            label="运单编号"
-            width="160px"
-            align="center"
-            show-overflow-tooltip />
-          <el-table-column
-            prop="startPortName"
-            label="起始港"
-            width="160px"
-            align="center"
-            show-overflow-tooltip />
-          <el-table-column
-            prop="deliveryPortName"
-            label="目的港"
-            width="160px"
-            align="center"
-            show-overflow-tooltip />
-          <el-table-column
-            prop="standingBookMonth"
-            label="台账月"
-            width="160px"
-            align="center"
-            show-overflow-tooltip />
-          <el-table-column
-            prop="brandName"
-            label="品牌"
-            width="160px"
-            align="center"
-            show-overflow-tooltip />
-          <el-table-column
-            prop="modelName"
-            label="型号"
-            width="160px"
-            align="center"
-            show-overflow-tooltip />
-          <el-table-column
-            prop="personnelNames"
-            label="船名"
-            width="160px"
-            align="center"
-            show-overflow-tooltip />
-          <el-table-column
-            prop="plannedDate"
-            label="计划日期"
-            width="160px"
-            align="center"
-            show-overflow-tooltip>
+          :row-key=" row => { return row.id;} ">
+          <el-table-column type="selection" align="center" width="50px" :selectable="row => {return row.isReconciliation !== 1}" />
+          <el-table-column prop="consignorName" label="委托商" width="160px" align="center" show-overflow-tooltip />
+          <el-table-column prop="batchNumber" label="批次号" width="160px" align="center" show-overflow-tooltip />
+          <el-table-column prop="waybillNo" label="运单编号" width="160px" align="center" show-overflow-tooltip />
+          <el-table-column prop='receiptNumber' label='交单批次编号' align='center' width='130' show-overflow-tooltip/>
+          <el-table-column prop="startPortName" label="起始港" width="160px" align="center" show-overflow-tooltip />
+          <el-table-column prop="deliveryPortName" label="目的港"  width="160px" align="center" show-overflow-tooltip />
+          <el-table-column prop="standingBookMonth" label="台账月" width="160px" align="center" show-overflow-tooltip />
+          <el-table-column prop="brandName"  width="160px" align="center" show-overflow-tooltip />
+          <el-table-column prop="modelName" label="型号" width="160px" align="center" show-overflow-tooltip />
+          <el-table-column prop="personnelNames" label="船名" width="160px" align="center" show-overflow-tooltip />
+          <el-table-column prop="plannedDate" label="计划日期" width="160px" align="center" show-overflow-tooltip>
             <template slot-scope="scope">
               {{ scope.row.plannedDate | tableValueFormat('plannedDate') }}
             </template>
           </el-table-column>
-          <el-table-column
-            prop="deliveryDate"
-            label="交车日期"
-            width="160px"
-            align="center"
-            show-overflow-tooltip>
+          <el-table-column prop="deliveryDate" label="交车日期" width="160px" align="center" show-overflow-tooltip>
             <template slot-scope="scope">
               {{ scope.row.deliveryDate | tableValueFormat('deliveryDate') }}
             </template>
           </el-table-column>
-          <el-table-column
-            prop="carNumber"
-            label="数量"
-            width="160px"
-            align="center"
-            show-overflow-tooltip />
-          <el-table-column
-            prop="taxRate"
-            label="税率(%)"
-            width="160px"
-            align="center"
-            show-overflow-tooltip />
-          <el-table-column
-            label="单价"
-            width="160px"
-            align="center"
-            :formatter="priceFormat"
-            show-overflow-tooltip />
-          <el-table-column
-            prop="taxContractPrice"
-            label="含税合同价"
-            width="160px"
-            align="center"
-            show-overflow-tooltip>
+          <el-table-column prop="carNumber" label="数量" width="160px" align="center" show-overflow-tooltip />
+          <el-table-column prop="taxRate" label="税率(%)" width="160px" align="center" show-overflow-tooltip />
+          <el-table-column label="单价" width="160px" align="center" :formatter="priceFormat" show-overflow-tooltip />
+          <el-table-column prop="taxContractPrice" label="含税合同价" width="160px" align="center" show-overflow-tooltip>
             <template slot-scope="scope">
               {{ scope.row.taxContractPrice ? scope.row.taxContractPrice : '--' }}
             </template>
           </el-table-column>
-          <el-table-column
-            prop="taxPreparePrice"
-            label="含税预结算价"
-            width="160px"
-            align="center"
-            show-overflow-tooltip>
+          <el-table-column prop="taxPreparePrice" label="含税预结算价" width="160px" align="center" show-overflow-tooltip>
             <template slot-scope="scope">
               {{ scope.row.taxPreparePrice ? scope.row.taxPreparePrice : '--' }}
             </template>
           </el-table-column>
-          <el-table-column
-            prop="isReconciliation"
-            label="生成对账单"
-            width="160px"
-            align="center"
-            show-overflow-tooltip>
+          <el-table-column prop="isReconciliation" label="生成对账单" width="160px" align="center" show-overflow-tooltip>
             <template slot-scope="scope">
               {{ scope.row.isReconciliation | tableValueFormat('isReconciliation') }}
             </template>
           </el-table-column>
-          <el-table-column
-            prop="actNo"
-            label="对账单编号"
-            width="160px"
-            align="center"
-            show-overflow-tooltip />
-          <el-table-column
-            prop="title"
-            label="对账单标题"
-            width="180px"
-            align="center"
-            show-overflow-tooltip>
+          <el-table-column prop="actNo" label="对账单编号" width="160px" align="center" show-overflow-tooltip />
+          <el-table-column prop="title" label="对账单标题" width="180px" align="center" show-overflow-tooltip>
             <template slot-scope="scope">
               {{ scope.row.title ? scope.row.title : '--' }}
             </template>
           </el-table-column>
-          <el-table-column
-            prop="isAdd"
-            label="是否生成补结算"
-            width="160px"
-            align="center"
-            show-overflow-tooltip
-            :formatter="isAddFormat" />
-          <el-table-column
-            prop="actNoAdd"
-            label="补结算对账编号"
-            width="160px"
-            align="center"
-            show-overflow-tooltip />
-          <el-table-column
-            prop="titleAdd"
-            label="补结算对账标题"
-            width="160px"
-            align="center"
-            show-overflow-tooltip />
+          <el-table-column prop="isAdd" label="是否生成补结算" width="160px" align="center" show-overflow-tooltip :formatter="isAddFormat" />
+          <el-table-column prop="actNoAdd" label="补结算对账编号" width="160px" align="center" show-overflow-tooltip />
+          <el-table-column prop="titleAdd" label="补结算对账标题" width="160px" align="center" show-overflow-tooltip />
         </el-table>
       </div>
       <div class="paginationContainer" v-if="carType === 1 || carType === 0">
@@ -470,58 +279,22 @@
           style="width: 100%"
           border
           :header-cell-style="{ background: '#E8E8E8', color: '#3B3B3B' }">
-          <el-table-column
-            prop="batchNumber"
-            label="批次号"
-            min-width="150"
-            show-overflow-tooltip
-            align="center" />
-          <el-table-column
-            prop="waybillNo"
-            label="运单号"
-            min-width="150"
-            show-overflow-tooltip
-            align="center" />
-          <el-table-column
-            v-if="!carType"
-            prop="frameNumber"
-            label="车架号"
-            min-width="150"
-            show-overflow-tooltip
-            align="center" />
-          <el-table-column
-            prop="brandName"
-            label="品牌"
-            min-width="100"
-            show-overflow-tooltip
-            align="center" />
-          <el-table-column
-            prop="modelName"
-            label="型号"
-            min-width="100"
-            show-overflow-tooltip
-            align="center" />
+          <el-table-column prop="batchNumber" label="批次号" min-width="150" show-overflow-tooltip align="center" />
+          <el-table-column prop="waybillNo" label="运单号" min-width="150"  show-overflow-tooltip align="center" />
+          <el-table-column v-if="!carType" prop="frameNumber" label="车架号" min-width="150" show-overflow-tooltip align="center" />
+          <el-table-column prop="brandName" label="品牌" min-width="100" show-overflow-tooltip align="center" />
+          <el-table-column prop="modelName" label="型号" min-width="100" show-overflow-tooltip align="center" />
           <el-table-column label="起始地" min-width="150" show-overflow-tooltip align="center">
             <template slot-scope="scope">
               {{ carType === 1 ? scope.row.startPortName : scope.row.departurePlace }}
             </template>
           </el-table-column>
-          <el-table-column
-            prop="arrivePlace"
-            label="交车地"
-            min-width="150"
-            show-overflow-tooltip
-            align="center">
+          <el-table-column prop="arrivePlace"  label="交车地" min-width="150" show-overflow-tooltip align="center">
             <template slot-scope="scope">
               {{ carType === 1 ? scope.row.deliveryPortName : scope.row.arrivePlace }}
             </template>
           </el-table-column>
-          <el-table-column
-            prop="standingBookMonth"
-            label="台账月"
-            min-width="120"
-            show-overflow-tooltip
-            align="center" />
+          <el-table-column prop="standingBookMonth" label="台账月" min-width="120" show-overflow-tooltip align="center" />
           <!--          <el-table-column prop="taxContractPrice" label="含税合同价" min-width="100" align="center"/>-->
           <!--          <el-table-column prop="contractPrice" label="不含税合同价" min-width="110" align="center"/>-->
           <el-table-column label="操作" align="center">
@@ -685,147 +458,153 @@
         // 一级表头
         columnOne: [
           {
-            id: 'th3',
+            id: 'th1',
             width: '150',
             title: '委托商',
             name: 'consignorName',
           },
           {
-            id: 'th4',
+            id: 'th2',
             width: '150',
             title: '批次号',
             name: 'batchNumber',
           },
           {
-            id: 'th5',
+            id: 'th3',
             width: '150',
             title: '运单编号',
             name: 'waybillNo',
           },
           {
-            id: 'th6',
+            id: 'th4',
+            width: '150',
+            title: '交单批次编号',
+            name: 'receiptNumber',
+          },
+          {
+            id: 'th5',
             width: '160',
             title: '车架号',
             name: 'frameNumber',
           },
           {
-            id: 'th7',
+            id: 'th6',
             width: '100',
             title: '品牌',
             name: 'brandName',
           },
           {
-            id: 'th8',
+            id: 'th7',
             width: '100',
             title: '型号',
             name: 'modelName',
           },
           {
-            id: 'th9',
+            id: 'th8',
             width: '150',
             title: '起始地',
             name: 'departurePlace',
           },
           {
-            id: 'th10',
+            id: 'th9',
             width: '150',
             title: '交车地',
             name: 'arrivePlace',
           },
           {
-            id: 'th11',
+            id: 'th10',
             width: '120',
             title: '台账月',
             name: 'standingBookMonth',
           },
           {
-            id: 'th12',
+            id: 'th11',
             width: '110',
             title: '计划日期',
             name: 'plannedDate',
           },
           // {id:'th9',width:'110', title:'发运日期', name: 'dispatchDate'},
           {
-            id: 'th13',
+            id: 'th12',
             width: '110',
             title: '交车日期',
             name: 'deliveryDate',
           },
           {
-            id: 'th14',
+            id: 'th13',
             width: '70',
             title: '运输方式',
             name: 'transportationTerms',
           },
           {
-            id: 'th15',
+            id: 'th14',
             width: '60',
             title: '税率(%)',
             name: 'taxRate',
           },
           {
-            id: 'th16',
+            id: 'th15',
             width: '80',
             title: '含税合同价',
             name: 'taxContractPrice',
           },
           {
-            id: 'th17',
+            id: 'th16',
             width: '90',
             title: '不含税合同价',
             name: 'contractPrice',
           },
           // {id:'th15',width:'90', title:'预结算方式', name: 'prepareType'},
           {
-            id: 'th18',
+            id: 'th17',
             width: '100',
             title: '含税预结算价',
             name: 'taxPreparePrice',
           },
           {
-            id: 'th19',
+            id: 'th18',
             width: '110',
             title: '不含税预结算价',
             name: 'preparePrice',
           },
           {
-            id: 'th20',
+            id: 'th19',
             width: '80',
             title: '油价联动金额',
             name: 'oilPrice',
           },
           {
-            id: 'th21',
+            id: 'th20',
             width: '130',
             title: '是否生成补结算',
             name: 'isAdd',
           },
           {
-            id: 'th22',
+            id: 'th21',
             width: '80',
             title: '生成对账单',
             name: 'isReconciliation',
           },
           {
-            id: 'th1',
+            id: 'th22',
             width: '150',
             title: '对账单编号',
             name: 'actNo',
           },
           {
-            id: 'th2',
+            id: 'th23',
             width: '150',
             title: '对账单标题',
             name: 'title',
           },
           {
-            id: 'th1',
+            id: 'th24',
             width: '150',
             title: '补结算对账编号',
             name: 'actNoAdd',
           },
           {
-            id: 'th1',
+            id: 'th25',
             width: '150',
             title: '补结算对账标题',
             name: 'titleAdd',

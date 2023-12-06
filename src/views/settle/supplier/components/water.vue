@@ -138,8 +138,6 @@
                            show-overflow-tooltip/>
           <el-table-column prop='shipStop' label='船止' align='center' width='160px'
                            show-overflow-tooltip/>
-          <el-table-column prop='receiptManageNumber' label='交单编号' align='center' width='130'
-                           show-overflow-tooltip/>
           <el-table-column prop='startTime' label='开航时间' align='center' width='160px'
                            show-overflow-tooltip>
             <template slot-scope='scope'>{{ scope.row.startTime |formatTime }}</template>
@@ -155,6 +153,8 @@
           <el-table-column prop='shipEnd' label='止' width='160' show-overflow-tooltip
                            align='center'/>
           <el-table-column prop='waybillNo' label='运单编号' align='center' width='150px'
+                           show-overflow-tooltip/>
+          <el-table-column prop='receiptNumber' label='交单批次编号' align='center' width='130'
                            show-overflow-tooltip/>
           <el-table-column prop='batchNumber' label='批次号' align='center' width='150px'
                            show-overflow-tooltip/>
