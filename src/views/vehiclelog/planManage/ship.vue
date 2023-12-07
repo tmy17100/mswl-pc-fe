@@ -462,6 +462,7 @@
                   width="60"
                   align="center"
                   :reserve-selection="true" />
+                <el-table-column prop="supplierName" label="实际供应商" min-width="150" align="center" />
                 <el-table-column prop="batchNumber" label="批次号" min-width="100" align="center" />
                 <el-table-column prop="waybillNo" label="运单编号" min-width="130" align="center" />
                 <el-table-column prop="frameNumber" label="车架号" min-width="150" align="center" />
@@ -1138,7 +1139,7 @@
       addEntrust,
     },
     data() {
-      
+
       let validatePass2 = function (rule, value, callback) {
         if (Number(value) === 0) {
           callback(new Error('装车数量必须选择一条!'));
@@ -1534,7 +1535,7 @@
         if (resi.status != 0) {
           this.$message.warning(resi.message);
         } else {
-          
+
           this.$message.success(resi.message);
           this.supplierVisible = false;
           // console.log('<<<');
@@ -1543,7 +1544,7 @@
           this.detailLoading = true;
           const res = await shipDeployDetail(this.detail.id);
           // console.log(res);
-          
+
           if (res.status !== 0) return this.$message.error(res.message);
           this.detailData = res.data.detailData;
           this.carOperationRecord = res.data.carCount;
@@ -1552,7 +1553,7 @@
           await this._carPageList();
           this.$refs.tableSupplierRef.clearSelection();
           this.detailLoading = false;
-          
+
         }
         this.supplierSureLoad = false;
       },
@@ -1580,7 +1581,7 @@
       },
       async carpageList() {
         //委托车信息查询
-        debugger;
+        // debugger;
         let data = {
           basicId: this.detail.id,
           batchNumber: this.carList.batchNumber,
