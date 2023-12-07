@@ -154,7 +154,7 @@
                            align='center'/>
           <el-table-column prop='waybillNo' label='运单编号' align='center' width='150px'
                            show-overflow-tooltip/>
-          <el-table-column prop='receiptNumber' label='交单批次编号' align='center' width='130'
+          <el-table-column prop='receiptNumber' label='交单编号' align='center' width='130'
                            show-overflow-tooltip/>
           <el-table-column prop='batchNumber' label='批次号' align='center' width='150px'
                            show-overflow-tooltip/>

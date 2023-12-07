@@ -166,7 +166,6 @@
           <el-table-column prop="consignorName" label="委托商" width="160px" align="center" show-overflow-tooltip />
           <el-table-column prop="batchNumber" label="批次号" width="160px" align="center" show-overflow-tooltip />
           <el-table-column prop="waybillNo" label="运单编号" width="160px" align="center" show-overflow-tooltip />
-          <el-table-column prop='receiptNumber' label='交单批次编号' align='center' width='130' show-overflow-tooltip/>
           <el-table-column prop="startPortName" label="起始港" width="160px" align="center" show-overflow-tooltip />
           <el-table-column prop="deliveryPortName" label="目的港"  width="160px" align="center" show-overflow-tooltip />
           <el-table-column prop="standingBookMonth" label="台账月" width="160px" align="center" show-overflow-tooltip />
@@ -196,6 +195,7 @@
               {{ scope.row.taxPreparePrice ? scope.row.taxPreparePrice : '--' }}
             </template>
           </el-table-column>
+          <el-table-column prop='receiptNumber' label='交单编号' align='center' width='160' show-overflow-tooltip/>
           <el-table-column prop="isReconciliation" label="生成对账单" width="160px" align="center" show-overflow-tooltip>
             <template slot-scope="scope">
               {{ scope.row.isReconciliation | tableValueFormat('isReconciliation') }}
@@ -477,101 +477,101 @@
           },
           {
             id: 'th4',
-            width: '150',
-            title: '交单批次编号',
-            name: 'receiptNumber',
-          },
-          {
-            id: 'th5',
             width: '160',
             title: '车架号',
             name: 'frameNumber',
           },
           {
-            id: 'th6',
+            id: 'th5',
             width: '100',
             title: '品牌',
             name: 'brandName',
           },
           {
-            id: 'th7',
+            id: 'th6',
             width: '100',
             title: '型号',
             name: 'modelName',
           },
           {
-            id: 'th8',
+            id: 'th7',
             width: '150',
             title: '起始地',
             name: 'departurePlace',
           },
           {
-            id: 'th9',
+            id: 'th8',
             width: '150',
             title: '交车地',
             name: 'arrivePlace',
           },
           {
-            id: 'th10',
+            id: 'th9',
             width: '120',
             title: '台账月',
             name: 'standingBookMonth',
           },
           {
-            id: 'th11',
+            id: 'th10',
             width: '110',
             title: '计划日期',
             name: 'plannedDate',
           },
           // {id:'th9',width:'110', title:'发运日期', name: 'dispatchDate'},
           {
-            id: 'th12',
+            id: 'th11',
             width: '110',
             title: '交车日期',
             name: 'deliveryDate',
           },
           {
-            id: 'th13',
+            id: 'th12',
             width: '70',
             title: '运输方式',
             name: 'transportationTerms',
           },
           {
-            id: 'th14',
+            id: 'th13',
             width: '60',
             title: '税率(%)',
             name: 'taxRate',
           },
           {
-            id: 'th15',
+            id: 'th14',
             width: '80',
             title: '含税合同价',
             name: 'taxContractPrice',
           },
           {
-            id: 'th16',
+            id: 'th15',
             width: '90',
             title: '不含税合同价',
             name: 'contractPrice',
           },
           // {id:'th15',width:'90', title:'预结算方式', name: 'prepareType'},
           {
-            id: 'th17',
+            id: 'th16',
             width: '100',
             title: '含税预结算价',
             name: 'taxPreparePrice',
           },
           {
-            id: 'th18',
+            id: 'th17',
             width: '110',
             title: '不含税预结算价',
             name: 'preparePrice',
           },
           {
-            id: 'th19',
+            id: 'th18',
             width: '80',
             title: '油价联动金额',
             name: 'oilPrice',
+          },
+          {
+            id: 'th19',
+            width: '150',
+            title: '交单编号',
+            name: 'receiptNumber',
           },
           {
             id: 'th20',
@@ -675,6 +675,12 @@
             width: '120',
             title: '对账单编号',
             name: 'title',
+          },
+          {
+            id: 'th19',
+            width: '150',
+            title: '交单编号',
+            name: 'receiptNumber',
           },
           // {
           //   id: 'td-th10',
