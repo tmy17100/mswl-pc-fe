@@ -559,7 +559,10 @@ export default {
     // 刷新结算按钮
     async addResetBtn() {
       this.tableLoad = true;
-      const res = await refreshSupplier({type: 0});
+      const res = await refreshSupplier({
+        type: 0,
+        frameNumber: this.form.frame
+      });
       this.tableLoad = false;
       if (res.status !== 0) return this.$message.error(res.message);
       this.$message.success(res.message);
