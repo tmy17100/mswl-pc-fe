@@ -149,7 +149,6 @@
           :data="dataOne"
           style="width: 100%"
           border
-          stripe
           ref="multipleTable"
           @select="handleCurrentChange"
           @select-all="handleCurrentChange"
@@ -161,7 +160,8 @@
             background: '#E8E8E8',
           }"
           :cell-style="{ color: '#3b3b3b', 'font-size': '13px', height: '35px' }"
-          :row-key=" row => { return row.id;} ">
+          :row-key=" row => { return row.id;} "
+          :row-style="rowStyle">
           <el-table-column type="selection" align="center" width="50px" :selectable="row => {return row.isReconciliation !== 1}" />
           <el-table-column prop="consignorName" label="委托商" width="160px" align="center" show-overflow-tooltip />
           <el-table-column prop="batchNumber" label="批次号" width="160px" align="center" show-overflow-tooltip />
@@ -572,6 +572,12 @@
             width: '150',
             title: '交单编号',
             name: 'receiptNumber',
+          },
+          {
+            id: 'th26',
+            width: '130',
+            title: '交单备注',
+            name: 'surrenderRemarks',
           },
           {
             id: 'th20',
@@ -1176,10 +1182,12 @@
         this.ledgerData = [];
         this.ledgerVisible = false;
       },
+      rowStyle({ row }) {
+        return this.checkData.includes(row) ? { background: '#409eff' } : {};
+      },
       // 多选事件触发
       handleCurrentChange(val) {
         this.checkData = val;
-
         let Waybill = '';
         const array = val.filter((item, index) => {
           if (index === 0) Waybill = item.consignorName;

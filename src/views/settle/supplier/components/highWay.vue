@@ -125,6 +125,8 @@
                            show-overflow-tooltip/>
           <el-table-column prop='receiptNumber' label='交单编号' align='center' width='130'
                            show-overflow-tooltip/>
+          <el-table-column prop='surrenderRemarks' label='交单备注' align='center' width='130'
+                           show-overflow-tooltip/>
           <el-table-column prop='plannedDate' label='计划日期' align='center' width='100%'>
             <template slot-scope='scope'>{{ scope.row.plannedDate|formatTime }}</template>
           </el-table-column>
