@@ -189,7 +189,7 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
     storageRoom = r => require.ensure([], () => r(require('./views/warehouseManagement/storageRoom/index')), 'storageRoom'),
     Devops = r => require.ensure([], () => r(require('./views/DevOps/index')), 'Devops'),
     Cache = r => require.ensure([], () => r(require('./views/DevOps/cache-data/cacheData')), 'Cache'),
-    transmissionManagement = r => require.ensure([], () => r(require('./views/DevOps/transmissionManagement/index')), 'transmissionManagement'),
+    transmissionManagement = r => require.ensure([], () => r(require('./views/DevOps/transmissionManagement/index.vue')), 'transmissionManagement'),
     electronicFence = r => require.ensure([], () => r(require('./views/DevOps/electronicFence/index.vue')), 'electronicFence'),
     statisticalAnalysisOfBrandTraffic = r => require.ensure([], () => r(require('./views/vehiclelog/statisticalAnalysisReport/statisticalAnalysisOfBrandTraffic/index')), 'statisticalAnalysisOfBrandTraffic'),
     shippingStatistics = r => require.ensure([], () => r(require('./views/vehiclelog/statisticalAnalysisReport/shippingStatistics/index')), 'shippingStatistics'),

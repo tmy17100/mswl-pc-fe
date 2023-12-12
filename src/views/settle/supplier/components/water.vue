@@ -466,7 +466,7 @@ export default {
         endTimeStart: this.form.endTime[0] || '',
         endTimeEnd: this.form.endTime[1] || '',
       }
-      window.exportExcel(`${baseUrl}/platform/settlement/supplierLine/exportWaterwayXls?access_token=${token}`, exportParams, '供应商水路托运费结算');
+      window.exportExcel(`${baseUrl}/platform/settlement/supplierLine/exportWaterwayXls2?access_token=${token}`, exportParams, '供应商水路托运费结算');
 
     },
     // 分页查询

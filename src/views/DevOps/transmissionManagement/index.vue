@@ -188,7 +188,7 @@
     },
     mounted() {
       this.getDefaultDate();
-      this.searchBtn();
+      // this.searchBtn();
     },
     methods: {
       getDefaultDate() {
@@ -226,8 +226,8 @@
           data,
         } = await transportList({
           ...this.searchForm,
-          startDate: this.transmissionDate[0] ? this.transmissionDate[0] : '',
-          endDate: this.transmissionDate[1] ? this.transmissionDate[1] : '',
+          startDate: this.transmissionDate && this.transmissionDate[0] ? this.transmissionDate[0] : '',
+          endDate: this.transmissionDate && this.transmissionDate[1] ? this.transmissionDate[1] : '',
         });
         this.tableLoading = false;
         if (status !== 0) return this.$message.warning(message);
