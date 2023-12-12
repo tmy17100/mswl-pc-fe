@@ -307,13 +307,13 @@ import {baseUrl} from "@/config/env";
       //导出数据
       exportData(){
         let token = getSessionStore('token');
-        const id = this.checkTableData.map(item => item.id);
+        const ids = this.checkTableData.map(item => item.id);
+        const id = ids.join(',')
         window.exportExcel(`${baseUrl}/platform/settlement/accountCollect/summary/exportXls?access_token=${token}`, {
           plateStr: this.searchForm.plate,
           typeStr: this.searchForm.type,
           ledgerNumber: this.searchForm.ledgerNumber,
           title:this.searchForm.title,
-          submitType: this.searchForm.submitType,
           id,
         }, '结算台账汇总');
         this.clearCheckTableData();
