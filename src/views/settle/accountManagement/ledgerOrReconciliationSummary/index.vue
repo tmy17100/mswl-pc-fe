@@ -32,15 +32,23 @@
         </el-form-item>
       </el-form>
     </div>
+    <el-row>
+      <el-col :span="24" style="text-align: end; font-size: 14px !important" class="exportButton">
+        <span @click="exportData">导出数据</span>
+      </el-col>
+    </el-row>
     <div class='content'>
       <div class='tableContainer'>
         <el-table
+          ref="multipleTable"
           v-loading='tableLoading'
           :data='tableData'
           style='width: 100%'
           border
+          @selection-change='selectionDataChange'
           :header-cell-style='headerCellStyle'
         >
+          <el-table-column type="selection" align="center" width="50px"/>
           <el-table-column type='index' label='序号' align='center' />
           <el-table-column label='板块' align='center' >
             <span slot-scope="scope">{{ scope.row.plate | getPlateType }}</span>
@@ -107,10 +115,13 @@
 <script>
 import {editTheLedgerCode, pageSbmCountList} from '@/service/account';
   import Info from './components/info';
+import ImportStatement from "@/views/settle/entrust/components/import-statement.vue";
+import {getSessionStore} from "@/config/mUtils";
+import {baseUrl} from "@/config/env";
 
   export default {
     name: 'ledgerOrReconciliationSummary',
-    components: { Info },
+    components: {ImportStatement, Info },
     data() {
       return {
         searchForm: {
@@ -161,6 +172,7 @@ import {editTheLedgerCode, pageSbmCountList} from '@/service/account';
         defaultSearchForm: {},
         tableLoading: false,
         tableData: [],
+        checkTableData: [],
         headerCellStyle: {
           'color': '#3B3B3B',
           'font-size': '13px',
@@ -282,7 +294,6 @@ import {editTheLedgerCode, pageSbmCountList} from '@/service/account';
               status,
               message,
             } = await editTheLedgerCode(this.from);
-            console.log(this.from)
             if (status !== 0) return this.$message.warning(message);
             this.$message.success(message);
             this.buttonLoading = false;
@@ -293,6 +304,28 @@ import {editTheLedgerCode, pageSbmCountList} from '@/service/account';
           }
         });
       },
+      //导出数据
+      exportData(){
+        let token = getSessionStore('token');
+        const id = this.checkTableData.map(item => item.id);
+        window.exportExcel(`${baseUrl}/platform/settlement/accountCollect/summary/exportXls?access_token=${token}`, {
+          plateStr: this.searchForm.plate,
+          typeStr: this.searchForm.type,
+          ledgerNumber: this.searchForm.ledgerNumber,
+          title:this.searchForm.title,
+          submitType: this.searchForm.submitType,
+          id,
+        }, '结算台账汇总');
+        this.clearCheckTableData();
+      },
+      clearCheckTableData() {
+        this.$refs.multipleTable.clearSelection()
+        this.checkTableData = [];
+        this.getTableData();
+      },
+      selectionDataChange(selection){
+        this.checkTableData = selection
+      }
     },
   };
 </script>
