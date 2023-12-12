@@ -43,14 +43,14 @@
             <el-table-column prop='standingBookMonth' label='台账月' align='center' min-width='100px' />
             <el-table-column prop='consignorName' label='委托商' align='center' min-width='240px' />
             <el-table-column prop='srCostTypeName' label='收入费用类型' align='center' min-width='100px'/>
-            <el-table-column prop='zcCostTypeName' label='支出费用类型' align='center' min-width='100px'/>
             <el-table-column prop='srCostNum' label='收入费用数量' align='center' min-width='100px' />
-            <el-table-column prop='zcCostNum' label='收入费用数量' align='center' min-width='100px' />
             <el-table-column prop='srTaxRate' label='收入税率' align='center' min-width='100px'/>
-            <el-table-column prop='zcTaxRate' label='支出税率' align='center' min-width='100px'/>
             <el-table-column prop='srCostAmount' label='收入费用金额' align='center' min-width='100px' />
-            <el-table-column prop='zcCostAmount' label='支出费用金额' align='center' min-width='100px' />
             <el-table-column prop='offlineNumber' label='线下审批号' align='center' min-width='100px' />
+            <el-table-column prop='zcCostTypeName' label='支出费用类型' align='center' min-width='100px'/>
+            <el-table-column prop='zcCostNum' label='支出费用数量' align='center' min-width='100px' />
+            <el-table-column prop='zcTaxRate' label='支出税率' align='center' min-width='100px'/>
+            <el-table-column prop='zcCostAmount' label='支出费用金额' align='center' min-width='100px' />
             <el-table-column prop='supplierName' label='供应商' align='center' min-width='100px' />
           </el-table>
           <el-table
@@ -133,7 +133,7 @@ import {getAccountCoDetail, getAccountCollectDetail, getAccountPageList} from '@
     data() {
       return {
         dialogVisible: false,
-        dialogTitle: '财务台账--汇总表',
+        dialogTitle: '',
         from: {
           consignorName: '',
           supplierName: '',
@@ -166,7 +166,7 @@ import {getAccountCoDetail, getAccountCollectDetail, getAccountPageList} from '@
     },
     methods: {
       dialogOpen(type, rowId, plate) {
-        // type ? this.dialogTitle = '财务调账--汇总表' : this.dialogTitle = '财务台账--汇总表';
+        type ? this.dialogTitle = '财务调账--汇总表' : this.dialogTitle = '财务台账--汇总表';
         if (type === 1 ){
           this.searchForm.submitType = 0
           this.from.submitType = 0
