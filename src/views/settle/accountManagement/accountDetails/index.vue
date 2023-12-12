@@ -88,7 +88,7 @@
         <el-form-item>
           <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
           <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
-          <el-button size='small' type='primary' @click='refreshAccount'>刷新台账</el-button>
+          <!--          <el-button size='small' type='primary' @click='refreshAccount'>刷新台账</el-button>-->
           <el-button size='small' type='primary' @click='generateAccount'>生成台账</el-button>
           <el-button size='small' type='primary' @click='submitReconciliation'>提交调账</el-button>
           <el-button size='small' type='primary' @click='priceRefreshBtn'>价格刷新</el-button>
@@ -130,7 +130,7 @@
           <el-table-column prop='arrivePort' label='交车港' align='center' min-width='100px'/>
           <el-table-column prop='arrivePlace' label='交车地' align='center' min-width='180px'/>
           <el-table-column prop='plannedDate' label='计划时间' align='center' min-width='100px'/>
-          <el-table-column prop='deliveryDate1' label='计划时间' align='center' min-width='100px'/>
+          <el-table-column prop='deliveryDate1' label='交车时间' align='center' min-width='100px'/>
           <el-table-column prop='transType' label='运输方式' align='center' min-width='100px'>
             <template slot-scope='scope'>
               {{
@@ -157,10 +157,10 @@
                            min-width='100px'/>
           <el-table-column prop='taxPriceDiffer' label='运费差额' align='center'
                            min-width='100px'/>
-          <el-table-column prop='operationSettNo' label='装卸费对账单编号' align='center'
-                           min-width='120px'/>
           <el-table-column prop='taxZxPrice' label='含税装卸费' align='center'
                            min-width='100px'/>
+          <el-table-column prop='operationSettNo' label='装卸费对账单编号' align='center'
+                           min-width='120px'/>
           <el-table-column prop='zxActualPrice' label='实际结算含税装卸费' align='center'
                            min-width='100px'/>
           <el-table-column prop='zxPriceDiffer' label='装卸费差额' align='center'
