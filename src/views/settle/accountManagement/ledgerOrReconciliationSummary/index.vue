@@ -323,8 +323,27 @@ import {baseUrl} from "@/config/env";
         this.checkTableData = [];
         this.getTableData();
       },
-      selectionDataChange(selection){
-        this.checkTableData = selection
+      selectionDataChange(val){
+        this.checkTableData = val
+        let checkTable = '';
+        const array = val.filter((item, index) => {
+          if (index === 0) checkTable = item.plate;
+          return checkTable !== item.plate;
+        });
+        // 筛选  供应商相同数据
+        this.checkTableData = val.filter(item => checkTable === item.plate);
+        let tipOne = true;
+        array.forEach(value => {
+          // 只有使用表格原数据，才会生效   从表格原数据中赛选
+          if (tipOne) {
+            this.$message.warning('只能选择相同的板块');
+            tipOne = false;
+          }
+          this.$refs.multipleTable.toggleRowSelection(
+            this.tableData.find(item => value.id === item.id),
+            false,
+          );
+        });
       }
     },
   };
