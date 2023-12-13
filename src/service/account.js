@@ -36,5 +36,7 @@ export const
     pageSbmCountList = data => fetch('/platform/settlement/accountCollect/summary/summaryQuery', data, 'GET'),
     // 台账管理 台账汇总 编辑台账编码
     editTheLedgerCode = data => fetch('/platform/settlement/accountCollect/summary/updateSummary', data, 'POST'),
+    // 台账管理 删除
+    deleteTheLedgerCode = data => fetch('/platform/settlement/accountCollect/detele', data, 'POST'),
     // 台账管理 价格刷新
     getPriceRefresh = data => fetch('/platform/settlement/account/updateSettlementAccount', data, 'POST');
