@@ -3,11 +3,19 @@
              @close='dialogClose' width='1500px'>
     <div class='massLoss-list'>
       <div class='nav'>
-        <el-form :model='searchForm' label-width='110px' :inline='true'
+        <el-form :model='searchForm' label-width='90px' :inline='true'
                  class='demo-form-inline flex1' ref='searchForm'>
           <el-form-item label='台账月：'>
             <el-date-picker v-model='searchForm.standingBookMonth' size='mini' value-format='yyyyMM'
                             type='month' placeholder='请选择台账月' />
+          </el-form-item>
+          <el-form-item label='编号：'>
+            <el-input v-model='searchForm.ledgerNumber' size='mini'
+                      placeholder='请输入编号' />
+          </el-form-item>
+          <el-form-item label='标题：'>
+            <el-input v-model='searchForm.title' size='mini'
+                      placeholder='请输入标题' />
           </el-form-item>
           <el-form-item label='委托商：'>
             <el-input v-model='searchForm.consignorName' size='mini'
@@ -148,6 +156,8 @@ import {getAccountCoDetail, getAccountCollectDetail, getAccountPageList} from '@
           standingBookMonth: '',
           consignorName: '',
           supplierName: '',
+          ledgerNumber: '',
+          title: ''
         },
         defaultSearchForm: {},
         tableLoading: false,
@@ -165,7 +175,7 @@ import {getAccountCoDetail, getAccountCollectDetail, getAccountPageList} from '@
       };
     },
     methods: {
-      dialogOpen(type, rowId, plate) {
+      dialogOpen(type, rowId, plate,ledgerNumber,title) {
         type ? this.dialogTitle = '财务调账--汇总表' : this.dialogTitle = '财务台账--汇总表';
         if (type === 1 ){
           this.searchForm.submitType = 0
@@ -174,6 +184,10 @@ import {getAccountCoDetail, getAccountCollectDetail, getAccountPageList} from '@
           this.searchForm.submitType = 1
           this.from.submitType = 1
         }
+        this.searchForm.ledgerNumber = ledgerNumber;
+        console.log(ledgerNumber,1)
+        this.searchForm.title = title;
+        console.log(title,2)
         this.searchForm.summaryId = rowId;
         this.from.summaryId = rowId
         this.plate = plate
