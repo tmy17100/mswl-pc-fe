@@ -154,9 +154,8 @@
     },
     methods: {
       handleChangeTaxPrice(value, index) {
-        // console.log('含税金额：', value);
-        // console.log(Number(String(value/(1+0.09))).toFixed(6));
-        this.form.formData[index]['price'] = Number(String(value/(1+0.09))).toFixed(6)
+        const pricei = Number(String(value/(1+0.09)));
+        this.form.formData[index]['price'] = pricei.toFixed(6)
       },
       // 打开弹出框
       openDialog(id, reconciliator) {
