@@ -1,118 +1,63 @@
 <template>
-  <el-dialog :title='dialogTitle'
-             :visible.sync='dialogVisible'
-             width='1100px'
-             center
-             :close-on-click-modal='false'
-             @close='dialogClose'>
-    <div class='add'>
-      <div class='baseInfo'>
-        <div class='baseInfoContent'>
-          <div-border label='发票信息' prop='plan'>
-            <el-form :model='form'
-                     label-width='110px'
-                     label-position='right'
-                     :rules='rules'
-                     ref='addForm' class='demo-addForm'>
-              <div class='yang' v-for='(item, index) in form.formData' :key='index'>
+  <el-dialog :title="dialogTitle" :visible.sync="dialogVisible" width="1100px" center :close-on-click-modal="false" @close="dialogClose">
+    <div class="add">
+      <div class="baseInfo">
+        <div class="baseInfoContent">
+          <div-border label="发票信息" prop="plan">
+            <el-form :model="form" label-width="110px" label-position="right" :rules="rules" ref="addForm" class="demo-addForm">
+              <div class="yang" v-for="(item, index) in form.formData" :key="index">
                 <el-row>
-                  <el-col :span='24'>
-                    <i v-show='form.formData.length > 1' class='el-icon-error pointer right'
-                       @click='removeInvoice(index)' />
+                  <el-col :span="24">
+                    <i v-show="form.formData.length > 1" class="el-icon-error pointer right" @click="removeInvoice(index)" />
                   </el-col>
-                  <el-col :span='12'>
-                    <el-form-item label='发票号码：' :rules='rules.invoiceNo'
-                                  :prop='`formData.${index}.invoiceNo`'>
-                      <el-input
-                        v-model='item.invoiceNo'
-                        :disabled="dialogTitle === '详情'"
-                        placeholder='请输入发票号码'
-                        type='number'
-                        size='mini' />
+                  <el-col :span="12">
+                    <el-form-item label="发票号码：" :rules="rules.invoiceNo" :prop="`formData.${index}.invoiceNo`">
+                      <el-input v-model="item.invoiceNo" :disabled="dialogTitle === '详情'" placeholder="请输入发票号码" type="number" size="mini" />
                     </el-form-item>
                   </el-col>
-                  <el-col :span='12'>
-                    <el-form-item label='发票代码：' :rules='rules.invoiceCode'
-                                  :prop='`formData.${index}.invoiceCode`'>
-                      <el-input
-                        v-model='item.invoiceCode'
-                        :disabled="dialogTitle === '详情'"
-                        placeholder='请输入发票代码'
-                        type='text'
-                        size='mini' />
+                  <el-col :span="12">
+                    <el-form-item label="发票代码：" :rules="rules.invoiceCode" :prop="`formData.${index}.invoiceCode`">
+                      <el-input v-model="item.invoiceCode" :disabled="dialogTitle === '详情'" placeholder="请输入发票代码" type="text" size="mini" />
                     </el-form-item>
                   </el-col>
-                  <el-col :span='12'>
-                    <el-form-item label='发票日期：' :rules='rules.invoicDate'
-                                  :prop='`formData.${index}.invoicDate`'>
-                      <el-date-picker
-                        :disabled="dialogTitle === '详情'"
-                        v-model='item.invoicDate'
-                        type='date'
-                        size='mini'
-                        value-format='yyyy-MM-dd'
-                        placeholder='请选择发票日期' />
+                  <el-col :span="12">
+                    <el-form-item label="发票日期：" :rules="rules.invoicDate" :prop="`formData.${index}.invoicDate`">
+                      <el-date-picker :disabled="dialogTitle === '详情'" v-model="item.invoicDate" type="date" size="mini" value-format="yyyy-MM-dd" placeholder="请选择发票日期" />
                     </el-form-item>
                   </el-col>
-                  <el-col :span='12'>
-                    <el-form-item label='含税金额：' :rules='rules.taxPrice'
-                                  :prop='`formData.${index}.taxPrice`'>
-                      <el-input
-                        v-model='item.taxPrice'
-                        :disabled="dialogTitle === '详情'"
-                        placeholder='请输入含税金额'
-                        type='number'
-                        size='mini' />
+                  <el-col :span="12">
+                    <el-form-item label="含税金额：" :rules="rules.taxPrice" :prop="`formData.${index}.taxPrice`">
+                      <el-input v-model="item.taxPrice" :disabled="dialogTitle === '详情'" placeholder="请输入含税金额" @change="handleChangeTaxPrice($event, index)" type="number" size="mini" />
                     </el-form-item>
                   </el-col>
-                  <el-col :span='12'>
-                    <el-form-item label='不含税金额：' :rules='rules.price'
-                                  :prop='`formData.${index}.price`'>
-                      <el-input
-                        v-model='item.price'
-                        :disabled="dialogTitle === '详情'"
-                        placeholder='请输入不含税金额'
-                        type='number'
-                        size='mini' />
+                  <el-col :span="12">
+                    <el-form-item label="不含税金额：" :rules="rules.price" :prop="`formData.${index}.price`">
+                      <el-input v-model="item.price" :disabled="dialogTitle === '详情'" placeholder="请输入不含税金额" type="number" size="mini" />
                     </el-form-item>
                   </el-col>
-                  <el-col :span='12'>
-                    <el-form-item label='税率：' :rules='rules.taxRate'
-                                  :prop='`formData.${index}.taxRate`'>
-                      <el-input
-                        v-model='item.taxRate'
-                        :disabled="dialogTitle === '详情'"
-                        placeholder='请输入税率'
-                        @input='priceFormat($event, index)'
-                        size='mini'>
-                        <template slot='append'>%</template>
+                  <el-col :span="12">
+                    <el-form-item label="税率：" :rules="rules.taxRate" :prop="`formData.${index}.taxRate`">
+                      <el-input v-model="item.taxRate" :disabled="dialogTitle === '详情'" placeholder="请输入税率" @input="priceFormat($event, index)" size="mini">
+                        <template slot="append">%</template>
                       </el-input>
                     </el-form-item>
                   </el-col>
-                  <el-col :span='24'>
-                    <el-form-item label='备注：'>
-                      <el-input
-                        v-model='item.remark'
-                        :disabled="dialogTitle === '详情'"
-                        :autosize='remarkObj'
-                        type='textarea'
-                        placeholder='请输入备注'
-                        size='mini' />
+                  <el-col :span="24">
+                    <el-form-item label="备注：">
+                      <el-input v-model="item.remark" :disabled="dialogTitle === '详情'" :autosize="remarkObj" type="textarea" placeholder="请输入备注" size="mini" />
                     </el-form-item>
                   </el-col>
                 </el-row>
               </div>
             </el-form>
-            <div v-if="dialogTitle === '填写发票信息'" class='teamAdd'>
+            <div v-if="dialogTitle === '填写发票信息'" class="teamAdd">
               <span>添加发票：</span>
-              <div class='add' @click='addInvoice'>+</div>
+              <div class="add" @click="addInvoice">+</div>
             </div>
           </div-border>
-          <div class='btnContainer' v-if="dialogTitle !== '详情'">
-            <el-button size='medium' class='searchBtn' :loading='loading' @click='submit'>
-              确定
-            </el-button>
-            <el-button size='medium' class='resetBtn' @click='dialogClose'>关闭</el-button>
+          <div class="btnContainer" v-if="dialogTitle !== '详情'">
+            <el-button size="medium" class="searchBtn" :loading="loading" @click="submit"> 确定 </el-button>
+            <el-button size="medium" class="resetBtn" @click="dialogClose">关闭</el-button>
           </div>
         </div>
       </div>
@@ -133,16 +78,18 @@
         dialogVisible: false,
         basicId: '',
         form: {
-          formData: [{
-            invoiceNo: '', // 发票号码
-            invoiceCode: '', // 发票代码
-            invoicDate: '', // 发票日期
-            taxPrice: '', // 含税金额
-            price: '', // 不含税金额
-            taxRate: '', // 税率
-            remark: '', // 备注
-            reconciliator: ''
-          }],
+          formData: [
+            {
+              invoiceNo: '', // 发票号码
+              invoiceCode: '', // 发票代码
+              invoicDate: '', // 发票日期
+              taxPrice: '', // 含税金额
+              price: '', // 不含税金额
+              taxRate: '', // 税率
+              remark: '', // 备注
+              reconciliator: '',
+            },
+          ],
         },
         formData: {
           invoiceNo: '', // 发票号码
@@ -152,39 +99,51 @@
           price: '', // 不含税金额
           taxRate: '', // 税率
           remark: '', // 备注
-          reconciliator: ''
+          reconciliator: '',
         },
         rules: {
-          invoiceNo: [{
-            required: true,
-            message: '请输入发票号码',
-            trigger: 'blur',
-          }],
-          invoiceCode: [{
-            required: true,
-            message: '请输入发票代码',
-            trigger: 'blur',
-          }],
-          invoicDate: [{
-            required: true,
-            message: '请选择发票日期',
-            trigger: 'blur',
-          }],
-          taxPrice: [{
-            required: true,
-            message: '请输入含税金额',
-            trigger: 'blur',
-          }],
-          price: [{
-            required: true,
-            message: '请输入不含税金额',
-            trigger: 'blur',
-          }],
-          taxRate: [{
-            required: true,
-            message: '请输入税率',
-            trigger: 'blur',
-          }],
+          invoiceNo: [
+            {
+              required: true,
+              message: '请输入发票号码',
+              trigger: 'blur',
+            },
+          ],
+          invoiceCode: [
+            {
+              required: true,
+              message: '请输入发票代码',
+              trigger: 'blur',
+            },
+          ],
+          invoicDate: [
+            {
+              required: true,
+              message: '请选择发票日期',
+              trigger: 'blur',
+            },
+          ],
+          taxPrice: [
+            {
+              required: true,
+              message: '请输入含税金额',
+              trigger: 'blur',
+            },
+          ],
+          price: [
+            {
+              required: true,
+              message: '请输入不含税金额',
+              trigger: 'blur',
+            },
+          ],
+          taxRate: [
+            {
+              required: true,
+              message: '请输入税率',
+              trigger: 'blur',
+            },
+          ],
         },
         loading: false,
         remarkObj: {
@@ -194,11 +153,16 @@
       };
     },
     methods: {
+      handleChangeTaxPrice(value, index) {
+        // console.log('含税金额：', value);
+        // console.log(Number(String(value/(1+0.09))).toFixed(6));
+        this.form.formData[index]['price'] = Number(String(value/(1+0.09))).toFixed(6)
+      },
       // 打开弹出框
-      openDialog(id,reconciliator) {
+      openDialog(id, reconciliator) {
         this.dialogVisible = true;
         this.basicId = id;
-        this.formData.reconciliator = reconciliator
+        this.formData.reconciliator = reconciliator;
       },
       // 关闭弹出框
       dialogClose() {
@@ -212,16 +176,13 @@
       },
       // 提交
       async submit() {
-        await this.$refs.addForm.validate(async (valid) => {
+        await this.$refs.addForm.validate(async valid => {
           if (valid) {
             // 调用接口
-            const {
-              status,
-              message,
-            } = await addInvoiceManually({
+            const { status, message } = await addInvoiceManually({
               id: this.basicId,
               invoiceManageList: this.form.formData,
-              reconciliator: this.formData.reconciliator
+              reconciliator: this.formData.reconciliator,
             });
             if (status !== 0) return this.$message.warning(message);
             this.$message.success(message);
@@ -270,13 +231,12 @@
     },
     mounted() {
       // console.log('<<<');
-    }
+    },
   };
 </script>
 
-<style lang='scss' scoped>
+<style lang="scss" scoped>
   ::v-deep .add {
-
     .el-form-item__label {
       font-weight: 700;
     }
@@ -316,7 +276,6 @@
           border-bottom: 1px solid #cbcbcb;
 
           .el-form-item {
-
             margin-bottom: 15px;
 
             .el-form-item__label {
@@ -330,10 +289,8 @@
 
             .el-textarea {
               width: 100%;
-
             }
           }
-
         }
 
         .el-upload-list__item {
@@ -385,7 +342,6 @@
   }
 
   .team {
-
     &Add {
       display: flex;
       align-items: center;
@@ -429,7 +385,7 @@
         font-weight: 700;
       }
 
-      border-bottom: 1px solid #CBCBCB;
+      border-bottom: 1px solid #cbcbcb;
     }
   }
 </style>
