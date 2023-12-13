@@ -123,10 +123,6 @@
                            show-overflow-tooltip/>
           <el-table-column prop='standingBookMonth' label='台账月' align='center' width='100'
                            show-overflow-tooltip/>
-          <el-table-column prop='receiptNumber' label='交单编号' align='center' width='130'
-                           show-overflow-tooltip/>
-          <el-table-column prop='surrenderRemarks' label='交单备注' align='center' width='130'
-                           show-overflow-tooltip/>
           <el-table-column prop='plannedDate' label='计划日期' align='center' width='100%'>
             <template slot-scope='scope'>{{ scope.row.plannedDate|formatTime }}</template>
           </el-table-column>
@@ -174,6 +170,10 @@
           <el-table-column prop='actNoAdd' label='补结算对账编号' width='160px' align='center'
                            show-overflow-tooltip/>
           <el-table-column prop='titleAdd' label='补结算对账标题' width='160px' align='center'
+                           show-overflow-tooltip/>
+          <el-table-column prop='receiptNumber' label='交单编号' align='center' width='130'
+                           show-overflow-tooltip/>
+          <el-table-column prop='surrenderRemarks' label='交单备注' align='center' width='130'
                            show-overflow-tooltip/>
         </el-table>
       </div>
@@ -524,6 +524,7 @@ export default {
           });
           // 判断是否是导入生成对账单
           this.importShow = false;
+          this.$refs.multipleTable.clearSelection();
         })
         .catch((action) => {
           console.log(111, action);
@@ -556,16 +557,17 @@ export default {
           });
           // 判断是否是导入生成对账单
           this.importShow = false;
+          this.$refs.multipleTable.clearSelection();
         });
     },
     // 刷新结算按钮
     async addResetBtn() {
-      this.tableLoad = true;
+      this.importLoading = true;
       const res = await refreshSupplier({
         type: 0,
         frameNumber: this.form.frame
       });
-      this.tableLoad = false;
+      this.importLoading = false;
       if (res.status !== 0) return this.$message.error(res.message);
       this.$message.success(res.message);
       await this._supplierLinePageList(0);

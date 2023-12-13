@@ -46,7 +46,7 @@
                           type='textarea'></el-input>
               </el-form-item>
               <el-form-item label-width='0px' style='text-align: center;'>
-                <el-button type='primary' size='mini' @click='confirmButton'>确认</el-button>
+                <el-button type='primary' size='mini' :loading="confirmLoading" @click='confirmButton'>确认</el-button>
                 <el-button type='info' size='mini' @click='dialogClose'>取消</el-button>
               </el-form-item>
             </el-form>
@@ -203,6 +203,7 @@ export default {
       otherAddFlag: false,
       isDisabled: false, // 是否启用合同价
       tableData: [],
+      confirmLoading: false,
       informationData: {
         supplier: '', // 供应商
         Settlement: 1, // 结算方式
@@ -465,6 +466,7 @@ export default {
     confirmButton() {
       if (this.tableData.length <= 0) return this.$message.warning('作业费用不能为空');
       // if (this.otherTableData.length<=0) return this.$message.warning('其他费用不能为空')
+      this.confirmLoading = true
       this.$refs.ruleForm.validate(async (valid) => {
         if (valid) {
           await this._customerAdd();
@@ -472,6 +474,7 @@ export default {
 
         }
       });
+      this.confirmLoading = false
     },
     // 是否抵扣开票
     isInvoicingChange(value) {
