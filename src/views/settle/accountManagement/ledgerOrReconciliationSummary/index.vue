@@ -74,6 +74,9 @@
               <el-button size='mini' class='searchBtn' type='primary'
                          @click='btnClick("edit",scope.row)'>编辑
               </el-button>
+              <el-button size='mini' class='searchBtn' type='primary'
+                         @click='btnClick("delete",scope.row)'>删除
+              </el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -113,11 +116,12 @@
 </template>
 
 <script>
-import {editTheLedgerCode, pageSbmCountList} from '@/service/account';
+import {deleteTheLedgerCode, editTheLedgerCode, pageSbmCountList} from '@/service/account';
   import Info from './components/info';
 import ImportStatement from "@/views/settle/entrust/components/import-statement.vue";
 import {getSessionStore} from "@/config/mUtils";
 import {baseUrl} from "@/config/env";
+import {electronicFenceDelete} from "@/service/DevOps";
 
   export default {
     name: 'ledgerOrReconciliationSummary',
@@ -233,7 +237,7 @@ import {baseUrl} from "@/config/env";
       btnClick(str, row) {
         switch (str) {
           case 'info':
-            this.$refs.infoRef.dialogOpen(row.type, row.id, row.plate);
+            this.$refs.infoRef.dialogOpen(row.type, row.id, row.plate,row.ledgerNumber,row.title);
             break;
           case 'edit':
             this.dialogVisible = true;
@@ -242,6 +246,9 @@ import {baseUrl} from "@/config/env";
               title: row.title,
               id: row.id,
             };
+            break;
+          case 'delete':
+            this.fenceDelete(row.id,str);
             break;
         }
       },
@@ -303,6 +310,22 @@ import {baseUrl} from "@/config/env";
             return false;
           }
         });
+      },
+      //删除
+      fenceDelete(id) {
+        this.$confirm('确认删除当前选中数据？', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning',
+        })
+          .then(async () => {
+            const {
+              status,
+              message,
+            } = await deleteTheLedgerCode({id:id});
+            if (status !== 0) return this.$message.warning(message);
+            this.$message.success(message);
+          });
       },
       //导出数据
       exportData(){
