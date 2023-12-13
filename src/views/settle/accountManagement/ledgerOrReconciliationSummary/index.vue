@@ -319,10 +319,12 @@ import {electronicFenceDelete} from "@/service/DevOps";
           type: 'warning',
         })
           .then(async () => {
+            this.tableLoading = true
             const {
               status,
               message,
             } = await deleteTheLedgerCode({id:id});
+            this.tableLoading = false
             if (status !== 0) return this.$message.warning(message);
             this.$message.success(message);
           });
