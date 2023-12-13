@@ -93,7 +93,7 @@
                           type='textarea'></el-input>
               </el-form-item>
               <el-form-item label-width='0px' style='text-align: center;'>
-                <el-button type='primary' size='mini' @click='confirmButton'>确认</el-button>
+                <el-button type='primary' size='mini' :loading="confirmLoading" @click='confirmButton'>确认</el-button>
                 <el-button type='info' size='mini' @click='dialogClose'>取消</el-button>
               </el-form-item>
             </el-form>
@@ -330,6 +330,7 @@
         otherAddFlag: false,
         isDisabled: false, // 是否启用合同价
         tableData: [],
+        confirmLoading: false,
         informationData: {
           supplier: '', // 供应商
           Settlement: 1, // 结算方式
@@ -581,16 +582,19 @@
       deleteClick(index, flag) {
         if (flag === 1) {
           const array = this.tableData.splice(index, 1);
-
+          this.checkLoad = true
           array.forEach((item) => {
             this.notTableData.push(item);
           });
+          this.checkLoad = false
           // 已选选择运单费用  触发父组件  将数据传给父组件重新回显勾选
           this.$emit('selectionTable', this.tableData);
         } else {
+          this.checkLoad = true
           this.otherTableData.splice(index, 1);
           // 触发子组件 其他费用添加  联动多选表格，重新勾选
           this.$refs.otherAdds.toggleSelection();
+          this.checkLoad = false
         }
       },
       otherAddClick() {

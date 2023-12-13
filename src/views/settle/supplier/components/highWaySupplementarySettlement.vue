@@ -418,6 +418,7 @@ export default {
           });
           // 判断是否是导入生成对账单
           this.importShow = false;
+          this.$refs.multipleTable.clearSelection()
     },
     // 查询
     searchBtn() {

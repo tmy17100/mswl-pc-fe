@@ -572,6 +572,7 @@ export default {
           });
           // 判断是否是导入生成对账单
           this.importShow = false;
+          this.$refs.multipleTable.clearSelection()
         })
         .catch((action) => {
           if (action == 'close') return false;
@@ -597,6 +598,7 @@ export default {
           });
           // 判断是否是导入生成对账单
           this.importShow = false;
+          this.$refs.multipleTable.clearSelection()
         });
     },
     // 刷新结算按钮
