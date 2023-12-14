@@ -315,7 +315,7 @@ export default {
     },
   },
   mounted(){
-    this._planPageList();
+
   },
   methods: {
     async _planPageList(){

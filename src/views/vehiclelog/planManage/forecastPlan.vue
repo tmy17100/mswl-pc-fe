@@ -442,7 +442,7 @@ export default {
   computed:{
   },
   async mounted() {
-    await this._pageList();
+
     await this._brandGetCarBrandList();
     await this._modelData();
     await this._selectAllShip();
@@ -869,7 +869,7 @@ export default {
       this.$refs.ruleForm.resetFields();
     },
 
-    // 
+    //
     bindRowKeys(row){
       return row.endPortId
     },
