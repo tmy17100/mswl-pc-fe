@@ -63,8 +63,8 @@
                     <el-table v-loading='tableLoading' :data='tableData' style='width: 100%'
                               ref="table" border
                               :header-cell-style='headerCellStyle'
-                              @selection-change='selectionChange'>
-                      >
+                              @selection-change='selectionChange'
+                              :row-style="rowStyle">
                       <el-table-column type='selection' align='center' width='50'/>
                       <el-table-column prop='regionName' label='区域名称' align='center'
                                        min-width='100'/>
@@ -338,6 +338,9 @@ export default {
           this.$message.success(message);
           this.clearSelectedData();
         });
+    },
+    rowStyle({ row }) {
+      return this.selectedData.includes(row) ? { background: '#409eff' } : {};
     },
     selectionChange(selectionRow) {
       this.selectedData = selectionRow;

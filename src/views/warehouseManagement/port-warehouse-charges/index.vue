@@ -66,7 +66,8 @@
         style='width: 100%'
         border
         :header-cell-style='headerCellStyle'
-        @selection-change='selectionChange'>
+        @selection-change='selectionChange'
+        :row-style="rowStyle">
         <el-table-column type='selection' align='center' width='50' />
         <el-table-column label='结算类型' prop='settlementType' align='center'
                          :formatter='settlementTypeFormat' width='80' />
@@ -334,6 +335,9 @@
           })
           .catch(() => {
           });
+      },
+      rowStyle({ row }) {
+        return this.selectedData.includes(row) ? { background: '#409eff' } : {};
       },
       selectionChange(selectionRow) {
         this.selectedData = selectionRow;

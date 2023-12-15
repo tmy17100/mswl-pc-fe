@@ -399,7 +399,6 @@
           max-height="400"
           border
           key="table1"
-          stripe
           :header-cell-style="{
             color: '#3B3B3B',
             'font-size': '13px',
@@ -418,6 +417,7 @@
           "
           @select="handleCurrentChange"
           @select-all="handleCurrentChange"
+          :row-style="rowStyle"
           :reserve-selection="true"
           ref="selectTable">
           <el-table-column type="selection" align="center" width="50px" :reserve-selection="true" />
@@ -515,7 +515,6 @@
           style="width: 100%"
           max-height="400"
           border
-          stripe
           key="table2"
           :header-cell-style="{
             color: '#3B3B3B',
@@ -535,6 +534,7 @@
           "
           @select="handleCurrentChange"
           @select-all="handleCurrentChange"
+          :row-style="rowStyle"
           ref="selectTable"
           :reserve-selection="true">
           <el-table-column type="selection" align="center" width="50px" :reserve-selection="true" />
@@ -3732,6 +3732,9 @@
         //分页更新
         await this._transportPlanCvPageList();
         this.modifyVehicleDialogClose();
+      },
+      rowStyle({ row }) {
+        return this.checkTableData.includes(row) ? { background: '#409eff' } : {};
       },
       //表格多选
       handleCurrentChange(val) {

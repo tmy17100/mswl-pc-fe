@@ -42,6 +42,7 @@
           :header-cell-style='headerCellStyle'
           @select='handleCurrentChange'
           @select-all='handleCurrentChange'
+          :row-style="rowStyle"
         >
           <el-table-column type='selection' align='center' width='50px' :reserve-selection='true' />
           <el-table-column prop='years' label='年月' align='center' min-width='180px' />
@@ -254,6 +255,9 @@
       // 重置
       resetBtn() {
         this.searchForm = JSON.parse(JSON.stringify(this.defaultSearchForm));
+      },
+      rowStyle({ row }) {
+        return this.checkTableData.includes(row) ? { background: '#409eff' } : {};
       },
       // 多选事件触发
       handleCurrentChange(val) {

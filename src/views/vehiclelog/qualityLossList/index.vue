@@ -74,7 +74,8 @@
         border
         :header-cell-style='headerCellStyle'
         :reserve-selection='true'
-        @selection-change='selectionChange'>
+        @selection-change='selectionChange'
+        :row-style="rowStyle">
         <el-table-column type='selection' align='center' min-width='50' />
         <el-table-column label='发运日期' prop='massLossTime' align='center' width='180'
                          :formatter='dateFormat' />
@@ -451,6 +452,9 @@
         this.tableData = data.records;
         this.total = data.total;
         await this.tableListData();
+      },
+      rowStyle({ row }) {
+        return this.selectedData.includes(row) ? { background: '#409eff' } : {};
       },
       selectionChange(selectionRow) {
         this.selectedData = selectionRow;
