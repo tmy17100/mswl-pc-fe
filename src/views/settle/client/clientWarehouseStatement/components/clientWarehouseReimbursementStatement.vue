@@ -67,7 +67,8 @@
         :header-cell-style='headerCellStyle'
         :cell-style="{'color':'#7F7F7F','font-size':'13px','height':'52px',}"
         :reserve-selection='true'
-        @selection-change='selectionDataChange'>
+        @selection-change='selectionDataChange'
+        :row-style="rowStyle">
         <el-table-column type='selection' align='center' min-width='50' />
         <el-table-column label='对账单编号' prop='settNo' align='center' width="140"/>
         <el-table-column label='标题' prop='title' align='center' />
@@ -426,6 +427,9 @@ export default {
     },
     selectionDataChange(selection) {
       this.checkTableData = selection;
+    },
+    rowStyle({ row }) {
+      return this.checkTableData.includes(row) ? { background: '#409eff' } : {};
     },
     clearCheckTableData() {
       this.$refs.listTable.clearSelection();

@@ -115,7 +115,9 @@
           border
           :header-cell-style='headerCellStyle'
           :span-method='objectSpanMethod'
+          @selection-change="selectionDataChange"
           @row-click="handleRowClick"
+          :row-style="rowStyle"
         >
           <el-table-column type='selection' align='center' min-width='80px'/>
           <el-table-column prop='consignorName' label='委托商' align='center' min-width='240px'/>
@@ -344,6 +346,7 @@ export default {
       dialogAccoutTitle: '提交对账',
       dialogAccoutVisible: false,
       radio: '',
+      checkTableData: [],
     };
   },
   mounted() {
@@ -557,6 +560,12 @@ export default {
     contractCurrentChange(page) {
       this.searchForm.page = page;
       this.getTableData();
+    },
+    selectionDataChange(selection) {
+      this.checkTableData = selection;
+    },
+    rowStyle({ row }) {
+      return this.checkTableData.includes(row) ? { background: '#409eff' } : {};
     },
     // 合并相同列
     objectSpanMethod({

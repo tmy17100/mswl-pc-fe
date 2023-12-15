@@ -78,7 +78,6 @@
           max-height="600px"
           ref="listTable"
           border
-          stripe
           :header-cell-style="{
             color: '#3B3B3B',
             'font-size': '13px',
@@ -92,7 +91,8 @@
           }"
           row-key="id"
           :expand-row-keys="expands"
-          @selection-change="selectionDataChange">
+          @selection-change="selectionDataChange"
+          :row-style="rowStyle">
           <el-table-column type="selection" align="center" width="50px" />
           <el-table-column prop="settNo" label="对账单编号" width="160px" align="center" />
           <el-table-column prop="title" label="标题" width="110px" align="center" show-overflow-tooltip />
@@ -2242,6 +2242,9 @@
       },
       selectionDataChange(selection) {
         this.checkTableData = selection;
+      },
+      rowStyle({ row }) {
+        return this.checkTableData.includes(row) ? { background: '#409eff' } : {};
       },
       clearCheckTableData() {
         this.$refs.listTable.clearSelection();

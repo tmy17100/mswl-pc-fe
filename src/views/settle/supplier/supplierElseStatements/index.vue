@@ -47,7 +47,10 @@
       </el-col>
     </el-row>
     <div class="content">
-      <el-table ref="listTable" row-key="id" v-loading="tableLoading" :data="tableData" style="width: 100%" max-height="600px" border :header-cell-style="headerCellStyle" :cell-style="{ color: '#7F7F7F', 'font-size': '13px', height: '52px' }" :reserve-selection="true" @selection-change="selectionDataChange">
+      <el-table ref="listTable" row-key="id" v-loading="tableLoading" :data="tableData" style="width: 100%" max-height="600px"
+                border :header-cell-style="headerCellStyle"
+                :cell-style="{ color: '#7F7F7F', 'font-size': '13px', height: '52px' }" :reserve-selection="true"
+                @selection-change="selectionDataChange" :row-style="rowStyle">
         <el-table-column type="selection" align="center" min-width="50" />
         <el-table-column label="对账单编号" prop="settNo" align="center" width="140" />
         <el-table-column label="标题" prop="title" align="center" show-overflow-tooltip />
@@ -424,6 +427,9 @@
       },
       selectionDataChange(selection) {
         this.checkTableData = selection;
+      },
+      rowStyle({ row }) {
+        return this.checkTableData.includes(row) ? { background: '#409eff' } : {};
       },
       //填写发票
       fillInInvoice(id) {

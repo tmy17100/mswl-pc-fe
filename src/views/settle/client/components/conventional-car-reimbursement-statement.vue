@@ -50,8 +50,8 @@
     <div class='content'>
       <div class='tableContainer'>
         <el-table v-loading='tableLoad' :data='TableDatas' style='width: 100%' max-height='600px' ref='listTable' border
-                  stripe :header-cell-style='headerCellStyle' :cell-style='cellStyle' :expand-row-keys='expands'
-                  @selection-change='selectionDataChange'>
+                  :header-cell-style='headerCellStyle' :cell-style='cellStyle' :expand-row-keys='expands'
+                  @selection-change='selectionDataChange' :row-style="rowStyle">
           <el-table-column type='selection' align='center' width='50px' />
           <el-table-column prop='settNo' label='对账单编号' width='170' align='center' show-overflow-tooltip />
           <el-table-column prop='title' label='标题' align='center' width='150' show-overflow-tooltip />
@@ -2282,6 +2282,9 @@ export default {
     },
     selectionDataChange(selection) {
       this.checkTableData = selection;
+    },
+    rowStyle({ row }) {
+      return this.checkTableData.includes(row) ? { background: '#409eff' } : {};
     },
     clearCheckData() {
       this.$refs.registerTable.clearSelection();
