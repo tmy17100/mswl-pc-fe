@@ -41,6 +41,10 @@
         <p style="width: 90px">对账人员：</p>
         <el-input v-model="reconciliator" size="mini" style="width: 150px" placeholder="请输入对账人员" />
       </div>
+      <div class="navContainer" style="width: 210px">
+        <p>委托商：</p>
+        <el-input v-model="consignor" size="mini" style="width: 150px" placeholder="请输入委托商" />
+      </div>
       <div class="navBtn">
         <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
         <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>
@@ -108,6 +112,7 @@
             <div slot-scope="scope">{{ getState(scope.row.status) }}</div>
           </el-table-column>
           <el-table-column prop="reconciliator" label="对账人员" width="140" align="center" show-overflow-tooltip />
+          <el-table-column prop="consignor" label="委托商" align="center" show-overflow-tooltip width="140" />
           <el-table-column prop="remark" label="备注" width="140" align="center" show-overflow-tooltip />
           <!--          <el-table-column prop='operateRecord.operationName' label='操作人' width='140' align='center' show-overflow-tooltip />-->
           <el-table-column label="操作" width="425" align="center" fixed="right">
@@ -837,6 +842,7 @@
         typeIpt: '',
         stateIpt: '',
         reconciliator: '',
+        consignor: '',
         timeIpt: ['', ''],
         stateOption: [
           {
@@ -1303,6 +1309,7 @@
           settNo: this.numIpt,
           title: this.titleIpt,
           companyName: this.entrustIpt,
+          consignor: this.consignor,
           startTime: this.timeIpt[0] ? this.timeIpt[0] : '',
           endTime: this.timeIpt[1] ? this.timeIpt[1] : '',
           settType: this.typeIpt,
@@ -1649,6 +1656,7 @@
         this.entrustIpt = '';
         this.titleIpt = '';
         this.numIpt = '';
+        this.consignor = '';
         this.typeIpt = '';
         this.type = '';
         this.reconciliator = '';

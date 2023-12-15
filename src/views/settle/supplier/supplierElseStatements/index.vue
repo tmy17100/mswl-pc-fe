@@ -32,6 +32,9 @@
         <el-form-item label="对账单生成时间：">
           <el-date-picker v-model="settDate" size="mini" type="daterange" align="right" unlink-panels value-format="yyyy-MM-dd" range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期" :picker-options="pickerOptions"> </el-date-picker>
         </el-form-item>
+        <el-form-item label="委托商：">
+          <el-input v-model="searchForm.consignor" size="mini" placeholder="请输入委托商" />
+        </el-form-item>
         <el-form-item>
           <el-button size="small" style="margin-left: 10px" class="searchBtn" @click="searchBtn"> 查询 </el-button>
           <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>
@@ -89,6 +92,7 @@
         <el-table-column prop="createTime" label="对账单生成时间" align="center" width="200" />
         <el-table-column label="状态" prop="status" align="center" :formatter="statusFormat" />
         <el-table-column prop="reconciliator" label="对账人员" width="140" align="center" show-overflow-tooltip />
+        <el-table-column prop="consignor" label="委托商" align="center" show-overflow-tooltip width="140" />
         <el-table-column label="操作" width="360" align="center" fixed="right">
           <template slot-scope="scope">
             <!--            <el-tooltip placement='bottom' effect='light'>
@@ -190,6 +194,7 @@
           typeIpt: '',
           status: '',
           reconciliator: '',
+          consignor: '',
           page: 1,
           rows: 10,
         },
@@ -482,6 +487,7 @@
           startTime: this.settDate[0] ? this.settDate[0] : '',
           endTime: this.settDate[1] ? this.settDate[1] : '',
           status: this.searchForm.status,
+          consignor: this.searchForm.consignor,
           page: this.searchForm.page,
           rows: this.searchForm.rows,
         };
