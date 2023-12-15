@@ -181,6 +181,7 @@
             @selection-change="handleSelectionChange">
             <el-table-column type="selection" width="60" align="center" :reserve-selection="true" />
             <el-table-column prop="batchNumber" label="批次号" width="110" align="center" />
+            <el-table-column prop="supplierName" label="实际供应商" width="110" align="center" />
             <el-table-column prop="waybillNo" label="运单编号" width="110" align="center" />
             <el-table-column prop="frameNumber" label="车架号" min-width="130" align="center" />
             <el-table-column prop="brand" label="品牌" align="center" />

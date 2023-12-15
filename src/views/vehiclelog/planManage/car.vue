@@ -23,38 +23,14 @@
       </div>
       <div class="navContainer w400">
         <p>装车时间：</p>
-        <el-date-picker
-          v-model="startTime"
-          size="mini"
-          class="w150"
-          value-format="yyyy-MM-dd"
-          @change="dateChange"
-          type="date"
-          placeholder="开始日期" />
+        <el-date-picker v-model="startTime" size="mini" class="w150" value-format="yyyy-MM-dd" @change="dateChange" type="date" placeholder="开始日期" />
         <span class="date-range">-</span>
-        <el-date-picker
-          v-model="endTime"
-          size="mini"
-          class="w150"
-          value-format="yyyy-MM-dd"
-          @change="dateChange"
-          type="date"
-          placeholder="结束日期" />
+        <el-date-picker v-model="endTime" size="mini" class="w150" value-format="yyyy-MM-dd" @change="dateChange" type="date" placeholder="结束日期" />
       </div>
       <div class="navContainer w240">
         <p>任务状态：</p>
-        <el-select
-          v-model="state"
-          class="w150"
-          size="mini"
-          filterable
-          clearable
-          placeholder="请选择任务状态">
-          <el-option
-            v-for="item in stateOption"
-            :key="item.val"
-            :label="item.name"
-            :value="item.val"></el-option>
+        <el-select v-model="state" class="w150" size="mini" filterable clearable placeholder="请选择任务状态">
+          <el-option v-for="item in stateOption" :key="item.val" :label="item.name" :value="item.val"></el-option>
         </el-select>
       </div>
       <div class="navBtn">
@@ -68,15 +44,7 @@
         <div class="tableContainerNav">
           <span @click="downLoad" class="pointer">下载模板</span>
           <span class="pointer">
-            <el-upload
-              ref="upload"
-              class="upload-demo"
-              :action="uploadUrl"
-              :auto-upload="true"
-              :show-file-list="false"
-              :data="uploadData"
-              :on-success="planOnSuccess"
-              :before-upload="beforeUpload">
+            <el-upload ref="upload" class="upload-demo" :action="uploadUrl" :auto-upload="true" :show-file-list="false" :data="uploadData" :on-success="planOnSuccess" :before-upload="beforeUpload">
               <i class="el-icon-upload el-icon--right ml13">批量导入</i>
             </el-upload>
           </span>
@@ -85,15 +53,7 @@
       </div>
       <div class="paginationContainer">
         <span>共{{ total }}条</span>
-        <el-pagination
-          background
-          :page-sizes="[10, 20, 30, 40]"
-          layout="sizes,prev, pager, next,jumper"
-          :total="total"
-          @size-change="contractSizeChange"
-          @current-change="contractCurrentChange"
-          @prev-click="contractCurrentChange"
-          @next-click="contractCurrentChange" />
+        <el-pagination background :page-sizes="[10, 20, 30, 40]" layout="sizes,prev, pager, next,jumper" :total="total" @size-change="contractSizeChange" @current-change="contractCurrentChange" @prev-click="contractCurrentChange" @next-click="contractCurrentChange" />
       </div>
     </div>
     <!-- 详情 -->
@@ -101,32 +61,14 @@
     <!-- 分配运输车 -->
     <car-driver ref="carDriver" @getList="_vehicleDeployFleetCvPageList" />
     <!-- 新增/编辑 -->
-    <el-dialog
-      v-dialog-drag="'80vh'"
-      :title="dialogTitle"
-      :visible.sync="dialogVisible"
-      width="800px"
-      center
-      @close="dialogClose"
-      :close-on-click-modal="false"
-      top="10vh">
+    <el-dialog v-dialog-drag="'80vh'" :title="dialogTitle" :visible.sync="dialogVisible" width="800px" center @close="dialogClose" :close-on-click-modal="false" top="10vh">
       <div class="company">
         <el-form :model="teamData" label-width="100px" :rules="rules" ref="ruleForm">
           <div-border label="运输起运地">
             <el-row>
               <el-col :span="14">
                 <el-form-item label="起始区域：" prop="position">
-                  <el-cascader
-                    :disabled="dialogTitle === '修改'"
-                    size="mini"
-                    class="w100"
-                    ref="startPosition"
-                    v-model="teamData.position"
-                    placeholder="请选择起始区域"
-                    :options="positionOption"
-                    :props="props"
-                    filterable
-                    @change="handleChange" />
+                  <el-cascader :disabled="dialogTitle === '修改'" size="mini" class="w100" ref="startPosition" v-model="teamData.position" placeholder="请选择起始区域" :options="positionOption" :props="props" filterable @change="handleChange" />
                   <span v-if="teamData.position" class="position">
                     {{ teamData.type === 1 ? startAddress : teamData.position.address }}
                   </span>
@@ -134,20 +76,8 @@
               </el-col>
               <el-col :span="10">
                 <el-form-item label="起始港口：" prop="startPort" class="mb20">
-                  <el-select
-                    :disabled="dialogTitle === '修改'"
-                    filterable
-                    v-model="teamData.startPort"
-                    size="mini"
-                    clearable
-                    placeholder="请选择起始港口"
-                    @change="portChange"
-                    value-key="id">
-                    <el-option
-                      v-for="item in startPortList"
-                      :key="item.id"
-                      :label="item.supplier_name"
-                      :value="item.id"></el-option>
+                  <el-select :disabled="dialogTitle === '修改'" filterable v-model="teamData.startPort" size="mini" clearable placeholder="请选择起始港口" @change="portChange" value-key="id">
+                    <el-option v-for="item in startPortList" :key="item.id" :label="item.supplier_name" :value="item.id"></el-option>
                   </el-select>
                 </el-form-item>
               </el-col>
@@ -190,87 +120,35 @@
                   </el-form-item>
                   <el-col :span="12" class="mb10">
                     <span class="required">供应商：</span>
-                    <el-select
-                      :disabled="dialogTitle === '修改'"
-                      v-model="item.name"
-                      size="mini"
-                      filterable
-                      style="width: calc(100% - 90px)"
-                      placeholder="请选择供应商"
-                      @change="nameSelect($event, index)"
-                      value-key="id">
-                      <el-option
-                        v-for="item in nameOption"
-                        :disabled="item.disabled"
-                        :key="item.id"
-                        :label="item.name"
-                        :value="item" />
+                    <el-select :disabled="dialogTitle === '修改'" v-model="item.name" size="mini" filterable style="width: calc(100% - 90px)" placeholder="请选择供应商" @change="nameSelect($event, index)" value-key="id">
+                      <el-option v-for="item in nameOption" :disabled="item.disabled" :key="item.id" :label="item.name" :value="item" />
                     </el-select>
                   </el-col>
                   <el-col :span="12" class="mb10">
                     <span class="required">装车时间：</span>
-                    <el-date-picker
-                      v-model="item.time"
-                      style="width: calc(100% - 90px)"
-                      size="mini"
-                      type="datetime"
-                      value-format="yyyy-MM-dd HH:mm:ss"
-                      placeholder="请选择时间" />
+                    <el-date-picker v-model="item.time" style="width: calc(100% - 90px)" size="mini" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="请选择时间" />
                   </el-col>
                   <el-col :span="12" class="mb10" v-if="resource === '0'">
                     <span class="required">交车区域：</span>
-                    <el-cascader
-                      size="mini"
-                      style="width: calc(100% - 90px)"
-                      v-model="item.endPosition"
-                      placeholder="请选择交车区域"
-                      :options="positionOption2"
-                      :props="props"
-                      ref="endPosition"
-                      filterable
-                      @change="handleChange2($event, index)" />
+                    <el-cascader size="mini" style="width: calc(100% - 90px)" v-model="item.endPosition" placeholder="请选择交车区域" :options="positionOption2" :props="props" ref="endPosition" filterable @change="handleChange2($event, index)" />
                   </el-col>
                   <el-col :span="12" class="mb10" v-if="resource === '0'">
                     <span>交车港口：</span>
-                    <el-select
-                      v-model="item.endPort"
-                      style="width: calc(100% - 90px)"
-                      filterable
-                      clearable
-                      size="mini"
-                      value-key="id"
-                      placeholder="请选择交车港口">
-                      <el-option
-                        v-for="item in endPortList[index]"
-                        :key="item.id"
-                        :label="item.supplier_name"
-                        :value="item"></el-option>
+                    <el-select v-model="item.endPort" style="width: calc(100% - 90px)" filterable clearable size="mini" value-key="id" placeholder="请选择交车港口">
+                      <el-option v-for="item in endPortList[index]" :key="item.id" :label="item.supplier_name" :value="item"></el-option>
                     </el-select>
                   </el-col>
                   <el-col :span="12" class="mb10">
                     <span class="required">交车时间：</span>
-                    <el-date-picker
-                      v-model="item.estimateArriveTime"
-                      style="width: calc(100% - 90px)"
-                      size="mini"
-                      type="datetime"
-                      value-format="yyyy-MM-dd HH:mm:ss"
-                      placeholder="请选择时间" />
+                    <el-date-picker v-model="item.estimateArriveTime" style="width: calc(100% - 90px)" size="mini" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="请选择时间" />
                   </el-col>
                   <el-col :span="12">
                     <span class="required">装车数量：</span>
-                    <el-input
-                      v-model="item.num"
-                      size="mini"
-                      style="width: calc(100% - 90px)"
-                      placeholder="请输入数量" />
+                    <el-input v-model="item.num" size="mini" style="width: calc(100% - 90px)" placeholder="请输入数量" />
                   </el-col>
                   <el-col v-if="dialogTitle === '新增'" :span="12" class="del-style">
                     <el-radio v-model="teamData.radio" :label="index"></el-radio>
-                    <i
-                      v-show="teamData.team.length > 1"
-                      class="el-icon-error pointer"
-                      @click="teamRemove(index)" />
+                    <i v-show="teamData.team.length > 1" class="el-icon-error pointer" @click="teamRemove(index)" />
                   </el-col>
                 </el-row>
               </div>
@@ -288,19 +166,11 @@
                   <div class="nav mb10">
                     <div class="navContainer w200">
                       <p>批次号：</p>
-                      <el-input
-                        v-model="entrust.batch"
-                        size="mini"
-                        class="w140"
-                        placeholder="请输入批次号" />
+                      <el-input v-model="entrust.batch" size="mini" class="w140" placeholder="请输入批次号" />
                     </div>
                     <div class="navContainer w200">
                       <p>运单号：</p>
-                      <el-input
-                        v-model="entrust.waybill"
-                        size="mini"
-                        class="w140"
-                        placeholder="请输入运单号" />
+                      <el-input v-model="entrust.waybill" size="mini" class="w140" placeholder="请输入运单号" />
                     </div>
                     <div class="navContainer w200">
                       <p>车架号：</p>
@@ -317,27 +187,15 @@
                     </div>
                     <div class="navContainer w200">
                       <p>品牌：</p>
-                      <el-input
-                        v-model="entrust.brandName"
-                        size="mini"
-                        class="w140"
-                        placeholder="请输入品牌" />
+                      <el-input v-model="entrust.brandName" size="mini" class="w140" placeholder="请输入品牌" />
                     </div>
                     <div class="navContainer w200">
                       <p>型号：</p>
-                      <el-input
-                        v-model="entrust.modelName"
-                        size="mini"
-                        class="w140"
-                        placeholder="请输入型号" />
+                      <el-input v-model="entrust.modelName" size="mini" class="w140" placeholder="请输入型号" />
                     </div>
                     <div class="navContainer w200">
                       <p>到达港：</p>
-                      <el-input
-                        v-model="entrust.arrivePort"
-                        size="mini"
-                        class="w140"
-                        placeholder="请输入到达港" />
+                      <el-input v-model="entrust.arrivePort" size="mini" class="w140" placeholder="请输入到达港" />
                     </div>
                     <div class="navContainer w300">
                       <p>交车区域：</p>
@@ -360,58 +218,25 @@
                         filterable />
                     </div>
                     <div class="navBtn">
-                      <el-button size="mini" class="searchBtn" @click="searchCarList"
-                        >查询
-                      </el-button>
-                      <el-button size="mini" class="resetBtn" @click="resetBtnVehicle"
-                        >重置
-                      </el-button>
+                      <el-button size="mini" class="searchBtn" @click="searchCarList">查询 </el-button>
+                      <el-button size="mini" class="resetBtn" @click="resetBtnVehicle">重置 </el-button>
                     </div>
                     <span style="margin-left: 10px">已勾选:{{ selectDataAdd.length }}</span>
                   </div>
-                  <el-table
-                    v-loading="carLoad"
-                    :data="addCarTable"
-                    class="w100"
-                    row-key="id"
-                    border
-                    :reserve-selection="true"
-                    :header-cell-style="{ color: '#7F7F7F', 'font-size': '13px', height: '35px' }"
-                    :cell-style="{ color: '#7F7F7F', 'font-size': '13px' }"
-                    tooltip-effect="dark"
-                    ref="carTableRef"
-                    @selection-change="selectChange">
-                    <el-table-column
-                      type="selection"
-                      :reserve-selection="true"
-                      width="30"
-                      align="center"></el-table-column>
+                  <el-table v-loading="carLoad" :data="addCarTable" class="w100" row-key="id" border :reserve-selection="true" :header-cell-style="{ color: '#7F7F7F', 'font-size': '13px', height: '35px' }" :cell-style="{ color: '#7F7F7F', 'font-size': '13px' }" tooltip-effect="dark" ref="carTableRef" @selection-change="selectChange">
+                    <el-table-column type="selection" :reserve-selection="true" width="30" align="center"></el-table-column>
                     <el-table-column label="分配供应商" prop="assignName" align="center" />
                     <el-table-column label="批次号" prop="batchNumber" align="center" />
                     <el-table-column label="运单号" prop="waybillNo" align="center" />
                     <el-table-column label="车架号" width="150" prop="frameNumber" align="center" />
                     <el-table-column label="品牌" prop="brandName" align="center" />
                     <el-table-column label="型号" prop="modelName" align="center" />
-                    <el-table-column
-                      label="起运地"
-                      width="150"
-                      prop="departurePlace"
-                      align="center" />
+                    <el-table-column label="起运地" width="150" prop="departurePlace" align="center" />
                     <el-table-column label="交车地" width="150" prop="arrivePlace" align="center" />
                   </el-table>
                   <div class="paginationContainer mt10">
                     <span>共{{ carPage.total }}条</span>
-                    <el-pagination
-                      background
-                      small
-                      :page-sizes="[50, 80, 110, 140]"
-                      layout="sizes,prev, pager, next,jumper"
-                      :total="carPage.total"
-                      :current-page.sync="carPage.page"
-                      @size-change="carTableSizeChange"
-                      @current-change="carTableChange"
-                      @prev-click="carTableChange"
-                      @next-click="carTableChange" />
+                    <el-pagination background small :page-sizes="[50, 80, 110, 140]" layout="sizes,prev, pager, next,jumper" :total="carPage.total" :current-page.sync="carPage.page" @size-change="carTableSizeChange" @current-change="carTableChange" @prev-click="carTableChange" @next-click="carTableChange" />
                   </div>
                 </div>
               </el-tab-pane>
@@ -421,27 +246,13 @@
                   <div class="nav mb10">
                     <div class="navContainer w200">
                       <p>装车港口：</p>
-                      <el-input
-                        v-model="startData.port"
-                        size="mini"
-                        class="w140"
-                        placeholder="请输入装车港口" />
+                      <el-input v-model="startData.port" size="mini" class="w140" placeholder="请输入装车港口" />
                     </div>
                     <div class="navBtn">
-                      <el-button size="mini" class="searchBtn" @click="searchStartList"
-                        >查询
-                      </el-button>
+                      <el-button size="mini" class="searchBtn" @click="searchStartList">查询 </el-button>
                     </div>
                   </div>
-                  <el-table
-                    v-loading="carLoad"
-                    :data="startTable"
-                    class="w100"
-                    key="startTable"
-                    border
-                    :header-cell-style="{ color: '#7F7F7F', 'font-size': '13px', height: '35px' }"
-                    :cell-style="{ color: '#7F7F7F', 'font-size': '13px' }"
-                    tooltip-effect="dark">
+                  <el-table v-loading="carLoad" :data="startTable" class="w100" key="startTable" border :header-cell-style="{ color: '#7F7F7F', 'font-size': '13px', height: '35px' }" :cell-style="{ color: '#7F7F7F', 'font-size': '13px' }" tooltip-effect="dark">
                     <el-table-column type="index" label="序号" align="center" />
                     <el-table-column label="起运区域" prop="departurePlace" align="center" />
                     <el-table-column label="装船港口" prop="departurePort" align="center" />
@@ -450,17 +261,7 @@
                   </el-table>
                   <div class="paginationContainer mt10">
                     <span>共{{ startData.total }}条</span>
-                    <el-pagination
-                      background
-                      small
-                      :page-sizes="[10, 20, 30, 40]"
-                      layout="sizes,prev, pager, next,jumper"
-                      :total="startData.total"
-                      :current-page.sync="startData.page"
-                      @size-change="startTableSizeChange"
-                      @current-change="startTableChange"
-                      @prev-click="startTableChange"
-                      @next-click="startTableChange" />
+                    <el-pagination background small :page-sizes="[10, 20, 30, 40]" layout="sizes,prev, pager, next,jumper" :total="startData.total" :current-page.sync="startData.page" @size-change="startTableSizeChange" @current-change="startTableChange" @prev-click="startTableChange" @next-click="startTableChange" />
                   </div>
                 </div>
               </el-tab-pane>
@@ -470,42 +271,18 @@
                   <div class="nav mb10">
                     <div class="navContainer w200">
                       <p>交车区域：</p>
-                      <el-cascader
-                        size="mini"
-                        class="w140"
-                        v-model="endData.delivery"
-                        placeholder="请选择交车区域"
-                        :options="positionOption2"
-                        :props="props"
-                        filterable
-                        clearable />
+                      <el-cascader size="mini" class="w140" v-model="endData.delivery" placeholder="请选择交车区域" :options="positionOption2" :props="props" filterable clearable />
                     </div>
                     <div class="navContainer w200">
                       <p>品牌：</p>
-                      <el-input
-                        v-model="endData.brandName"
-                        size="mini"
-                        class="w140"
-                        placeholder="请输入品牌" />
+                      <el-input v-model="endData.brandName" size="mini" class="w140" placeholder="请输入品牌" />
                     </div>
                     <div class="navBtn">
                       <el-button size="mini" class="searchBtn" @click="searchEnd">查询</el-button>
                       <el-button size="mini" type="primary" @click="exportClick">导出</el-button>
                     </div>
                   </div>
-                  <el-table
-                    v-loading="carLoad"
-                    :data="endTable"
-                    class="w100"
-                    key="endTable"
-                    row-key="soleId"
-                    border
-                    :reserve-selection="true"
-                    :header-cell-style="{ color: '#7F7F7F', 'font-size': '13px', height: '35px' }"
-                    :cell-style="{ color: '#7F7F7F', 'font-size': '13px' }"
-                    tooltip-effect="dark"
-                    :expand-row-keys="expands"
-                    @expand-change="expandColumn">
+                  <el-table v-loading="carLoad" :data="endTable" class="w100" key="endTable" row-key="soleId" border :reserve-selection="true" :header-cell-style="{ color: '#7F7F7F', 'font-size': '13px', height: '35px' }" :cell-style="{ color: '#7F7F7F', 'font-size': '13px' }" tooltip-effect="dark" :expand-row-keys="expands" @expand-change="expandColumn">
                     <el-table-column type="expand">
                       <template slot-scope="props">
                         <el-table
@@ -539,26 +316,14 @@
                   </el-table>
                   <div class="paginationContainer mt10">
                     <span>共{{ endData.total }}条</span>
-                    <el-pagination
-                      background
-                      small
-                      :page-sizes="[10, 20, 30, 40]"
-                      layout="sizes,prev, pager, next,jumper"
-                      :total="endData.total"
-                      :current-page.sync="endData.page"
-                      @size-change="endTableSizeChange"
-                      @current-change="endTableChange"
-                      @prev-click="endTableChange"
-                      @next-click="endTableChange" />
+                    <el-pagination background small :page-sizes="[10, 20, 30, 40]" layout="sizes,prev, pager, next,jumper" :total="endData.total" :current-page.sync="endData.page" @size-change="endTableSizeChange" @current-change="endTableChange" @prev-click="endTableChange" @next-click="endTableChange" />
                   </div>
                 </div>
               </el-tab-pane>
             </el-tabs>
           </div-border>
           <div class="btnContainer">
-            <el-button class="searchBtn" :loading="loading" @click="addClick" size="small"
-              >确定
-            </el-button>
+            <el-button class="searchBtn" :loading="loading" @click="addClick" size="small">确定 </el-button>
             <el-button class="resetBtn" @click="dialogClose" size="small">关闭</el-button>
           </div>
         </el-form>
@@ -569,33 +334,12 @@
     <!-- 修改交车地 -->
     <car-delivery ref="carDelivery" @getList="_vehicleDeployFleetCvPageList" />
     <!-- 修改供应商 -->
-    <el-dialog
-      title="修改供应商"
-      :visible.sync="supplierVisible"
-      @close="supplierClose"
-      center
-      width="500px">
+    <el-dialog title="修改供应商" :visible.sync="supplierVisible" @close="supplierClose" center width="500px">
       <div v-loading="supplierLoading" class="p30 pb0">
-        <el-form
-          :model="supplierData"
-          label-width="100px"
-          :rules="supplierRules"
-          ref="supplierForm">
+        <el-form :model="supplierData" label-width="100px" :rules="supplierRules" ref="supplierForm">
           <el-form-item label="供应商：" prop="port">
-            <el-select
-              v-model="supplierData.supplierId"
-              class="w300"
-              @change="handleChangeSupplierId"
-              filterable
-              clearable
-              size="mini"
-              value-key="id"
-              placeholder="请选择供应商">
-              <el-option
-                v-for="item in nameOption"
-                :key="item.id"
-                :label="item.name"
-                :value="item.id"></el-option>
+            <el-select v-model="supplierData.supplierId" class="w300" @change="handleChangeSupplierId" filterable clearable size="mini" value-key="id" placeholder="请选择供应商">
+              <el-option v-for="item in nameOption" :key="item.id" :label="item.name" :value="item.id"></el-option>
             </el-select>
           </el-form-item>
         </el-form>
@@ -611,29 +355,7 @@
 
 <script>
   import divBorder from '@/components/divBorder';
-  import {
-    vehicleDeployInfoCvAdd,
-    vehiclGetChildByPosition,
-    getHighwayParam,
-    vehicleDeployInfoDelete,
-    vehicleDeployInfoFinish,
-    vehicleDeployInfoUpdate,
-    vehiclePublicSelectWarehouse,
-    supplierPublicSelectPort,
-    getSelectPort,
-    supplierPublicSelectDistributor,
-    vehicleDeployFleetCvDetail,
-    vehicleDetailPageList,
-    vehicleDeployFleetCvPageList,
-    vehicleDeployInfoCvAddTransportVehicle,
-    vehicleDeploygetDistributionByCar,
-    startFringeList,
-    endFringeList,
-    changeDelivery,
-    endListDetails,
-    updateSupplier,
-    updateSupplierByCarIds,
-  } from '@/service/vehiclelog';
+  import { vehicleDeployInfoCvAdd, vehiclGetChildByPosition, getHighwayParam, vehicleDeployInfoDelete, vehicleDeployInfoFinish, vehicleDeployInfoUpdate, vehiclePublicSelectWarehouse, supplierPublicSelectPort, getSelectPort, supplierPublicSelectDistributor, vehicleDeployFleetCvDetail, vehicleDetailPageList, vehicleDeployFleetCvPageList, vehicleDeployInfoCvAddTransportVehicle, vehicleDeploygetDistributionByCar, startFringeList, endFringeList, changeDelivery, endListDetails, updateSupplier, updateSupplierByCarIds } from '@/service/vehiclelog';
   import { baseUrl } from '@/config/env';
   import { getSessionStore } from '@/config/mUtils';
   import { formatDateTime } from '@/config/mUtils';
@@ -1086,8 +808,7 @@
       openDialgEditSupplier(ids) {
         console.log(ids);
         this.activeIds = ids;
-        this.supplierType = 2,
-        this._getHighwayParam();
+        (this.supplierType = 2), this._getHighwayParam();
         this.supplierVisible = true;
       },
       handleChangeSupplierId() {},
@@ -1121,7 +842,7 @@
         // console.log(this.activeIds);
         // console.log(this.supplierData.supplierId);
         this.supplierSureLoad = true;
-        const res = await updateSupplierByCarIds({ids: this.activeIds, supplierId: this.supplierData.supplierId})
+        const res = await updateSupplierByCarIds({ ids: this.activeIds, supplierId: this.supplierData.supplierId });
         if (res.status != 0) {
           this.$message.error(res.message);
         } else {
@@ -1131,8 +852,8 @@
           });
           this.$nextTick(() => {
             this.$refs.carInfo.showData();
-          })
-          
+          });
+
           // this.$carInfo.carPageList();
           this.supplierVisible = false;
           // this.searchBtn();
@@ -1170,11 +891,7 @@
       //导出
       exportClick() {
         let token = getSessionStore('token');
-        window.location.href = `${baseUrl}/platform/transportChild/backEndExport?delivery=${
-          this.endData.delivery
-        }&brandName=${this.endData.brandName}&regionId=${
-          this.teamData.position ? this.teamData.position[this.teamData.position.length - 1] : ''
-        }&portId=${this.teamData.startPort || ''}&access_token=${token}`;
+        window.location.href = `${baseUrl}/platform/transportChild/backEndExport?delivery=${this.endData.delivery}&brandName=${this.endData.brandName}&regionId=${this.teamData.position ? this.teamData.position[this.teamData.position.length - 1] : ''}&portId=${this.teamData.startPort || ''}&access_token=${token}`;
       },
       resetCar() {
         this.carList = {
@@ -1356,8 +1073,7 @@
             }
           });
         }
-        if (this.teamData.team.length && this.teamData.team.length > 1)
-          this.teamData.team.splice(index, 1);
+        if (this.teamData.team.length && this.teamData.team.length > 1) this.teamData.team.splice(index, 1);
       },
       // 添加车队
       addTeam() {
@@ -1440,11 +1156,7 @@
         if (this.teamData.team && index) {
           for (let i = 0; i < this.teamData.team.length - 1; i++) {
             for (let j = i + 1; j < this.teamData.team.length; j++) {
-              if (
-                this.teamData.team[i].name.id === this.teamData.team[j].name.id &&
-                this.teamData.team[i].endPosition[this.teamData.team[i].endPosition.length - 1] ===
-                  this.teamData.team[j].endPosition[this.teamData.team[j].endPosition.length - 1]
-              ) {
+              if (this.teamData.team[i].name.id === this.teamData.team[j].name.id && this.teamData.team[i].endPosition[this.teamData.team[i].endPosition.length - 1] === this.teamData.team[j].endPosition[this.teamData.team[j].endPosition.length - 1]) {
                 this.teamData.team[j].endPosition = [];
                 this.teamData.team[this.teamData.radio].endPort = '';
                 this.deliveryData.port = '';
@@ -1502,11 +1214,7 @@
       // 委托车 -- 分页查询
       async searchCar() {
         let arrivePlaceId = [];
-        if (
-          this.entrust.arrivePlaceId != '' &&
-          this.entrust.arrivePlaceId != undefined &&
-          this.entrust.arrivePlaceId != null
-        ) {
+        if (this.entrust.arrivePlaceId != '' && this.entrust.arrivePlaceId != undefined && this.entrust.arrivePlaceId != null) {
           arrivePlaceId = this.entrust.arrivePlaceId.map(item => item.join(','));
         }
         let arriveId = '';
@@ -1549,12 +1257,7 @@
           //选择委托车 选项回显
           if (this.teamData.team && this.teamData.team.length > 0) {
             this.teamData.team.forEach(team => {
-              if (
-                team.table &&
-                team.table.length > 0 &&
-                this.addCarTable &&
-                this.addCarTable.length > 0
-              ) {
+              if (team.table && team.table.length > 0 && this.addCarTable && this.addCarTable.length > 0) {
                 team.table.forEach(item => {
                   this.addCarTable.forEach(row => {
                     if (row.id == item.id) {
@@ -1574,9 +1277,7 @@
       // 委托车 -- 选中数据改变
       selectChange(value) {
         // 提示供应商必填
-        let temp = this.teamData.team[this.teamData.radio]
-          ? this.teamData.team[this.teamData.radio].name
-          : '';
+        let temp = this.teamData.team[this.teamData.radio] ? this.teamData.team[this.teamData.radio].name : '';
         if (value.length > 0) {
           if (!temp || temp == '') {
             value.forEach(item => {
@@ -1634,9 +1335,7 @@
       // 首端 -- 分页查询
       async searchStart() {
         let obj = {
-          regionId: this.teamData.position
-            ? this.teamData.position[this.teamData.position.length - 1]
-            : '', // 起始地id
+          regionId: this.teamData.position ? this.teamData.position[this.teamData.position.length - 1] : '', // 起始地id
           portId: this.teamData.startPort || '', // 起始港口id
           departurePort: this.startData.port || '', // 装车港口
           page: this.startData.page,
@@ -1662,14 +1361,9 @@
       // 末端 -- 分页查询
       async searchEnd() {
         let obj = {
-          regionId: this.teamData.position
-            ? this.teamData.position[this.teamData.position.length - 1]
-            : '', // 起始地id
+          regionId: this.teamData.position ? this.teamData.position[this.teamData.position.length - 1] : '', // 起始地id
           portId: this.teamData.startPort || '', // 起始港口id
-          arrivePlaceId:
-            this.endData.delivery && this.endData.delivery.length > 0
-              ? this.endData.delivery[this.endData.delivery.length - 1]
-              : '', // 车架号
+          arrivePlaceId: this.endData.delivery && this.endData.delivery.length > 0 ? this.endData.delivery[this.endData.delivery.length - 1] : '', // 车架号
           page: this.endData.page,
           rows: this.endData.size,
           brandName: this.endData.brandName,
@@ -1723,21 +1417,7 @@
         this.dialogTitle = '修改';
         const res = await vehicleDeployFleetCvDetail(id);
         if (res.status != 0) return this.$message.error(res.message);
-        let {
-          startPortId,
-          startFullId,
-          startId,
-          fleetId,
-          fleetName,
-          entruckTime,
-          estimateArriveTime,
-          deliveryFullId,
-          deliveryId,
-          deliveryPortName,
-          deliveryPortId,
-          fleetCount,
-          carList,
-        } = res.data;
+        let { startPortId, startFullId, startId, fleetId, fleetName, entruckTime, estimateArriveTime, deliveryFullId, deliveryId, deliveryPortName, deliveryPortId, fleetCount, carList } = res.data;
         if (carList != null) {
           this.selectDataAdd = carList;
         }
@@ -1890,12 +1570,7 @@
               if (this.teamData.team.length > 0) {
                 this.teamData.team.forEach(item => {
                   for (let teamKey in item) {
-                    if (
-                      teamKey == 'table' ||
-                      teamKey == 'endPort' ||
-                      (teamKey == 'endPosition' && resource == '1')
-                    )
-                      continue;
+                    if (teamKey == 'table' || teamKey == 'endPort' || (teamKey == 'endPosition' && resource == '1')) continue;
                     if (!item[teamKey] || item[teamKey] == '') {
                       temp = true;
                     }
@@ -1956,10 +1631,7 @@
               resource: resource,
               deployFleetList: arr,
             };
-            const res =
-              this.dialogTitle === '新增'
-                ? await vehicleDeployInfoCvAdd(obj)
-                : await vehicleDeployInfoUpdate(obj);
+            const res = this.dialogTitle === '新增' ? await vehicleDeployInfoCvAdd(obj) : await vehicleDeployInfoUpdate(obj);
             if (res.status !== 0) {
               this.loading = false;
               return this.$message.error(res.message);
@@ -2003,8 +1675,7 @@
         let splitArr = value.clipboardData.getData('Text').replace(/\s/g, ',').split(',');
         splitArr = splitArr.filter(item => item);
         console.log(splitArr);
-        splitArr =
-          splitArr[splitArr.length - 1] === '' ? splitArr.slice(0, splitArr.length - 1) : splitArr;
+        splitArr = splitArr[splitArr.length - 1] === '' ? splitArr.slice(0, splitArr.length - 1) : splitArr;
         switch (flag) {
           case 'entrust.frame':
             this.entrust.frame = splitArr.length > 1 ? splitArr.join(',') : splitArr[0];
