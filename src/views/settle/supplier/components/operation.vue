@@ -118,7 +118,8 @@
           }"
           :cell-style="{height:'42px',}"
           :row-key='(row)=>{return row.id}'
-          :reserve-selection='true'>
+          :reserve-selection='true'
+          :row-style="rowStyle">
           <!-- :selectable="selectable" -->
           <el-table-column type='selection' align='center' width='50px' :reserve-selection='true'
                            :selectable='(row,index)=>{return row.isReconciliation !==1}'/>
@@ -769,6 +770,9 @@ export default {
       this.visible = false;
       this.importShow = true;
       this.addFlag = true;
+    },
+    rowStyle({ row }) {
+      return this.checkTableData.includes(row) ? { background: '#409eff' } : {};
     },
     // 多选事件触发
     handleCurrentChange(val) {

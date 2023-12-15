@@ -79,7 +79,8 @@
         :header-cell-style='headerCellStyle'
         :reserve-selection='true'
         @select='selectionChange'
-        @select-all='selectionChange'>
+        @select-all='selectionChange'
+        :row-style="rowStyle">
         <el-table-column type='selection' align='center' min-width='50'
                          :selectable='(row)=>{return row.isReconciliation !== 1}' />
         <el-table-column label='供应商' prop='supplierName' align='center' />
@@ -344,6 +345,9 @@
           })
           .catch(() => {
           });
+      },
+      rowStyle({ row }) {
+        return this.selectedData.includes(row) ? { background: '#409eff' } : {};
       },
       selectionChange(selectionRow) {
         if (!this.tipOne) {

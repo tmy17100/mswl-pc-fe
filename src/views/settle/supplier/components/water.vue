@@ -121,6 +121,7 @@
           :row-key='(row)=>{return row.id}'
           :header-cell-style="{color:'#3B3B3B','font-size':'13px','height':'48px',background:'#E8E8E8'}"
           :cell-style="{height:'42px',}"
+          :row-style="rowStyle"
         >
           <el-table-column type='selection' align='center' width='50px' :reserve-selection='true'
                            :selectable='selectable'>
@@ -744,6 +745,9 @@ export default {
       this.visible = false;
       this.importShow = true;
       this.addFlag = true;
+    },
+    rowStyle({ row }) {
+      return this.checkTableDataProps.includes(row) ? { background: '#409eff' } : {};
     },
     // 多选事件触发
     handleCurrentChange(val) {
