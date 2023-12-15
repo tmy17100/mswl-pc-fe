@@ -88,7 +88,6 @@
           :data="TableDatas"
           style="width: 100%"
           border
-          stripe
           :header-cell-style="{
             color: '#3B3B3B',
             'font-size': '13px',
@@ -100,7 +99,8 @@
             'font-size': '13px',
             height: '52px',
           }"
-          @selection-change="selectionChange">
+          @selection-change="selectionChange"
+          :row-style="rowStyle" >
           <el-table-column
             type="selection"
             align="center"
@@ -1631,6 +1631,9 @@
       },
       selectionChange(selectionRow) {
         this.checkTableData = selectionRow;
+      },
+      rowStyle({ row }) {
+        return this.checkTableData.includes(row) ? { background: '#409eff' } : {};
       },
       // 下载模板
       downLoad() {

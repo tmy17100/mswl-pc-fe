@@ -95,7 +95,8 @@
             height: '48px',
             background: '#E8E8E8',
           }"
-          @selection-change="selectionChange">
+          @selection-change="selectionChange"
+          :row-style="rowStyle">
           <el-table-column
             type="selection"
             align="center"
@@ -969,6 +970,9 @@
       },
       selectionChange(selectionRow) {
         this.checkTableData = selectionRow;
+      },
+      rowStyle({ row }) {
+        return this.checkTableData.includes(row) ? { background: '#409eff' } : {};
       },
       // 分页查询
       async _lineConsignorLineList() {

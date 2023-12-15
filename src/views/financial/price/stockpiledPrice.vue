@@ -56,7 +56,6 @@
           style="width: 100%"
           row-key="id"
           border
-          stripe
           :header-cell-style="{
             color: '#3B3B3B',
             'font-size': '13px',
@@ -64,7 +63,8 @@
             background: '#E8E8E8',
           }"
           :cell-style="{ color: '#7F7F7F', 'font-size': '13px', height: '52px' }"
-          @selection-change="selectionChange">
+          @selection-change="selectionChange"
+          :row-style="rowStyle">
           <el-table-column type="selection" align="center" width="55" :reserve-selection="true"></el-table-column>
           <el-table-column label="序号" align="center" width="50px" type="index" />
           <el-table-column prop="portName" label="港口名称" width="150px" align="center" />
@@ -702,6 +702,9 @@
       },
       selectionChange(selectionRow) {
         this.checkTableData = selectionRow;
+      },
+      rowStyle({ row }) {
+        return this.checkTableData.includes(row) ? { background: '#409eff' } : {};
       },
       stateUpdate() {
         debugger;

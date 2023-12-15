@@ -84,7 +84,6 @@
           style="width: 100%"
           border
           row-key="id"
-          stripe
           :header-cell-style="{
             color: '#3B3B3B',
             'font-size': '13px',
@@ -92,7 +91,8 @@
             background: '#E8E8E8',
           }"
           :cell-style="{ color: '#7F7F7F', 'font-size': '13px', height: '52px' }"
-          @selection-change="selectionChange">
+          @selection-change="selectionChange"
+          :row-style="rowStyle">
           <!-- :selectable="row => { return row.status === 0 }" -->
           <el-table-column
             type="selection"
@@ -1060,6 +1060,9 @@
       },
       selectionChange(selectionRow) {
         this.checkTableData = selectionRow;
+      },
+      rowStyle({ row }) {
+        return this.checkTableData.includes(row) ? { background: '#409eff' } : {};
       },
       // 分页查询
       async _consignorOtherList() {

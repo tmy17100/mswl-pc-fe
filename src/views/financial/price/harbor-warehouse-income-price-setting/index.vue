@@ -86,7 +86,8 @@
         style="width: 100%"
         border
         :header-cell-style="headerCellStyle"
-        @selection-change="selectionChange">
+        @selection-change="selectionChange"
+        :row-style="rowStyle">
         <el-table-column type="selection" align="center" min-width="50" />
         <el-table-column label="合同编号" prop="contractCode" align="center" width="180" />
         <el-table-column label="合同名称" prop="contractName" align="center" width="220" />
@@ -530,6 +531,9 @@
       },
       selectionChange(selectionRow) {
         this.selectedData = selectionRow;
+      },
+      rowStyle({ row }) {
+        return this.selectedData.includes(row) ? { background: '#409eff' } : {};
       },
       contractSizeChange(row) {
         this.searchForm.rows = row;
