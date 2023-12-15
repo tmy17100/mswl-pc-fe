@@ -77,7 +77,6 @@
           ref="listTable"
           style='width: 100%'
           border
-          stripe
           :header-cell-style="{
            color: '#3B3B3B',
           'font-size': '13px',
@@ -87,6 +86,7 @@
           :cell-style="{'color':'#7F7F7F','font-size':'13px','height':'52px',}"
           :reserve-selection='true'
           @selection-change='selectionDataChange'
+          :row-style="rowStyle"
         >
           <el-table-column type='selection' align='center' min-width='50' />
           <el-table-column label='序号' align='center' width='50px' type='index'/>
@@ -846,6 +846,9 @@ export default {
     },
     selectionDataChange(selection) {
       this.checkTableData = selection;
+    },
+    rowStyle({ row }) {
+      return this.checkTableData.includes(row) ? { background: '#409eff' } : {};
     },
     async detailClick(id, type) {
       this.basicType = type;
