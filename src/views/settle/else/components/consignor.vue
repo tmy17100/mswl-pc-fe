@@ -33,6 +33,7 @@
           ref='multipleTable'
           row-key='id'
           @selection-change='selectionChange'
+          :row-style="rowStyle"
           :reserve-selection='true'
           :header-cell-style="{color:'#3B3B3B','font-size':'13px','height':'48px',background:'#E8E8E8'}"
           :cell-style="{height:'42px',}">
@@ -213,6 +214,9 @@ export default {
     },
     selectionChange(selection) {
       this.selectedData = selection;
+    },
+    rowStyle({ row }) {
+      return this.selectedData.includes(row) ? { background: '#409eff' } : {};
     },
     //取消对账
     cancelReferClick(id){

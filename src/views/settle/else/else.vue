@@ -3,7 +3,7 @@
     <div class="nav">
       <div class="navContainer" style="width: 230px">
         <p>费用编号：</p>
-        <el-input v-model="shipIpt" size="mini" style="width: 150px" placeholder="请输入费用编号" />
+        <el-input v-model="shipIpt"  size="mini" style="width: 150px" placeholder="请输入费用编号"/>
       </div>
       <div class="navContainer" style="width: 230px">
         <p>公司类型：</p>
@@ -192,10 +192,10 @@
           :data="TableDatas"
           style="width: 100%"
           border
-          stripe
           tooltip-effect="dark"
           @select="handleCurrentChange1"
           @select-all="handleCurrentChangeAll"
+          :row-style="rowStyle"
           :reserve-selection="true"
           :row-key="
             row => {
@@ -216,7 +216,7 @@
             :reserve-selection="true" />
 <!--            :selectable="selectable"-->
           <el-table-column label="序号" align="center" width="50px" type="index" />
-          <el-table-column prop="costNum" label="费用编号" align="center" show-overflow-tooltip />
+          <el-table-column prop="costNum" label="费用编号" align="center" width="130" show-overflow-tooltip />
           <el-table-column prop="standingBookMonth" label="台账月" align="center" />
           <el-table-column prop="companyType" label="公司类型" align="center">
             <span slot-scope="scope">{{ scope.row.companyType | getCompanyType }}</span>
@@ -250,7 +250,7 @@
             <span slot-scope="scope">{{ scope.row.isStatement === 1 ? '是' : '否' }}</span>
           </el-table-column>
           <el-table-column
-            prop="actNo"
+            prop="settNo"
             label="对账单编号"
             width="160px"
             align="center"
@@ -1331,6 +1331,11 @@
       });
     },
     methods: {
+      handleSearch() {
+        const searchTerms = this.shipIpt.split(',').map(term => term.trim());
+        const searchTerm = searchTerms.toString()
+        console.log(searchTerm); // 打印多条件查询数组
+      },
       handleCloseEditSP() {
         this.$refs.formEditSP.resetFields();
       },
@@ -1792,11 +1797,11 @@
           code: this.code,
         };
         this.tableLoad = true;
-        const { status, message, data } = await otherExpenses(params);
+        const data = await otherExpenses(params);
         this.tableLoad = false;
-        if (status !== 0) return this.$message.warning(message);
-        this.total = data.total;
-        this.TableDatas = data.records;
+        if (data.status !== 0) return this.$message.warning(data.message);
+        this.total = data.data.total;
+        this.TableDatas = data.data.records;
       },
       compareDate(d1, d2) {
         return new Date(d1.replace(/-/g, '\/')) > new Date(d2.replace(/-/g, '\/'));
@@ -1947,6 +1952,9 @@
         if (status !== 0) return this.$message.warning(message);
         this.$message.success(message);
         this.$refs.multipleTable.clearSelection();
+      },
+      rowStyle({ row }) {
+        return this.checkTableData.includes(row) ? { background: '#409eff' } : {};
       },
       // 多选事件触发
       handleCurrentChange1(val) {
