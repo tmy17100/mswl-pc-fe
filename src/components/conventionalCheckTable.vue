@@ -37,18 +37,19 @@
             <!-- 复选框 -->
             <td v-if='field.select && item[field.terms1] == 1'>
               <input type='checkbox' :disabled='item.isReconciliation == 1' :dataId='item.id' name='parent'
-                     terms='high'>
+                     terms='high' @change="toggleRowCheck(item)">
             </td>
             <td v-else-if='field.select && item[field.terms1] == 2'>
               <input type='checkbox' :disabled='item.isReconciliation == 1' :dataId='item.id' name='parent'
-                     terms='water'>
+                     terms='water' @change="toggleRowCheck(item)">
             </td>
             <td v-else-if='field.select && item[field.terms1] == 3'>
               <input type='checkbox' :disabled='item.isReconciliation == 1' :dataId='item.id' name='parent'
-                     terms='ally'>
+                     terms='ally' @change="toggleRowCheck(item)">
             </td>
             <td v-else-if='field.select'>
-              <input type='checkbox' :disabled='item.isReconciliation == 1' :dataId='item.id' name='parent'>
+              <input type='checkbox' :disabled='item.isReconciliation == 1' :dataId='item.id' name='parent'
+                     @change="toggleRowCheck(item)">
             </td>
             <!-- <td v-else-if='!field.select' class='null-child'></td> -->
 
@@ -58,7 +59,7 @@
             <td v-else class='null-child'></td>
 
 
-            <td v-for='th in columnOne' :key="th.id + '-' + index">
+            <td v-for='th in columnOne' :key="th.id + '-' + index" :style="rowStyle(item)">
               <overflow-tooltip v-if="th.name == 'standingBookMonth' && item.transportationTerms == 3"
                                 :content="'--'" />
               <overflow-tooltip v-else-if="th.name == 'departurePlace'" :content='item.departurePlaceType == 1 ?
@@ -250,6 +251,17 @@ export default {
     this.allTrSelect(this.data);
   },
   methods: {
+    toggleRowCheck(item) {
+      const index = this.checkList.length >0 && this.checkList.indexOf(item);
+      if (index >= 0) {
+        this.checkList.push(item);
+      } else {
+        this.checkList.splice(index, 0);
+      }
+    },
+    rowStyle(item) {
+      return this.checkList.includes(item) ? { background: '#409eff' } : {};
+    },
     // 所有tr的全选事件
     allTrSelect(data) {
       const that = this;
@@ -1127,7 +1139,7 @@ export default {
           border: none;
           line-height: 23px;
           padding: 5px;
-          background-color: #fff !important;
+          background-color: #fff;
         }
 
         td>span {
