@@ -149,7 +149,7 @@
                            min-width='140px'/>
           <el-table-column prop='freightSettNo' label='收入对账单编号' align='center'
                            min-width='120px'/>
-          <el-table-column prop='RYJSBatch1' label='燃油结算批次' align='center'
+          <el-table-column prop='ryjsbatch' label='燃油结算批次' align='center'
                            min-width='120px'/>
           <el-table-column prop='taxActualPrice' label='实际结算含税运费' align='center'
                            min-width='140px'/>
@@ -165,7 +165,7 @@
                            min-width='100px'/>
           <el-table-column prop='zxPriceDiffer' label='装卸费差额' align='center'
                            min-width='100px'/>
-          <el-table-column prop='TZTZBatch1' label='收入调账批次' align='center'
+          <el-table-column prop='tztzbatch' label='收入调账批次' align='center'
                            min-width='100px'>
 
           </el-table-column>
@@ -201,7 +201,7 @@
               {{ scope.row.isAccount  ? '是' : '否' }}
             </template>
           </el-table-column>
-          <el-table-column prop='TZTZBatch2' label='支出调账批次' align='center'
+          <el-table-column prop='tztzbatch2' label='支出调账批次' align='center'
                            min-width='100px'>
 
           </el-table-column>
@@ -209,7 +209,7 @@
                            min-width='100px'/>
 <!--          <el-table-column prop='TZTZBatch' label='调整台账批次' align='center'
                            min-width='100px'/>-->
-          <el-table-column prop='RYJSBatch2' label='燃油结算批次' align='center'
+          <el-table-column prop='ryjsbatch2' label='燃油结算批次' align='center'
                            min-width='100px'/>
           <el-table-column label='操作' width='150px' align='center'>
             <template slot-scope="scope">
@@ -247,7 +247,7 @@
         <el-radio-group v-model="radio">
           <el-radio label="0">收入</el-radio>
           <el-radio label="1">支出</el-radio>
-          <el-radio label="2">收入/支出</el-radio>
+<!--          <el-radio label="2">收入/支出</el-radio>-->
         </el-radio-group>
       </div>
       <div class='btnContainer'>
@@ -285,6 +285,7 @@ export default {
         parentId: '',
       },
       searchForm: {
+        submitType:'',
         id: '',
         parentId: '',
         waybillNo: '',
@@ -389,6 +390,7 @@ export default {
     },
     // 查询
     searchBtn() {
+      this.searchForm.submitType='';
       this.searchForm.page = 1;
       this.getTableData();
     },
@@ -474,7 +476,7 @@ export default {
     },
     //确认
     async submit() {
-      this.searchForm.type = this.radio
+      this.searchForm.submitType = this.radio
       const {
         status,
         message,
