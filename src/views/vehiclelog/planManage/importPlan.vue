@@ -77,10 +77,10 @@
     <div class='content'>
       <div class='tableContainer' ref='tableCot'>
         <el-table v-loading='tableLoad' :data='TableData' row-key='id'
-                  style='width: 100%;' border stripe ref='selectTable'
+                  style='width: 100%;' border ref='selectTable'
                   @select='selectTable' @select-all='allSelectTable'
                   :header-cell-style="{color:'#3B3B3B','font-size':'13px','height':'48px',background:'#E8E8E8'}"
-                  :cell-style="{'color':'#7F7F7F','font-size':'13px','height':'52px',}">
+                  :cell-style="{'color':'#7F7F7F','font-size':'13px','height':'52px',}" :row-style="rowStyle">
           <el-table-column type='selection' width='50' align='center' reserve-selection />
           <el-table-column prop='consignorName' label='数据来源' align='center' show-overflow-tooltip
                            min-width='150' />
@@ -866,6 +866,9 @@
         } else {
           this.checkTable = val;
         }
+      },
+      rowStyle({ row }) {
+        return this.checkTable.includes(row) ? { background: '#409eff' } : {};
       },
       // 全选按钮
       allSelectTable(value) {

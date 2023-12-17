@@ -89,7 +89,9 @@
           :reserve-selection='true'
           :row-key='(row)=>{return row.id}'
           :header-cell-style="{color:'#3B3B3B','font-size':'13px','height':'48px',background:'#E8E8E8'}"
-          :cell-style="{height:'42px',}">
+          :cell-style="{height:'42px',}"
+          :row-style="rowStyle"
+        >
           <el-table-column type='selection' align='center' width='50px'
                            :selectable='(row,index)=>{return row.isReconciliation !==1}'
                            :reserve-selection='true'/>
@@ -537,6 +539,9 @@ export default {
           this.$refs.multipleTable.toggleRowSelection(this.TableDatas.find(item => value.id === item.id), false);
         });
       }
+    },
+    rowStyle({ row }) {
+      return this.checkTableDataProps.includes(row) ? { background: '#409eff' } : {};
     },
     handleCurrentChangeAll(val) {
       this.checkTableDataProps = val;

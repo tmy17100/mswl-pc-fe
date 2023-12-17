@@ -41,6 +41,10 @@
         <p style="width: 90px">对账人员：</p>
         <el-input v-model="reconciliator" size="mini" style="width: 150px" placeholder="请输入对账人员" />
       </div>
+      <div class="navContainer" style="width: 210px">
+        <p>委托商：</p>
+        <el-input v-model="consignor" size="mini" style="width: 150px" placeholder="请输入委托商" />
+      </div>
       <div class="navBtn">
         <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
         <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>
@@ -53,7 +57,12 @@
     </el-row>
     <div class="content">
       <div class="tableContainer">
-        <el-table v-loading="tableLoad" :data="TableDatas" style="width: 100%" max-height="600px" ref="listTable" border stripe :header-cell-style="{ color: '#3B3B3B', 'font-size': '13px', height: '48px', background: '#E8E8E8' }" :cell-style="{ color: '#7F7F7F', 'font-size': '13px', height: '52px' }" :expand-row-keys="expands" :row-key="bindRowKeys" @selection-change="selectionDataChange">
+        <el-table v-loading="tableLoad" :data="TableDatas" style="width: 100%"
+                  max-height="600px" ref="listTable" border
+                  :header-cell-style="{ color: '#3B3B3B', 'font-size': '13px', height: '48px', background: '#E8E8E8' }"
+                  :cell-style="{ color: '#7F7F7F', 'font-size': '13px', height: '52px' }"
+                  :expand-row-keys="expands" :row-key="bindRowKeys"
+                  @selection-change="selectionDataChange" :row-style="rowStyle">
           <el-table-column type="selection" align="center" width="50px" />
           <el-table-column prop="settNo" label="对账单编号" align="center" />
           <el-table-column prop="title" label="标题" align="center" />
@@ -106,6 +115,7 @@
             <div slot-scope="scope">{{ getState(scope.row.status) }}</div>
           </el-table-column>
           <el-table-column prop="reconciliator" label="对账人员" width="140" align="center" show-overflow-tooltip />
+          <el-table-column prop="consignor" label="委托商" align="center" show-overflow-tooltip width="140" />
           <el-table-column prop="remark" label="备注" width="140" align="center" show-overflow-tooltip />
           <!--          <el-table-column prop='operateRecord.operationName' label='操作人' width='140' align='center' show-overflow-tooltip />-->
           <el-table-column label="操作" width="425" align="center" fixed="right">
@@ -696,6 +706,7 @@
         type: '',
         typeIpt: '',
         reconciliator: '',
+        consignor: '',
         timeIpt: ['', ''],
         stateOption: [
           {
@@ -1157,6 +1168,7 @@
           settNo: this.numIpt,
           title: this.titleIpt,
           companyName: this.entrustIpt,
+          consignor: this.consignor,
           startTime: this.timeIpt[0] ? this.timeIpt[0] : '',
           endTime: this.timeIpt[1] ? this.timeIpt[1] : '',
           status: this.stateIpt,
@@ -1574,6 +1586,7 @@
         this.titleIpt = '';
         this.numIpt = '';
         this.typeIpt = '';
+        this.consignor = '';
         this.type = '';
         this.reconciliator = '';
         this.stateIpt = '';
@@ -1884,6 +1897,9 @@
       },
       selectionDataChange(selection) {
         this.checkTableData = selection;
+      },
+      rowStyle({ row }) {
+        return this.checkTableData.includes(row) ? { background: '#409eff' } : {};
       },
       clearCheckTableData() {
         this.$refs.listTable.clearSelection();

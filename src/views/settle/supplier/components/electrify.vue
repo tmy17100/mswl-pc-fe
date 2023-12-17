@@ -45,7 +45,7 @@
                     </el-button>-->
           <el-button v-if='pageType' size='small' type='primary' @click='addData(0)'>新增</el-button>
 <!--          <el-button v-if='pageType' size='small' type='primary' @click='ledgerRevise'>修改台账月-->
-          </el-button>
+<!--          </el-button>-->
         </el-form-item>
 
       </el-form>
@@ -66,11 +66,11 @@
           :data='TableDatas'
           style='width: 100%'
           border
-          stripe
           tooltip-effect='dark'
           ref='multipleTable'
           @select='handleCurrentChange'
           @select-all='handleCurrentChange'
+          :row-style="rowStyle"
           :header-cell-style="{
             color:'#3B3B3B',
             'font-size':'13px',
@@ -977,6 +977,9 @@
         this.visible = false;
         this.importShow = true;
         this.addFlag = true;
+      },
+      rowStyle({ row }) {
+        return this.checkTableData.includes(row) ? { background: '#409eff' } : {};
       },
       // 多选事件触发
       handleCurrentChange(val) {

@@ -124,11 +124,11 @@
           max-height="600px"
           ref="listTable"
           border
-          stripe
           :header-cell-style="headerCellStyle"
           :cell-style="cellStyle"
           :expand-row-keys="expands"
-          @selection-change="selectionDataChange">
+          @selection-change="selectionDataChange"
+          :row-style="rowStyle">
           <el-table-column type="selection" align="center" width="50px" />
           <el-table-column
             prop="settNo"
@@ -3046,6 +3046,9 @@
       },
       selectionDataChange(selection) {
         this.checkTableData = selection;
+      },
+      rowStyle({ row }) {
+        return this.checkTableData.includes(row) ? { background: '#409eff' } : {};
       },
       clearCheckData() {
         this.$refs.registerTable.clearSelection();

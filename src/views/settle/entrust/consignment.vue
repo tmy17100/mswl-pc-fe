@@ -568,18 +568,6 @@
             name: 'oilPrice',
           },
           {
-            id: 'th19',
-            width: '150',
-            title: '交单编号',
-            name: 'receiptNumber',
-          },
-          {
-            id: 'th26',
-            width: '130',
-            title: '交单备注',
-            name: 'surrenderRemarks',
-          },
-          {
             id: 'th20',
             width: '130',
             title: '是否生成补结算',
@@ -614,6 +602,18 @@
             width: '150',
             title: '补结算对账标题',
             name: 'titleAdd',
+          },
+          {
+            id: 'th19',
+            width: '150',
+            title: '交单编号',
+            name: 'receiptNumber',
+          },
+          {
+            id: 'th26',
+            width: '130',
+            title: '交单备注',
+            name: 'surrenderRemarks',
           },
         ],
         // 列表数据

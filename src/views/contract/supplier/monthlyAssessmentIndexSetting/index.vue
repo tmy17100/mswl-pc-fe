@@ -34,7 +34,9 @@
         border
         :header-cell-style='headerCellStyle'
         :reserve-selection='true'
-        @selection-change='selectionChange'>
+        @selection-change='selectionChange'
+        :row-style="rowStyle"
+      >
         <el-table-column type='selection' align='center' min-width='50' />
         <el-table-column type='index' align='center' min-width='50' />
         <el-table-column label='考核模块' prop='moduleName' align='center' />
@@ -128,6 +130,9 @@
         this.tableLoading = false;
         if (status !== 0) return this.$message.warning(message);
         this.tableData = data;
+      },
+      rowStyle({ row }) {
+        return this.selectedData.includes(row) ? { background: '#409eff' } : {};
       },
       selectionChange(selectionRow) {
         this.selectedData = selectionRow;

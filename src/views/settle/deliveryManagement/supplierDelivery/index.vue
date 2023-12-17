@@ -57,7 +57,8 @@
         border
         :header-cell-style='headerCellStyle'
         :reserve-selection='true'
-        @selection-change='selectionChange'>
+        @selection-change='selectionChange'
+        :row-style="rowStyle">
         <el-table-column type='selection' align='center' min-width='50' />
         <el-table-column label='交单编号' prop='number' align='center' width='160' />
         <el-table-column label='供应商' prop='fleetName' align='center' width='160' />
@@ -319,6 +320,9 @@
       },
       selectionChange(selectionRow) {
         this.selectedData = selectionRow;
+      },
+      rowStyle({ row }) {
+        return this.selectedData.includes(row) ? { background: '#409eff' } : {};
       },
       contractSizeChange(row) {
         this.searchForm.rows = row;

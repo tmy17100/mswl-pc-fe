@@ -65,6 +65,7 @@
           :header-cell-style='headerCellStyle'
           @select='handleCurrentChange'
           @select-all='handleCurrentChange'
+          :row-style="rowStyle"
         >
           <el-table-column type='selection' align='center' width='50px' :reserve-selection='true' />
           <el-table-column prop='fleetName' label='业务公司' align='center' min-width='180px' />
@@ -340,6 +341,9 @@
       // 多选事件触发
       handleCurrentChange(val) {
         this.checkTableData = val;
+      },
+      rowStyle({ row }) {
+        return this.checkTableData.includes(row) ? { background: '#409eff' } : {};
       },
     },
   };

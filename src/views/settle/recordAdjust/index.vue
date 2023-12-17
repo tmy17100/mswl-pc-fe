@@ -32,6 +32,7 @@
           @select='handleSelectionChange'
           @select-all='handleSelectionChange'
           :row-key='(row)=>{ return row.id}'
+          :row-style="rowStyle"
         >
           <el-table-column type='selection' align='center' min-width='80px'
                            :selectable='(row)=>{ return !row.taxAdjustPrice }' />
@@ -134,6 +135,9 @@
       contractCurrentChange(page) {
         this.searchForm.page = page;
         this.getTableData();
+      },
+      rowStyle({ row }) {
+        return this.selectTable.includes(row) ? { background: '#409eff' } : {};
       },
       handleSelectionChange(val) {
         this.selectTable = val;

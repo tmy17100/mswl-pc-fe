@@ -84,7 +84,7 @@
                   :reserve-selection='true'
                   :header-cell-style="{ color: '#3B3B3B', 'font-size': '13px', 'height': '48px', background: '#E8E8E8' }"
                   :cell-style="{ 'color': '#3b3b3b', 'font-size': '13px', 'height': '35px', }"
-                  :row-key='(row) => { return row.id }'>
+                  :row-key='(row) => { return row.id }' :row-style="rowStyle">
           <el-table-column type='selection' align='center' width='50px'
                            :selectable='(row) => { return row.isReconciliation !== 1 }'/>
           <el-table-column prop='consignorName' label='委托商' width='160px' align='center'
@@ -786,6 +786,9 @@ export default {
       if (data.status !== 0) return this.$message.warning(data.message);
       this.dataOne = data.data.records;
       this.total = data.data.total;
+    },
+    rowStyle({ row }) {
+      return this.checkData.includes(row) ? { background: '#409eff' } : {};
     },
     // 多选事件触发
     handleCurrentChange(val) {

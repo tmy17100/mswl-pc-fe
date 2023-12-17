@@ -47,6 +47,7 @@
           border
           @selection-change='selectionDataChange'
           :header-cell-style='headerCellStyle'
+          :row-style="rowStyle"
         >
           <el-table-column type="selection" align="center" width="50px"/>
           <el-table-column type='index' label='序号' align='center' />
@@ -347,6 +348,9 @@ import {electronicFenceDelete} from "@/service/DevOps";
         this.$refs.multipleTable.clearSelection()
         this.checkTableData = [];
         this.getTableData();
+      },
+      rowStyle({ row }) {
+        return this.checkTableData.includes(row) ? { background: '#409eff' } : {};
       },
       selectionDataChange(val){
         this.checkTableData = val

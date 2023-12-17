@@ -41,6 +41,7 @@
           @select='handleCurrentChange'
           @select-all='handleCurrentChange'
           :span-method='objectSpanMethod'
+          :row-style="rowStyle"
         >
           <el-table-column type='selection' align='center' width='50px' :reserve-selection='true' />
           <el-table-column prop='years' label='年份' align='center' min-width='180px' />
@@ -250,6 +251,9 @@
       // 多选事件触发
       handleCurrentChange(val) {
         this.checkTableData = val;
+      },
+      rowStyle({ row }) {
+        return this.checkTableData.includes(row) ? { background: '#409eff' } : {};
       },
       // 合并相同列
       objectSpanMethod({

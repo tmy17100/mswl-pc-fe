@@ -67,7 +67,7 @@
           :header-cell-style='headerCellStyle'
           @select='handleSelectionChange'
           @select-all='handleSelectionChange'
-        >
+          :row-style="rowStyle">
           <el-table-column type='selection' align='center' min-width='80px' />
           <el-table-column prop='consignorName' label='委托商名称' align='center' min-width='220px' />
           <el-table-column prop='batchNumber' label='批次号' align='center' min-width='150px' />
@@ -249,6 +249,9 @@
       },
       handleSelectionChange(val) {
         this.selectTable = val;
+      },
+      rowStyle({ row }) {
+        return this.selectTable.includes(row) ? { background: '#409eff' } : {};
       },
       //模板下载
       download() {

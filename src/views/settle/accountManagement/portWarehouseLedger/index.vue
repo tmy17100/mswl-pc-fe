@@ -70,6 +70,8 @@
           style='width: 100%'
           border
           :header-cell-style='headerCellStyle'
+          @selection-change="selectionDataChange"
+          :row-style="rowStyle"
         >
           <el-table-column type='selection' align='center' min-width='80px' />
           <el-table-column prop='consignorName' label='委托商' align='center' min-width='240px' />
@@ -175,6 +177,7 @@
           'background': '#E8E8E8',
         },
         total: 0,
+        checkTableData: []
       };
     },
     mounted() {
@@ -313,6 +316,12 @@
       contractCurrentChange(page) {
         this.searchForm.page = page;
         this.getTableData();
+      },
+      selectionDataChange(selection) {
+        this.checkTableData = selection;
+      },
+      rowStyle({ row }) {
+        return this.checkTableData.includes(row) ? { background: '#409eff' } : {};
       },
       // 导出数据
       exportData() {

@@ -108,6 +108,7 @@
           :header-cell-style='headerCellStyle'
           @select='handleCurrentChange'
           @select-all='handleCurrentChange'
+          :row-style="rowStyle"
         >
           <el-table-column type='selection' align='center' width='50px' :reserve-selection='true'
                            :selectable='(row)=>{return row.type !== 1}' />
@@ -383,6 +384,9 @@
       // 多选事件触发
       handleCurrentChange(val) {
         this.checkTableData = val;
+      },
+      rowStyle({ row }) {
+        return this.checkTableData.includes(row) ? { background: '#409eff' } : {};
       },
       //模板下载
       download() {

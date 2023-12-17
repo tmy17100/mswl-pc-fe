@@ -71,6 +71,7 @@
           }"
           :row-key='(row)=>{return row.id}'
           :cell-style="{height:'42px',}"
+          :row-style="rowStyle"
         >
           <el-table-column type='selection' align='center' width='50px'
                            :selectable='(row,index)=>{return row.isReconciliation !==1}'
@@ -789,6 +790,9 @@ export default {
       this.visible = false;
       this.importShow = true;
       this.addFlag = true;
+    },
+    rowStyle({ row }) {
+      return this.checkTableData.includes(row) ? { background: '#409eff' } : {};
     },
     // 多选事件触发
     handleCurrentChange(val) {

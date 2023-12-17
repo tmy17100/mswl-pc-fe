@@ -103,7 +103,6 @@
           :data="TableData"
           style="width: 100%"
           border
-          stripe
           :header-cell-style="{
             color: '#3B3B3B',
             'font-size': '13px',
@@ -112,7 +111,8 @@
           }"
           :cell-style="{ color: '#7F7F7F', 'font-size': '13px', height: '52px' }"
           @selection-change="selectionChange"
-          :row-key="getRowKey">
+          :row-key="getRowKey"
+          :row-style="rowStyle">
           <el-table-column
             type="selection"
             align="center"
@@ -907,6 +907,9 @@
       },
       selectionChange(selectionRow) {
         this.checkTableData = selectionRow;
+      },
+      rowStyle({ row }) {
+        return this.checkTableData.includes(row) ? { background: '#409eff' } : {};
       },
       getRowKey(row) {
         return row.id;

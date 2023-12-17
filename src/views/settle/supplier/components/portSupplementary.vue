@@ -96,6 +96,7 @@
           ref='multipleTable'
           @select='handleCurrentChange'
           @select-all='handleCurrentChange'
+          :row-style="rowStyle"
           :header-cell-style="{
             color:'#3B3B3B',
             'font-size':'13px',
@@ -641,6 +642,9 @@ export default {
       this.visible = false;
       this.importShow = true;
       this.addFlag = true;
+    },
+    rowStyle({ row }) {
+      return this.checkTableData.includes(row) ? { background: '#409eff' } : {};
     },
     // 多选事件触发
     handleCurrentChange(val) {
