@@ -1892,7 +1892,6 @@
       },
       //生成对账单
       createBtn() {
-        debugger
         if (this.checkTableData.length <= 0) return this.$message.warning('请至少选择一条结算数据！');
         let companyFlag = false; // 公司名称
         let taxFlag = false; // 税率
@@ -1921,7 +1920,6 @@
             this.$refs.accountState.init(this.checkTableData);
           });
           this.importShow = false;
-          this.$refs.multipleTable.clearSelection();
         });
       },
       //生成台账
@@ -1951,7 +1949,6 @@
         this.importLoading = false;
         if (status !== 0) return this.$message.warning(message);
         this.$message.success(message);
-        this.$refs.multipleTable.clearSelection();
       },
       rowStyle({ row }) {
         return this.checkTableData.includes(row) ? { background: '#409eff' } : {};
