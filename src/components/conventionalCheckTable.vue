@@ -252,7 +252,7 @@ export default {
   },
   methods: {
     toggleRowCheck(item) {
-      const index = this.checkList.length >0 && this.checkList.indexOf(item);
+      const index = this.checkList.length >= 0 && this.checkList.indexOf(item);
       if (index >= 0) {
         this.checkList.push(item);
       } else {
