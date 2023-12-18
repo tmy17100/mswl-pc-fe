@@ -253,7 +253,7 @@
         </el-radio-group>
       </div>
       <div class='btnContainer'>
-        <el-button size='medium' class='searchBtn' @click='submit'>确认</el-button>
+        <el-button size='medium' class='searchBtn' @click='submit' :loading="submitLoading">确认</el-button>
         <el-button size='medium' class='resetBtn' @click='cancel'>取消</el-button>
       </div>
     </el-dialog>
@@ -282,6 +282,7 @@ export default {
   data() {
     return {
       loading: false,
+      submitLoading: false,
       addForm: {
         id: '',
         parentId: '',
@@ -479,14 +480,26 @@ export default {
     },
     //确认
     async submit() {
-      this.searchForm.submitType = this.radio
-      const {
-        status,
-        message,
-      } = await generateAccountByDifferenceBatch(this.searchForm);
-      if (status !== 0) return this.$message.warning(message);
-      this.$message.success(message);
-      this.dialogAccoutClose();
+      this.submitLoading = true;
+      this.searchForm.submitType = this.radio;
+      try {
+        const {
+          status,
+          message,
+        } = await generateAccountByDifferenceBatch(this.searchForm);
+        if (status !== 0) {
+          this.$message.warning(message);
+          this.submitLoading = false;
+          return;
+        }
+        this.$message.success(message);
+        this.submitLoading = false;
+        this.dialogAccoutClose();
+      } catch (error) {
+        this.$message.error(error);
+        this.submitLoading = false;
+      }
+      
     },
     //取消
     cancel() {
