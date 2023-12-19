@@ -1256,6 +1256,7 @@ export default {
         consignor: this.consignor,
         startTime: this.timeIpt[0] ? this.timeIpt[0] : '',
         endTime: this.timeIpt[1] ? this.timeIpt[1] : '',
+        reconciliator: this.reconciliator,
         status: this.stateIpt,
         page: this.page,
         rows: this.size,

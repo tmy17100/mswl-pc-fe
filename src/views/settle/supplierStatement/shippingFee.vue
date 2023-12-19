@@ -1547,6 +1547,7 @@
           // companyName:this.entrustIpt,
           startTime: this.timeIpt[0] ? this.timeIpt[0] : '',
           endTime: this.timeIpt[1] ? this.timeIpt[1] : '',
+          reconciliator: this.reconciliator,
           settType: this.typeIpt,
           status: this.stateIpt,
           page: this.page,

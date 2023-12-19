@@ -7,10 +7,10 @@
             <el-date-picker v-model="searchForm.standingBookMonth" size="mini" value-format="yyyyMM" type="month" placeholder="请选择台账月" />
           </el-form-item>
           <el-form-item label="编号：">
-            <el-input v-model="searchForm.ledgerNumber" size="mini" placeholder="请输入编号" />
+            <el-input class="input-show-wrap" v-model="searchForm.ledgerNumber" size="mini" placeholder="请输入编号" :disabled="true" />
           </el-form-item>
           <el-form-item label="标题：">
-            <el-input v-model="searchForm.title" size="mini" placeholder="请输入标题" />
+            <el-input class="input-show-wrap" v-model="searchForm.title" size="mini" placeholder="请输入标题" :disabled="true" />
           </el-form-item>
           <el-form-item label="委托商：">
             <el-input v-model="searchForm.consignorName" size="mini" placeholder="请输入委托商名称" />
@@ -107,6 +107,8 @@
           standingBookMonth: '',
           summaryId: '',
           submitType: '',
+          title: '',
+          number: '',
         },
         searchForm: {
           actualSbm: '',
@@ -401,22 +403,24 @@
             `${baseUrl}/platform/otherCost/standingBook/exportXls?access_token=${token}`,
             {
               ...this.from,
+              number: this.searchForm.ledgerNumber,
+              title: this.searchForm.title
             },
             '财务台账汇总表',
           );
         } else if (this.plate === 2) {
           const { standingBookMonth, consignorName, supplierName, summaryId } = this.from;
-          window.location.href = `${baseUrl}/platform/settlement/portAndWarehouse/accountCollect/export?access_token=${token}&standingBookMonth=${standingBookMonth}&consignorName=${consignorName}&supplierName=${supplierName}&summaryId=${summaryId}`;
+          window.location.href = `${baseUrl}/platform/settlement/portAndWarehouse/accountCollect/export?access_token=${token}&standingBookMonth=${standingBookMonth}&consignorName=${consignorName}&supplierName=${supplierName}&summaryId=${summaryId}&number=${this.searchForm.ledgerNumber}&title=${this.searchForm.title}`;
         } else {
-          const { standingBookMonth, consignorName, supplierName, actualSbm, submitType, summaryId, title, ledgerNumber } = this.searchForm;
-          window.location.href = `${baseUrl}/platform/settlement/accountCollect/countExportXls?access_token=${token}&submitType=0&standingBookMonth=${standingBookMonth}&consignorName=${consignorName}&supplierName=${supplierName}&actualSbm=${actualSbm}&submitType=${submitType}&summaryId=${summaryId}&title=${title}&number=${ledgerNumber}`;
+          const { standingBookMonth, consignorName, supplierName, actualSbm, submitType, summaryId, ledgerNumber, title } = this.searchForm;
+          window.location.href = `${baseUrl}/platform/settlement/accountCollect/countExportXls?access_token=${token}&submitType=0&standingBookMonth=${standingBookMonth}&consignorName=${consignorName}&supplierName=${supplierName}&actualSbm=${actualSbm}&submitType=${submitType}&summaryId=${summaryId}&number=${ledgerNumber}&title=${title}`;
         }
       },
     },
   };
 </script>
 
-<style lang="scss" scoped>
+<style lang="scss">
   .massLoss-list {
     /*width:100%;*/
     padding: 20px 15px 0 25px;
@@ -685,5 +689,9 @@
         cursor: pointer;
       }
     }
+  }
+
+  .input-show-wrap input {
+    color: red !important;
   }
 </style>
