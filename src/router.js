@@ -72,7 +72,7 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
 
     accountDetails = r => require.ensure([], () => r(require('./views/settle/accountManagement/accountDetails/index.vue')), 'accountDetails'),
     financeAccount = r => require.ensure([], () => r(require('./views/settle/accountManagement/financeAccount/index')), 'financeAccount'),
-    ledgerSummary = r => require.ensure([], () => r(require('./views/settle/accountManagement/ledgerOrReconciliationSummary/index')), 'ledgerSummary'),
+    ledgerSummary = r => require.ensure([], () => r(require('./views/settle/accountManagement/ledgerOrReconciliationSummary/index.vue')), 'ledgerSummary'),
     financeReconciliation = r => require.ensure([], () => r(require('./views/settle/accountManagement/financeReconciliation/index')), 'financeReconciliation'),
     reconciliationSummary = r => require.ensure([], () => r(require('./views/settle/accountManagement/ledgerOrReconciliationSummary/index')), 'reconciliationSummary'),
 

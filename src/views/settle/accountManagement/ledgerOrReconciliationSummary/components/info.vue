@@ -1,138 +1,97 @@
 <template>
-  <el-dialog :visible.sync='dialogVisible' :title='dialogTitle' :close-on-click-modal='false'
-             @close='dialogClose' width='1500px'>
-    <div class='massLoss-list'>
-      <div class='nav'>
-        <el-form :model='searchForm' label-width='90px' :inline='true'
-                 class='demo-form-inline flex1' ref='searchForm'>
-          <el-form-item label='台账月：'>
-            <el-date-picker v-model='searchForm.standingBookMonth' size='mini' value-format='yyyyMM'
-                            type='month' placeholder='请选择台账月' />
+  <el-dialog :visible.sync="dialogVisible" :title="dialogTitle" :close-on-click-modal="false" @close="dialogClose" width="1500px">
+    <div class="massLoss-list">
+      <div class="nav">
+        <el-form :model="searchForm" label-width="90px" :inline="true" class="demo-form-inline flex1" ref="searchForm">
+          <el-form-item label="台账月：">
+            <el-date-picker v-model="searchForm.standingBookMonth" size="mini" value-format="yyyyMM" type="month" placeholder="请选择台账月" />
           </el-form-item>
-          <el-form-item label='编号：'>
-            <el-input v-model='searchForm.ledgerNumber' size='mini'
-                      placeholder='请输入编号' />
+          <el-form-item label="编号：">
+            <el-input v-model="searchForm.ledgerNumber" size="mini" placeholder="请输入编号" />
           </el-form-item>
-          <el-form-item label='标题：'>
-            <el-input v-model='searchForm.title' size='mini'
-                      placeholder='请输入标题' />
+          <el-form-item label="标题：">
+            <el-input v-model="searchForm.title" size="mini" placeholder="请输入标题" />
           </el-form-item>
-          <el-form-item label='委托商：'>
-            <el-input v-model='searchForm.consignorName' size='mini'
-                      placeholder='请输入委托商名称' />
+          <el-form-item label="委托商：">
+            <el-input v-model="searchForm.consignorName" size="mini" placeholder="请输入委托商名称" />
           </el-form-item>
-          <el-form-item label='供应商：'>
-            <el-input v-model='searchForm.supplierName' size='mini'
-                      placeholder='请输入供应商名称' />
+          <el-form-item label="供应商：">
+            <el-input v-model="searchForm.supplierName" size="mini" placeholder="请输入供应商名称" />
           </el-form-item>
 
           <el-form-item>
-            <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
-            <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
+            <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
+            <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>
           </el-form-item>
         </el-form>
       </div>
       <el-row>
-        <el-col :span='24' style='text-align: end;font-size: 14px!important;' class='exportButton'>
-          <span @click='exportData'>导出数据</span>
+        <el-col :span="24" style="text-align: end; font-size: 14px !important" class="exportButton">
+          <span @click="exportData">导出数据</span>
         </el-col>
       </el-row>
-      <div class='content'>
-        <div class='tableContainer'>
-          <el-table
-            v-loading='tableLoading'
-            :data='tableData'
-            style='width: 100%'
-            border
-            :header-cell-style='headerCellStyle'
-            :span-method='objectSpanMethods'
-            v-if="this.plate === 3"
-          >
-            <el-table-column prop='standingBookMonth' label='台账月' align='center' min-width='100px' />
-            <el-table-column prop='consignorName' label='委托商' align='center' min-width='240px' />
-            <el-table-column prop='srCostTypeName' label='收入费用类型' align='center' min-width='100px'/>
-            <el-table-column prop='srCostNum' label='收入费用数量' align='center' min-width='100px' />
-            <el-table-column prop='srTaxRate' label='收入税率' align='center' min-width='100px'/>
-            <el-table-column prop='srCostAmount' label='收入费用金额' align='center' min-width='100px' />
-            <el-table-column prop='offlineNumber' label='线下审批号' align='center' min-width='100px' />
-            <el-table-column prop='zcCostTypeName' label='支出费用类型' align='center' min-width='100px'/>
-            <el-table-column prop='zcCostNum' label='支出费用数量' align='center' min-width='100px' />
-            <el-table-column prop='zcTaxRate' label='支出税率' align='center' min-width='100px'/>
-            <el-table-column prop='zcCostAmount' label='支出费用金额' align='center' min-width='100px' />
-            <el-table-column prop='supplierName' label='供应商' align='center' min-width='100px' />
+      <div class="content">
+        <div class="tableContainer">
+          <el-table v-loading="tableLoading" :data="tableData" style="width: 100%" border :header-cell-style="headerCellStyle" :span-method="objectSpanMethods" v-if="this.plate === 3">
+            <el-table-column prop="standingBookMonth" label="台账月" align="center" min-width="100px" />
+            <el-table-column prop="consignorName" label="委托商" align="center" min-width="240px" />
+            <el-table-column prop="srCostTypeName" label="收入费用类型" align="center" min-width="100px" />
+            <el-table-column prop="srCostNum" label="收入费用数量" align="center" min-width="100px" />
+            <el-table-column prop="srTaxRate" label="收入税率" align="center" min-width="100px" />
+            <el-table-column prop="srCostAmount" label="收入费用金额" align="center" min-width="100px" />
+            <el-table-column prop="offlineNumber" label="线下审批号" align="center" min-width="100px" />
+            <el-table-column prop="zcCostTypeName" label="支出费用类型" align="center" min-width="100px" />
+            <el-table-column prop="zcCostNum" label="支出费用数量" align="center" min-width="100px" />
+            <el-table-column prop="zcTaxRate" label="支出税率" align="center" min-width="100px" />
+            <el-table-column prop="zcCostAmount" label="支出费用金额" align="center" min-width="100px" />
+            <el-table-column prop="supplierName" label="供应商" align="center" min-width="100px" />
           </el-table>
-          <el-table
-            v-loading='tableLoading'
-            :data='tableData'
-            style='width: 100%'
-            border
-            :header-cell-style='headerCellStyle'
-            v-else-if="this.plate === 2"
-          >
-            <el-table-column prop='standingBookMonth' label='台账月' align='center' min-width='100px' />
-            <el-table-column prop='consignorName' label='委托商' align='center' min-width='240px' />
-            <el-table-column prop='srRate' label='收入税率' align='center' min-width='100px'/>
-            <el-table-column prop='taxSrPrice' label='收入总金额' align='center' min-width='100px'/>
-            <el-table-column prop='consignorNum' label='收入运费数量' align='center' min-width='100px' />
-            <el-table-column prop='workType' label='费用类型' align='center' min-width='100px' />
-            <el-table-column prop='supplierName' label='供应商' align='center' min-width='100px' />
-            <el-table-column prop='ZcRate' label='支出税率' align='center' min-width='100px'/>
-            <el-table-column prop='taxZcPrice' label='支出总金额' align='center' min-width='100px' />
-            <el-table-column prop='supplierNum' label='供应商数量' align='center' min-width='100px' />
+          <el-table v-loading="tableLoading" :data="tableData" style="width: 100%" border :header-cell-style="headerCellStyle" v-else-if="this.plate === 2">
+            <el-table-column prop="standingBookMonth" label="台账月" align="center" min-width="100px" />
+            <el-table-column prop="consignorName" label="委托商" align="center" min-width="240px" />
+            <el-table-column prop="srRate" label="收入税率" align="center" min-width="100px" />
+            <el-table-column prop="taxSrPrice" label="收入总金额" align="center" min-width="100px" />
+            <el-table-column prop="consignorNum" label="收入运费数量" align="center" min-width="100px" />
+            <el-table-column prop="workType" label="费用类型" align="center" min-width="100px" />
+            <el-table-column prop="supplierName" label="供应商" align="center" min-width="100px" />
+            <el-table-column prop="ZcRate" label="支出税率" align="center" min-width="100px" />
+            <el-table-column prop="taxZcPrice" label="支出总金额" align="center" min-width="100px" />
+            <el-table-column prop="supplierNum" label="供应商数量" align="center" min-width="100px" />
           </el-table>
-          <el-table
-            v-loading='tableLoading'
-            :data='tableData'
-            style='width: 100%'
-            border
-            :header-cell-style='headerCellStyle'
-            :span-method='objectSpanMethod'
-            v-else
-          >
-            <el-table-column prop='standingBookMonth' label='台账月' align='center'
-                             min-width='100px' />
-            <el-table-column label='收入端' align='center' min-width='100px'>
-              <el-table-column prop='consignorName' label='委托商' align='center' min-width='240px' />
-              <el-table-column prop='srRate' label='运费税率' align='center' min-width='100px' />
-              <el-table-column prop='taxSrPrice' label='运费总金额' align='center' min-width='100px' />
-              <el-table-column prop='consignorNum' label='收入运费数量' align='center' min-width='100px' />
-              <el-table-column prop='zxRate' label='装卸费税率' align='center' min-width='100px' />
-              <el-table-column prop='taxZxPrice' label='装卸费总金额' align='center' min-width='100px' />
-              <el-table-column prop='loadingUnloadingNum' label='收入装卸费数量' align='center' min-width='100px' />
+          <el-table v-loading="tableLoading" :data="tableData" style="width: 100%" border :header-cell-style="headerCellStyle" :span-method="objectSpanMethod" v-else>
+            <el-table-column prop="standingBookMonth" label="台账月" align="center" min-width="100px" />
+            <el-table-column label="收入端" align="center" min-width="100px">
+              <el-table-column prop="consignorName" label="委托商" align="center" min-width="240px" />
+              <el-table-column prop="srRate" label="运费税率" align="center" min-width="100px" />
+              <el-table-column prop="taxSrPrice" label="运费总金额" align="center" min-width="100px" />
+              <el-table-column prop="consignorNum" label="收入运费数量" align="center" min-width="100px" />
+              <el-table-column prop="zxRate" label="装卸费税率" align="center" min-width="100px" />
+              <el-table-column prop="taxZxPrice" label="装卸费总金额" align="center" min-width="100px" />
+              <el-table-column prop="loadingUnloadingNum" label="收入装卸费数量" align="center" min-width="100px" />
             </el-table-column>
-            <el-table-column label='成本端' align='center' min-width='100px'>
-              <el-table-column prop='supplierName' label='供应商' align='center' min-width='240px' />
-              <el-table-column prop='type' label='费用类型' align='center' min-width='100px'>
-                <template slot-scope='scope'>
+            <el-table-column label="成本端" align="center" min-width="100px">
+              <el-table-column prop="supplierName" label="供应商" align="center" min-width="240px" />
+              <el-table-column prop="type" label="费用类型" align="center" min-width="100px">
+                <template slot-scope="scope">
                   {{ getType(scope.row.type) }}
                 </template>
               </el-table-column>
-              <el-table-column prop='zcRate' label='税率' align='center' min-width='100px' />
-              <el-table-column prop='taxZcPrice' label='总金额' align='center' min-width='100px' />
-              <el-table-column prop='supplierNum' label='供应商数量' align='center' min-width='100px' />
+              <el-table-column prop="zcRate" label="税率" align="center" min-width="100px" />
+              <el-table-column prop="taxZcPrice" label="总金额" align="center" min-width="100px" />
+              <el-table-column prop="supplierNum" label="供应商数量" align="center" min-width="100px" />
             </el-table-column>
           </el-table>
         </div>
-        <div class='paginationContainer'>
-          <el-pagination
-            background
-            :page-sizes='[10, 20, 30, 40]'
-            layout='total, sizes, prev, pager, next, jumper'
-            :total='total'
-            @size-change='contractSizeChange'
-            @current-change='contractCurrentChange'
-            :current-page.sync='page'
-            :page-size='rows'
-          />
+        <div class="paginationContainer">
+          <el-pagination background :page-sizes="[10, 20, 30, 40]" layout="total, sizes, prev, pager, next, jumper" :total="total" @size-change="contractSizeChange" @current-change="contractCurrentChange" :current-page.sync="page" :page-size="rows" />
         </div>
       </div>
-
     </div>
   </el-dialog>
 </template>
 
 <script>
-import {getAccountCoDetail, getAccountCollectDetail, getAccountPageList} from '@/service/account';
+  import { getAccountCoDetail, getAccountCollectDetail, getAccountPageList } from '@/service/account';
   import { getSessionStore } from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
 
@@ -147,7 +106,7 @@ import {getAccountCoDetail, getAccountCollectDetail, getAccountPageList} from '@
           supplierName: '',
           standingBookMonth: '',
           summaryId: '',
-          submitType: ''
+          submitType: '',
         },
         searchForm: {
           actualSbm: '',
@@ -157,40 +116,40 @@ import {getAccountCoDetail, getAccountCollectDetail, getAccountPageList} from '@
           consignorName: '',
           supplierName: '',
           ledgerNumber: '',
-          title: ''
+          title: '',
         },
         defaultSearchForm: {},
         tableLoading: false,
         tableData: [],
         headerCellStyle: {
-          'color': '#3B3B3B',
+          color: '#3B3B3B',
           'font-size': '13px',
-          'height': '48px',
-          'background': '#E8E8E8',
+          height: '48px',
+          background: '#E8E8E8',
         },
         page: 1,
         rows: 10,
         total: 0,
-        plate: ''
+        plate: '',
       };
     },
     methods: {
-      dialogOpen(type, rowId, plate,ledgerNumber,title) {
-        type ? this.dialogTitle = '财务调账--汇总表' : this.dialogTitle = '财务台账--汇总表';
-        if (type === 1 ){
-          this.searchForm.submitType = 0
-          this.from.submitType = 0
-        }else if (type === 3 ) {
-          this.searchForm.submitType = 1
-          this.from.submitType = 1
+      dialogOpen(type, rowId, plate, ledgerNumber, title) {
+        type ? (this.dialogTitle = '财务调账--汇总表') : (this.dialogTitle = '财务台账--汇总表');
+        if (type === 1) {
+          this.searchForm.submitType = 0;
+          this.from.submitType = 0;
+        } else if (type === 3) {
+          this.searchForm.submitType = 1;
+          this.from.submitType = 1;
         }
         this.searchForm.ledgerNumber = ledgerNumber;
-        console.log(ledgerNumber,1)
+        console.log(ledgerNumber, 1);
         this.searchForm.title = title;
-        console.log(title,2)
+        console.log(title, 2);
         this.searchForm.summaryId = rowId;
-        this.from.summaryId = rowId
-        this.plate = plate
+        this.from.summaryId = rowId;
+        this.plate = plate;
         this.defaultSearchForm = JSON.parse(JSON.stringify(this.searchForm));
         this.dialogVisible = true;
         this.searchBtn();
@@ -232,12 +191,7 @@ import {getAccountCoDetail, getAccountCollectDetail, getAccountPageList} from '@
         this.searchForm = JSON.parse(JSON.stringify(this.defaultSearchForm));
       },
       // 合并相同列-板块3
-      objectSpanMethods({
-                          row,
-                          column,
-                          rowIndex,
-                          columnIndex,
-                        }) {
+      objectSpanMethods({ row, column, rowIndex, columnIndex }) {
         // data ：需要修改的列数和列的属性 第一列从0开始
         const data = [
           {
@@ -324,12 +278,7 @@ import {getAccountCoDetail, getAccountCollectDetail, getAccountPageList} from '@
         return spanOneArr;
       },
       // 合并相同列
-      objectSpanMethod({
-                         row,
-                         column,
-                         rowIndex,
-                         columnIndex,
-                       }) {
+      objectSpanMethod({ row, column, rowIndex, columnIndex }) {
         // data ：需要修改的列数和列的属性 第一列从0开始
         const data = [
           {
@@ -359,12 +308,12 @@ import {getAccountCoDetail, getAccountCollectDetail, getAccountPageList} from '@
         ];
         for (let index = 0; index < data.length; index++) {
           if (columnIndex === data[index].columnIndex) {
-              const _row = this.filterData(this.tableData, data[index].value)[rowIndex];
-              const _col = _row > 0 ? 1 : 0;
-              return {
-                rowspan: _row,
-                colspan: _col,
-              };
+            const _row = this.filterData(this.tableData, data[index].value)[rowIndex];
+            const _col = _row > 0 ? 1 : 0;
+            return {
+              rowspan: _row,
+              colspan: _col,
+            };
           }
         }
       },
@@ -381,7 +330,7 @@ import {getAccountCoDetail, getAccountCollectDetail, getAccountPageList} from '@
               concatOne = index;
             }
             // name 修改
-           else if (item[value] === arr[index - 1][value]) {
+            else if (item[value] === arr[index - 1][value]) {
               spanOneArr[concatOne] += 1;
               spanOneArr.push(0);
             } else {
@@ -394,47 +343,43 @@ import {getAccountCoDetail, getAccountCollectDetail, getAccountPageList} from '@
       },
       // 获取表格数据
       async getTableData() {
-        if(this.plate === 3){
+        if (this.plate === 3) {
           this.tableLoading = true;
           const res = await getAccountPageList({
             ...this.from,
             page: this.page,
-            rows: this.rows
+            rows: this.rows,
           });
           this.tableLoading = false;
           if (res.status !== 0) return this.$message.warning(res.message);
           this.$nextTick(() => {
-            this.tableData = res.data.records
+            this.tableData = res.data.records;
             this.total = res.data.total;
           });
-        }else if (this.plate === 2) {
+        } else if (this.plate === 2) {
           this.tableLoading = true;
           const res = await getAccountCoDetail({
             ...this.from,
             page: this.page,
-            rows: this.rows
+            rows: this.rows,
           });
           this.tableLoading = false;
           if (res.status !== 0) return this.$message.warning(res.message);
           this.$nextTick(() => {
-            this.tableData = res.data.records
+            this.tableData = res.data.records;
             this.total = res.data.total;
           });
-        }else {
+        } else {
           this.tableLoading = true;
-          const {
-            status,
-            message,
-            data
-          } = await getAccountCollectDetail({
+          const { status, message, data } = await getAccountCollectDetail({
             ...this.searchForm,
             page: this.page,
-            rows: this.rows
+            rows: this.rows,
           });
           this.tableLoading = false;
           if (status !== 0) return this.$message.warning(message);
           this.$nextTick(() => {
-            this.tableData = data.records
+            this.tableData = data.records;
             this.total = data.total;
           });
         }
@@ -451,35 +396,27 @@ import {getAccountCoDetail, getAccountCollectDetail, getAccountPageList} from '@
       // 导出数据
       exportData() {
         let token = getSessionStore('token');
-        if(this.plate === 3){
-          window.exportExcel(`${baseUrl}/platform/otherCost/standingBook/exportXls?access_token=${token}`, {
-            ...this.from,
-          }, '财务台账汇总表');
-        }else if (this.plate === 2) {
-          const {
-            standingBookMonth,
-            consignorName,
-            supplierName,
-            summaryId
-          } = this.from;
+        if (this.plate === 3) {
+          window.exportExcel(
+            `${baseUrl}/platform/otherCost/standingBook/exportXls?access_token=${token}`,
+            {
+              ...this.from,
+            },
+            '财务台账汇总表',
+          );
+        } else if (this.plate === 2) {
+          const { standingBookMonth, consignorName, supplierName, summaryId } = this.from;
           window.location.href = `${baseUrl}/platform/settlement/portAndWarehouse/accountCollect/export?access_token=${token}&standingBookMonth=${standingBookMonth}&consignorName=${consignorName}&supplierName=${supplierName}&summaryId=${summaryId}`;
-        }else {
-          const {
-            standingBookMonth,
-            consignorName,
-            supplierName,
-            actualSbm,
-            submitType,
-            summaryId
-          } = this.searchForm;
-          window.location.href = `${baseUrl}/platform/settlement/accountCollect/countExportXls?access_token=${token}&submitType=0&standingBookMonth=${standingBookMonth}&consignorName=${consignorName}&supplierName=${supplierName}&actualSbm=${actualSbm}&submitType=${submitType}&summaryId=${summaryId}`;
+        } else {
+          const { standingBookMonth, consignorName, supplierName, actualSbm, submitType, summaryId, title, ledgerNumber } = this.searchForm;
+          window.location.href = `${baseUrl}/platform/settlement/accountCollect/countExportXls?access_token=${token}&submitType=0&standingBookMonth=${standingBookMonth}&consignorName=${consignorName}&supplierName=${supplierName}&actualSbm=${actualSbm}&submitType=${submitType}&summaryId=${summaryId}&title=${title}&number=${ledgerNumber}`;
         }
       },
     },
   };
 </script>
 
-<style lang='scss' scoped>
+<style lang="scss" scoped>
   .massLoss-list {
     /*width:100%;*/
     padding: 20px 15px 0 25px;
@@ -564,8 +501,6 @@ import {getAccountCoDetail, getAccountCollectDetail, getAccountPageList} from '@
           .center-f {
             display: flex;
           }
-
-
         }
       }
 
@@ -591,7 +526,6 @@ import {getAccountCoDetail, getAccountCollectDetail, getAccountPageList} from '@
           justify-content: space-between;
           padding: 20px 23px 0 23px;
           font-size: 14px;
-
         }
 
         &Table {
@@ -601,7 +535,6 @@ import {getAccountCoDetail, getAccountCollectDetail, getAccountPageList} from '@
         }
       }
     }
-
 
     ::v-deep .add {
       .el-form-item__label {
@@ -637,9 +570,7 @@ import {getAccountCoDetail, getAccountCollectDetail, getAccountPageList} from '@
                 // width: 150px !important;
                 /*color: #060606;*/
               }
-
             }
-
           }
 
           .repair {
@@ -690,7 +621,6 @@ import {getAccountCoDetail, getAccountCollectDetail, getAccountPageList} from '@
               }
             }
           }
-
         }
       }
 
@@ -709,7 +639,6 @@ import {getAccountCoDetail, getAccountCollectDetail, getAccountPageList} from '@
     }
 
     ::v-deep {
-
       .el-dialog__header {
         padding: 9px 20px 9px;
         background: #335483;
@@ -718,7 +647,7 @@ import {getAccountCoDetail, getAccountCollectDetail, getAccountPageList} from '@
       .el-dialog__title {
         line-height: 24px;
         font-size: 14px;
-        color: #FFFFFF;
+        color: #ffffff;
       }
 
       .el-dialog__headerbtn {
@@ -740,9 +669,7 @@ import {getAccountCoDetail, getAccountCollectDetail, getAccountPageList} from '@
       .el-form--inline .el-form-item {
         margin-bottom: 5px;
       }
-
     }
-
   }
 
   .tableContainer {

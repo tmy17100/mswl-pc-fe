@@ -1,34 +1,29 @@
 <template>
-  <div class='massLoss-list'>
-    <div class='nav'>
-      <el-form :model='searchForm'  :inline='true'
-               class='demo-form-inline flex1' ref='searchForm'>
+  <div class="massLoss-list">
+    <div class="nav">
+      <el-form :model="searchForm" :inline="true" class="demo-form-inline flex1" ref="searchForm">
         <!-- update-begin--author:ZhouShiPeng---date:2023/5/4-->
-        <el-form-item label='板块：' label-width='60px'>
-          <el-select v-model='searchForm.plate' filterable size='mini' style='width:150px'
-                     placeholder='请选择板块'>
-            <el-option v-for='item in plateOption' :key='item.label' :label='item.label'
-                       :value='item.value' />
+        <el-form-item label="板块：" label-width="60px">
+          <el-select v-model="searchForm.plate" filterable size="mini" style="width: 150px" placeholder="请选择板块">
+            <el-option v-for="item in plateOption" :key="item.label" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
-        <el-form-item label='类别：' label-width='60px'>
-          <el-select v-model='searchForm.type' filterable size='mini' style='width:150px'
-                     placeholder='请选择类别'>
-            <el-option v-for='item in typeOption' :key='item.label' :label='item.label'
-                       :value='item.value' />
+        <el-form-item label="类别：" label-width="60px">
+          <el-select v-model="searchForm.type" filterable size="mini" style="width: 150px" placeholder="请选择类别">
+            <el-option v-for="item in typeOption" :key="item.label" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
-        <el-form-item label='台账编号：' label-width='110px'>
-<!--          <el-date-picker v-model='searchForm.actualSbm' size='mini' value-format='yyyyMM'-->
-<!--                          type='month' placeholder='请选择台账月' />-->
-          <el-input v-model='searchForm.ledgerNumber' size='mini' placeholder='请输入台账编号' />
+        <el-form-item label="台账编号：" label-width="110px">
+          <!--          <el-date-picker v-model='searchForm.actualSbm' size='mini' value-format='yyyyMM'-->
+          <!--                          type='month' placeholder='请选择台账月' />-->
+          <el-input v-model="searchForm.ledgerNumber" size="mini" placeholder="请输入台账编号" />
         </el-form-item>
-        <el-form-item label='标题：' label-width='60px'>
-          <el-input v-model='searchForm.title' size='mini' placeholder='请输入标题' style='width:170px'/>
+        <el-form-item label="标题：" label-width="60px">
+          <el-input v-model="searchForm.title" size="mini" placeholder="请输入标题" style="width: 170px" />
         </el-form-item>
         <el-form-item>
-          <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
-          <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
+          <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
+          <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>
         </el-form-item>
       </el-form>
     </div>
@@ -37,96 +32,70 @@
         <span @click="exportData">导出数据</span>
       </el-col>
     </el-row>
-    <div class='content'>
-      <div class='tableContainer'>
-        <el-table
-          ref="multipleTable"
-          v-loading='tableLoading'
-          :data='tableData'
-          style='width: 100%'
-          border
-          @selection-change='selectionDataChange'
-          :header-cell-style='headerCellStyle'
-          :row-style="rowStyle"
-        >
-          <el-table-column type="selection" align="center" width="50px"/>
-          <el-table-column type='index' label='序号' align='center' />
-          <el-table-column label='板块' align='center' >
+    <div class="content">
+      <div class="tableContainer">
+        <el-table ref="multipleTable" v-loading="tableLoading" :data="tableData" style="width: 100%" border @selection-change="selectionDataChange" :header-cell-style="headerCellStyle" :row-style="rowStyle">
+          <el-table-column type="selection" align="center" width="50px" />
+          <el-table-column type="index" label="序号" align="center" />
+          <el-table-column label="板块" align="center">
             <span slot-scope="scope">{{ scope.row.plate | getPlateType }}</span>
           </el-table-column>
-          <el-table-column label='类别' align='center'>
+          <el-table-column label="类别" align="center">
             <span slot-scope="scope">{{ scope.row.type | getType }}</span>
           </el-table-column>
-          <el-table-column prop='ledgerNumber' label='台账编号' align='center' />
-          <el-table-column prop='title' label='标题' align='center' />
-          <el-table-column prop='count' label='数量' align='center' />
-          <el-table-column prop='srPrice' label='应收金额' align='center' />
-          <el-table-column prop='zcPrice' label='应付金额' align='center' />
-          <el-table-column prop='createBy' label='提交人' align='center' />
-<!--          <el-table-column prop='ledgerNumber' label='数量' align='center' />-->
-<!--          <el-table-column prop='ledgerNumber' label='金额' align='center' />-->
-          <el-table-column prop='createTime' label='提交时间' align='center' />
-<!--          <el-table-column prop='ledgerNumber' label='提交人' align='center' />-->
-          <el-table-column label='操作' align='center'>
-            <template slot-scope='scope'>
-              <el-button size='mini' class='searchBtn' type='primary'
-                         @click='btnClick("info",scope.row)'>明细
-              </el-button>
-              <el-button size='mini' class='searchBtn' type='primary'
-                         @click='btnClick("edit",scope.row)'>编辑
-              </el-button>
-              <el-button size='mini' class='searchBtn' type='primary'
-                         @click='btnClick("delete",scope.row)'>删除
-              </el-button>
+          <el-table-column prop="ledgerNumber" label="台账编号" align="center" />
+          <el-table-column prop="title" label="标题" align="center" />
+          <el-table-column prop="count" label="数量" align="center" />
+          <el-table-column prop="srPrice" label="应收金额" align="center" />
+          <el-table-column prop="zcPrice" label="应付金额" align="center" />
+          <el-table-column prop="createBy" label="提交人" align="center" />
+          <!--          <el-table-column prop='ledgerNumber' label='数量' align='center' />-->
+          <!--          <el-table-column prop='ledgerNumber' label='金额' align='center' />-->
+          <el-table-column prop="createTime" label="提交时间" align="center" />
+          <!--          <el-table-column prop='ledgerNumber' label='提交人' align='center' />-->
+          <el-table-column label="操作" align="center">
+            <template slot-scope="scope">
+              <el-button size="mini" class="searchBtn" type="primary" @click="btnClick('info', scope.row)">明细 </el-button>
+              <el-button size="mini" class="searchBtn" type="primary" @click="btnClick('edit', scope.row)">编辑 </el-button>
+              <el-button size="mini" class="searchBtn" type="primary" @click="btnClick('delete', scope.row)">删除 </el-button>
             </template>
           </el-table-column>
         </el-table>
       </div>
-      <div class='paginationContainer'>
-        <el-pagination
-          background
-          :page-sizes='[10, 20, 30, 40]'
-          layout='total, sizes, prev, pager, next, jumper'
-          :total='total'
-          @size-change='contractSizeChange'
-          @current-change='contractCurrentChange'
-          :current-page.sync='searchForm.page'
-          :page-size='searchForm.rows'
-        />
+      <div class="paginationContainer">
+        <el-pagination background :page-sizes="[10, 20, 30, 40]" layout="total, sizes, prev, pager, next, jumper" :total="total" @size-change="contractSizeChange" @current-change="contractCurrentChange" :current-page.sync="searchForm.page" :page-size="searchForm.rows" />
       </div>
     </div>
-    <info ref='infoRef' />
+    <info ref="infoRef" />
     <!-- update-begin--author:ZhouShiPeng---date:2023/5/4--for-- 编辑台账编码-->
-    <el-dialog :visible.sync='dialogVisible' :title='dialogTitle' :close-on-click-modal='false'
-               @close='dialogClose' width='800px'>
-    <!--      编辑台账编码-->
-      <div class='dialogContent'>
-        <el-form :model='from' label-width='110px' :inline='true' :rules='rules'
-                 class='demo-form-inline flex1' ref="form">
-          <el-form-item label='台账标题：' prop="title">
-            <el-input v-model='from.title' size='mini' placeholder='请输入台账标题'  style="width: 350px"/>
+    <el-dialog :visible.sync="dialogVisible" :title="dialogTitle" :close-on-click-modal="false" @close="dialogClose" width="800px">
+      <!--      编辑台账编码-->
+      <div class="dialogContent">
+        <el-form :model="from" label-width="110px" :inline="true" :rules="rules" class="demo-form-inline flex1" ref="form">
+          <el-form-item label="台账标题：" prop="title">
+            <el-input v-model="from.title" size="mini" placeholder="请输入台账标题" style="width: 350px" />
           </el-form-item>
         </el-form>
       </div>
       <div slot="footer" class="dialog-footer">
-        <el-button size='medium' class='resetBtn'  @click="dialogClose">取 消</el-button>
-        <el-button size='medium' class='searchBtn' :loading='buttonLoading' @click="dialogSubmit">确 定</el-button>
+        <el-button size="medium" class="resetBtn" @click="dialogClose">取 消</el-button>
+        <el-button size="medium" class="searchBtn" :loading="buttonLoading" @click="dialogSubmit">确 定</el-button>
       </div>
     </el-dialog>
   </div>
 </template>
 
 <script>
-import {deleteTheLedgerCode, editTheLedgerCode, pageSbmCountList} from '@/service/account';
+  import { deleteTheLedgerCode, editTheLedgerCode, pageSbmCountList } from '@/service/account';
   import Info from './components/info';
-import ImportStatement from "@/views/settle/entrust/components/import-statement.vue";
-import {getSessionStore} from "@/config/mUtils";
-import {baseUrl} from "@/config/env";
-import {electronicFenceDelete} from "@/service/DevOps";
+  import ImportStatement from '@/views/settle/entrust/components/import-statement.vue';
+  import { getSessionStore } from '@/config/mUtils';
+  import { baseUrl } from '@/config/env';
+  import { electronicFenceDelete } from '@/service/DevOps';
 
   export default {
     name: 'ledgerOrReconciliationSummary',
-    components: {ImportStatement, Info },
+    components: { ImportStatement, Info },
     data() {
       return {
         searchForm: {
@@ -154,7 +123,7 @@ import {electronicFenceDelete} from "@/service/DevOps";
           {
             label: '其他费用',
             value: '3',
-          }
+          },
         ],
         typeOption: [
           {
@@ -172,17 +141,17 @@ import {electronicFenceDelete} from "@/service/DevOps";
           {
             label: '调整台账',
             value: '3',
-          }
+          },
         ],
         defaultSearchForm: {},
         tableLoading: false,
         tableData: [],
         checkTableData: [],
         headerCellStyle: {
-          'color': '#3B3B3B',
+          color: '#3B3B3B',
           'font-size': '13px',
-          'height': '48px',
-          'background': '#E8E8E8',
+          height: '48px',
+          background: '#E8E8E8',
         },
         total: 0,
         dialogVisible: false,
@@ -192,15 +161,12 @@ import {electronicFenceDelete} from "@/service/DevOps";
           title: '',
           id: '',
         },
-        rules:{
-          title:[
-            { required: true, message: '请输入台账标题', trigger: 'blur' } ,
-            ]
-        }
-
+        rules: {
+          title: [{ required: true, message: '请输入台账标题', trigger: 'blur' }],
+        },
       };
     },
-    filters:{
+    filters: {
       getPlateType(val) {
         switch (val) {
           case 1:
@@ -238,7 +204,7 @@ import {electronicFenceDelete} from "@/service/DevOps";
       btnClick(str, row) {
         switch (str) {
           case 'info':
-            this.$refs.infoRef.dialogOpen(row.type, row.id, row.plate,row.ledgerNumber,row.title);
+            this.$refs.infoRef.dialogOpen(row.type, row.id, row.plate, row.ledgerNumber, row.title);
             break;
           case 'edit':
             this.dialogVisible = true;
@@ -249,7 +215,7 @@ import {electronicFenceDelete} from "@/service/DevOps";
             };
             break;
           case 'delete':
-            this.fenceDelete(row.id,str);
+            this.fenceDelete(row.id, str);
             break;
         }
       },
@@ -261,7 +227,7 @@ import {electronicFenceDelete} from "@/service/DevOps";
       // 重置
       resetBtn() {
         this.searchForm = JSON.parse(JSON.stringify(this.defaultSearchForm));
-        this.searchBtn()
+        this.searchBtn();
       },
       // 获取表格数据
       async getTableData() {
@@ -269,10 +235,7 @@ import {electronicFenceDelete} from "@/service/DevOps";
         const {
           status,
           message,
-          data: {
-            records,
-            total,
-          },
+          data: { records, total },
         } = await pageSbmCountList(this.searchForm);
         this.tableLoading = false;
         if (status !== 0) return this.$message.warning(message);
@@ -294,14 +257,11 @@ import {electronicFenceDelete} from "@/service/DevOps";
         this.$refs.form.clearValidate();
       },
       dialogSubmit() {
-        this.$refs.form.validate(async (valid) => {
+        this.$refs.form.validate(async valid => {
           if (valid) {
-            this.buttonLoading =true
+            this.buttonLoading = true;
             // 调用接口
-            const {
-              status,
-              message,
-            } = await editTheLedgerCode(this.from);
+            const { status, message } = await editTheLedgerCode(this.from);
             if (status !== 0) return this.$message.warning(message);
             this.$message.success(message);
             this.buttonLoading = false;
@@ -318,42 +278,42 @@ import {electronicFenceDelete} from "@/service/DevOps";
           confirmButtonText: '确定',
           cancelButtonText: '取消',
           type: 'warning',
-        })
-          .then(async () => {
-            this.tableLoading = true
-            const {
-              status,
-              message,
-            } = await deleteTheLedgerCode({id:id});
-            this.tableLoading = false
-            if (status !== 0) return this.$message.warning(message);
-            this.$message.success(message);
-          });
+        }).then(async () => {
+          this.tableLoading = true;
+          const { status, message } = await deleteTheLedgerCode({ id: id });
+          this.tableLoading = false;
+          if (status !== 0) return this.$message.warning(message);
+          this.$message.success(message);
+        });
       },
       //导出数据
-      exportData(){
+      exportData() {
         let token = getSessionStore('token');
         const ids = this.checkTableData.map(item => item.id);
-        const id = ids.join(',')
-        window.exportExcel(`${baseUrl}/platform/settlement/accountCollect/summary/exportXls?access_token=${token}`, {
-          plateStr: this.searchForm.plate,
-          typeStr: this.searchForm.type,
-          ledgerNumber: this.searchForm.ledgerNumber,
-          title:this.searchForm.title,
-          id,
-        }, '结算台账汇总');
+        const id = ids.join(',');
+        window.exportExcel(
+          `${baseUrl}/platform/settlement/accountCollect/summary/exportXls?access_token=${token}`,
+          {
+            plateStr: this.searchForm.plate,
+            typeStr: this.searchForm.type,
+            ledgerNumber: this.searchForm.ledgerNumber,
+            title: this.searchForm.title,
+            id,
+          },
+          '结算台账汇总',
+        );
         this.clearCheckTableData();
       },
       clearCheckTableData() {
-        this.$refs.multipleTable.clearSelection()
+        this.$refs.multipleTable.clearSelection();
         this.checkTableData = [];
         this.getTableData();
       },
       rowStyle({ row }) {
         return this.checkTableData.includes(row) ? { background: 'rgb(197 226 255)' } : {};
       },
-      selectionDataChange(val){
-        this.checkTableData = val
+      selectionDataChange(val) {
+        this.checkTableData = val;
         let checkTable = '';
         const array = val.filter((item, index) => {
           if (index === 0) checkTable = item.plate;
@@ -373,12 +333,12 @@ import {electronicFenceDelete} from "@/service/DevOps";
             false,
           );
         });
-      }
+      },
     },
   };
 </script>
 
-<style lang='scss' scoped>
+<style lang="scss" scoped>
   .massLoss-list {
     /*width:100%;*/
     padding: 20px 15px 0 25px;
@@ -463,8 +423,6 @@ import {electronicFenceDelete} from "@/service/DevOps";
           .center-f {
             display: flex;
           }
-
-
         }
       }
 
@@ -490,7 +448,6 @@ import {electronicFenceDelete} from "@/service/DevOps";
           justify-content: space-between;
           padding: 20px 23px 0 23px;
           font-size: 14px;
-
         }
 
         &Table {
@@ -500,7 +457,6 @@ import {electronicFenceDelete} from "@/service/DevOps";
         }
       }
     }
-
 
     ::v-deep .add {
       .el-form-item__label {
@@ -536,9 +492,7 @@ import {electronicFenceDelete} from "@/service/DevOps";
                 // width: 150px !important;
                 /*color: #060606;*/
               }
-
             }
-
           }
 
           .repair {
@@ -589,7 +543,6 @@ import {electronicFenceDelete} from "@/service/DevOps";
               }
             }
           }
-
         }
       }
 
@@ -608,7 +561,6 @@ import {electronicFenceDelete} from "@/service/DevOps";
     }
 
     ::v-deep {
-
       .el-dialog__header {
         padding: 9px 20px 9px;
         background: #335483;
@@ -617,7 +569,7 @@ import {electronicFenceDelete} from "@/service/DevOps";
       .el-dialog__title {
         line-height: 24px;
         font-size: 14px;
-        color: #FFFFFF;
+        color: #ffffff;
       }
 
       .el-dialog__headerbtn {
@@ -639,9 +591,7 @@ import {electronicFenceDelete} from "@/service/DevOps";
       .el-form--inline .el-form-item {
         margin-bottom: 5px;
       }
-
     }
-
   }
 
   .tableContainer {
