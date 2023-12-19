@@ -256,7 +256,6 @@ export default {
   },
   methods: {
     toggleRowCheck(item) {
-      debugger
       const index = this.checkList.length >= 0 && this.checkList.indexOf(item);
       if (index >= 0) {
         this.checkList.push(item);
@@ -265,7 +264,7 @@ export default {
       }
     },
     rowStyle(item) {
-      return this.checkList.includes(item) ? { background: '#409eff' } : {};
+      return this.checkList.includes(item) ? { background: 'rgb(197 226 255)' } : {};
     },
     // 所有tr的全选事件
     allTrSelect(data) {

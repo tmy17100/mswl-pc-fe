@@ -244,7 +244,7 @@
         this.checkTableData = val;
       },
       rowStyle({ row }) {
-        return this.checkTableData.includes(row) ? { background: '#409eff' } : {};
+        return this.checkTableData.includes(row) ? { background: 'rgb(197 226 255)' } : {};
       },
       // 锁定/解锁
       async LockOrUnlock() {

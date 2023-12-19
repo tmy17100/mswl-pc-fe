@@ -781,9 +781,9 @@ export default {
       });
       return sums;
     },
-    deleteClick(index) {
-      this.checkTableData2.splice(index, 1);
-    },
+    // deleteClick(index) {
+    //   this.checkTableData2.splice(index, 1);
+    // },
     // 导入
     importClick(index, row) {
       if (this.checkList.length < 3) return this.$message.warning('至少选择3个条件');
@@ -792,7 +792,7 @@ export default {
       this.addFlag = true;
     },
     rowStyle({ row }) {
-      return this.checkTableData.includes(row) ? { background: '#409eff' } : {};
+      return this.checkTableData.includes(row) ? { background: 'rgb(197 226 255)' } : {};
     },
     // 多选事件触发
     handleCurrentChange(val) {

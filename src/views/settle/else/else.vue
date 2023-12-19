@@ -1951,7 +1951,7 @@
         this.$message.success(message);
       },
       rowStyle({ row }) {
-        return this.checkTableData.includes(row) ? { background: '#409eff' } : {};
+        return this.checkTableData.includes(row) ? { background: 'rgb(197 226 255)' } : {};
       },
       // 多选事件触发
       handleCurrentChange1(val) {

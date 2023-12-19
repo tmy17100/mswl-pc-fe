@@ -1633,7 +1633,7 @@
         this.checkTableData = selectionRow;
       },
       rowStyle({ row }) {
-        return this.checkTableData.includes(row) ? { background: '#409eff' } : {};
+        return this.checkTableData.includes(row) ? { background: 'rgb(197 226 255)' } : {};
       },
       // 下载模板
       downLoad() {

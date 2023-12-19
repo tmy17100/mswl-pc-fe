@@ -565,7 +565,7 @@ export default {
     //   this.addFlag = true;
     // },
     rowStyle({ row }) {
-      return this.checkTableDataProps.includes(row) ? { background: '#409eff' } : {};
+      return this.checkTableDataProps.includes(row) ? { background: 'rgb(197 226 255)' } : {};
     },
     // 多选事件触发
     handleCurrentChange(val) {

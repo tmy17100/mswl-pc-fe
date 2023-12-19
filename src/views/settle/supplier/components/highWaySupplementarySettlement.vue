@@ -540,7 +540,7 @@ export default {
       }
     },
     rowStyle({ row }) {
-      return this.checkTableDataProps.includes(row) ? { background: '#409eff' } : {};
+      return this.checkTableDataProps.includes(row) ? { background: 'rgb(197 226 255)' } : {};
     },
     handleCurrentChangeAll(val) {
       this.checkTableDataProps = val;

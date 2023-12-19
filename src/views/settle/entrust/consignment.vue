@@ -1183,7 +1183,7 @@
         this.ledgerVisible = false;
       },
       rowStyle({ row }) {
-        return this.checkData.includes(row) ? { background: '#409eff' } : {};
+        return this.checkData.includes(row) ? { background: 'rgb(197 226 255)' } : {};
       },
       // 多选事件触发
       handleCurrentChange(val) {

@@ -322,7 +322,7 @@
         this.selectedData = selectionRow;
       },
       rowStyle({ row }) {
-        return this.selectedData.includes(row) ? { background: '#409eff' } : {};
+        return this.selectedData.includes(row) ? { background: 'rgb(197 226 255)' } : {};
       },
       contractSizeChange(row) {
         this.searchForm.rows = row;

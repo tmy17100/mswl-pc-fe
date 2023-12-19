@@ -1062,7 +1062,7 @@
         this.checkTableData = selectionRow;
       },
       rowStyle({ row }) {
-        return this.checkTableData.includes(row) ? { background: '#409eff' } : {};
+        return this.checkTableData.includes(row) ? { background: 'rgb(197 226 255)' } : {};
       },
       // 分页查询
       async _consignorOtherList() {

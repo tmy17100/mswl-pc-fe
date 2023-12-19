@@ -439,7 +439,7 @@
         this.checkTableData = selection;
       },
       rowStyle({ row }) {
-        return this.checkTableData.includes(row) ? { background: '#409eff' } : {};
+        return this.checkTableData.includes(row) ? { background: 'rgb(197 226 255)' } : {};
       },
       invoiceClick(id, reconciliator) {
         this.$refs.sendInvoiceRef.invoiceOpen(id, reconciliator);

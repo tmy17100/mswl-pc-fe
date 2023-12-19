@@ -868,7 +868,7 @@
         }
       },
       rowStyle({ row }) {
-        return this.checkTable.includes(row) ? { background: '#409eff' } : {};
+        return this.checkTable.includes(row) ? { background: 'rgb(197 226 255)' } : {};
       },
       // 全选按钮
       allSelectTable(value) {

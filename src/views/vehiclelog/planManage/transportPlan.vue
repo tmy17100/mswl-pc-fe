@@ -3734,7 +3734,7 @@
         this.modifyVehicleDialogClose();
       },
       rowStyle({ row }) {
-        return this.checkTableData.includes(row) ? { background: '#409eff' } : {};
+        return this.checkTableData.includes(row) ? { background: 'rgb(197 226 255)' } : {};
       },
       //表格多选
       handleCurrentChange(val) {
@@ -4599,12 +4599,12 @@
         color: #c0c4cc;
       }
 
-      input:-moz-input-placeholder {
+      input:-moz-placeholder {
         /* Firefox 19+ */
         color: #c0c4cc;
       }
 
-      input::-moz-input-placeholder {
+      input::-moz-placeholder {
         /* IE 10+ */
         color: #c0c4cc;
       }

@@ -350,7 +350,7 @@ import {electronicFenceDelete} from "@/service/DevOps";
         this.getTableData();
       },
       rowStyle({ row }) {
-        return this.checkTableData.includes(row) ? { background: '#409eff' } : {};
+        return this.checkTableData.includes(row) ? { background: 'rgb(197 226 255)' } : {};
       },
       selectionDataChange(val){
         this.checkTableData = val

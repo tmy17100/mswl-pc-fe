@@ -251,7 +251,7 @@
         this.selectTable = val;
       },
       rowStyle({ row }) {
-        return this.selectTable.includes(row) ? { background: '#409eff' } : {};
+        return this.selectTable.includes(row) ? { background: 'rgb(197 226 255)' } : {};
       },
       //模板下载
       download() {

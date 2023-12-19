@@ -260,7 +260,7 @@ export default {
       }
     },
     rowStyle(item) {
-      return this.checkList.includes(item) ? { background: '#409eff' } : {};
+      return this.checkList.includes(item) ? { background: 'rgb(197 226 255)' } : {};
     },
     // 所有tr的全选事件
     allTrSelect(data) {

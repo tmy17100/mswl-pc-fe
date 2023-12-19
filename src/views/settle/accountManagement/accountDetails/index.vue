@@ -499,7 +499,7 @@ export default {
         this.$message.error(error);
         this.submitLoading = false;
       }
-      
+
     },
     //取消
     cancel() {
@@ -580,7 +580,7 @@ export default {
       this.checkTableData = selection;
     },
     rowStyle({ row }) {
-      return this.checkTableData.includes(row) ? { background: '#409eff' } : {};
+      return this.checkTableData.includes(row) ? { background: 'rgb(197 226 255)' } : {};
     },
     // 合并相同列
     objectSpanMethod({

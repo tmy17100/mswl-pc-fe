@@ -454,7 +454,7 @@
         await this.tableListData();
       },
       rowStyle({ row }) {
-        return this.selectedData.includes(row) ? { background: '#409eff' } : {};
+        return this.selectedData.includes(row) ? { background: 'rgb(197 226 255)' } : {};
       },
       selectionChange(selectionRow) {
         this.selectedData = selectionRow;

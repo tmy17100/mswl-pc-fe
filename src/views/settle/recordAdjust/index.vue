@@ -137,7 +137,7 @@
         this.getTableData();
       },
       rowStyle({ row }) {
-        return this.selectTable.includes(row) ? { background: '#409eff' } : {};
+        return this.selectTable.includes(row) ? { background: 'rgb(197 226 255)' } : {};
       },
       handleSelectionChange(val) {
         this.selectTable = val;
