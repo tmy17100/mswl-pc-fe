@@ -1392,6 +1392,7 @@
           companyName: this.companyNameNew,
           consignor: this.consignor,
           // companyName:this.entrustIpt,
+          reconciliator: this.reconciliator,
           startTime: this.timeIpt[0] ? this.timeIpt[0] : '',
           endTime: this.timeIpt[1] ? this.timeIpt[1] : '',
           settType: this.typeIpt,
