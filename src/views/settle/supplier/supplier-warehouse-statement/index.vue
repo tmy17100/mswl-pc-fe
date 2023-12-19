@@ -145,7 +145,7 @@
 </template>
 
 <script>
-  import SupplierWarehouseStatementInfo from './components/info';
+  import SupplierWarehouseStatementInfo from './components/info.vue';
   import SubmitReview from './components/submitReview';
   import { accountDelete, accountList, cancelApplyFor, receiveInvoice, submitAudit, changeTitle, cancellation, dataPush } from '@/service/getData';
   import { getSessionStore } from '@/config/mUtils';
@@ -417,29 +417,37 @@
           });
       },
       // 导出数据
-      exportData(type) {
+      exportData(params) {
         let myPath = '';
         let name = '';
-        if (type == '结算费用导出') {
-          myPath = 'platform/customer/accountPrice/exportSettlementSupplierPortAndWarehouseInfo'
-          name = '结算费用'
+        if (params) {
+          myPath = 'platform/customer/accountPrice/exportSettlementSupplierPortAndWarehouseInfo';
+          name = '结算费用';
+          let token = getSessionStore('token');
+          window.exportExcel(
+            `${baseUrl}/${myPath}?access_token=${token}&accountId=${params['id']}&page=${params['page']}&rows=${params['rows']}&type=${params['type']}`,
+            {
+              ...params
+            },
+            name,
+          );
         } else {
-          myPath = 'platform/customer/accountPrice/export'
-          name = '供应商港口库房对账单'
+          myPath = 'platform/customer/accountPrice/export';
+          name = '供应商港口库房对账单';
+          let token = getSessionStore('token');
+          const ids = this.checkTableData.map(item => item.id);
+          window.exportExcel(
+            `${baseUrl}/${myPath}?access_token=${token}`,
+            {
+              ...this.searchForm,
+              startTime: this.settDate[0] ? this.settDate[0] : '',
+              endTime: this.settDate[1] ? this.settDate[1] : '',
+              ids,
+            },
+            name,
+          );
+          this.clearCheckTableData();
         }
-        let token = getSessionStore('token');
-        const ids = this.checkTableData.map(item => item.id);
-        window.exportExcel(
-          `${baseUrl}/${myPath}?access_token=${token}`,
-          {
-            ...this.searchForm,
-            startTime: this.settDate[0] ? this.settDate[0] : '',
-            endTime: this.settDate[1] ? this.settDate[1] : '',
-            ids,
-          },
-          name,
-        );
-        this.clearCheckTableData();
       },
       selectionDataChange(selection) {
         this.checkTableData = selection;

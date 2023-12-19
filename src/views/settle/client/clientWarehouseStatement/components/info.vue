@@ -244,7 +244,7 @@
     },
     methods: {
       onClickExport() {
-        this.$emit('exportData', '结算费用导出')
+        this.$emit('exportData', this.settlementSearchForm)
       },
       dialogOpen(id) {
         this.dialogVisible = true;
