@@ -146,9 +146,7 @@
           this.from.submitType = 1;
         }
         this.searchForm.ledgerNumber = ledgerNumber;
-        console.log(ledgerNumber, 1);
         this.searchForm.title = title;
-        console.log(title, 2);
         this.searchForm.summaryId = rowId;
         this.from.summaryId = rowId;
         this.plate = plate;
@@ -404,16 +402,28 @@
             {
               ...this.from,
               number: this.searchForm.ledgerNumber,
-              title: this.searchForm.title
+              title: this.searchForm.title === null ? '': this.searchForm.title
             },
             '财务台账汇总表',
           );
         } else if (this.plate === 2) {
           const { standingBookMonth, consignorName, supplierName, summaryId } = this.from;
-          window.location.href = `${baseUrl}/platform/settlement/portAndWarehouse/accountCollect/export?access_token=${token}&standingBookMonth=${standingBookMonth}&consignorName=${consignorName}&supplierName=${supplierName}&summaryId=${summaryId}&number=${this.searchForm.ledgerNumber}&title=${this.searchForm.title}`;
+          window.location.href = `${baseUrl}/platform/settlement/portAndWarehouse/accountCollect/export?access_token=${token}&standingBookMonth=${standingBookMonth}&consignorName=${consignorName}&supplierName=${supplierName}&summaryId=${summaryId}&number=${this.searchForm.ledgerNumber}&title=${this.searchForm.title === null ? '':this.searchForm.title}`;
         } else {
-          const { standingBookMonth, consignorName, supplierName, actualSbm, submitType, summaryId, ledgerNumber, title } = this.searchForm;
-          window.location.href = `${baseUrl}/platform/settlement/accountCollect/countExportXls?access_token=${token}&submitType=0&standingBookMonth=${standingBookMonth}&consignorName=${consignorName}&supplierName=${supplierName}&actualSbm=${actualSbm}&submitType=${submitType}&summaryId=${summaryId}&number=${ledgerNumber}&title=${title}`;
+          window.exportExcel(
+            `${baseUrl}/platform/settlement/accountCollect/summary/countExportXls1?access_token=${token}`,
+            {
+              actualSbm: this.searchForm.actualSbm,
+              summaryId: this.searchForm.summaryId,
+              submitType: this.searchForm.submitType,
+              standingBookMonth: this.searchForm.standingBookMonth,
+              consignorName: this.searchForm.consignorName,
+              supplierName: this.searchForm.supplierName,
+              number: this.searchForm.ledgerNumber,
+              title: this.searchForm.title === null ? '': this.searchForm.title
+            },
+            '财务台账汇总表',
+          );
         }
       },
     },
