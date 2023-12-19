@@ -159,7 +159,7 @@
                   @click='deleteClick(scope.row.id,scope.row.reconciliator)'>删除
                 </el-button>
                 <el-button v-if='scope.row.status === 2' v-has="'pc_reckoning_supplier_depository_fillin'" size='mini' type='primary'
-                  @click='fillInInvoice(scope.row.id,scope.row.reconciliator)'>填写发票
+                  @click='fillInInvoice(scope.row.id,scope.row.reconciliator, scope.row)'>填写发票
                 </el-button>
                 <el-button v-if='scope.row.status === 0' size='mini' type='primary'
                   @click='titleChange(scope.row.id,scope.row.reconciliator)'>更改标题
@@ -1937,8 +1937,9 @@ export default {
       }
       return returnStr;
     },
-    fillInInvoice(id,reconciliator) {
+    fillInInvoice(id,reconciliator, row) {
       this.$refs.invoiceInformation.openDialog(id,reconciliator);
+      this.$refs.invoiceInformation.setTaxRate(row.taxRate)
     },
     // 导出数据
     exportData() {

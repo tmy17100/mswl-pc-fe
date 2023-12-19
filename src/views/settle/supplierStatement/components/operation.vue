@@ -57,12 +57,7 @@
     </el-row>
     <div class="content">
       <div class="tableContainer">
-        <el-table v-loading="tableLoad" :data="TableDatas" style="width: 100%" max-height="600px"
-                  ref="listTable" border row-key="id"
-                  :header-cell-style="{ color: '#3B3B3B', 'font-size': '13px', height: '48px', background: '#E8E8E8' }"
-                  :cell-style="{ color: '#7F7F7F', 'font-size': '13px', height: '52px' }"
-                  :expand-row-keys="expands" @selection-change="selectionDataChange"
-                  :row-style="rowStyle">
+        <el-table v-loading="tableLoad" :data="TableDatas" style="width: 100%" max-height="600px" ref="listTable" border row-key="id" :header-cell-style="{ color: '#3B3B3B', 'font-size': '13px', height: '48px', background: '#E8E8E8' }" :cell-style="{ color: '#7F7F7F', 'font-size': '13px', height: '52px' }" :expand-row-keys="expands" @selection-change="selectionDataChange" :row-style="rowStyle">
           <el-table-column type="selection" align="center" width="50px" />
           <el-table-column prop="settNo" label="对账单编号" align="center" min-width="100" />
           <el-table-column prop="title" width="150" label="标题" align="center" />
@@ -137,7 +132,7 @@
                   <el-button v-has="'pc_reckoning_supplier_freight_confirmReceipt'" v-if="scope.row.status === 5" size="mini" type="danger" @click="invoiceReturn(scope.row.id, scope.row.reconciliator)">退回 </el-button>
                   <el-button v-has="'pc_reckoning_supplier_port_collectionAndInvoicing'" v-if="scope.row.status === 5" size="mini" class="yellow-bg" type="primary" @click="collectionClick(scope.row.id)">催收开票 </el-button>
                   <el-button v-has="'pc_reckoning_supplier_port_del'" v-if="scope.row.status === 0 || scope.row.status === -1" size="mini" type="info" @click="deleteClick(scope.row.id, scope.row.reconciliator)">删除 </el-button>
-                  <el-button v-has="'pc_reckoning_supplier_port_fillInInvoicet'" v-if="scope.row.status === 2" size="mini" type="primary" @click="fillInInvoice(scope.row.id, scope.row.reconciliator)">填写发票 </el-button>
+                  <el-button v-has="'pc_reckoning_supplier_port_fillInInvoicet'" v-if="scope.row.status === 2" size="mini" type="primary" @click="fillInInvoice(scope.row.id, scope.row.reconciliator, scope.row)">填写发票 </el-button>
                   <el-button v-if="scope.row.status === 0" size="mini" type="primary" @click="titleChange(scope.row.id, scope.row.reconciliator)">更改标题 </el-button>
                   <!--                  <el-button v-if=' scope.row.status >= 2 ' size='mini' type='primary'-->
                   <!--                             @click='dataPush(scope.row.id,scope.row.reconciliator) '>推送-->
@@ -1968,8 +1963,9 @@
         if (status !== 0) return this.$message.warning(message);
         this.tableData2 = data ? data.records : [];
       },
-      fillInInvoice(id, reconciliator) {
+      fillInInvoice(id, reconciliator, row) {
         this.$refs.invoiceInformation.openDialog(id, reconciliator);
+        this.$refs.invoiceInformation.setTaxRate(row.taxRate)
       },
       cancelPush(id) {
         this.$confirm('确定要取消推送当前数据吗？', '提示', {

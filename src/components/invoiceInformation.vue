@@ -37,7 +37,7 @@
                   </el-col>
                   <el-col :span="12">
                     <el-form-item label="税率：" :rules="rules.taxRate" :prop="`formData.${index}.taxRate`">
-                      <el-input v-model="item.taxRate" :disabled="dialogTitle === '详情'" placeholder="请输入税率" @input="priceFormat($event, index)" size="mini">
+                      <el-input v-model="item.taxRate" :disabled="true" placeholder="请输入税率" @input="priceFormat($event, index)" size="mini">
                         <template slot="append">%</template>
                       </el-input>
                     </el-form-item>
@@ -74,6 +74,7 @@
     components: { divBorder },
     data() {
       return {
+        taxRate: '',
         dialogTitle: '填写发票信息',
         dialogVisible: false,
         basicId: '',
@@ -100,6 +101,7 @@
           taxRate: '', // 税率
           remark: '', // 备注
           reconciliator: '',
+          taxRate: '',
         },
         rules: {
           invoiceNo: [
@@ -163,6 +165,12 @@
         this.basicId = id;
         this.formData.reconciliator = reconciliator;
       },
+      // 设置税率
+      setTaxRate(val) {
+        this.taxRate = val;
+        this.form.formData[0]['taxRate'] = val;
+        this.formData['taxRate'] = val;
+      },
       // 关闭弹出框
       dialogClose() {
         this.dialogVisible = false;
@@ -213,6 +221,7 @@
         if (flag) {
           return this.$message.warning('请填写完当前发票信息后新增发票！');
         }
+        // this.formData['taxRate'] = this.taxRate;
         this.form.formData.push(JSON.parse(JSON.stringify(this.formData)));
       },
       // 删除

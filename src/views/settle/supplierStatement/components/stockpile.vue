@@ -134,7 +134,7 @@
                 <el-button v-if="scope.row.status === 0" size="mini" type="primary" @click="titleChange(scope.row.id, scope.row.reconciliator)">更改标题 </el-button>
                 <el-button v-if="scope.row.status === 3" size="mini" class="yellow-bg" type="primary" @click="collectionClick(scope.row.id)">催收开票 </el-button>
                 <el-button v-if="scope.row.status === 0 || scope.row.status === -1" size="mini" type="info" @click="deleteClick(scope.row.id, scope.row.reconciliator)">删除 </el-button>
-                <el-button v-if="scope.row.status === 2 && portSettlementFlag" size="mini" type="primary" @click="fillInInvoice(scope.row.id, scope.row.reconciliator)">填写发票 </el-button>
+                <el-button v-if="scope.row.status === 2 && portSettlementFlag" size="mini" type="primary" @click="fillInInvoice(scope.row.id, scope.row.reconciliator, scope.row)">填写发票 </el-button>
                 <!--                <el-button v-if=' scope.row.status >= 2 ' size='mini' type='primary'-->
                 <!--                           @click='dataPush(scope.row.id,scope.row.reconciliator) '>推送-->
                 <!--                </el-button>-->
@@ -1844,8 +1844,9 @@
         }
         return returnStr;
       },
-      fillInInvoice(id, reconciliator) {
+      fillInInvoice(id, reconciliator, row) {
         this.$refs.invoiceInformation.openDialog(id, reconciliator);
+        this.$refs.invoiceInformation.setTaxRate(row.taxRate);
       },
       cancelPush(id) {
         this.$confirm('确定要取消推送当前数据吗？', '提示', {

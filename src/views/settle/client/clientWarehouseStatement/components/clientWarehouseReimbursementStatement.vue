@@ -1,327 +1,404 @@
 <template>
-  <div class='mainContainer'>
-    <div class='nav'>
-      <el-form :model='searchForm'  :inline='true'>
-        <el-form-item label='对账单编号：' label-width='100px'>
-          <el-input v-model='searchForm.settNo' size='mini' placeholder='请输入对账单编号' />
+  <div class="mainContainer">
+    <div class="nav">
+      <el-form :model="searchForm" :inline="true">
+        <el-form-item label="对账单编号：" label-width="100px">
+          <el-input v-model="searchForm.settNo" size="mini" placeholder="请输入对账单编号" />
         </el-form-item>
-        <el-form-item label='标题：' label-width='60px'>
-          <el-input v-model='searchForm.title' size='mini' placeholder='请输入标题' />
+        <el-form-item label="标题：" label-width="60px">
+          <el-input v-model="searchForm.title" size="mini" placeholder="请输入标题" />
         </el-form-item>
-        <el-form-item label='委托商：' label-width='70px'>
-          <el-input v-model='searchForm.companyName' size='mini' placeholder='请输入委托商' />
+        <el-form-item label="委托商：" label-width="70px">
+          <el-input v-model="searchForm.companyName" size="mini" placeholder="请输入委托商" />
         </el-form-item>
-        <el-form-item label='对账单生成时间：' label-width='130px'>
-          <el-date-picker
-            v-model='settDate'
-            size='mini'
-            type='daterange'
-            align='right'
-            unlink-panels
-            value-format='yyyy-MM-dd'
-            range-separator='至'
-            start-placeholder='开始日期'
-            end-placeholder='结束日期'
-            :picker-options='pickerOptions'>
-          </el-date-picker>
+        <el-form-item label="对账单生成时间：" label-width="130px">
+          <el-date-picker v-model="settDate" size="mini" type="daterange" align="right" unlink-panels value-format="yyyy-MM-dd" range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期" :picker-options="pickerOptions"> </el-date-picker>
         </el-form-item>
-        <el-form-item label='结算方式：' label-width='100px'>
-          <el-select v-model='searchForm.settType' size='mini' filterable placeholder='请选择结算方式'
-                     value-key='id'>
-            <el-option v-for='item in settTypeOptions' :key='item.value' :label='item.label'
-                       :value='item.value' />
+        <el-form-item label="结算方式：" label-width="100px">
+          <el-select v-model="searchForm.settType" size="mini" filterable placeholder="请选择结算方式" value-key="id">
+            <el-option v-for="item in settTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
-        <el-form-item label='状态：' label-width='60px'>
-          <el-select v-model='searchForm.status' size='mini' filterable placeholder='请选择状态'
-                     value-key='id'>
-            <el-option v-for='item in statusOptions' :key='item.value' :label='item.label'
-                       :value='item.value' />
+        <el-form-item label="状态：" label-width="60px">
+          <el-select v-model="searchForm.status" size="mini" filterable placeholder="请选择状态" value-key="id">
+            <el-option v-for="item in statusOptions" :key="item.value" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
-        <el-form-item label='对账人员：' label-width='90px'>
-          <el-input v-model='searchForm.reconciliator' size='mini' placeholder='请输入对账人员' />
+        <el-form-item label="对账人员：" label-width="90px">
+          <el-input v-model="searchForm.reconciliator" size="mini" placeholder="请输入对账人员" />
         </el-form-item>
         <el-form-item>
-          <el-button size='small' style='margin-left: 10px;' class='searchBtn' @click='searchBtn'>
-            查询
-          </el-button>
-          <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
+          <el-button size="small" style="margin-left: 10px" class="searchBtn" @click="searchBtn"> 查询 </el-button>
+          <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>
         </el-form-item>
       </el-form>
     </div>
     <el-row>
-      <el-col :span='24' style='text-align: end;font-size: 14px!important;' class='exportButton'>
-        <span @click='exportData'>导出数据</span>
+      <el-col :span="24" style="text-align: end; font-size: 14px !important" class="exportButton">
+        <span @click="exportData">导出数据</span>
       </el-col>
     </el-row>
-    <div class='content'>
-      <el-table
-        ref='listTable'
-        row-key='id'
-        v-loading='tableLoading'
-        :data='tableData'
-        style='width: 100%'
-        max-height='600px'
-        border
-        :header-cell-style='headerCellStyle'
-        :cell-style="{'color':'#7F7F7F','font-size':'13px','height':'52px',}"
-        :reserve-selection='true'
-        @selection-change='selectionDataChange'
-        :row-style="rowStyle">
-        <el-table-column type='selection' align='center' min-width='50' />
-        <el-table-column label='对账单编号' prop='settNo' align='center' width="140"/>
-        <el-table-column label='标题' prop='title' align='center' />
-        <el-table-column label='结算方式' prop='settType' align='center' width="130" :formatter='settTypeFormat' />
-        <el-table-column label='委托商' align='center' show-overflow-tooltip width="150">
-          <template slot-scope='scope'>
+    <div class="content">
+      <el-table ref="listTable" row-key="id" v-loading="tableLoading" :data="tableData" style="width: 100%" max-height="600px" border :header-cell-style="headerCellStyle" :cell-style="{ color: '#7F7F7F', 'font-size': '13px', height: '52px' }" :reserve-selection="true" @selection-change="selectionDataChange" :row-style="rowStyle">
+        <el-table-column type="selection" align="center" min-width="50" />
+        <el-table-column label="对账单编号" prop="settNo" align="center" width="140" />
+        <el-table-column label="标题" prop="title" align="center" />
+        <el-table-column label="结算方式" prop="settType" align="center" width="130" :formatter="settTypeFormat" />
+        <el-table-column label="委托商" align="center" show-overflow-tooltip width="150">
+          <template slot-scope="scope">
             {{ scope.row.companyNameNew }}
             <!-- 判断委托商是否 与原委托商相同  不同则展示         -->
-            <el-tooltip v-if='scope.row.companyNameNew !== scope.row.companyNameOld'
-                        :content='`原结算单位：${scope.row.companyNameOld}`' placement='bottom'
-                        effect='light'>
-              <img v-if='scope.row.companyNameOld' alt=''
-                   :src="require('@/assets/images/warnning.png')" />
+            <el-tooltip v-if="scope.row.companyNameNew !== scope.row.companyNameOld" :content="`原结算单位：${scope.row.companyNameOld}`" placement="bottom" effect="light">
+              <img v-if="scope.row.companyNameOld" alt="" :src="require('@/assets/images/warnning.png')" />
             </el-tooltip>
           </template>
         </el-table-column>
-        <el-table-column prop='taxRate' label='税率（%）' align='center' width="90px">
-          <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
+        <el-table-column prop="taxRate" label="税率（%）" align="center" width="90px">
+          <template slot-scope="scope" style="display: flex; align-items: center; justify-content: center">
             <span>{{ scope.row.taxRate }}</span>
           </template>
         </el-table-column>
-        <el-table-column prop='taxPrice' label='差价' align='center' width="90px"/>
-        <el-table-column prop='settlementPrice' label='合同价' align='center' width="90px"/>
-        <el-table-column prop='taxSettPrice' label='预结算价' align='center' width="90px"/>
-        <el-table-column label='发票号' align='center' width='150' show-overflow-tooltip >
-          <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
-              <span>
-              {{getInvoiceNo(scope.row)}}
-              </span>
+        <el-table-column prop="taxPrice" label="差价" align="center" width="90px" />
+        <el-table-column prop="settlementPrice" label="合同价" align="center" width="90px" />
+        <el-table-column prop="taxSettPrice" label="预结算价" align="center" width="90px" />
+        <el-table-column label="发票号" align="center" width="150" show-overflow-tooltip>
+          <template slot-scope="scope" style="display: flex; align-items: center; justify-content: center">
+            <span>
+              {{ getInvoiceNo(scope.row) }}
+            </span>
           </template>
         </el-table-column>
-        <el-table-column label='发票时间' align='center' width='150' show-overflow-tooltip >
-          <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
-              <span>
-              {{getInvoiceCreateTime(scope.row)}}
-              </span>
+        <el-table-column label="发票时间" align="center" width="150" show-overflow-tooltip>
+          <template slot-scope="scope" style="display: flex; align-items: center; justify-content: center">
+            <span>
+              {{ getInvoiceCreateTime(scope.row) }}
+            </span>
           </template>
         </el-table-column>
-        <el-table-column label='发票金额' align='center' width='150' show-overflow-tooltip >
-          <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
-              <span>
-              {{getInvoicePrice(scope.row)}}
-              </span>
+        <el-table-column label="发票金额" align="center" width="150" show-overflow-tooltip>
+          <template slot-scope="scope" style="display: flex; align-items: center; justify-content: center">
+            <span>
+              {{ getInvoicePrice(scope.row) }}
+            </span>
           </template>
         </el-table-column>
-        <el-table-column label='生成时间' prop='createTime' align='center' />
-        <el-table-column prop='endDate' label='已开票' align='center'>
-          <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
-              <span>
-                {{
-                  scope.row.isBillingType === 0
-                    ? '暂未开票' : scope.row.isBillingType === 1
-                      ? '已开票' : '暂未开票'
-                }}
-              </span>
+        <el-table-column label="生成时间" prop="createTime" align="center" />
+        <el-table-column prop="endDate" label="已开票" align="center">
+          <template slot-scope="scope" style="display: flex; align-items: center; justify-content: center">
+            <span>
+              {{ scope.row.isBillingType === 0 ? '暂未开票' : scope.row.isBillingType === 1 ? '已开票' : '暂未开票' }}
+            </span>
           </template>
         </el-table-column>
-        <el-table-column prop='status' label='状态' align='center'>
-          <div slot-scope='scope'>{{ getState(scope.row.status) }}</div>
+        <el-table-column prop="status" label="状态" align="center">
+          <div slot-scope="scope">{{ getState(scope.row.status) }}</div>
         </el-table-column>
-        <el-table-column prop='reconciliator' label='对账人员' width='140' align='center' show-overflow-tooltip />
-        <el-table-column prop='remark' label='备注' width='140' align='center' show-overflow-tooltip />
+        <el-table-column prop="reconciliator" label="对账人员" width="140" align="center" show-overflow-tooltip />
+        <el-table-column prop="remark" label="备注" width="140" align="center" show-overflow-tooltip />
         <!--        <el-table-column prop='operateRecord.operationName' label='操作人' width='140' align='center' show-overflow-tooltip />-->
-        <el-table-column label='操作' width='490' align='center' fixed="right">
-          <template slot-scope='scope'>
-            <el-button size='mini' class='searchBtn' type='primary'
-                       @click='btnClick("info", scope.row)'>详情
-            </el-button>
-            <el-button v-if='scope.row.status === 0' size='mini' type='primary' @click='btnClick("submitReview", scope.row)'>
-              提交审核
-            </el-button>
-            <el-button v-if='scope.row.status === 1' size='mini' type='danger' @click='btnClick("cancelReview", scope.row)'>
-              取消审核
-            </el-button>
-            <el-button v-if='scope.row.status === 0' size='mini' type='primary'
-                       @click='titleChange(scope.row.id,scope.row.reconciliator)'>更改标题
-            </el-button>
-            <el-button v-if=' scope.row.status >= 2 ' size='mini' type='primary'
-                       @click='dataPush(scope.row.id,scope.row.reconciliator) '>推送
-            </el-button>
-            <el-button v-if=' scope.row.isSend === 1 ' size='mini' type='primary'
-                       @click='cancelPush(scope.row.id) '>取消推送
-            </el-button>
-            <el-button size='mini' type='info' @click='btnClick("delete", scope.row)'>删除
-            </el-button>
+        <el-table-column label="操作" width="490" align="center" fixed="right">
+          <template slot-scope="scope">
+            <el-button size="mini" class="searchBtn" type="primary" @click="btnClick('info', scope.row)">详情 </el-button>
+            <el-button v-if="scope.row.status === 0" size="mini" type="primary" @click="btnClick('submitReview', scope.row)"> 提交审核 </el-button>
+            <el-button v-if="scope.row.status === 1" size="mini" type="danger" @click="btnClick('cancelReview', scope.row)"> 取消审核 </el-button>
+            <el-button v-if="scope.row.status === 0" size="mini" type="primary" @click="titleChange(scope.row.id, scope.row.reconciliator)">更改标题 </el-button>
+            <el-button v-if="scope.row.status >= 2" size="mini" type="primary" @click="dataPush(scope.row.id, scope.row.reconciliator)">推送 </el-button>
+            <el-button v-if="scope.row.isSend === 1" size="mini" type="primary" @click="cancelPush(scope.row.id)">取消推送 </el-button>
+            <el-button size="mini" type="info" @click="btnClick('delete', scope.row)">删除 </el-button>
           </template>
         </el-table-column>
       </el-table>
-      <div class='paginationContainer'>
-        <el-pagination
-          background
-          :page-sizes='[10, 20, 30, 40]'
-          layout='total, sizes, prev, pager, next, jumper'
-          :total='total'
-          @size-change='contractSizeChange'
-          @current-change='contractCurrentChange'
-          :current-page.sync='searchForm.page'
-          :page-size='searchForm.rows'
-        />
+      <div class="paginationContainer">
+        <el-pagination background :page-sizes="[10, 20, 30, 40]" layout="total, sizes, prev, pager, next, jumper" :total="total" @size-change="contractSizeChange" @current-change="contractCurrentChange" :current-page.sync="searchForm.page" :page-size="searchForm.rows" />
       </div>
     </div>
     <!-- 详情 -->
-    <client-statement-info ref='clientStatementInfoRef' />
+    <client-statement-info ref="clientStatementInfoRef" @exportData="exportData" />
     <!-- 提交审核 -->
-    <submit-review  ref='submitReviewRef' :searchBtn="searchBtn"/>
+    <submit-review ref="submitReviewRef" :searchBtn="searchBtn" />
   </div>
 </template>
 
 <script>
-import clientStatementInfo from '../components/clientStatementinfo.vue';
-import SubmitReview from '../components/submitReview';
-import {
-  accountDelete,
-  accountList,
-  cancelApplyFor,
-  changeTitle,
-  accountDetail,
-  cancellation, dataPush
-} from '@/service/getData';
-import {formatDateTime, getSessionStore} from '@/config/mUtils';
-import { baseUrl } from '@/config/env';
+  import clientStatementInfo from '../components/clientStatementinfo.vue';
+  import SubmitReview from '../components/submitReview';
+  import { accountDelete, accountList, cancelApplyFor, changeTitle, accountDetail, cancellation, dataPush } from '@/service/getData';
+  import { formatDateTime, getSessionStore } from '@/config/mUtils';
+  import { baseUrl } from '@/config/env';
 
-export default {
-  name: 'clientWarehouseStatement',
-  components: {
-    SubmitReview,
-    clientStatementInfo,
-  },
-  data() {
-    return {
-      pickerOptions: {
-        shortcuts: [{
-          text: '最近一周',
-          onClick(picker) {
-            const end = new Date();
-            const start = new Date();
-            start.setTime(start.getTime() - 3600 * 1000 * 24 * 7);
-            picker.$emit('pick', [start, end]);
+  export default {
+    name: 'clientWarehouseStatement',
+    components: {
+      SubmitReview,
+      clientStatementInfo,
+    },
+    data() {
+      return {
+        pickerOptions: {
+          shortcuts: [
+            {
+              text: '最近一周',
+              onClick(picker) {
+                const end = new Date();
+                const start = new Date();
+                start.setTime(start.getTime() - 3600 * 1000 * 24 * 7);
+                picker.$emit('pick', [start, end]);
+              },
+            },
+            {
+              text: '最近一个月',
+              onClick(picker) {
+                const end = new Date();
+                const start = new Date();
+                start.setTime(start.getTime() - 3600 * 1000 * 24 * 30);
+                picker.$emit('pick', [start, end]);
+              },
+            },
+            {
+              text: '最近三个月',
+              onClick(picker) {
+                const end = new Date();
+                const start = new Date();
+                start.setTime(start.getTime() - 3600 * 1000 * 24 * 90);
+                picker.$emit('pick', [start, end]);
+              },
+            },
+          ],
+        },
+        settDate: ['', ''],
+        searchForm: {
+          type: 26,
+          settNo: '',
+          title: '',
+          companyName: '',
+          reconciliator: '',
+          settType: '',
+          status: '',
+          page: 1,
+          rows: 10,
+        },
+        defaultSearchForm: {},
+        tableLoading: false,
+        tableData: [],
+        headerCellStyle: {
+          color: '#3B3B3B',
+          'font-size': '13px',
+          height: '48px',
+          background: '#E8E8E8',
+        },
+        total: 0,
+        settTypeOptions: [
+          {
+            label: '合同价',
+            value: '1',
           },
-        }, {
-          text: '最近一个月',
-          onClick(picker) {
-            const end = new Date();
-            const start = new Date();
-            start.setTime(start.getTime() - 3600 * 1000 * 24 * 30);
-            picker.$emit('pick', [start, end]);
+          {
+            label: '预结算价',
+            value: '2',
           },
-        }, {
-          text: '最近三个月',
-          onClick(picker) {
-            const end = new Date();
-            const start = new Date();
-            start.setTime(start.getTime() - 3600 * 1000 * 24 * 90);
-            picker.$emit('pick', [start, end]);
+          {
+            label: '合并价格',
+            value: '3',
           },
-        }],
+        ],
+        statusOptions: [
+          {
+            value: '',
+            label: '全部',
+          },
+          {
+            value: 0,
+            label: '待提交审核',
+          },
+          {
+            value: 1,
+            label: '审核对账单中',
+          },
+          {
+            value: 2,
+            label: '系统开票中',
+          },
+          {
+            value: 3,
+            label: '填写快递单号',
+          },
+          {
+            value: 4,
+            label: '已收款',
+          },
+          {
+            value: -1,
+            label: '审核未通过',
+          },
+          {
+            value: -2,
+            label: '系统开票失败',
+          },
+          {
+            value: -10,
+            label: '已取消',
+          },
+        ],
+        settlement: '',
+        checkTableData: [], // 列表选中数据
+      };
+    },
+    computed: {
+      getState(state) {
+        return function (state) {
+          switch (state) {
+            case 0:
+              return '待提交审核';
+            case 1:
+              return '审核对账单中';
+            case 2:
+              return '待提交开票';
+            case 3:
+              return '开票中';
+            case 4:
+              return '已开票';
+            case 6:
+              return '待财务审核';
+            case 7:
+              return '待提交开票';
+            case -1:
+              return '审核未通过';
+            case -2:
+              return '系统开票失败';
+            case -10:
+              return '已取消';
+          }
+        };
       },
-      settDate: ['', ''],
-      searchForm: {
-        type: 26,
-        settNo: '',
-        title: '',
-        companyName: '',
-        reconciliator: '',
-        settType: '',
-        status: '',
-        page: 1,
-        rows: 10,
+    },
+    mounted() {
+      this.defaultSearchForm = JSON.parse(JSON.stringify(this.searchForm));
+      //  this.searchBtn();
+    },
+    methods: {
+      //获取发票号
+      getInvoiceNo(row) {
+        if (row.invoiceManageList !== null) {
+          return row.invoiceManageList.map(item => item.invoiceNo).join(',');
+        } else {
+          return '';
+        }
       },
-      defaultSearchForm: {},
-      tableLoading: false,
-      tableData: [],
-      headerCellStyle: {
-        'color': '#3B3B3B',
-        'font-size': '13px',
-        'height': '48px',
-        'background': '#E8E8E8',
+      //获取发票时间
+      getInvoiceCreateTime(row) {
+        if (row.invoiceManageList !== null) {
+          return row.invoiceManageList.map(item => item.createTime).join(',');
+        } else {
+          return '';
+        }
       },
-      total: 0,
-      settTypeOptions: [
-        {
-          label: '合同价',
-          value: '1',
-        },
-        {
-          label: '预结算价',
-          value: '2',
-        },
-        {
-          label: '合并价格',
-          value: '3',
-        },
-      ],
-      statusOptions: [
-        {
-          value: '',
-          label: '全部',
-        },
-        {
-          value: 0,
-          label: '待提交审核',
-        },
-        {
-          value: 1,
-          label: '审核对账单中',
-        },
-        {
-          value: 2,
-          label: '系统开票中',
-        },
-        {
-          value: 3,
-          label: '填写快递单号',
-        },
-        {
-          value: 4,
-          label: '已收款',
-        },
-        {
-          value: -1,
-          label: '审核未通过',
-        },
-        {
-          value: -2,
-          label: '系统开票失败',
-        },
-        {
-          value: -10,
-          label: '已取消',
-        },
-      ],
-      settlement: '',
-      checkTableData: [], // 列表选中数据
-    };
-  },
-  computed: {
-    getState(state) {
-      return function (state) {
-        switch (state) {
+      //获取发票金额
+      getInvoicePrice(row) {
+        if (row.invoiceManageList !== null) {
+          return row.invoiceManageList.map(item => item.taxPrice).join(',');
+        } else {
+          return '';
+        }
+      },
+      cancelPush(id) {
+        this.$confirm('确定要取消推送当前数据吗？', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning',
+        })
+          .then(async () => {
+            const { status, message } = await cancellation({ id });
+            if (status !== 0) return this.$message.warning(message);
+            this.$message.success(message);
+            await this.getTableData();
+          })
+          .catch(() => {});
+      },
+      dataPush(id, reconciliator) {
+        this.$confirm('确定要推送当前数据吗？', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning',
+        })
+          .then(async () => {
+            const { status, message } = await dataPush(id, reconciliator);
+            if (status !== 0) return this.$message.warning(message);
+            this.$message.success(message);
+            await this.getTableData();
+          })
+          .catch(() => {});
+      },
+      async titleChange(id, reconciliator) {
+        this.$prompt('标题', '更改标题', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          closeOnClickModal: false,
+        })
+          .then(async ({ value }) => {
+            const { status, message } = await changeTitle({
+              id,
+              title: value,
+              reconciliator,
+            });
+            if (status !== 0) return this.$message.warning(message);
+            this.$message.success(message);
+            await this.getTableData();
+          })
+          .catch(() => {
+            this.$message({
+              type: 'info',
+              message: '取消修改',
+            });
+          });
+      },
+      // 导出数据
+      exportData(type) {
+        let myPath = "";
+        let name = "";
+        if (type) {
+          myPath = "platform/customer/accountPrice/exportSettlementConsignorPortAndWarehouseInfoAdd";
+          name = "结算费用";
+        } else {
+          myPath = "platform/customer/accountPrice/export";
+          name = "委托商港口库房补结算对账单";
+        }
+        let token = getSessionStore('token');
+        const ids = this.checkTableData.map(item => item.id);
+        window.exportExcel(
+          `${baseUrl}/${myPath}?access_token=${token}`,
+          {
+            ...this.searchForm,
+            startTime: this.settDate[0] ? this.settDate[0] : '',
+            endTime: this.settDate[1] ? this.settDate[1] : '',
+            ids,
+          },
+          name
+        );
+        this.clearCheckTableData();
+      },
+      selectionDataChange(selection) {
+        this.checkTableData = selection;
+      },
+      rowStyle({ row }) {
+        return this.checkTableData.includes(row) ? { background: 'rgb(197 226 255)' } : {};
+      },
+      clearCheckTableData() {
+        this.$refs.listTable.clearSelection();
+        this.checkTableData = [];
+        this.getTableData();
+      },
+      statusFormat(r, c, cellValue) {
+        switch (cellValue) {
           case 0:
             return '待提交审核';
           case 1:
             return '审核对账单中';
           case 2:
-            return '待提交开票';
+            return '系统开票中';
           case 3:
-            return '开票中';
+            return '填写快递单号';
           case 4:
-            return '已开票';
-          case 6:
-            return '待财务审核';
-          case 7:
-            return '待提交开票';
+            return '已收款';
           case -1:
             return '审核未通过';
           case -2:
@@ -329,260 +406,121 @@ export default {
           case -10:
             return '已取消';
         }
-      };
-    },
-  },
-  mounted() {
-    this.defaultSearchForm = JSON.parse(JSON.stringify(this.searchForm));
-    //  this.searchBtn();
-  },
-  methods: {
-    //获取发票号
-    getInvoiceNo(row){
-      if(row.invoiceManageList !== null){
-        return row.invoiceManageList.map(item =>item.invoiceNo).join(',')
-      }else {
-        return ''
-      }
-    },
-    //获取发票时间
-    getInvoiceCreateTime(row){
-      if(row.invoiceManageList !== null){
-        return row.invoiceManageList.map(item =>item.createTime).join(',')
-      }else {
-        return ''
-      }
-    },
-    //获取发票金额
-    getInvoicePrice(row){
-      if(row.invoiceManageList !== null){
-        return row.invoiceManageList.map(item =>item.taxPrice).join(',')
-      }else {
-        return ''
-      }
-    },
-    cancelPush(id) {
-      this.$confirm('确定要取消推送当前数据吗？', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        type: 'warning',
-      }).then(async () => {
-        const { status, message, } = await cancellation({ id });
-        if (status !== 0) return this.$message.warning(message);
-        this.$message.success(message);
-        await this.getTableData();
-      }).catch(() => {
-      });
-    },
-    dataPush(id,reconciliator) {
-      this.$confirm('确定要推送当前数据吗？', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        type: 'warning',
-      }).then(async () => {
-        const { status, message, } = await dataPush(id,reconciliator )
-        if (status !== 0) return this.$message.warning(message);
-        this.$message.success(message);
-        await this.getTableData();
-      }).catch(() => {
-      });
-    },
-    async titleChange(id,reconciliator) {
-      this.$prompt('标题', '更改标题', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        closeOnClickModal: false,
-      })
-        .then(async ({ value }) => {
-          const {
-            status,
-            message,
-          } = await changeTitle({
-            id,
-            title: value,
-            reconciliator
-          });
-          if (status !== 0) return this.$message.warning(message);
-          this.$message.success(message);
-          await this.getTableData();
-        })
-        .catch(() => {
-          this.$message({
-            type: 'info',
-            message: '取消修改',
-          });
+      },
+      settTypeFormat(r, c, cellValue) {
+        switch (cellValue) {
+          case 1:
+            return '合同价';
+          case 2:
+            return '预结算价';
+          case 3:
+            return '合并价格';
+        }
+      },
+      // 查询
+      searchBtn() {
+        this.searchForm.page = 1;
+        this.getTableData();
+      },
+      // 重置
+      resetBtn() {
+        this.searchForm = JSON.parse(JSON.stringify(this.defaultSearchForm));
+        this.settDate = ['', ''];
+      },
+      // 获取表格数据
+      async getTableData() {
+        this.tableLoading = true;
+        const { status, message, data } = await accountList({
+          ...this.searchForm,
+          startTime: this.settDate[0] ? this.settDate[0] : '',
+          endTime: this.settDate[1] ? this.settDate[1] : '',
         });
-    },
-    // 导出数据
-    exportData() {
-      let token = getSessionStore('token');
-      const ids = this.checkTableData.map(item => item.id);
-      window.exportExcel(`${baseUrl}/platform/customer/accountPrice/export?access_token=${token}`, {
-        ...this.searchForm,
-        startTime: this.settDate[0] ? this.settDate[0] : '',
-        endTime: this.settDate[1] ? this.settDate[1] : '',
-        ids,
-      }, '委托商港口库房补结算对账单');
-      this.clearCheckTableData();
-    },
-    selectionDataChange(selection) {
-      this.checkTableData = selection;
-    },
-    rowStyle({ row }) {
-      return this.checkTableData.includes(row) ? { background: 'rgb(197 226 255)' } : {};
-    },
-    clearCheckTableData() {
-      this.$refs.listTable.clearSelection();
-      this.checkTableData = [];
-      this.getTableData();
-    },
-    statusFormat(r, c, cellValue) {
-      switch (cellValue) {
-        case 0:
-          return '待提交审核';
-        case 1:
-          return '审核对账单中';
-        case 2:
-          return '系统开票中';
-        case 3:
-          return '填写快递单号';
-        case 4:
-          return '已收款';
-        case -1:
-          return '审核未通过';
-        case -2:
-          return '系统开票失败';
-        case -10:
-          return '已取消';
-      }
-    },
-    settTypeFormat(r, c, cellValue) {
-      switch (cellValue) {
-        case 1:
-          return '合同价';
-        case 2:
-          return '预结算价';
-        case 3:
-          return '合并价格';
-      }
-    },
-    // 查询
-    searchBtn() {
-      this.searchForm.page = 1;
-      this.getTableData();
-    },
-    // 重置
-    resetBtn() {
-      this.searchForm = JSON.parse(JSON.stringify(this.defaultSearchForm));
-      this.settDate = ['', ''];
-    },
-    // 获取表格数据
-    async getTableData() {
-      this.tableLoading = true;
-      const {
-        status,
-        message,
-        data,
-      } = await accountList({
-        ...this.searchForm,
-        startTime: this.settDate[0] ? this.settDate[0] : '',
-        endTime: this.settDate[1] ? this.settDate[1] : '',
-      });
-      this.tableLoading = false;
-      if (status !== 0) return this.$message.warning(message);
-      this.tableData = data.records;
-      this.total = data.total;
-    },
-    btnClick(str, row) {
-      switch (str) {
-        case 'info':
-          console.log(row.id);
-          this.$refs.clientStatementInfoRef.dialogOpen(row.id);
-          break;
-        case 'submitReview':
-          this.$refs.submitReviewRef.dialogOpen(row.id,row.reconciliator);
-          break;
-        case 'cancelReview':
-          this.cancelReview(row.id,row.reconciliator);
-          break;
-        case 'delete':
-            this.deleteData(row.id,row.reconciliator);
-          break;
-      }
-    },
-    cancelReview(id,reconciliator) {
-      this.$confirm('确认要取消审核申请吗？', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        type: 'warning',
-      })
-        .then(async () => {
-          const {
-            status,
-            message,
-          } = await cancelApplyFor(id,reconciliator);
+        this.tableLoading = false;
+        if (status !== 0) return this.$message.warning(message);
+        this.tableData = data.records;
+        this.total = data.total;
+      },
+      btnClick(str, row) {
+        switch (str) {
+          case 'info':
+            console.log(row.id);
+            this.$refs.clientStatementInfoRef.dialogOpen(row.id);
+            break;
+          case 'submitReview':
+            this.$refs.submitReviewRef.dialogOpen(row.id, row.reconciliator);
+            break;
+          case 'cancelReview':
+            this.cancelReview(row.id, row.reconciliator);
+            break;
+          case 'delete':
+            this.deleteData(row.id, row.reconciliator);
+            break;
+        }
+      },
+      cancelReview(id, reconciliator) {
+        this.$confirm('确认要取消审核申请吗？', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning',
+        }).then(async () => {
+          const { status, message } = await cancelApplyFor(id, reconciliator);
           if (status !== 0) return this.$message.warning(message);
           this.$message.success(message);
           await this.getTableData();
         });
-    },
-    /**
-     * 删除
-     * @param id 当前选中数据 id
-     */
-    deleteData(id,reconciliator) {
-      this.$confirm('确认删除当前对账单吗？', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        type: 'warning',
-      })
-        .then(async () => {
-          const {
-            status,
-            message,
-          } = await accountDelete(id,reconciliator);
+      },
+      /**
+       * 删除
+       * @param id 当前选中数据 id
+       */
+      deleteData(id, reconciliator) {
+        this.$confirm('确认删除当前对账单吗？', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning',
+        }).then(async () => {
+          const { status, message } = await accountDelete(id, reconciliator);
           if (status !== 0) return this.$message.warning(message);
           this.$message.success(message);
           this.searchBtn();
         });
+      },
+      contractSizeChange(row) {
+        this.searchForm.rows = row;
+        this.searchForm.page = 1;
+        this.getTableData();
+      },
+      contractCurrentChange(page) {
+        this.searchForm.page = page;
+        this.getTableData();
+      },
     },
-    contractSizeChange(row) {
-      this.searchForm.rows = row;
-      this.searchForm.page = 1;
-      this.getTableData();
-    },
-    contractCurrentChange(page) {
-      this.searchForm.page = page;
-      this.getTableData();
-    },
-  },
-};
+  };
 </script>
 
-
-<style lang='scss' scoped>
-.mainContainer {
-  width: 100%;
-  padding: 20px 15px 0 15px;
-
-  .nav {
+<style lang="scss" scoped>
+  .mainContainer {
     width: 100%;
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-  }
+    padding: 20px 15px 0 15px;
 
-  .content {
-    .paginationContainer {
-      margin-right: auto;
+    .nav {
+      width: 100%;
       display: flex;
       align-items: center;
-      margin-top: 10px;
+      flex-wrap: wrap;
+    }
 
-      span {
-        font-size: 13px;
+    .content {
+      .paginationContainer {
+        margin-right: auto;
+        display: flex;
+        align-items: center;
+        margin-top: 10px;
+
+        span {
+          font-size: 13px;
+        }
       }
     }
   }
-}
 </style>

@@ -57,12 +57,7 @@
     </el-row>
     <div class="content">
       <div class="tableContainer">
-        <el-table v-loading="tableLoad" :data="TableDatas" style="width: 100%"
-                  max-height="600px" ref="listTable" border
-                  :header-cell-style="{ color: '#3B3B3B', 'font-size': '13px', height: '48px', background: '#E8E8E8' }"
-                  :cell-style="{ color: '#7F7F7F', 'font-size': '13px', height: '52px' }"
-                  :expand-row-keys="expands" :row-key="bindRowKeys"
-                  @selection-change="selectionDataChange" :row-style="rowStyle">
+        <el-table v-loading="tableLoad" :data="TableDatas" style="width: 100%" max-height="600px" ref="listTable" border :header-cell-style="{ color: '#3B3B3B', 'font-size': '13px', height: '48px', background: '#E8E8E8' }" :cell-style="{ color: '#7F7F7F', 'font-size': '13px', height: '52px' }" :expand-row-keys="expands" :row-key="bindRowKeys" @selection-change="selectionDataChange" :row-style="rowStyle">
           <el-table-column type="selection" align="center" width="50px" />
           <el-table-column prop="settNo" label="对账单编号" align="center" />
           <el-table-column prop="title" label="标题" align="center" />
@@ -142,7 +137,7 @@
 
                 <el-button v-if="scope.row.status === 3" size="mini" class="yellow-bg" type="primary" @click="collectionClick(scope.row.id)">催收开票 </el-button>
                 <el-button v-if="scope.row.status === 0 || scope.row.status === -1" size="mini" type="info" @click="deleteClick(scope.row.id, scope.row.reconciliator)">删除 </el-button>
-                <el-button v-if="scope.row.status === 2 && portSettlementFlag" size="mini" type="primary" @click="fillInInvoice(scope.row.id, scope.row.reconciliator)">填写发票 </el-button>
+                <el-button v-if="scope.row.status === 2 && portSettlementFlag" size="mini" type="primary" @click="fillInInvoice(scope.row.id, scope.row.reconciliator, scope.row)">填写发票 </el-button>
                 <el-button v-if="scope.row.status === 0" size="mini" type="primary" @click="titleChange(scope.row.id, scope.row.reconciliator)">更改标题 </el-button>
                 <!--                <el-button v-if=' scope.row.status >= 2 ' size='mini' type='primary'-->
                 <!--                           @click='dataPush(scope.row.id,scope.row.reconciliator) '>推送-->
@@ -1676,7 +1671,7 @@
         this.titleIpt = '';
         this.numIpt = '';
         this.typeIpt = '';
-        this.consignor = "";
+        this.consignor = '';
         this.type = '';
         this.reconciliator = '';
         this.stateIpt = '';
@@ -1954,8 +1949,9 @@
         }
         return returnStr;
       },
-      fillInInvoice(id, reconciliator) {
+      fillInInvoice(id, reconciliator, row) {
         this.$refs.invoiceInformation.openDialog(id, reconciliator);
+        this.$refs.invoiceInformation.setTaxRate(row.taxRate)
       },
       // 导出数据
       exportData() {

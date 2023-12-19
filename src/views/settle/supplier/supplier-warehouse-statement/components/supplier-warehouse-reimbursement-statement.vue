@@ -49,10 +49,7 @@
       </el-col>
     </el-row>
     <div class="content">
-      <el-table ref="listTable" row-key="id" v-loading="tableLoading" :data="tableData" style="width: 100%"
-                max-height="600px" border :header-cell-style="headerCellStyle"
-                :cell-style="{ color: '#7F7F7F', 'font-size': '13px', height: '52px' }"
-                :reserve-selection="true" @selection-change="selectionDataChange" :row-style="rowStyle">
+      <el-table ref="listTable" row-key="id" v-loading="tableLoading" :data="tableData" style="width: 100%" max-height="600px" border :header-cell-style="headerCellStyle" :cell-style="{ color: '#7F7F7F', 'font-size': '13px', height: '52px' }" :reserve-selection="true" @selection-change="selectionDataChange" :row-style="rowStyle">
         <el-table-column type="selection" align="center" min-width="50" />
         <el-table-column label="对账单编号" prop="settNo" align="center" width="140" />
         <el-table-column label="标题" prop="title" align="center" />
@@ -114,7 +111,7 @@
             <el-button v-if="scope.row.status === 0 || scope.row.status === -1" size="mini" type="primary" @click="btnClick('submitReview', scope.row)"> 提交审核 </el-button>
             <el-button v-if="scope.row.status === 1" size="mini" type="danger" @click="btnClick('cancelReview', scope.row)"> 取消审核 </el-button>
             <el-button v-if="scope.row.status === 0" size="mini" type="primary" @click="titleChange(scope.row.id, scope.row.reconciliator)">更改标题 </el-button>
-            <el-button v-if="scope.row.status === 2" size="mini" type="primary" @click="fillInInvoice(scope.row.id, scope.row.reconciliator)">填写发票 </el-button>
+            <el-button v-if="scope.row.status === 2" size="mini" type="primary" @click="fillInInvoice(scope.row.id, scope.row.reconciliator, scope.row)">填写发票 </el-button>
             <el-button v-if="scope.row.status === 3" size="mini" type="primary" @click="invoiceClick(scope.row.id, scope.row.reconciliator)">寄送发票 </el-button>
             <el-button v-if="scope.row.status === 5" v-has="'pc_reckoning_supplier_depository_settlement'" size="mini" type="primary" @click="invoiceReceived(scope.row)">确认收票 </el-button>
             <el-button v-if="scope.row.status >= 2" size="mini" type="primary" @click="dataPush(scope.row.id, scope.row.reconciliator)">推送 </el-button>
@@ -128,7 +125,7 @@
       </div>
     </div>
     <!-- 详情 -->
-    <supplier-statement-info ref="supplierStatementInfoInfo" />
+    <supplier-statement-info ref="supplierStatementInfoInfo" @exportData="exportData" />
     <!-- 提交审核 -->
     <submit-review ref="submitReviewRef" />
     <!-- 填写发票 -->
@@ -409,18 +406,27 @@
           });
       },
       // 导出数据
-      exportData() {
+      exportData(type) {
+        let myPath = ''
+        let name = ''
+        if (type) {
+          myPath = 'platform/customer/accountPrice/exportSettlementSupplierPortAndWarehouseInfoAdd'
+          name = '结算费用'
+        } else {
+          myPath = 'platform/customer/accountPrice/export'
+          name = '供应商港口库房补结算对账单'
+        }
         let token = getSessionStore('token');
         const ids = this.checkTableData.map(item => item.id);
         window.exportExcel(
-          `${baseUrl}/platform/customer/accountPrice/export?access_token=${token}`,
+          `${baseUrl}/${myPath}?access_token=${token}`,
           {
             ...this.searchForm,
             startTime: this.settDate[0] ? this.settDate[0] : '',
             endTime: this.settDate[1] ? this.settDate[1] : '',
             ids,
           },
-          '供应商港口库房补结算对账单',
+          name
         );
         this.clearCheckTableData();
       },
@@ -476,8 +482,9 @@
           })
           .catch(() => {});
       },
-      fillInInvoice(id, reconciliator) {
+      fillInInvoice(id, reconciliator, row) {
         this.$refs.invoiceInformation.openDialog(id, reconciliator);
+        this.$refs.invoiceInformation.setTaxRate(row.taxRate);
         this.searchBtn();
       },
       async accountList() {
