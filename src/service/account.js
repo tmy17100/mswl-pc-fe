@@ -2,6 +2,8 @@ import fetch from '@/config/fetch';
 
 
 export const
+
+    pushOne = data => fetch('/platform/settlement/accountCollect/summary/push', data, 'POST'),
     // 台账管理 台账明细 列表
     getAccountList = data => fetch('/platform/settlement/account/pageList', data, 'POST'),
     // 台账管理 台账明细 刷新实际结算价格

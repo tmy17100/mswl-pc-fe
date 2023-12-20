@@ -55,9 +55,10 @@
           <!--          <el-table-column prop='ledgerNumber' label='提交人' align='center' />-->
           <el-table-column label="操作" align="center">
             <template slot-scope="scope">
-              <el-button size="mini" class="searchBtn" type="primary" @click="btnClick('info', scope.row)">明细 </el-button>
-              <el-button size="mini" class="searchBtn" type="primary" @click="btnClick('edit', scope.row)">编辑 </el-button>
-              <el-button size="mini" class="searchBtn" type="primary" @click="btnClick('delete', scope.row)">删除 </el-button>
+              <el-button size="mini" class="searchBtn btns" type="primary" @click="btnClick('info', scope.row)">明细 </el-button>
+              <el-button size="mini" class="searchBtn btns" type="primary" @click="btnClick('edit', scope.row)">编辑 </el-button>
+              <el-button size="mini" class="searchBtn btns" type="primary" @click="btnClick('delete', scope.row)">删除 </el-button>
+              <el-button size="mini" class="searchBtn btns" type="primary" @click="btnClick('push', scope.row)">推送 </el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -86,7 +87,7 @@
 </template>
 
 <script>
-  import { deleteTheLedgerCode, editTheLedgerCode, pageSbmCountList } from '@/service/account';
+  import { deleteTheLedgerCode, editTheLedgerCode, pageSbmCountList, pushOne } from '@/service/account';
   import Info from './components/info';
   import ImportStatement from '@/views/settle/entrust/components/import-statement.vue';
   import { getSessionStore } from '@/config/mUtils';
@@ -201,7 +202,7 @@
       this.searchBtn();
     },
     methods: {
-      btnClick(str, row) {
+      async btnClick(str, row) {
         switch (str) {
           case 'info':
             this.$refs.infoRef.dialogOpen(row.type, row.id, row.plate, row.ledgerNumber, row.title);
@@ -216,6 +217,10 @@
             break;
           case 'delete':
             this.fenceDelete(row.id, str);
+            break;
+          case 'push':
+            const res = await pushOne({id: row.id})
+            console.log(res);
             break;
         }
       },
@@ -607,5 +612,9 @@
         cursor: pointer;
       }
     }
+  }
+
+  .btns {
+    margin-bottom: 10px;
   }
 </style>
