@@ -50,6 +50,9 @@
             <el-option label="已失效" value="2"></el-option>
           </el-select>
         </el-form-item>
+        <el-form-item label="录入人员:" v-if="false">
+          <el-input placeholder="请输入录入人员" size="mini" v-model="form.contractName"></el-input>
+        </el-form-item>
         <el-form-item>
           <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
           <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>

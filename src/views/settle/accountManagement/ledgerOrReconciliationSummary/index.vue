@@ -224,7 +224,8 @@
             this.fenceDelete(row.id, str);
             break;
           case 'push':
-            this.activeId = row.id;
+            // this.activeId = row.id;
+            this.tableLoading = true;
             const res = await pushOne({ id: row.id });
             console.log(res);
             setTimeout(() => {
@@ -241,7 +242,8 @@
                   type: 'error',
                 });
               }
-              this.activeId = '';
+              // this.activeId = '';
+              this.tableLoading = false;
             }, 100);
 
             break;
