@@ -318,20 +318,44 @@
       },
       //导出数据
       exportData() {
+        if (this.searchForm.plate == '' && this.checkTableData == 0) return this.$message.warning('请选择板块或者勾选数据后导出');
         let token = getSessionStore('token');
+        const plates = this.checkTableData.map(item => item.plate);
+        const plateArr = plates.reduce((acc, cur) => {
+          const array = acc.find((item) => item.plate === cur.plate);
+          if (!array) {
+            acc.push(cur);
+          }
+          return acc;
+        }, []);
+        const plate = plateArr.join(',')
         const ids = this.checkTableData.map(item => item.id);
         const id = ids.join(',');
-        window.exportExcel(
-          `${baseUrl}/platform/settlement/accountCollect/summary/exportXls?access_token=${token}`,
-          {
-            plateStr: this.searchForm.plate,
-            typeStr: this.searchForm.type,
-            ledgerNumber: this.searchForm.ledgerNumber,
-            title: this.searchForm.title,
-            id,
-          },
-          '结算台账汇总',
-        );
+        if(this.searchForm.plate === '1' || plate === '1'){
+          window.exportExcel(
+            `${baseUrl}/platform/settlement/accountCollect/summary/countExportXls1?access_token=${token}`,
+            {
+              plateStr: this.searchForm.plate === '' ? plate : this.searchForm.plate,
+              typeStr: this.searchForm.type,
+              ledgerNumber: this.searchForm.ledgerNumber,
+              title: this.searchForm.title,
+              id,
+            },
+            '结算台账汇总',
+          );
+          } else {
+          window.exportExcel(
+            `${baseUrl}/platform/settlement/accountCollect/summary/exportXls?access_token=${token}`,
+            {
+              plateStr: this.searchForm.plate === '' ? plate : this.searchForm.plate,
+              typeStr: this.searchForm.type,
+              ledgerNumber: this.searchForm.ledgerNumber,
+              title: this.searchForm.title,
+              id,
+            },
+            '结算台账汇总',
+          );
+        }
         this.clearCheckTableData();
       },
       clearCheckTableData() {
