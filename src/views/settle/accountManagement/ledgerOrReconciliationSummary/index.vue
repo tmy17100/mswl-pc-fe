@@ -58,7 +58,7 @@
               <el-button size="mini" class="searchBtn btns" type="primary" @click="btnClick('info', scope.row)">明细 </el-button>
               <el-button size="mini" class="searchBtn btns" type="primary" @click="btnClick('edit', scope.row)">编辑 </el-button>
               <el-button size="mini" class="searchBtn btns" type="primary" @click="btnClick('delete', scope.row)">删除 </el-button>
-              <el-button size="mini" class="searchBtn btns" type="primary" @click="btnClick('push', scope.row)">推送 </el-button>
+              <el-button size="mini" class="searchBtn btns" type="primary" @click="btnClick('push', scope.row)" :loading="loadingPushFunc(scope.row)">推送 </el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -99,6 +99,8 @@
     components: { ImportStatement, Info },
     data() {
       return {
+        activeId: '',
+        loadingPush: false,
         searchForm: {
           plate: '',
           type: '',
@@ -202,6 +204,9 @@
       this.searchBtn();
     },
     methods: {
+      loadingPushFunc(row) {
+        return row.id === this.activeId;
+      },
       async btnClick(str, row) {
         switch (str) {
           case 'info':
@@ -219,8 +224,26 @@
             this.fenceDelete(row.id, str);
             break;
           case 'push':
-            const res = await pushOne({id: row.id})
+            this.activeId = row.id;
+            const res = await pushOne({ id: row.id });
             console.log(res);
+            setTimeout(() => {
+              if (res.status == 0) {
+                this.$message({
+                  showClose: true,
+                  message: res.message,
+                  type: 'success',
+                });
+              } else {
+                this.$message({
+                  showClose: true,
+                  message: res.message,
+                  type: 'error',
+                });
+              }
+              this.activeId = '';
+            }, 100);
+
             break;
         }
       },
