@@ -410,20 +410,8 @@
           const { standingBookMonth, consignorName, supplierName, summaryId } = this.from;
           window.location.href = `${baseUrl}/platform/settlement/portAndWarehouse/accountCollect/export?access_token=${token}&standingBookMonth=${standingBookMonth}&consignorName=${consignorName}&supplierName=${supplierName}&summaryId=${summaryId}&number=${this.searchForm.ledgerNumber}&title=${this.searchForm.title === null ? '':this.searchForm.title}`;
         } else {
-          window.exportExcel(
-            `${baseUrl}/platform/settlement/accountCollect/summary/countExportXls1?access_token=${token}`,
-            {
-              actualSbm: this.searchForm.actualSbm,
-              summaryId: this.searchForm.summaryId,
-              submitType: this.searchForm.submitType,
-              standingBookMonth: this.searchForm.standingBookMonth,
-              consignorName: this.searchForm.consignorName,
-              supplierName: this.searchForm.supplierName,
-              number: this.searchForm.ledgerNumber,
-              title: this.searchForm.title === null ? '': this.searchForm.title
-            },
-            '财务台账汇总表',
-          );
+          const { standingBookMonth, consignorName, supplierName, actualSbm, submitType, summaryId, ledgerNumber, title } = this.searchForm;
+          window.location.href = `${baseUrl}/platform/settlement/accountCollect/countExportXls?access_token=${token}&submitType=0&standingBookMonth=${standingBookMonth}&consignorName=${consignorName}&supplierName=${supplierName}&actualSbm=${actualSbm}&submitType=${submitType}&summaryId=${summaryId}&number=${ledgerNumber}&title=${title}`;
         }
       },
     },
