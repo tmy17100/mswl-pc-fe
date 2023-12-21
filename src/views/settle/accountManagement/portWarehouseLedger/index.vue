@@ -92,6 +92,12 @@
               {{ scope.row.isAdjust ? '是' : '否' }}
             </template>
           </el-table-column>
+          <el-table-column prop='srDzdNo' label='收入对账单编号' align='center'
+                           min-width='140px' />
+          <el-table-column prop='srTz1No' label='收入台账编号' align='center'
+                           min-width='140px' />
+          <el-table-column prop='srTz2No' label='收入调账编号' align='center'
+                           min-width='140px' />
           <el-table-column prop='supplierName' label='供应商' align='center' min-width='180px' />
           <el-table-column prop='workType' label='作业类型' align='center' min-width='100px' />
           <el-table-column prop='taskDate' label='作业时间' align='center' min-width='100px' />
@@ -114,6 +120,12 @@
               {{ scope.row.isAccount ? '是' : '否' }}
             </template>
           </el-table-column>
+          <el-table-column prop='zcDzdNo' label='支出对账单编号' align='center'
+                           min-width='140px' />
+          <el-table-column prop='zcTz1No' label='支出台账编号' align='center'
+                           min-width='140px' />
+          <el-table-column prop='zcTz2No' label='支出调账编号' align='center'
+                           min-width='140px' />
         </el-table>
       </div>
       <div class='paginationContainer'>
