@@ -2,6 +2,9 @@
   <div class='operation' v-loading='importLoading'>
     <div class='nav'>
       <el-form :model='form' label-width='80px' :inline='true' class='demo-form-inline flex1'>
+        <el-form-item label='委托商:'>
+          <el-input v-model='form.consignorName' size='mini' placeholder='请输入委托商'></el-input>
+        </el-form-item>
         <el-form-item label='供应商:'>
           <el-input v-model='form.supplierName' size='mini' placeholder='请输入供应商'></el-input>
         </el-form-item>
@@ -42,6 +45,14 @@
             <el-option value='2' label='卸车'></el-option>
             <el-option value='3' label='过驳'></el-option>
             <el-option value='4' label='转船'></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item label='结算方式:'>
+          <el-select v-model='form.type' filterable size='mini' placeholder='请选择结算方式'>
+            <el-option value='' label='全部'></el-option>
+            <el-option value='0' label='合同'></el-option>
+            <el-option value='1' label='预结算'></el-option>
+            <el-option value='2' label='预估算'></el-option>
           </el-select>
         </el-form-item>
         <el-form-item label='台账月:'>
@@ -123,6 +134,8 @@
           <!-- :selectable="selectable" -->
           <el-table-column type='selection' align='center' width='50px' :reserve-selection='true'
                            :selectable='(row,index)=>{return row.isReconciliation !==1}'/>
+          <el-table-column prop='consignorName' label='委托商' align='center' width='150'
+                           show-overflow-tooltip/>
           <el-table-column prop='supplierName' label='供应商' align='center' width='150'
                            show-overflow-tooltip/>
           <el-table-column prop='personnelName' label='船舶名称' align='center' width='150'
@@ -295,6 +308,8 @@ export default {
     return {
       form: {
         supplierName: '', // 供应商
+        consignorName: '', //委托商
+        type: '',//结算方式
         portName: '', // 港口名称
         waybillNo: '', // 运单编号
         workType: '', // 作业类型
