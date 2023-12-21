@@ -54,13 +54,31 @@
             <el-option label="无" :value="0"></el-option>
           </el-select>
         </el-form-item>
+        <el-form-item label="是否计算出金额：">
+          <el-select v-model="searchForm.taxPriceDiffer" filterable size="mini" placeholder="请选择有无含税金额">
+            <el-option label="全部" value=""></el-option>
+            <el-option label="是" :value=1></el-option>
+            <el-option label="否" :value=0></el-option>
+          </el-select>
+        </el-form-item>
         <el-form-item label="结算方式：">
           <el-select v-model="searchForm.settType" filterable size="mini" placeholder="请选择结算方式">
             <el-option v-for="item in settTypeOption" :key="item.label" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
+        <el-form-item label="实际结算方式：">
+          <el-select v-model="searchForm.actualSettType" filterable size="mini" placeholder="请选择有无含税金额">
+            <el-option v-for="item in actualSettTypeOption" :key="item.label" :label="item.label" :value="item.value" />
+          </el-select>
+        </el-form-item>
         <el-form-item label="对账单编号：">
           <el-input v-model="searchForm.settNo" size="mini" placeholder="请输入对账单编号"></el-input>
+        </el-form-item>
+        <el-form-item label="提交台账批次：">
+          <el-input v-model="searchForm.TJTZBatch" size="mini" placeholder="请输入对账单编号"></el-input>
+        </el-form-item>
+        <el-form-item label="调整台账批次：">
+          <el-input v-model="searchForm.TZTZBatch" size="mini" placeholder="请输入对账单编号"></el-input>
         </el-form-item>
         <el-form-item label="计划时间：">
           <el-date-picker v-model="searchForm.dealer[0]" size="mini" style="width: 150px" value-format="yyyy-MM-dd" @change="dateChange1" type="date" placeholder="开始日期" />
@@ -211,6 +229,10 @@
         },
         searchForm: {
           submitType: '',
+          taxPriceDiffer:'',
+          actualSettType:'',
+          TZTZBatch:'',
+          TJTZBatch:'',
           id: '',
           parentId: '',
           waybillNo: '',
@@ -242,6 +264,20 @@
           },
           {
             value: 2,
+            label: '预结算价',
+          },
+        ],
+        actualSettTypeOption: [
+          {
+            value: '',
+            label: '全部',
+          },
+          {
+            value: '合同价',
+            label: '合同价',
+          },
+          {
+            value: '预结算价',
             label: '预结算价',
           },
         ],
