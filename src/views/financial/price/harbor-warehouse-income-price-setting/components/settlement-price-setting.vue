@@ -111,10 +111,10 @@
           codeNumber: '',
           contractName: '',
           companyName: '',
-          id: '',
           page: 1,
           rows: 10,
         },
+        companyName: '',
         tableData: [],
         total: 0,
         tableLoading: false,
@@ -137,9 +137,9 @@
       currentChange(val) {
         this.dialogForm.selectContract = val;
       },
-      dialogOpen(id, dialogForm) {
+      dialogOpen(companyName, dialogForm) {
         this.dialogVisible = true;
-        this.searchForm.id = id;
+        this.companyName = companyName;
         if (dialogForm) {
           this.dialogForm = dialogForm;
           this.btnClick('search');
@@ -167,7 +167,7 @@
       },
       async getTableData() {
         this.contractLoad = true;
-        let res = await contractPageList(this.searchForm);
+        let res = await contractPageList({...this.searchForm,companyName: this.companyName});
         this.contractLoad = false;
         if (res.status !== 0) return this.$message.error(res.message);
         this.tableData = res.data.records;

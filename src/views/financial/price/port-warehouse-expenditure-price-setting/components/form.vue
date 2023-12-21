@@ -28,7 +28,7 @@
               <el-select v-model='form.supplierId' size='mini' filterable style='width:100%'
                          placeholder='请选择供应商' value-key='id'>
                 <el-option v-for='item in supplierOptions' :key='item.supplier_id'
-                           :label='item.name' :value='item.id' />
+                           :label='item.name' :value='item.name' />
               </el-select>
             </el-form-item>
           </el-col>
@@ -302,7 +302,7 @@
       },
       // 结算价格设置
       priceSetBtn() {
-        if (!this.form.supplierId) return this.$message.warning('请选择委托商后设置结算价格！');
+        if (!this.form.supplierId) return this.$message.warning('请选择供应商后设置结算价格！');
         this.dialogTitle === '新增' ?
           this.$refs.settlementPriceSettingRef.dialogOpen(this.form.supplierId) :
           this.$refs.settlementPriceSettingRef.dialogOpen(this.form.supplierId, this.dialogForm);
