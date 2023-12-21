@@ -208,35 +208,35 @@
           },
           {
             columnIndex: 3,
-            value: 'zcCostTypeName',
-          },
-          {
-            columnIndex: 4,
             value: 'srCostNum',
           },
           {
-            columnIndex: 5,
-            value: 'zcCostNum',
-          },
-          {
-            columnIndex: 6,
+            columnIndex: 4,
             value: 'srTaxRate',
           },
           {
-            columnIndex: 7,
-            value: 'zcTaxRate',
-          },
-          {
-            columnIndex: 8,
+            columnIndex: 5,
             value: 'srCostAmount',
           },
           {
+            columnIndex: 6,
+            value: 'offlineNumber',
+          },
+          {
+            columnIndex: 7,
+            value: 'zcCostTypeName',
+          },
+          {
+            columnIndex: 8,
+            value: 'zcCostNum',
+          },
+          {
             columnIndex: 9,
-            value: 'zcCostAmount',
+            value: 'zcTaxRate',
           },
           {
             columnIndex: 10,
-            value: 'offlineNumber',
+            value: 'zcCostAmount',
           },
           {
             columnIndex: 11,
