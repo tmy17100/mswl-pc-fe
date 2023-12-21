@@ -173,9 +173,9 @@
       </el-tabs>
     </div>
     <!-- 导出按钮 -->
-    <div style="position: absolute; top: 70px; right: 30px;" v-if="activeName == 'second'">
-      <el-button type="text" @click="onClickExport">导出</el-button>
-    </div>
+<!--    <div style="position: absolute; top: 70px; right: 30px;" v-if="activeName == 'second'">-->
+<!--      <el-button type="text" @click="onClickExport">导出</el-button>-->
+<!--    </div>-->
   </el-dialog>
 </template>
 

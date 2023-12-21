@@ -417,37 +417,39 @@
           });
       },
       // 导出数据
-      exportData(params) {
-        let myPath = '';
-        let name = '';
-        if (params['id']) {
-          myPath = 'platform/customer/accountPrice/exportSettlementSupplierPortAndWarehouseInfo';
-          name = '结算费用';
+      exportData() {
+        if (this.checkTableData == 0) return this.$message.warning('请勾选数据后导出');
+        const info = [];
+        this.checkTableData.forEach(item => {
+          const id = item.id;
+          const settNo = item.settNo;
+          const title = item.title;
+          info.push({id, settNo, title});
+        });
+        // if (params['id']) {
           let token = getSessionStore('token');
           window.exportExcel(
-            `${baseUrl}/${myPath}?access_token=${token}&accountId=${params['id']}&page=${params['page']}&rows=${params['rows']}&type=${params['type']}`,
+            `${baseUrl}/platform/customer/accountPrice/exportSettlementSupplierPortAndWarehouseInfo?access_token=${token}`,
             {
-              ...params
+              infoDtos:info
             },
-            name,
+            '结算费用',
           );
-        } else {
-          myPath = 'platform/customer/accountPrice/export';
-          name = '供应商港口库房对账单';
-          let token = getSessionStore('token');
-          const ids = this.checkTableData.map(item => item.id);
-          window.exportExcel(
-            `${baseUrl}/${myPath}?access_token=${token}`,
-            {
-              ...this.searchForm,
-              startTime: this.settDate[0] ? this.settDate[0] : '',
-              endTime: this.settDate[1] ? this.settDate[1] : '',
-              ids,
-            },
-            name,
-          );
+        // } else {
+        //   let token = getSessionStore('token');
+        //   const ids = this.checkTableData.map(item => item.id);
+        //   window.exportExcel(
+        //     `${baseUrl}/platform/customer/accountPrice/export?access_token=${token}`,
+        //     {
+        //       ...this.searchForm,
+        //       startTime: this.settDate[0] ? this.settDate[0] : '',
+        //       endTime: this.settDate[1] ? this.settDate[1] : '',
+        //       ids,
+        //     },
+        //     '供应商港口库房对账单',
+        //   );
           this.clearCheckTableData();
-        }
+        // }
       },
       selectionDataChange(selection) {
         this.checkTableData = selection;
