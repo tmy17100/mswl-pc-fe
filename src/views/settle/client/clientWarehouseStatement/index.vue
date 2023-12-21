@@ -369,7 +369,8 @@
       exportData(params) {
         let myPath = '';
         let name = '';
-        if (params) {
+        console.log(params);
+        if (params['id']) {
           myPath = 'platform/customer/accountPrice/exportSettlementConsignorPortAndWarehouseInfo';
           name = '结算费用';
           let token = getSessionStore('token');

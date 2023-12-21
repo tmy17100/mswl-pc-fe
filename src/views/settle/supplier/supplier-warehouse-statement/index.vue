@@ -420,7 +420,7 @@
       exportData(params) {
         let myPath = '';
         let name = '';
-        if (params) {
+        if (params['id']) {
           myPath = 'platform/customer/accountPrice/exportSettlementSupplierPortAndWarehouseInfo';
           name = '结算费用';
           let token = getSessionStore('token');
