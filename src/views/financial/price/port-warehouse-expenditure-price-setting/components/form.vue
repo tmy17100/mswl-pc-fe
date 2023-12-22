@@ -27,7 +27,7 @@
             <el-form-item label='供应商：' prop='supplierId'>
               <el-select v-model='form.supplierId' size='mini' filterable style='width:100%'
                          placeholder='请选择供应商' value-key='id'>
-                <el-option v-for='item in supplierOptions' :key='item.supplier_id'
+                <el-option v-for='item in supplierOptions' :key='item.id'
                            :label='item.name' :value='item' />
               </el-select>
             </el-form-item>
@@ -314,10 +314,10 @@
       },
       // 结算价格设置
       priceSetBtn() {
-        if (!this.form.supplierId) return this.$message.warning('请选择供应商后设置结算价格！');
+        if (!this.form.supplierId.name) return this.$message.warning('请选择供应商后设置结算价格！');
         this.dialogTitle === '新增' ?
           this.$refs.settlementPriceSettingRef.dialogOpen(this.form.supplierId.name) :
-          this.$refs.settlementPriceSettingRef.dialogOpen(this.form.supplierId, this.dialogForm);
+          this.$refs.settlementPriceSettingRef.dialogOpen(this.form.supplierId.name, this.dialogForm);
       },
       dialogOpen(title, row) {
         this.dialogTitle = title;
@@ -325,7 +325,15 @@
         this.dialogVisible = true;
       },
       rowFormat(row) {
-        this.form = row;
+        this.form.settlementType = row.settlementType
+        this.form.nameId = row.name
+        this.form.brandIdList = row.brandIdList
+        this.form.taxRate = row.taxRate
+        this.form.contractPrice = row.contractPrice;
+        this.form.preparePrice = row.preparePrice;
+        this.form.taskTypeId = row.taskType;
+        this.form.supplierId = row.supplierName;
+        this.form.estimatePrice = row.estimatePrice
         this.form.date = [row.startDate, row.endDate];
         this.dialogForm = {
           type: row.estimatePrice ? 0 : row.contractPrice ? 1 : 2,
