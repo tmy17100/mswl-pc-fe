@@ -28,7 +28,7 @@
               <el-select v-model='form.supplierId' size='mini' filterable style='width:100%'
                          placeholder='请选择供应商' value-key='id'>
                 <el-option v-for='item in supplierOptions' :key='item.supplier_id'
-                           :label='item.name' :value='item.name' />
+                           :label='item.name' :value='item' />
               </el-select>
             </el-form-item>
           </el-col>
@@ -143,7 +143,19 @@
         dialogVisible: false,
         dialogTitle: '新增',
         defaultForm: {},
-        form: {},
+        form: {
+          settlementType: '',
+          nameId: '',
+          brandIdList: '',
+          taskTypeId: '',
+          date: '',
+          taxRate: '',
+          estimatePrice: '',
+          supplierId:{
+            id: '',
+            name: ''
+          }
+        },
         rules: {
           supplierId: [
             {
@@ -304,7 +316,7 @@
       priceSetBtn() {
         if (!this.form.supplierId) return this.$message.warning('请选择供应商后设置结算价格！');
         this.dialogTitle === '新增' ?
-          this.$refs.settlementPriceSettingRef.dialogOpen(this.form.supplierId) :
+          this.$refs.settlementPriceSettingRef.dialogOpen(this.form.supplierId.name) :
           this.$refs.settlementPriceSettingRef.dialogOpen(this.form.supplierId, this.dialogForm);
       },
       dialogOpen(title, row) {
@@ -337,14 +349,32 @@
             let data;
             if (this.form.id) {
               data = await portWarehouseSupplierPriceSettingUpdate({
-                ...this.form,
+                settlementType: this.form.settlementType,
+                nameId: this.form.nameId,
+                brandIdList: this.form.brandIdList,
+                taskTypeId: this.form.taskTypeId,
+                date: this.form.date,
+                taxRate: this.form.taxRate,
+                estimatePrice: this.form.estimatePrice,
+                supplierId: this.form.supplierId.id,
+                contractPrice:  this.form.contractPrice,
+                preparePrice: this.form.preparePrice,
                 brandIds: this.form.brandIdList.join(','),
                 startDate: this.form.date[0],
                 endDate: this.form.date[1],
               });
             } else {
               data = await portWarehouseSupplierPriceSettingAdd({
-                ...this.form,
+                settlementType: this.form.settlementType,
+                nameId: this.form.nameId,
+                brandIdList: this.form.brandIdList,
+                taskTypeId: this.form.taskTypeId,
+                date: this.form.date,
+                taxRate: this.form.taxRate,
+                estimatePrice: this.form.estimatePrice,
+                contractPrice:  this.form.contractPrice,
+                preparePrice: this.form.preparePrice,
+                supplierId: this.form.supplierId.id,
                 brandIds: this.form.brandIdList.join(','),
                 startDate: this.form.date[0],
                 endDate: this.form.date[1],
