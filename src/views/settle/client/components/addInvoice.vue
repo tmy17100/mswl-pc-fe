@@ -84,14 +84,20 @@
               prop='deductId'
               label='选择抵扣开票：'
               label-width='150px'>
-              <el-select v-model='invoiceData.deductId' placeholder='请选择' multiple
-                         collapse-tags>
+              <el-select v-model='invoiceData.deductId' placeholder='请选择选择抵扣开票' multiple
+                         collapse-tags @change="selectDeductId">
                 <el-option
                   v-for='item in deductIdOptions'
                   :key='item.id'
                   :label='item.discountAmount'
                   :value='item.id' />
               </el-select>
+            </el-form-item>
+          </el-col>
+          <el-col :span='12'>
+            <el-form-item
+              v-if='deductMoneyShow' prop='deductMoney' label='抵扣开票金额：' label-width='150px'>
+              <el-input v-model="invoiceData.deductMoney" size="mini" style="width:100%" placeholder="请输入抵扣开票金额"/>
             </el-form-item>
           </el-col>
           <el-col :span='invoiceData.isDeductionPrice ? 12 : 24'>
@@ -216,6 +222,7 @@
           remark: '',
           isDeduct: 0,
           deductId: '',
+          deductMoney: '',
           isDeductionPrice: 0,
           deductionPriceId: '',
           isSuspendBilling: 0,
@@ -223,6 +230,7 @@
           isUseSusBill: 0,
           suspendBillId: '',
         },
+        deductMoneyShow: false,
         // 发票校验规则
         invoiceRules: {
           serviceName: [
@@ -298,7 +306,14 @@
           deductId: [
             {
               required: true,
-              message: '请选择',
+              message: '请选择选择抵扣开票',
+              trigger: 'blur',
+            },
+          ],
+          deductMoney: [
+            {
+              required: true,
+              message: '请输入抵扣开票金额',
               trigger: 'blur',
             },
           ],
@@ -372,6 +387,13 @@
         this.deductIdOptions = await getDeductIdOptions({ companyId });
         this.deductionPriceId = await getDeductionPriceId({ companyId });
       },
+      selectDeductId(){
+        if(this.invoiceData.deductId == null || this.invoiceData.deductId == ''){
+          this.deductMoneyShow = false
+        }else {
+          this.deductMoneyShow = true
+        }
+      },
       async getServiceName() {
         const {
           data,
@@ -442,6 +464,7 @@
           remark: '',
           isDeduct: 0,
           deductId: '',
+          deductMoney: '',
           isDeductionPrice: 0,
           deductionPriceId: '',
           isSuspendBilling: 0,
