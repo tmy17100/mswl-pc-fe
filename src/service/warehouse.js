@@ -60,4 +60,6 @@ export const
     // 结算管理-台账管理-港口库房台账-START
     portWarehouseLedgerList = (data) => fetch('/platform/settlement/portAndWarehouse/getPage', data, 'GET'),
     portWarehouseLedgerRefresh = (data) => fetch('/platform/settlement/portAndWarehouse/flashStandingBook', data, 'GET'),
-    portWarehouseLedgerGenerate = (data) => fetch('/platform/settlement/portAndWarehouse/addStandingBook', data, 'GET');
+    portWarehouseLedgerGenerate = (data) => fetch('/platform/settlement/portAndWarehouse/addStandingBook', data, 'GET'),
+    generateAccountByDifferenceBatch = data => fetch('/platform/settlement/portAndWarehouse/submit', data, 'POST');
+

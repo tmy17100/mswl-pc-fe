@@ -39,8 +39,15 @@
             <el-option label='否' value='0'></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label='是否提交调账：'>
-          <el-select v-model='searchForm.isAdjust' filterable size='mini' placeholder='请选择是否提交调账'>
+        <el-form-item label='是否提交收入调账：' label-width="140px">
+          <el-select v-model='searchForm.isAdjust1' filterable size='mini' placeholder='请选择是否提交调账'>
+            <el-option label='全部' value=''></el-option>
+            <el-option label='是' value='1'></el-option>
+            <el-option label='否' value='0'></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item label='是否提交支出调账：' label-width="140px">
+          <el-select v-model='searchForm.isAdjust2' filterable size='mini' placeholder='请选择是否提交调账'>
             <el-option label='全部' value=''></el-option>
             <el-option label='是' value='1'></el-option>
             <el-option label='否' value='0'></el-option>
@@ -87,9 +94,9 @@
                            min-width='100px' />
           <el-table-column prop='consignorPriceDifference' label='差价' align='center'
                            min-width='100px' />
-          <el-table-column prop='isAdjust' label='是否提交收入调账' align='center' min-width='100px'>
+          <el-table-column prop='isAdjust1' label='是否提交收入调账' align='center' min-width='100px'>
             <template slot-scope='scope'>
-              {{ scope.row.isAdjust ? '是' : '否' }}
+              {{ scope.row.isAdjust1 ? '是' : '否' }}
             </template>
           </el-table-column>
           <el-table-column prop='srDzdNo' label='收入对账单编号' align='center'
@@ -110,9 +117,9 @@
                            min-width='100px' />
           <el-table-column prop='supplierPriceDifference' label='差价' align='center'
                            min-width='100px' />
-          <el-table-column prop='isAdjust' label='是否提交支出调账' align='center' min-width='100px'>
+          <el-table-column prop='isAdjust2' label='是否提交支出调账' align='center' min-width='100px'>
             <template slot-scope='scope'>
-              {{ scope.row.isAdjust ? '是' : '否' }}
+              {{ scope.row.isAdjust2 ? '是' : '否' }}
             </template>
           </el-table-column>
           <el-table-column prop='isAccount' label='是否生成台账' align='center' min-width='100px'>
@@ -141,6 +148,19 @@
         />
       </div>
     </div>
+    <el-dialog :title="dialogAccoutTitle" :visible.sync="dialogAccoutVisible" width="450px" center top="10vh" @close="dialogAccoutClose" :close-on-click-modal="false">
+      <div class="btnContainer">
+        <el-radio-group v-model="submitType">
+          <el-radio label="0">收入</el-radio>
+          <el-radio label="1">支出</el-radio>
+          <!--          <el-radio label="2">收入/支出</el-radio>-->
+        </el-radio-group>
+      </div>
+      <div class="btnContainer">
+        <el-button size="medium" class="searchBtn" @click="submit" :loading="submitLoading">确认</el-button>
+        <el-button size="medium" class="resetBtn" @click="cancel">取消</el-button>
+      </div>
+    </el-dialog>
 
     <account-and-reconciliation ref='accountAndReconciliation' @getTableData='getTableData' />
   </div>
@@ -149,13 +169,18 @@
 <script>
   import AccountAndReconciliation
     from '@/views/settle/accountManagement/accountDetails/components/accountAndReconciliation';
-  import {getAccountDetail, getAccountList, refreshAccountList} from '@/service/account';
+  import {
+    getAccountDetail,
+    getAccountList,
+    refreshAccountList
+  } from '@/service/account';
   import { getSessionStore } from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
   import {
     getTaskType, portWarehouseLedgerGenerate,
     portWarehouseLedgerList,
     portWarehouseLedgerRefresh,
+    generateAccountByDifferenceBatch
   } from '@/service/warehouse';
 
   export default {
@@ -170,8 +195,8 @@
           consignorName: '',
           supplierName: '',
           standingBookMonth: '',
-          isAccount: '',
-          isAdjust: '',
+          isAdjust1: '',
+          isAdjust2: '',
           brandName: '',
           typeStr: [],
           isContactPrice: '',
@@ -189,7 +214,11 @@
           'background': '#E8E8E8',
         },
         total: 0,
-        checkTableData: []
+        checkTableData: [],
+        dialogAccoutTitle: '提交对账',
+        dialogAccoutVisible: false,
+        submitLoading: false,
+        submitType: '',
       };
     },
     mounted() {
@@ -249,7 +278,8 @@
           frameNumber: this.searchForm.frameNumber,
           consignorName: this.searchForm.consignorName,
           supplierName: this.searchForm.supplierName,
-          isAdjust: this.searchForm.isAdjust,
+          isAdjust1: this.searchForm.isAdjust1,
+          isAdjust2: this.searchForm.isAdjust2,
           brandName: this.searchForm.brandName,
           typeStr: this.searchForm.typeStr,
           isContactPrice: this.searchForm.isContactPrice
@@ -278,35 +308,68 @@
       },
       // 提交调账
       submitReconciliation() {
-        if (this.$refs.registerTable.selection.length === 0) return this.$message.warning('请选择数据后提交调账');
-        const ids = [],
-          tipStrArr = [];
-        let tipFlag = true,
-          tipStr = '';
-        this.$refs.registerTable.selection.forEach((item, index) => {
-          if (item.taxPriceDiffer === null || item.zxPriceDiffer === null || item.taxPriceDiffer2 === null) {
-            tipFlag = false;
-            tipStrArr.push(item.frameNumber);
+        // if (this.$refs.registerTable.selection.length === 0) return this.$message.warning('请选择数据后提交调账');
+        // const ids = [],
+        //   tipStrArr = [];
+        // let tipFlag = true,
+        //   tipStr = '';
+        // this.$refs.registerTable.selection.forEach((item, index) => {
+        //   if (item.taxPriceDiffer === null || item.zxPriceDiffer === null || item.taxPriceDiffer2 === null) {
+        //     tipFlag = false;
+        //     tipStrArr.push(item.frameNumber);
+        //   }
+        //   ids.push(item.id);
+        // });
+        // if (tipFlag) {
+        //   this.$refs.accountAndReconciliation.dialogOpen({
+        //     name: '提交调账',
+        //     ids: ids,
+        //   });
+        // } else {
+        //   tipStrArr.forEach((item, index) => {
+        //     if (index + 1 === tipStrArr.length) {
+        //       tipStr += item;
+        //     } else {
+        //       (index + 1) % 2 === 0 ? tipStr += item + ',' : tipStr += item + ',\n';
+        //     }
+        //     console.log(tipStr, index, tipStrArr.length);
+        //   });
+        //   return this.$message.warning('供应商：' + tipStr + '差额为空无法提交调账');
+        // }
+        this.dialogAccoutVisible = true;
+      },
+      //确认
+      async submit() {
+        this.submitLoading = true;
+        this.searchForm.submitType = this.radio;
+        try {
+          const { status, message } = await generateAccountByDifferenceBatch({
+            submitType: this.submitType,
+            standingBookMonth: this.searchForm.standingBookMonth
+          });
+          if (status !== 0) {
+            this.$message.warning(message);
+            this.submitLoading = false;
+            return;
           }
-          ids.push(item.id);
-        });
-        if (tipFlag) {
-          this.$refs.accountAndReconciliation.dialogOpen({
-            name: '提交调账',
-            ids: ids,
-          });
-        } else {
-          tipStrArr.forEach((item, index) => {
-            if (index + 1 === tipStrArr.length) {
-              tipStr += item;
-            } else {
-              (index + 1) % 2 === 0 ? tipStr += item + ',' : tipStr += item + ',\n';
-            }
-            console.log(tipStr, index, tipStrArr.length);
-          });
-          return this.$message.warning('供应商：' + tipStr + '差额为空无法提交调账');
+          this.$message.success(message);
+          this.submitLoading = false;
+          this.dialogAccoutClose();
+        } catch (error) {
+          this.$message.error(error);
+          this.submitLoading = false;
         }
       },
+      //取消
+      cancel() {
+        this.dialogAccoutVisible = false;
+        this.submitType = ''
+      },
+      dialogAccoutClose() {
+        this.dialogAccoutVisible = false;
+        this.submitType = ''
+      },
+
       // 获取表格数据
       async getTableData() {
         this.tableLoading = true;
