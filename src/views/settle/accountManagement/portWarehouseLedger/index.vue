@@ -341,7 +341,7 @@
       //确认
       async submit() {
         this.submitLoading = true;
-        this.searchForm.submitType = this.radio;
+        this.searchForm.submitType = this.submitType;
         try {
           const { status, message } = await generateAccountByDifferenceBatch({
             submitType: this.submitType,
