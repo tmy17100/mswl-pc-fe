@@ -54,7 +54,7 @@
             <el-table-column prop="consignorNum" label="收入运费数量" align="center" min-width="100px" />
             <el-table-column prop="workType" label="费用类型" align="center" min-width="100px" />
             <el-table-column prop="supplierName" label="供应商" align="center" min-width="100px" />
-            <el-table-column prop="ZcRate" label="支出税率" align="center" min-width="100px" />
+            <el-table-column prop="zcRate" label="支出税率" align="center" min-width="100px" />
             <el-table-column prop="taxZcPrice" label="支出总金额" align="center" min-width="100px" />
             <el-table-column prop="supplierNum" label="供应商数量" align="center" min-width="100px" />
           </el-table>
