@@ -28,9 +28,11 @@
       </el-form>
     </div>
     <el-row>
-      <el-col :span="24" style="text-align: end; font-size: 14px !important" class="exportButton">
-        <span @click="exportData">导出数据</span>
+      <el-col :span="2" style="text-align: end; font-size: 14px !important;margin-left: -25px" class="exportButton">
         <span @click="exportDatas">导出汇总数据</span>
+      </el-col>
+      <el-col :span="22" style="text-align: end; font-size: 14px !important" class="exportButton">
+        <span @click="exportData">导出数据</span>
       </el-col>
     </el-row>
     <div class="content">
@@ -365,10 +367,7 @@
           window.exportExcel(
             `${baseUrl}/platform/settlement/accountCollect/summary/exportSummary?access_token=${token}`,
             {
-              plateStr: this.searchForm.plate,
-              typeStr: this.searchForm.type,
-              ledgerNumber: this.searchForm.ledgerNumber,
-              title: this.searchForm.title,
+             ...this.searchForm
             },
             '结算台账汇总',
           );
