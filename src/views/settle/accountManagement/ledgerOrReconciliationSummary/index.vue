@@ -30,6 +30,7 @@
     <el-row>
       <el-col :span="24" style="text-align: end; font-size: 14px !important" class="exportButton">
         <span @click="exportData">导出数据</span>
+        <span @click="exportDatas">导出汇总数据</span>
       </el-col>
     </el-row>
     <div class="content">
@@ -357,6 +358,20 @@
           );
         }
         this.clearCheckTableData();
+      },
+      //导出汇总数据
+      exportDatas() {
+        let token = getSessionStore('token');
+          window.exportExcel(
+            `${baseUrl}/platform/settlement/accountCollect/summary/exportSummary?access_token=${token}`,
+            {
+              plateStr: this.searchForm.plate,
+              typeStr: this.searchForm.type,
+              ledgerNumber: this.searchForm.ledgerNumber,
+              title: this.searchForm.title,
+            },
+            '结算台账汇总',
+          );
       },
       clearCheckTableData() {
         this.$refs.multipleTable.clearSelection();
