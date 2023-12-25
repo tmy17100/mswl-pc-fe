@@ -69,7 +69,7 @@
                 <el-option
                   v-for='item in deductIdOptions'
                   :key='item.id'
-                  :label='item.discountAmount'
+                  :label='item.deductionNum'
                   :value='item.id' />
               </el-select>
             </el-form-item>
