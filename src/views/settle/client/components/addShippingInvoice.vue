@@ -64,7 +64,7 @@
               prop='deductId'
               label='选择抵扣开票：'
               label-width='150px'>
-              <el-select v-model='invoiceData.deductId' placeholder='请选择选择抵扣开票' multiple
+              <el-select v-model='invoiceData.deductId' placeholder='请选择选择抵扣开票'
                          collapse-tags @change="selectDeductId">
                 <el-option
                   v-for='item in deductIdOptions'
