@@ -360,6 +360,7 @@
           if (valid) {
             let data;
             if (this.form.id) {
+              this.submitLoading = true
               // console.log(this.rowFormat);
               // console.log(this.form);
               data = await portWarehouseConsignorPriceSettingUpdate({
@@ -381,11 +382,12 @@
                 startDate: this.form.date[0],
                 endDate: this.form.date[1],
               });
-              console.log(this.form.customerId.id)
+              this.submitLoading = false
             } else {
+              this.submitLoading = true
               data = await portWarehouseConsignorPriceSettingAdd({
                 settlementType: this.form.settlementType,
-                nameId: this.form.nameId,
+                nameId: this.form.nameId.id,
                 brandIdList: this.form.brandIdList,
                 taskTypeId: this.form.taskTypeId,
                 date: this.form.date,
@@ -399,6 +401,7 @@
                 startDate: this.form.date[0],
                 endDate: this.form.date[1],
               });
+              this.submitLoading = false
             }
             if (data.status !== 0) return this.$message.warning(data.message);
             this.$message.success(data.message);
