@@ -28,7 +28,7 @@
       </el-form>
     </div>
     <el-row>
-      <el-col :span="2" style="text-align: end; font-size: 14px !important;margin-left: -25px" class="exportButton">
+      <el-col :span="2" style="text-align: end; font-size: 14px !important; margin-left: -25px" class="exportButton">
         <span @click="exportDatas">导出汇总数据</span>
       </el-col>
       <el-col :span="22" style="text-align: end; font-size: 14px !important" class="exportButton">
@@ -90,7 +90,7 @@
 </template>
 
 <script>
-  import { deleteTheLedgerCode, editTheLedgerCode, pageSbmCountList, pushOne } from '@/service/account';
+  import { deleteTheLedgerCode, editTheLedgerCode, pageSbmCountList, pushOne, deleteAccount } from '@/service/account';
   import Info from './components/info';
   import ImportStatement from '@/views/settle/entrust/components/import-statement.vue';
   import { getSessionStore } from '@/config/mUtils';
@@ -313,10 +313,12 @@
           type: 'warning',
         }).then(async () => {
           this.tableLoading = true;
-          const { status, message } = await deleteTheLedgerCode({ id: id });
+          // const { status, message } = await deleteTheLedgerCode({ id: id });
+          const { status, message } = await deleteAccount({ id: id });
           this.tableLoading = false;
           if (status !== 0) return this.$message.warning(message);
           this.$message.success(message);
+          this.searchBtn();
         });
       },
       //导出数据
@@ -325,16 +327,16 @@
         let token = getSessionStore('token');
         const plates = this.checkTableData.map(item => item.plate);
         const plateArr = plates.reduce((acc, cur) => {
-          const array = acc.find((item) => item.plate === cur.plate);
+          const array = acc.find(item => item.plate === cur.plate);
           if (!array) {
             acc.push(cur);
           }
           return acc;
         }, []);
-        const plate = plateArr.join(',')
+        const plate = plateArr.join(',');
         const ids = this.checkTableData.map(item => item.id);
         const id = ids.join(',');
-        if(this.searchForm.plate === '1' || plate === '1'){
+        if (this.searchForm.plate === '1' || plate === '1') {
           window.exportExcel(
             `${baseUrl}/platform/settlement/accountCollect/summary/countExportXls1?access_token=${token}`,
             {
@@ -346,7 +348,7 @@
             },
             '结算台账汇总',
           );
-          } else {
+        } else {
           window.exportExcel(
             `${baseUrl}/platform/settlement/accountCollect/summary/exportXls?access_token=${token}`,
             {
@@ -364,13 +366,13 @@
       //导出汇总数据
       exportDatas() {
         let token = getSessionStore('token');
-          window.exportExcel(
-            `${baseUrl}/platform/settlement/accountCollect/summary/exportSummary?access_token=${token}`,
-            {
-             ...this.searchForm
-            },
-            '结算台账汇总',
-          );
+        window.exportExcel(
+          `${baseUrl}/platform/settlement/accountCollect/summary/exportSummary?access_token=${token}`,
+          {
+            ...this.searchForm,
+          },
+          '结算台账汇总',
+        );
       },
       clearCheckTableData() {
         this.$refs.multipleTable.clearSelection();

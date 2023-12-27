@@ -40,5 +40,6 @@ export const
     editTheLedgerCode = data => fetch('/platform/settlement/accountCollect/summary/updateSummary', data, 'POST'),
     // 台账管理 删除
     deleteTheLedgerCode = data => fetch('/platform/settlement/accountCollect/detele', data, 'POST'),
+    deleteAccount = data => fetch('/platform/otherCost/standingBook/deleteAccount', data, 'POST'),
     // 台账管理 价格刷新
     getPriceRefresh = data => fetch('/platform/settlement/account/updateSettlementAccount', data, 'POST');
