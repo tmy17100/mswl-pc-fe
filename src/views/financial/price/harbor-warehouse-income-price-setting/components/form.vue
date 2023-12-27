@@ -8,9 +8,9 @@
           <el-col :span='12'>
             <el-form-item label='委托商：' prop='customerId'>
               <el-select v-model='form.customerId' size='mini' filterable style='width:100%'
-                         placeholder='请选择委托商' value-key='id'>
+                         placeholder='请选择委托商' value-key='id' @change="getCustomerId">
                 <el-option v-for='item in customerOptions' :key='item.id'
-                           :label='item.customer_name' :value='item.id' />
+                           :label='item.customer_name' :value='item' />
               </el-select>
             </el-form-item>
           </el-col>
@@ -26,9 +26,9 @@
           <el-col :span='12'>
             <el-form-item label='港口/库房名称：' prop='nameId'>
               <el-select v-model='form.nameId' size='mini' filterable style='width:100%'
-                         placeholder='请选择港口/库房名称' value-key='id'>
+                         placeholder='请选择港口/库房名称' value-key='id' @change="getNameId">
                 <el-option v-for='item in nameOptions[form.settlementType]' :key='item.id'
-                           :label='item.name' :value='item.id' />
+                           :label='item.name' :value='item' />
               </el-select>
             </el-form-item>
           </el-col>
@@ -144,7 +144,22 @@
         dialogVisible: false,
         dialogTitle: '新增',
         defaultForm: {},
-        form: {},
+        form: {
+          settlementType: '',
+          nameId: {
+            id: '',
+            name: ''
+          },
+          brandIdList: '',
+          taskTypeId: '',
+          date: '',
+          taxRate: '',
+          estimatePrice: '',
+          customerId:{
+            id: '',
+            customer_name: ''
+          }
+        },
         rules: {
           customerId: [
             {
@@ -302,18 +317,27 @@
       },
       // 结算价格设置
       priceSetBtn() {
-        if (!this.form.customerId) return this.$message.warning('请选择委托商后设置结算价格！');
+        if (!this.form.customerId.customer_name) return this.$message.warning('请选择委托商后设置结算价格！');
         this.dialogTitle === '新增' ?
-          this.$refs.settlementPriceSettingRef.dialogOpen(this.form.customerId) :
-          this.$refs.settlementPriceSettingRef.dialogOpen(this.form.customerId, this.dialogForm);
+          this.$refs.settlementPriceSettingRef.dialogOpen(this.form.customerId.customer_name) :
+          this.$refs.settlementPriceSettingRef.dialogOpen(this.form.customerId.customer_name, this.dialogForm);
       },
       dialogOpen(title, row) {
         this.dialogTitle = title;
         if (row) this.rowFormat(row);
         this.dialogVisible = true;
       },
+      getCustomerId(val){
+        console.log(val)
+      },
+      getNameId(val){
+        console.log(val,"111")
+      },
       rowFormat(row) {
-        this.form = row;
+        this.form = row
+        console.log(this.form)
+        this.form.customerId = row.customerName
+        this.form.nameId = row.name
         this.form.date = [row.startDate, row.endDate];
         this.dialogForm = {
           type: row.estimatePrice ? 0 : row.contractPrice ? 1 : 2,
@@ -339,14 +363,38 @@
               // console.log(this.rowFormat);
               // console.log(this.form);
               data = await portWarehouseConsignorPriceSettingUpdate({
-                ...this.form,
+                id: this.form.id,
+                settlementType: this.form.settlementType,
+                nameId: this.form.nameId.id,
+                name: this.form.nameId.name,
+                brandIdList: this.form.brandIdList,
+                taskTypeId: this.form.taskTypeId,
+                date: this.form.date,
+                taxRate: this.form.taxRate,
+                estimatePrice: this.form.estimatePrice,
+                customerId: this.form.customerId.id,
+                customerName: this.form.customerId.customer_name,
+                contractPrice:  this.form.contractPrice,
+                preparePrice: this.form.preparePrice,
+                contractId: this.form.contractId,
                 brandIds: this.form.brandIdList.join(','),
                 startDate: this.form.date[0],
                 endDate: this.form.date[1],
               });
+              console.log(this.form.customerId.id)
             } else {
               data = await portWarehouseConsignorPriceSettingAdd({
-                ...this.form,
+                settlementType: this.form.settlementType,
+                nameId: this.form.nameId,
+                brandIdList: this.form.brandIdList,
+                taskTypeId: this.form.taskTypeId,
+                date: this.form.date,
+                taxRate: this.form.taxRate,
+                estimatePrice: this.form.estimatePrice,
+                customerId: this.form.customerId.id,
+                contractPrice:  this.form.contractPrice,
+                preparePrice: this.form.preparePrice,
+                contractId: this.form.contractId,
                 brandIds: this.form.brandIdList.join(','),
                 startDate: this.form.date[0],
                 endDate: this.form.date[1],
