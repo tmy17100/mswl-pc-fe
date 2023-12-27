@@ -19,7 +19,7 @@
               <el-select v-model='form.nameId' size='mini' filterable style='width:100%'
                          placeholder='请选择港口/库房名称' value-key='id'>
                 <el-option v-for='item in nameOptions[form.settlementType]' :key='item.id'
-                           :label='item.name' :value='item.id' />
+                           :label='item.name' :value='item' />
               </el-select>
             </el-form-item>
           </el-col>
@@ -145,7 +145,10 @@
         defaultForm: {},
         form: {
           settlementType: '',
-          nameId: '',
+          nameId: {
+            id: '',
+            name: ''
+          },
           brandIdList: '',
           taskTypeId: '',
           date: '',
@@ -249,6 +252,7 @@
         }
       },
       changeSelect(val) {
+        console.log(val)
         this.checked = val.length === this.brandOptions.length;
       },
       selectedChange(dialogForm) {
@@ -325,15 +329,10 @@
         this.dialogVisible = true;
       },
       rowFormat(row) {
-        this.form.settlementType = row.settlementType
-        this.form.nameId = row.name
-        this.form.brandIdList = row.brandIdList
-        this.form.taxRate = row.taxRate
-        this.form.contractPrice = row.contractPrice;
-        this.form.preparePrice = row.preparePrice;
-        this.form.taskTypeId = row.taskType;
+        this.form = row
+        console.log(this.form)
         this.form.supplierId = row.supplierName;
-        this.form.estimatePrice = row.estimatePrice
+        this.form.nameId = row.name
         this.form.date = [row.startDate, row.endDate];
         this.dialogForm = {
           type: row.estimatePrice ? 0 : row.contractPrice ? 1 : 2,
@@ -357,14 +356,17 @@
             let data;
             if (this.form.id) {
               data = await portWarehouseSupplierPriceSettingUpdate({
+                id: this.form.id,
                 settlementType: this.form.settlementType,
-                nameId: this.form.nameId,
+                nameId: this.form.nameId.id,
+                name: this.form.nameId.name,
                 brandIdList: this.form.brandIdList,
                 taskTypeId: this.form.taskTypeId,
                 date: this.form.date,
                 taxRate: this.form.taxRate,
                 estimatePrice: this.form.estimatePrice,
                 supplierId: this.form.supplierId.id,
+                supplierName: this.form.supplierId.name,
                 contractPrice:  this.form.contractPrice,
                 preparePrice: this.form.preparePrice,
                 contractId: this.form.contractId,
