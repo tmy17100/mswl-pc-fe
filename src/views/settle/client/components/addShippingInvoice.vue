@@ -369,7 +369,6 @@
         // if (this.invoiceData.settlementNum > this.settlementNum) return this.$message.warning('结算数量不能超过剩余结算数量！');
         // if (this.invoiceData.otherNum > this.otherNum) return this.$message.warning('其他结算数量不能超过剩余其他结算数量！');
         let invoiceData = JSON.parse(JSON.stringify(this.invoiceData));
-        invoiceData.deductId = this.formatStr(this.invoiceData.deductId);
         invoiceData.deductionPriceId = this.formatStr(this.invoiceData.deductionPriceId);
         invoiceData.suspendBillId = this.formatStr(this.invoiceData.suspendBillId);
         this.$refs.invoiceForm.validate(async (valid) => {
