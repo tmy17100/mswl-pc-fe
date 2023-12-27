@@ -25,6 +25,14 @@
             <el-option label="已失效" value="2"></el-option>
           </el-select>
         </el-form-item>
+        <el-form-item label="结算方式:">
+          <el-select v-model="form.type" filterable size="mini" placeholder="请选择结算方式">
+            <el-option label="全部" value=""></el-option>
+            <el-option label="合同" value="0"></el-option>
+            <el-option label="预结算" value="1"></el-option>
+            <el-option label="预估" value="2"></el-option>
+          </el-select>
+        </el-form-item>
         <el-form-item>
           <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
           <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>
@@ -917,6 +925,7 @@
           startPort: '', // 起始港
           endPort: '', // 交车港
           status: '',
+          type: '',
           page: 1,
           rows: 10,
         },
@@ -1669,8 +1678,8 @@
       //导出数据
       exportData() {
         let token = getSessionStore('token');
-        const { contractName, contractCode, waterwayName, startPort, endPort, status } = this.form;
-        window.location.href = `${baseUrl}/platform/price/waterwayLine/waterWayLinePriceExport?access_token=${token}&waterwayName=${waterwayName}&contractName=${contractName}&contractCode=${contractCode}&startPort=${startPort}&endPort=${endPort}&status=${status}`;
+        const { contractName, contractCode, waterwayName, startPort, endPort, status,type } = this.form;
+        window.location.href = `${baseUrl}/platform/price/waterwayLine/waterWayLinePriceExport?access_token=${token}&waterwayName=${waterwayName}&contractName=${contractName}&contractCode=${contractCode}&startPort=${startPort}&endPort=${endPort}&type=${type}`;
       },
     },
   };
