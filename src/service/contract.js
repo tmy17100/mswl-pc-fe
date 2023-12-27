@@ -82,7 +82,7 @@ export const contractChange = (data) => fetch('/platform/contractAffairs/change'
 // 终止
 export const contractStop = (id) => fetch(`/platform/contractAffairs/stop/${id}`, {}, 'POST');
 //详情查询
-export const contractDetail = (id) => fetch(`/platform/contractAffairs/detail`, { id: id }, 'GET');
+export const contractDetail = (id) => fetch(`/platform/contractAffairs/detail`, { "id": id }, 'GET');
 //状态修改
 export const contractUpdateStatus = (id, data) => fetch(`/platform/contractAffairs/updateStatus/${id}`, data, 'POST');
 //签约单位
@@ -98,6 +98,9 @@ export const contractWarningPage = (data) => fetch('/platform/contractAffairs/co
 
 //合同类型下拉框
 export const contractTypeSelectList = (data) => fetch('/platform/contractType/selectList', data, 'GET');
+//主合同下拉框
+export const contractIdSelectList = (data) => fetch('/platform/contractAffairs/change', data, 'GET');
+
 /**
  *其他费用
  * @param data

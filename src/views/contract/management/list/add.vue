@@ -29,6 +29,19 @@
                     <el-radio :label='3'>一般</el-radio>
                   </el-radio-group>
                 </el-form-item>
+                <el-form-item label='是否为主合同' prop='type'>
+                  <el-radio-group v-model='modifyData.type'  @change="getContractId">
+                    <el-radio :label= 0>是</el-radio>
+                    <el-radio :label=1>否</el-radio>
+                  </el-radio-group>
+                </el-form-item>
+                <el-form-item label='主合同:' prop='contractId' v-if="modifyData.type ===1 ">
+                  <el-select v-model='modifyData.contractId' filterable size='mini' placeholder='请选择主合同'
+                             value-key='id'>
+                    <el-option v-for='item in contactIdOption' :label='item.contractName'
+                               :value='item' :key='item.id'></el-option>
+                  </el-select>
+                </el-form-item>
                 <el-form-item label='签约单位类型' prop='companyTypeId'>
                   <el-radio-group v-model='modifyData.companyTypeId' @change='companyTypeChange'>
                     <el-radio v-for='(item,index) in companyTypeList' :label='item.companyTypeId'
@@ -199,7 +212,7 @@
     contractAdd,
     contractGetContractType,
     contractDetail,
-    contractUpdate,
+    contractUpdate, contractIdSelectList,
   } from '@/service/contract';
   import {
     customerInfoSelectList, getParam,
@@ -232,6 +245,8 @@
           depId: '',//部门id
           // totalYear:"",
           urgent: 1,
+          type: 0, //是否为主合同
+          contractId: '',//主合同
           bond: '',//履约保证金
           mode: '',//缴纳方式
           img: [],
@@ -275,6 +290,7 @@
           typeId: 'sdsf',
           typeName: 'zhou',
         }],
+        contactIdOption: [],//主合同下拉框
         companyTypeList: [
           {
             companyTypeId: 1,
@@ -364,6 +380,16 @@
             message: '请选择签订价格',
             trigger: 'blur',
           },
+          type: {
+            required: true,
+            message: '请选择是否为主合同',
+            trigger: 'blur',
+          },
+          contractId: {
+            required: true,
+            message: '请选择主合同',
+            trigger: 'blur',
+          },
           companyTypeId: {
             required: true,
             message: '请选择签约单位类型',
@@ -391,6 +417,16 @@
         this._contractTypeSelectList();
         // if (this.dilogNumber !==1) this._modifyDetail()
 
+      },
+      getContractId(value) {
+        if (value === 1) {
+           this.getContractIds()
+        }
+      },
+      async getContractIds() {
+        let res = await  contractIdSelectList();
+        if (res.status !== null && res.status !== 0) return this.$message.error(res.message);
+        this.contactIdOption = res.data
       },
       async _contractTypeSelectList() {
         let res = await contractTypeSelectList({ contractTypeName: '' });
@@ -443,7 +479,12 @@
         if (res.status !== 0) return this.$message.error(res.message);
         this.totalYearOption = res.data;
       },
-
+      // async getContractIdList() {
+      //   let res = await contractIdSelectList();
+      //   if (res.status !== 0) return this.$message.error(res.message);
+      //   this.contactIdList = res.data
+      //   console.log(this.contactIdList)
+      // },
       async _modifyDetail() {
         let res = await contractDetail(this.id);
         if (res.status !== 0) return this.$message.error(res.message);
@@ -465,7 +506,9 @@
           addPeopleName,
           contractName,
           urgent,
+          type,
           addPeopleId,
+          contractNameZ
         } = res.data;
         //判断是否有履约保证金
         if (margin && marginType) this.bondFlag = true;
@@ -491,15 +534,17 @@
           fileUserId: addPeopleId,//附件人id
           contractName: contractName,//合同名称
           urgent: urgent,//紧急程度
+          type: type,//是否为主合同
           content: content,
+          contractId: contractNameZ,//主合同
           bond: margin,//履约保证金
           mode: marginType,//缴纳方式
           img: [],
-
         };
         let token = getSessionStore('token');
         //根据签约单位类型,查询签约单位
         await this.companyTypeChange(companyType);
+        await this.getContractIds()
         let array = attachments ? attachments.map(item => {
           return {
             name: item.attachmentName,
@@ -519,7 +564,6 @@
         //   }
         // })
       },
-
       //签订单位查询
       async companyTypeChange(value) {
         if (this.dilogNumber === 1) this.modifyData.companyId = '';
@@ -659,6 +703,8 @@
                 mode,
                 fileUserId,
                 fileId,
+                type,
+                contractId
               } = this.modifyData;
               let data = {
                 ...this.modifyData,
@@ -678,6 +724,10 @@
                 marginType: mode,
                 isMargin: this.bondFlag ? '1' : '0',
                 attachmentIdStr: fileId,
+                type: type,
+                contractId:  contractId.id,
+                codeZ: contractId.codeNumber,
+                contractNameZ: contractId.contractName
               };
               console.log(data);
               let res = await contractAdd(data);
@@ -708,6 +758,8 @@
                 mode,
                 fileUserId,
                 fileId,
+                type,
+                contractId
               } = this.modifyData;
               let data = {
                 ...this.modifyData,
@@ -725,6 +777,10 @@
                 marginType: mode,
                 isMargin: this.bondFlag ? '1' : '0',
                 attachmentIdStr: fileId,
+                type: type,
+                contractId:  contractId.id,
+                codeZ: contractId.codeNumber,
+                contractNameZ: contractId.contractName
 
               };
               console.log(data);
