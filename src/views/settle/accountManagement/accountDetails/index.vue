@@ -54,7 +54,7 @@
             <el-option label="无" :value="0"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="是否计算出金额：">
+        <el-form-item label="是否计算出金额：" label-width="120px">
           <el-select v-model="searchForm.taxPriceDiffer" filterable size="mini" placeholder="请选择有无含税金额">
             <el-option label="全部" value=""></el-option>
             <el-option label="是" :value=1></el-option>
@@ -93,7 +93,7 @@
         <el-form-item>
           <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
           <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>
-          <!--          <el-button size='small' type='primary' @click='refreshAccount'>刷新台账</el-button>-->
+<!--          <el-button size='small' type='primary' @click='refreshAccount'>刷新台账</el-button>-->
           <el-button size="small" type="primary" @click="generateAccount">生成台账</el-button>
           <el-button size="small" type="primary" @click="submitReconciliation">提交调账</el-button>
           <el-button size="small" type="primary" @click="priceRefreshBtn">价格刷新</el-button>
@@ -144,6 +144,11 @@
           <el-table-column prop="zxActualPrice" label="实际结算含税装卸费" align="center" min-width="100px" />
           <el-table-column prop="zxPriceDiffer" label="装卸费差额" align="center" min-width="100px" />
           <el-table-column prop="tztzbatch" label="收入调账批次" align="center" min-width="100px"> </el-table-column>
+          <el-table-column prop="isoffset2" label="收入是否冲抵" align="center" min-width="100px">
+            <template slot-scope='scope'>
+              {{ scope.row.isoffset2 == 1 ? '是' : '否' }}
+            </template>
+          </el-table-column>
           <el-table-column prop="supplierName" label="供应商" align="center" min-width="180px" />
           <el-table-column prop="departurePlacePort" label="起始地" align="center" min-width="180px" />
           <el-table-column prop="arrivePlacePort" label="交车地" align="center" min-width="180px" />
@@ -174,6 +179,11 @@
           <!--          <el-table-column prop='TZTZBatch' label='调整台账批次' align='center'
                            min-width='100px'/>-->
           <el-table-column prop="ryjsbatch2" label="燃油结算批次" align="center" min-width="100px" />
+          <el-table-column prop="isoffset" label="支出是否冲抵" align="center" min-width="100px">
+            <template slot-scope='scope'>
+              {{ scope.row.isoffset == 1 ? '是' : '否' }}
+            </template>
+          </el-table-column>
           <el-table-column label="操作" width="150px" align="center">
             <template slot-scope="scope">
               <el-button size="small" type="primary" @click="submitBtn(scope.row)">提交调账 </el-button>
@@ -265,6 +275,10 @@
           {
             value: 2,
             label: '预结算价',
+          },
+          {
+            value: 3,
+            label: '未结算',
           },
         ],
         actualSettTypeOption: [
