@@ -1,5 +1,5 @@
 <template>
-  <div class="mainContainer">
+  <div class="mainContainer" v-if="true">
     <div class="tabs">
       <div v-has="'pc_month_plan_manage'" @click="typeFun(2)" class="left" :class="{ active: planType === 2 }">月计划</div>
       <div v-has="'pc_year_plan_manage'" @click="typeFun(1)" class="right" :class="{ active: planType === 1 }">年计划</div>
@@ -189,6 +189,12 @@
       </div>
     </el-dialog>
   </div>
+  <!-- 测试1 YearTotalPlanTable -->
+  <div class="mainContainer" v-else>
+    <year-total-plan-table-vue />
+  </div>
+  
+  <!-- 测试2 -->
 </template>
 
 <script>
@@ -201,9 +207,11 @@ import {
   yearSelectBrandByAll
 } from "@/service/vehiclelog"
 import {formatDateTime} from "@/config/mUtils";
+import YearTotalPlanTableVue from '@/components/YearTotalPlanTable.vue';
 
 export default {
   components: {
+    YearTotalPlanTableVue
   },
 
   data() {
@@ -455,8 +463,8 @@ export default {
 <style lang="scss" scoped>
 .mainContainer {
   width: 100%;
-  padding: 20px 15px 0 25px;
-  background-color: #fff;
+  padding: 0px 15px 0 25px;
+  background-color: #fff !important;
   .line{
     width: 12px;
     height: 32px;
