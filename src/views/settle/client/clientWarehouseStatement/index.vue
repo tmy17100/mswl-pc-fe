@@ -373,7 +373,8 @@
           const id = item.id;
           const settNo = item.settNo;
           const title = item.title;
-          info.push({id, settNo, title});
+          const customerName = item.companyNameNew;
+          info.push({id, settNo, title,customerName});
         });
         // if (params['id']) {
         let token = getSessionStore('token');
