@@ -252,7 +252,6 @@
         }
       },
       changeSelect(val) {
-        console.log(val)
         this.checked = val.length === this.brandOptions.length;
       },
       selectedChange(dialogForm) {
@@ -330,7 +329,6 @@
       },
       rowFormat(row) {
         this.form = row
-        console.log(this.form)
         this.form.supplierId = row.supplierName;
         this.form.nameId = row.name
         this.form.date = [row.startDate, row.endDate];
@@ -355,12 +353,17 @@
           if (valid) {
             let data;
             if (this.form.id) {
+              this.submitLoading = true
               data = await portWarehouseSupplierPriceSettingUpdate({
                 id: this.form.id,
                 settlementType: this.form.settlementType,
                 nameId: this.form.nameId.id,
                 name: this.form.nameId.name,
                 brandIdList: this.form.brandIdList,
+                brands: this.form.brandIdList.map(brandId => {
+                    const brand = this.brandOptions.find(option => option.id === brandId);
+                    return brand ? brand.brand : null;
+                  }).join(','),
                 taskTypeId: this.form.taskTypeId,
                 date: this.form.date,
                 taxRate: this.form.taxRate,
@@ -374,10 +377,12 @@
                 startDate: this.form.date[0],
                 endDate: this.form.date[1],
               });
+              this.submitLoading = false
             } else {
+              this.submitLoading = true
               data = await portWarehouseSupplierPriceSettingAdd({
                 settlementType: this.form.settlementType,
-                nameId: this.form.nameId,
+                nameId: this.form.nameId.id,
                 brandIdList: this.form.brandIdList,
                 taskTypeId: this.form.taskTypeId,
                 date: this.form.date,
@@ -391,6 +396,7 @@
                 startDate: this.form.date[0],
                 endDate: this.form.date[1],
               });
+              this.submitLoading = false
             }
             if (data.status !== 0) return this.$message.warning(data.message);
             this.$message.success(data.message);
