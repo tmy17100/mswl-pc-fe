@@ -146,7 +146,7 @@
           <el-table-column prop="tztzbatch" label="收入调账批次" align="center" min-width="100px"> </el-table-column>
           <el-table-column prop="isoffset2" label="收入是否冲抵" align="center" min-width="100px">
             <template slot-scope='scope'>
-              {{ scope.row.isoffset2 == 1 ? '是' : '否' }}
+              {{ scope.row.isOffset2 == 1 ? '是' : '否' }}
             </template>
           </el-table-column>
           <el-table-column prop="supplierName" label="供应商" align="center" min-width="180px" />
@@ -181,7 +181,7 @@
           <el-table-column prop="ryjsbatch2" label="燃油结算批次" align="center" min-width="100px" />
           <el-table-column prop="isoffset" label="支出是否冲抵" align="center" min-width="100px">
             <template slot-scope='scope'>
-              {{ scope.row.isoffset == 1 ? '是' : '否' }}
+              {{ scope.row.isOffset == 1 ? '是' : '否' }}
             </template>
           </el-table-column>
           <el-table-column label="操作" width="150px" align="center">
