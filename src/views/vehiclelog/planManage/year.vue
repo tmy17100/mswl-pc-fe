@@ -7,28 +7,16 @@
     <div class="nav">
       <div class="navContainer" style="width: 260px">
         <p>起始计划时间：</p>
-        <el-date-picker
-          v-model="yearIpt"
-          :type="planType===1?'year':'month'"
-          size="mini"
-          style="width:160px"
-          :value-format="planType===1?'yyyy':'yyyy-MM'"
-          :placeholder="planType===1?'请选择年计划时间':'请选择月计划时间'"/>
+        <el-date-picker v-model="yearIpt" :type="planType === 1 ? 'year' : 'month'" size="mini" style="width: 160px" :value-format="planType === 1 ? 'yyyy' : 'yyyy-MM'" :placeholder="planType === 1 ? '请选择年计划时间' : '请选择月计划时间'" />
       </div>
       <div class="navContainer" style="width: 260px">
         <p>结束计划时间：</p>
-        <el-date-picker
-          v-model="yearIpt2"
-          :type="planType===1?'year':'month'"
-          size="mini"
-          style="width:160px"
-          :value-format="planType===1?'yyyy':'yyyy-MM'"
-          :placeholder="planType===1?'请选择年计划时间':'请选择月计划时间'"/>
+        <el-date-picker v-model="yearIpt2" :type="planType === 1 ? 'year' : 'month'" size="mini" style="width: 160px" :value-format="planType === 1 ? 'yyyy' : 'yyyy-MM'" :placeholder="planType === 1 ? '请选择年计划时间' : '请选择月计划时间'" />
       </div>
       <div class="navContainer">
         <p>状态：</p>
-        <el-select v-model="stateIpt" filterable size="mini" style="width:150px" placeholder="请选择状态">
-          <el-option v-for="item in stateOption" :key="item.label" :label="item.label" :value="item.value"/>
+        <el-select v-model="stateIpt" filterable size="mini" style="width: 150px" placeholder="请选择状态">
+          <el-option v-for="item in stateOption" :key="item.label" :label="item.label" :value="item.value" />
         </el-select>
       </div>
       <div class="navBtn">
@@ -39,51 +27,34 @@
     </div>
     <div class="content">
       <div class="tableContainer">
-        <el-table
-          v-loading="tableLoad"
-          :data="TableDatas"
-          style="width: 100%"
-          border
-          stripe
-           :header-cell-style="{color:'#3B3B3B','font-size':'13px','height':'48px',background:'#E8E8E8'}"
-          :cell-style="{'color':'#7F7F7F','font-size':'13px','height':'52px',}"
-        >
-          <el-table-column label="序号" align="center" type="index" width="50px"/>
+        <el-table v-loading="tableLoad" :data="TableDatas" style="width: 100%" border stripe :header-cell-style="{ color: '#3B3B3B', 'font-size': '13px', height: '48px', background: '#E8E8E8' }" :cell-style="{ color: '#7F7F7F', 'font-size': '13px', height: '52px' }">
+          <el-table-column label="序号" align="center" type="index" width="50px" />
           <el-table-column label="类型" align="center">
-            <div slot-scope="scope">{{getType(scope.row.type)}}</div>
+            <div slot-scope="scope">{{ getType(scope.row.type) }}</div>
           </el-table-column>
-          <el-table-column prop="planTime" label="计划时间" align="center"/>
-          <el-table-column prop="consignCount" label="计划托运数量" align="center"/>
-          <el-table-column prop="planIncome" label="计划收入" align="center"/>
+          <el-table-column prop="planTime" label="计划时间" align="center" />
+          <el-table-column prop="consignCount" label="计划托运数量" align="center" />
+          <el-table-column prop="planIncome" label="计划收入" align="center" />
           <el-table-column label="状态" align="center">
-            <div slot-scope="scope">{{getState(scope.row.status)}}</div>
+            <div slot-scope="scope">{{ getState(scope.row.status) }}</div>
           </el-table-column>
           <el-table-column label="操作" width="200" align="center">
             <template slot-scope="scope">
-              <div style="display:flex;align-items:center;padding-left: 10px">
+              <div style="display: flex; align-items: center; padding-left: 10px">
                 <el-button size="mini" class="searchBtn" type="primary" @click="detailClick(scope.row.id)">详情</el-button>
-                <el-button v-if="scope.row.status===0" size="mini" type="primary" @click="changeClick(scope.row)" class="yellow-bg">修改</el-button>
-                <el-button v-if="scope.row.state!==1" size="mini" type="danger" @click="disableClick(scope.row.id)">删除</el-button>
+                <el-button v-if="scope.row.status === 0" size="mini" type="primary" @click="changeClick(scope.row)" class="yellow-bg">修改</el-button>
+                <el-button v-if="scope.row.state !== 1" size="mini" type="danger" @click="disableClick(scope.row.id)">删除</el-button>
               </div>
             </template>
           </el-table-column>
         </el-table>
       </div>
       <div class="paginationContainer">
-        <span>共{{total}}条</span>
-        <el-pagination
-          background
-          :page-sizes="[10, 20, 30, 40]"
-          layout="sizes,prev, pager, next,jumper"
-          :total="total"
-          @size-change="contractSizeChange"
-          @current-change="contractCurrentChange"
-          @prev-click="contractCurrentChange"
-          @next-click="contractCurrentChange"
-        />
+        <span>共{{ total }}条</span>
+        <el-pagination background :page-sizes="[10, 20, 30, 40]" layout="sizes,prev, pager, next,jumper" :total="total" @size-change="contractSizeChange" @current-change="contractCurrentChange" @prev-click="contractCurrentChange" @next-click="contractCurrentChange" />
       </div>
     </div>
-    <el-dialog :title="dialogTitle" :visible.sync="dialogVisible" width='550px' center @close="dialogClose" :close-on-click-modal="false">
+    <el-dialog :title="dialogTitle" :visible.sync="dialogVisible" width="550px" center @close="dialogClose" :close-on-click-modal="false">
       <div class="depart">
         <el-form :model="planData" label-width="95px" :rules="rules" ref="ruleForm">
           <el-form-item label="计划类型：" prop="type">
@@ -93,40 +64,22 @@
             </el-radio-group>
           </el-form-item>
           <el-form-item label="计划时间：" prop="time">
-            <el-date-picker
-              v-model="planData.time"
-              :type="planType===1?'year':'month'"
-              size="mini"
-              style="width:160px"
-              :value-format="planType===1?'yyyy':'yyyy-MM'"
-              :placeholder="planType===1?'请选择年计划时间':'请选择月计划时间'"/>
-            <hr color="#F0F0F2"/>
+            <el-date-picker v-model="planData.time" :type="planType === 1 ? 'year' : 'month'" size="mini" style="width: 160px" :value-format="planType === 1 ? 'yyyy' : 'yyyy-MM'" :placeholder="planType === 1 ? '请选择年计划时间' : '请选择月计划时间'" />
+            <hr color="#F0F0F2" />
           </el-form-item>
           <el-form-item label="托运品牌：" prop="brand">
-            <el-select v-model="planData.brand" filterable size="mini" style="width:100%" placeholder="请选择托运品牌" value-key="id">
-              <el-option v-for="item in brandOption" :key="item.id" :label="item.brand" :value="item"/>
+            <el-select v-model="planData.brand" filterable size="mini" style="width: 100%" placeholder="请选择托运品牌" value-key="id">
+              <el-option v-for="item in brandOption" :key="item.id" :label="item.brand" :value="item" />
             </el-select>
-            <hr color="#F0F0F2"/>
+            <hr color="#F0F0F2" />
           </el-form-item>
           <el-form-item label="托运数量：" prop="num">
-            <el-input
-              :style="'width:100%'"
-              v-model="planData.num"
-              placeholder="请输入托运数量"
-              autocomplete="off"
-              size="mini"
-            />
-            <hr color="#F0F0F2"/>
+            <el-input :style="'width:100%'" v-model="planData.num" placeholder="请输入托运数量" autocomplete="off" size="mini" />
+            <hr color="#F0F0F2" />
           </el-form-item>
           <el-form-item label="计划收入：" prop="income">
-            <el-input
-              :style="'width:100%'"
-              v-model="planData.income"
-              placeholder="请输入计划收入"
-              autocomplete="off"
-              size="mini"
-            />
-            <hr color="#F0F0F2"/>
+            <el-input :style="'width:100%'" v-model="planData.income" placeholder="请输入计划收入" autocomplete="off" size="mini" />
+            <hr color="#F0F0F2" />
           </el-form-item>
           <div class="btnContainer">
             <el-button class="searchBtn" :loading="addLoad" size="small" @click="addClick">添加</el-button>
@@ -135,54 +88,54 @@
         </el-form>
       </div>
     </el-dialog>
-    <el-dialog :title="detailTitle" :visible.sync="detailDialogVisible" width='600px' center>
+    <el-dialog :title="detailTitle" :visible.sync="detailDialogVisible" width="600px" center>
       <div class="detail">
         <div class="baseInfo">
           <div class="baseInfoTitle">
-            <div class="line"/>
+            <div class="line" />
             <span>基础信息</span>
-            <p :style="getStyle(detailData.status)">{{getState(detailData.status)}}</p>
+            <p :style="getStyle(detailData.status)">{{ getState(detailData.status) }}</p>
           </div>
           <div class="baseInfoContent">
             <div class="baseInfoContentItem">
               <span class="span1">计划类型：</span>
-              <span>{{getType(detailData.type)}}</span>
+              <span>{{ getType(detailData.type) }}</span>
             </div>
             <div class="baseInfoContentItem specialItem">
               <div class="specialOne">
                 <span class="span1">计划时间：</span>
-                <span>{{detailData.planTime}}</span>
+                <span>{{ detailData.planTime }}</span>
               </div>
               <div>
                 <span class="span1">计划品牌：</span>
-                <span>{{detailData.brandName}}</span>
+                <span>{{ detailData.brandName }}</span>
               </div>
             </div>
             <div class="baseInfoContentItem specialItem">
               <div class="specialOne">
                 <span class="span1">计划托运数量：</span>
-                <span>{{detailData.consignCount}}</span>
+                <span>{{ detailData.consignCount }}</span>
               </div>
               <div>
                 <span class="span1">计划收入：</span>
-                <span>{{detailData.planIncome}}</span>
+                <span>{{ detailData.planIncome }}</span>
               </div>
             </div>
           </div>
         </div>
         <div class="operation">
           <div class="operationTitle">
-            <div class="line"/>
+            <div class="line" />
             <span>操作信息</span>
           </div>
           <div class="operationTable">
             <el-table :data="operationData" border>
               <el-table-column label="操作时间" align="center" width="160px">
-                <div slot-scope="scope">{{getTime(scope.row.createTime)}}</div>
+                <div slot-scope="scope">{{ getTime(scope.row.createTime) }}</div>
               </el-table-column>
-              <el-table-column prop="operateType" label="操作类型" align="center"/>
-              <el-table-column prop="operationName" label="操作人" align="center"/>
-              <el-table-column prop="remark" label="备注" align="center"/>
+              <el-table-column prop="operateType" label="操作类型" align="center" />
+              <el-table-column prop="operationName" label="操作人" align="center" />
+              <el-table-column prop="remark" label="备注" align="center" />
             </el-table>
           </div>
         </div>
@@ -193,508 +146,494 @@
   <div class="mainContainer" v-else>
     <year-total-plan-table-vue />
   </div>
-  
+
   <!-- 测试2 -->
 </template>
 
 <script>
-import {
-  planPageList,
-  planAdd,
-  planDelete,
-  planUpdate,
-  planDetail,
-  yearSelectBrandByAll
-} from "@/service/vehiclelog"
-import {formatDateTime} from "@/config/mUtils";
-import YearTotalPlanTableVue from '@/components/YearTotalPlanTable.vue';
+  import { planPageList, planAdd, planDelete, planUpdate, planDetail, yearSelectBrandByAll } from '@/service/vehiclelog';
+  import { formatDateTime } from '@/config/mUtils';
+  import YearTotalPlanTableVue from '@/components/YearTotalPlanTable.vue';
 
-export default {
-  components: {
-    YearTotalPlanTableVue
-  },
+  export default {
+    components: {
+      YearTotalPlanTableVue,
+    },
 
-  data() {
-    let validateNum=function (rule, value, callback) {
-      if (Number(value) <0){
-        callback(new Error('托运数量必须大于0'));
-      }
-      callback();
-
-    }
-    let validateIncome=function (rule, value, callback) {
-      if (Number(value) <0){
-        callback(new Error('计划收入必须大于0'));
-      }
-      callback();
-
-    }
-    return {
-      planType:2,
-      yearIpt:'',
-      yearIpt2:'',
-      stateIpt:'',
-      stateOption:[
-        {value:'',label:'全部',},
-        {value:0,label:'待审核',},
-        {value:1,label:'已审核',},
-        {value:-1,label:'未通过',},
-      ],
-      tableLoad:false,
-      TableDatas:[],
-      page:1,
-      size:10,
-      total:0,
-      dialogTitle:'',
-      dialogVisible:false,
-      addLoad:false,
-      brandOption:[
-        {id:'111',name:'品牌1',label:'品牌1',},
-        {id:'222',name:'品牌2',label:'品牌2',},
-        {id:'333',name:'品牌3',label:'品牌3',},
-      ],
-      planData:{
-        time:'',
-        num:'',
-        income:'',
-        brand:'',
+    data() {
+      let validateNum = function (rule, value, callback) {
+        if (Number(value) < 0) {
+          callback(new Error('托运数量必须大于0'));
+        }
+        callback();
+      };
+      let validateIncome = function (rule, value, callback) {
+        if (Number(value) < 0) {
+          callback(new Error('计划收入必须大于0'));
+        }
+        callback();
+      };
+      return {
+        planType: 2,
+        yearIpt: '',
+        yearIpt2: '',
+        stateIpt: '',
+        stateOption: [
+          { value: '', label: '全部' },
+          { value: '0', label: '待审核' },
+          { value: '1', label: '已审核' },
+          { value: '-1', label: '未通过' },
+        ],
+        tableLoad: false,
+        TableDatas: [],
+        page: 1,
+        size: 10,
+        total: 0,
+        dialogTitle: '',
+        dialogVisible: false,
+        addLoad: false,
+        brandOption: [
+          { id: '111', name: '品牌1', label: '品牌1' },
+          { id: '222', name: '品牌2', label: '品牌2' },
+          { id: '333', name: '品牌3', label: '品牌3' },
+        ],
+        planData: {
+          time: '',
+          num: '',
+          income: '',
+          brand: '',
+        },
+        rules: {
+          time: [{ required: true, message: this.planType === 1 ? '请选择年计划时间' : '请选择月计划时间', trigger: 'blur' }],
+          brand: [{ required: true, message: '请选择托运品牌', trigger: 'change' }],
+          num: [
+            { required: true, message: '请输入托运数量', trigger: 'blur' },
+            { validator: validateNum, trigger: 'blur' },
+          ],
+          income: [
+            { required: true, message: '请输入计划收入', trigger: 'blur' },
+            { validator: validateIncome, trigger: 'blur' },
+          ],
+        },
+        detailDialogVisible: false,
+        detailData: {},
+        detailTitle: '',
+        operationData: [],
+      };
+    },
+    computed: {
+      getStyle() {
+        return val => {
+          switch (val) {
+            case 0:
+              return 'color: rgba(249, 166, 6, 1)';
+            case 1:
+              return 'color: rgba(51, 84, 131, 100);';
+            case -1:
+              return 'color:#F56C6C;';
+          }
+        };
       },
-      rules:{
-        time:[
-          { required: true, message: this.planType===1?'请选择年计划时间':'请选择月计划时间', trigger: 'blur' },
-        ],
-        brand:[
-          { required: true, message: '请选择托运品牌', trigger: 'change' },
-        ],
-        num:[
-          { required: true, message: '请输入托运数量', trigger: 'blur' },
-          { validator: validateNum, trigger: 'blur' }
-        ],
-        income:[
-          { required: true, message: '请输入计划收入', trigger: 'blur' },
-          { validator: validateIncome, trigger: 'blur' }
-        ],
+      getState() {
+        return function (state) {
+          switch (state) {
+            case 0:
+              return '待审核';
+            case 1:
+              return '已审核';
+            case -1:
+              return '未通过';
+          }
+        };
       },
-      detailDialogVisible:false,
-      detailData:{},
-      detailTitle:'',
-      operationData:[],
-    };
-  },
-  computed:{
-    getStyle() {
-      return (val) => {
-        switch (val) {
-          case 0:
-            return 'color: rgba(249, 166, 6, 1)'
-          case 1:
-            return 'color: rgba(51, 84, 131, 100);'
-          case -1:
-            return 'color:#F56C6C;'
-        }
-      }
+      getType() {
+        return function (type) {
+          switch (type) {
+            case 1:
+              return '年计划';
+            case 2:
+              return '月计划';
+          }
+        };
+      },
+      getTime() {
+        return function (time) {
+          return formatDateTime(time, 'yyyy年mm月dd日 hh:ii:ss');
+        };
+      },
     },
-    getState(){
-      return function(state){
-        switch(state) {
-          case 0:
-            return '待审核'
-          case 1:
-            return '已审核'
-          case -1:
-            return '未通过'
-        }
-      };
-    },
-    getType(){
-      return function(type){
-        switch(type) {
-          case 1:
-            return '年计划'
-          case 2:
-            return '月计划'
-        }
-      };
-    },
-    getTime(){
-      return function(time){
-        return formatDateTime(time,'yyyy年mm月dd日 hh:ii:ss')
-      };
-    },
-  },
-  mounted(){
-
-  },
-  methods: {
-    async _planPageList(){
-      this.tableLoad=true;
-      const obj={
-        startTime:this.yearIpt,
-        endTime:this.yearIpt2,
-        state:this.stateIpt,
-        type:this.planType,
-        rows:this.size,
-        page:this.page,
-      };
-      const res = await planPageList(obj);
-      this.tableLoad=false;
-      if(res.status !== 0) return this.$message.error(res.message);
-      this.TableDatas=res.data.records;
-      this.total=res.data.total;
-    },
-    async _planAdd(){
-      const obj = {
-        id:this.planData.id,
-        type:this.planType,
-        planTime:this.planData.time,
-        brandId:this.planData.brand.id,
-        brandName:this.planData.brand.brand,
-        consignCount:this.planData.num,
-        planIncome:this.planData.income,
-      };
-      const res = this.dialogTitle==='添加年计划' || this.dialogTitle==='添加月计划' ? await planAdd(obj):await planUpdate(obj);
-      if(res.status !== 0) return this.$message.error(res.message);
-      else this.$message.success(res.message);
-      await this._planPageList();
-    },
-    typeFun(val) {
-      this.resetBtn();
-      this.planType = val;
-      this._planPageList();
-    },
-    resetBtn(){
-      this.yearIpt='';
-      this.yearIpt2='';
-      this.stateIpt='';
-    },
-    searchBtn(){
-      this.page = 1;
-      this._planPageList();
-    },
-    async addBtn(){
-      this.dialogVisible=true;
-      this.dialogTitle=this.planType===1?'添加年计划':'添加月计划';
-      let res = await yearSelectBrandByAll()
-      if (res.status !==0) return this.$message.error(res.message)
-      this.brandOption = res.data
-    },
-    contractSizeChange(sizes){
-      this.size=sizes;
-      this._planPageList();
-    },
-    contractCurrentChange(page){
-      this.page=page;
-      this._planPageList();
-    },
-    disableClick(id){
-      this.$confirm('确定要删除当前计划吗？', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        type: 'warning'
-      }).then(async () => {
-        const res = await planDelete(id);
-        if(res.status !== 0) return this.$message.error(res.message);
-        this.$message.success(res.message);
+    mounted() {},
+    methods: {
+      async _planPageList() {
+        this.tableLoad = true;
+        const obj = {
+          startTime: this.yearIpt,
+          endTime: this.yearIpt2,
+          state: this.stateIpt,
+          type: this.planType,
+          rows: this.size,
+          page: this.page,
+        };
+        const res = await planPageList(obj);
+        this.tableLoad = false;
+        if (res.status !== 0) return this.$message.error(res.message);
+        this.TableDatas = res.data.records;
+        this.total = res.data.total;
+      },
+      async _planAdd() {
+        const obj = {
+          id: this.planData.id,
+          type: this.planType,
+          planTime: this.planData.time,
+          brandId: this.planData.brand.id,
+          brandName: this.planData.brand.brand,
+          consignCount: this.planData.num,
+          planIncome: this.planData.income,
+        };
+        const res = this.dialogTitle === '添加年计划' || this.dialogTitle === '添加月计划' ? await planAdd(obj) : await planUpdate(obj);
+        if (res.status !== 0) return this.$message.error(res.message);
+        else this.$message.success(res.message);
         await this._planPageList();
-      }).catch(() => {});
+      },
+      typeFun(val) {
+        this.resetBtn();
+        this.planType = val;
+        this._planPageList();
+      },
+      resetBtn() {
+        this.yearIpt = '';
+        this.yearIpt2 = '';
+        this.stateIpt = '';
+      },
+      searchBtn() {
+        this.page = 1;
+        this._planPageList();
+      },
+      async addBtn() {
+        this.dialogVisible = true;
+        this.dialogTitle = this.planType === 1 ? '添加年计划' : '添加月计划';
+        let res = await yearSelectBrandByAll();
+        if (res.status !== 0) return this.$message.error(res.message);
+        this.brandOption = res.data;
+      },
+      contractSizeChange(sizes) {
+        this.size = sizes;
+        this._planPageList();
+      },
+      contractCurrentChange(page) {
+        this.page = page;
+        this._planPageList();
+      },
+      disableClick(id) {
+        this.$confirm('确定要删除当前计划吗？', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning',
+        })
+          .then(async () => {
+            const res = await planDelete(id);
+            if (res.status !== 0) return this.$message.error(res.message);
+            this.$message.success(res.message);
+            await this._planPageList();
+          })
+          .catch(() => {});
+      },
+      async detailClick(id) {
+        this.detailDialogVisible = true;
+        this.detailTitle = this.planType === 1 ? '年计划详情' : '月计划详情';
+        const res = await planDetail(id);
+        if (res.status !== 0) return this.$message.error(res.message);
+        this.operationData = res.data.operateRecordList;
+        this.detailData = res.data;
+      },
+      async changeClick(item) {
+        this.planData = {
+          ...item,
+          time: item.planTime,
+          num: item.consignCount,
+          income: item.planIncome,
+          brand: { id: item.brandId, name: item.brandName, label: item.brandName },
+        };
+        this.dialogVisible = true;
+        this.dialogTitle = this.planType === 1 ? '修改年计划' : '修改月计划';
+        let res = await yearSelectBrandByAll();
+        if (res.status !== 0) return this.$message.error(res.message);
+        this.brandOption = res.data;
+      },
+      dialogClose() {
+        this.dialogVisible = false;
+        this.planData = {
+          time: '',
+          num: '',
+          income: '',
+          brand: '',
+        };
+        this.$refs.ruleForm.resetFields();
+      },
+      addClick() {
+        this.$refs.ruleForm.validate(async valid => {
+          if (valid) {
+            this.addLoad = true;
+            const obj = {
+              id: this.planData.id,
+              type: this.planType,
+              planTime: this.planData.time,
+              brandId: this.planData.brand.id,
+              brandName: this.planData.brand.brand,
+              consignCount: this.planData.num,
+              planIncome: this.planData.income,
+            };
+            const res = this.dialogTitle === '添加年计划' || this.dialogTitle === '添加月计划' ? await planAdd(obj) : await planUpdate(obj);
+            this.addLoad = false;
+            if (res.status !== 0) return this.$message.error(res.message);
+            else this.$message.success(res.message);
+            await this._planPageList();
+            this.dialogClose();
+          } else {
+            return false;
+          }
+        });
+      },
     },
-    async detailClick(id){
-      this.detailDialogVisible=true;
-      this.detailTitle=this.planType===1?'年计划详情':'月计划详情';
-      const res = await planDetail(id);
-      if(res.status !== 0) return this.$message.error(res.message);
-      this.operationData=res.data.operateRecordList;
-      this.detailData=res.data;
-    },
-    async changeClick(item){
-      this.planData={
-        ...item,
-        time:item.planTime,
-        num:item.consignCount,
-        income:item.planIncome,
-        brand: {id:item.brandId,name:item.brandName,label:item.brandName},
-      };
-      this.dialogVisible=true;
-      this.dialogTitle=this.planType===1?'修改年计划':'修改月计划';
-      let res = await yearSelectBrandByAll()
-      if (res.status !==0) return this.$message.error(res.message)
-      this.brandOption = res.data
-    },
-    dialogClose(){
-      this.dialogVisible=false;
-      this.planData={
-        time:'',
-        num:'',
-        income:'',
-        brand:'',
-      };
-      this.$refs.ruleForm.resetFields();
-    },
-    addClick(){
-      this.$refs.ruleForm.validate(async (valid) => {
-        if (valid) {
-          this.addLoad = true;
-          const obj = {
-            id:this.planData.id,
-            type:this.planType,
-            planTime:this.planData.time,
-            brandId:this.planData.brand.id,
-            brandName:this.planData.brand.brand,
-            consignCount:this.planData.num,
-            planIncome:this.planData.income,
-          };
-          const res = this.dialogTitle==='添加年计划' || this.dialogTitle==='添加月计划' ? await planAdd(obj):await planUpdate(obj);
-          this.addLoad = false;
-          if(res.status !== 0) return this.$message.error(res.message);
-          else this.$message.success(res.message);
-          await this._planPageList();
-          this.dialogClose();
-        } else {
-          return false;
-        }
-      });
-    },
-  },
-};
+  };
 </script>
 
-
-
 <style lang="scss" scoped>
-.mainContainer {
-  width: 100%;
-  padding: 0px 15px 0 25px;
-  background-color: #fff !important;
-  .line{
-    width: 12px;
-    height: 32px;
-    background-color: rgba(51, 84, 131, 100);
-    margin-right: 10px;
-  }
-  .line +span{
-    font-size: 16px;
-    color: rgba(51, 84, 131, 100);
-    font-weight: 600;
-  }
-  .tabs {
-    float: left;
-    margin-left: 20px;
-    margin-top: 2px;
-    display: flex;
-    justify-content: space-between;
-    width: 245px;
-    margin-bottom: 20px;
-    div {
-      //background: #ccc;
-      width: 120px;
-      height: 30px;
-      line-height: 30px;
-      color: #48599E;
-      text-align: center;
-      font-size: 13px;
-      cursor: pointer;
-      border: 1px solid #48599E;
-      font-weight: 700;
-      transition: all .3s;
-    }
-    .left {
-      border-top-left-radius: 10px;
-      border-bottom-left-radius: 10px;
-    }
-    .right {
-      border-top-right-radius: 10px;
-      border-bottom-right-radius: 10px;
-    }
-    .active {
-      background: #48599E;
-      color: #fff;
-    }
-  }
-  .nav{
-    width:100%;
-    // height:40px;
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    ::v-deep {
-      label.el-form-item__label {
-        font-weight: 500;
-        color: #101010;
-      }
-    }
-    &Container{
-      width:200px;
-      display: flex;
-      align-items: center;
-      margin-right: 5px;
-      margin-bottom: 5px;
-      p{
-        font-size: 14px;
-        color: rgba(16, 16, 16, 100);
-      }
-    }
-    &Btn{
-      display: flex;
-      align-items: center;
-      margin-bottom: 5px;
-    }
-  }
-  .content{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    .tableContainer{
-      margin-top: 15px;
-      margin-bottom: 25px;
-      width: 100%;
-      ::v-deep{
-        .el-table .cell {
-          padding: 0;
-        }
-        .el-table th{
-          padding: 0;
-        }
-        .el-table td{
-          padding: 0;
-        }
-        .el-table th>.cell{
-          font-weight: 700!important;
-        }
-      }
-    }
-    .paginationContainer{
-      margin-right: auto;
-      display: flex;
-      align-items: center;
-      margin-bottom: 20px;
-      span{
-        font-size: 13px;
-      }
-    }
-  }
-  .detail{
+  .mainContainer {
     width: 100%;
-    padding: 10px 0 20px 20px;
-    max-height:80vh;
-    overflow: auto;
-    .baseInfo{
-      display: flex;
-      flex-direction: column;
-      &Title{
-        display:flex;
-        align-items:flex-end;
-        p{
-          font-weight: 700;
-          font-size: 14px;
-          color: rgba(51, 136, 255, 1);
-          margin-left: 10px;
-        }
-      }
-      &Content{
-        display:flex;
-        flex-direction: column;
-        justify-content: space-between;
-        padding:20px 23px 0 23px;
-        &Item{
-          margin-bottom: 20px;
-          .span1{
-            font-weight: 700;
-          }
-          span{
-            font-size: 14px;
-          }
-          .specialOne{
-            width:50%;
-          }
-        }
-        .specialItem{
-          display:flex;
-        }
-      }
+    padding: 0px 15px 0 25px;
+    background-color: #fff !important;
+    .line {
+      width: 12px;
+      height: 32px;
+      background-color: rgba(51, 84, 131, 100);
+      margin-right: 10px;
     }
-    .operation{
-      display: flex;
-      flex-direction: column;
-      ::v-deep{
-        .el-table td, .el-table th{
-          padding:0;
-        }
-        .cell{
-          font-size: 10px;
-          padding:0;
-        }
-      }
-      &Title{
-        display:flex;
-        align-items:flex-end;
-        p{
-          font-weight: 700;
-          font-size: 14px;
-          color: rgba(51, 136, 255, 1);
-          margin-left: 10px;
-        }
-      }
-      &Table{
-        width:100%;
-        margin-top: 10px;
-        padding: 0 20px;
-      }
+    .line + span {
+      font-size: 16px;
+      color: rgba(51, 84, 131, 100);
+      font-weight: 600;
     }
-  }
-  .depart{
-    width:100%;
-    padding: 20px 10px;
-    ::v-deep{
-      .el-form-item__label{
+    .tabs {
+      float: left;
+      margin-left: 20px;
+      margin-top: 2px;
+      display: flex;
+      justify-content: space-between;
+      width: 245px;
+      margin-bottom: 20px;
+      div {
+        //background: #ccc;
+        width: 120px;
+        height: 30px;
+        line-height: 30px;
+        color: #48599e;
+        text-align: center;
+        font-size: 13px;
+        cursor: pointer;
+        border: 1px solid #48599e;
         font-weight: 700;
+        transition: all 0.3s;
       }
-      .el-input__inner{
-        border: none;
+      .left {
+        border-top-left-radius: 10px;
+        border-bottom-left-radius: 10px;
       }
-      .el-form-item__label{
-        padding:0;
+      .right {
+        border-top-right-radius: 10px;
+        border-bottom-right-radius: 10px;
       }
-      .el-form-item__content{
-        position: relative;
+      .active {
+        background: #48599e;
+        color: #fff;
       }
     }
-    hr{
-      margin: 0;
-      position: absolute;
+    .nav {
       width: 100%;
-      bottom: 5px;
-    }
-    .btnContainer{
-      width:100%;
+      // height:40px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      margin: 30px 0 10px 0;
-      button{
-        margin: 0 15px;
+      flex-wrap: wrap;
+      ::v-deep {
+        label.el-form-item__label {
+          font-weight: 500;
+          color: #101010;
+        }
+      }
+      &Container {
+        width: 200px;
+        display: flex;
+        align-items: center;
+        margin-right: 5px;
+        margin-bottom: 5px;
+        p {
+          font-size: 14px;
+          color: rgba(16, 16, 16, 100);
+        }
+      }
+      &Btn {
+        display: flex;
+        align-items: center;
+        margin-bottom: 5px;
+      }
+    }
+    .content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      .tableContainer {
+        margin-top: 15px;
+        margin-bottom: 25px;
+        width: 100%;
+        ::v-deep {
+          .el-table .cell {
+            padding: 0;
+          }
+          .el-table th {
+            padding: 0;
+          }
+          .el-table td {
+            padding: 0;
+          }
+          .el-table th > .cell {
+            font-weight: 700 !important;
+          }
+        }
+      }
+      .paginationContainer {
+        margin-right: auto;
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;
+        span {
+          font-size: 13px;
+        }
+      }
+    }
+    .detail {
+      width: 100%;
+      padding: 10px 0 20px 20px;
+      max-height: 80vh;
+      overflow: auto;
+      .baseInfo {
+        display: flex;
+        flex-direction: column;
+        &Title {
+          display: flex;
+          align-items: flex-end;
+          p {
+            font-weight: 700;
+            font-size: 14px;
+            color: rgba(51, 136, 255, 1);
+            margin-left: 10px;
+          }
+        }
+        &Content {
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          padding: 20px 23px 0 23px;
+          &Item {
+            margin-bottom: 20px;
+            .span1 {
+              font-weight: 700;
+            }
+            span {
+              font-size: 14px;
+            }
+            .specialOne {
+              width: 50%;
+            }
+          }
+          .specialItem {
+            display: flex;
+          }
+        }
+      }
+      .operation {
+        display: flex;
+        flex-direction: column;
+        ::v-deep {
+          .el-table td,
+          .el-table th {
+            padding: 0;
+          }
+          .cell {
+            font-size: 10px;
+            padding: 0;
+          }
+        }
+        &Title {
+          display: flex;
+          align-items: flex-end;
+          p {
+            font-weight: 700;
+            font-size: 14px;
+            color: rgba(51, 136, 255, 1);
+            margin-left: 10px;
+          }
+        }
+        &Table {
+          width: 100%;
+          margin-top: 10px;
+          padding: 0 20px;
+        }
+      }
+    }
+    .depart {
+      width: 100%;
+      padding: 20px 10px;
+      ::v-deep {
+        .el-form-item__label {
+          font-weight: 700;
+        }
+        .el-input__inner {
+          border: none;
+        }
+        .el-form-item__label {
+          padding: 0;
+        }
+        .el-form-item__content {
+          position: relative;
+        }
+      }
+      hr {
+        margin: 0;
+        position: absolute;
+        width: 100%;
+        bottom: 5px;
+      }
+      .btnContainer {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 30px 0 10px 0;
+        button {
+          margin: 0 15px;
+        }
+      }
+    }
+    ::v-deep {
+      .el-dialog__header {
+        padding: 9px 20px 9px;
+        background: #335483;
+      }
+      .el-dialog__title {
+        line-height: 24px;
+        font-size: 14px;
+        color: #ffffff;
+      }
+      .el-dialog__headerbtn {
+        top: 9px;
+      }
+      .el-dialog__headerbtn .el-dialog__close {
+        color: #fff;
+        font-size: 25px;
+      }
+      .el-dialog__body {
+        padding: 0;
       }
     }
   }
-  ::v-deep{
-    .el-dialog__header {
-      padding: 9px 20px 9px;
-      background: #335483;
-    }
-    .el-dialog__title {
-      line-height: 24px;
-      font-size: 14px;
-      color: #FFFFFF;
-    }
-    .el-dialog__headerbtn{
-      top:9px;
-    }
-    .el-dialog__headerbtn .el-dialog__close {
-      color: #fff;
-      font-size: 25px;
-    }
-    .el-dialog__body {
-      padding: 0;
-    }
-  }
-}
 </style>

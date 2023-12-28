@@ -157,7 +157,7 @@
     methods: {
       handleChangeTaxPrice(value, index) {
         const pricei = Number(String(value/(1+this.form.formData[index]['taxRate']*0.01)));
-        this.form.formData[index]['price'] = pricei.toFixed(6)
+        this.form.formData[index]['price'] = pricei.toFixed(2)
       },
       // 打开弹出框
       openDialog(id, reconciliator) {

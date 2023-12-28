@@ -5,36 +5,31 @@
         <div>
           <el-button type="primary" size="mini" @click="handleChangeActiveState" v-if="!tableActiveState">编辑</el-button>
           <el-button type="success" size="mini" @click="handleChangeActiveState" v-if="tableActiveState">取消编辑</el-button>
-          <el-button type="primary" size="mini">修改品牌</el-button>
+          <el-button @click="handleClickSetBrand" type="primary" size="mini">设置品牌</el-button>
         </div>
       </template>
     </el-page-header>
-    <el-table :data="tableData" style="width: 100%" size="small">
+    <el-table :data="tableData" :span-method="arraySpanMethod" style="width: 100%" size="small">
       <el-table-column :label="tableTitle" header-align="center">
         <template #header>
           <el-input v-model="tableTitle" v-if="tableActiveState" size="mini"></el-input>
           <span v-else>{{ tableTitle }}</span>
         </template>
         <el-table-column label="按航线分-计划运里" header-align="center">
-          <el-table-column label="序号" type="index" header-align="center" align="center"></el-table-column>
+          <el-table-column label="序号" type="index" header-align="center" align="center" width="100"></el-table-column>
           <el-table-column label="航线" header-align="center" prop="route" align="center">
             <template slot-scope="scope">
-              <el-input v-model="scope.row.route" v-if="tableActiveState" size="mini"></el-input>
+              <el-input v-model="scope.row.route" v-if="tableActiveState && scope.$index != (tableData.length - 1) && scope.$index != (tableData.length - 2)" size="mini"></el-input>
               <span v-else>{{ scope.row.route }}</span>
             </template>
           </el-table-column>
-          <el-table-column label="数量" header-align="center" prop="number" align="center">
-            <template slot-scope="scope">
-              <el-input v-model="scope.row.number" v-if="tableActiveState" size="mini"></el-input>
-              <span v-else>{{ scope.row.number }}</span>
-            </template>
-          </el-table-column>
+          <el-table-column label="数量" header-align="center" prop="number" align="center"></el-table-column>
         </el-table-column>
         <el-table-column label="按品牌分-计划运里" header-align="center">
-          <el-table-column :label="index + 1" header-align="center" v-for="(item, index) in brandHeaders">
-            <el-table-column :label="item.label" header-align="center" :prop="item.prop" align="center">
+          <el-table-column :label="index + 1 + ''" header-align="center" v-for="(item, index) in brandHeaders">
+            <el-table-column :label="item.name" header-align="center" :prop="item.prop" align="center">
               <template slot-scope="scope">
-                <el-input v-model="scope.row[item.prop]" v-if="tableActiveState" size="mini"></el-input>
+                <el-input v-model="scope.row[item.prop]" v-if="tableActiveState && scope.$index != (tableData.length - 1) && scope.$index != (tableData.length - 2)" size="mini"></el-input>
                 <span v-else>{{ scope.row[item.prop] }}</span>
               </template>
             </el-table-column>
@@ -42,18 +37,39 @@
         </el-table-column>
         <el-table-column label="备注" prop="notes" header-align="center" align="center">
           <template slot-scope="scope">
-            <el-input v-model="scope.row.notes" v-if="tableActiveState" size="mini"></el-input>
+            <el-input v-model="scope.row.notes" v-if="tableActiveState && scope.$index != (tableData.length - 1) && scope.$index != (tableData.length - 2)" size="mini"></el-input>
             <span v-else>{{ scope.row.notes }}</span>
           </template>
         </el-table-column>
         <el-table-column label="操作" header-align="center" align="center" width="180">
           <template slot-scope="scope">
-            <el-button type="primary" size="mini">添加</el-button>
-            <el-button type="danger" size="mini">删除</el-button>
+            <el-button v-if="scope.$index != (tableData.length - 1) && scope.$index != (tableData.length - 2)" @click="handleClickInsertPlan(scope)" type="primary" size="mini">添加</el-button>
+            <el-button v-if="scope.$index != (tableData.length - 1) && scope.$index != (tableData.length - 2)" @click="handleClickDeletePlan(scope)" type="danger" size="mini">删除</el-button>
           </template>
         </el-table-column>
       </el-table-column>
     </el-table>
+    <!-- 设置品牌 -->
+    <el-drawer :visible.sync="drawer" title="设置品牌" :size="600">
+      <el-row v-for="(item, index) in brandHeaders" :key="index" :gutter="20" style="margin-bottom: 10px">
+        <el-col :span="10">
+          <div style="display: flex; font-size: 12px; align-items: center; margin-left: 10px">
+            <span>品牌名：</span>
+            <el-input v-model="item.name" placeholder="请输入品牌名" size="mini" style="flex: 1"></el-input>
+          </div>
+        </el-col>
+        <el-col :span="10">
+          <div style="display: flex; font-size: 12px; align-items: center">
+            <span>品牌标识：</span>
+            <el-input v-model="item.prop" placeholder="请输入品牌标识" size="mini" style="flex: 1"></el-input>
+          </div>
+        </el-col>
+        <el-col :span="4">
+          <el-button @click="handleClickInsertBrand(index)" size="mini" type="primary" icon="el-icon-plus" circle></el-button>
+          <el-button @click="handleClickDeleteBrand(index)" size="mini" type="danger" icon="el-icon-delete" circle></el-button>
+        </el-col>
+      </el-row>
+    </el-drawer>
   </div>
 </template>
 
@@ -63,16 +79,55 @@
       return {
         tableTitle: '2024年民生物流商品车滚装板块 年度总计划表',
         brandHeaders: [
-          { label: '长安福特', prop: 'caft' },
-          { label: '长安林肯', prop: 'calk' },
+          { name: '长安福特', prop: 'caft' },
+          { name: '长安林肯', prop: 'calk' },
         ],
-        tableData: [{ route: '渝-宜', number: '0', caft: '1500', calk: '5500', notes: '外贸车' }],
+        tableData: [
+          { route: '渝-宜', number: '0', caft: '1500', calk: '5500', notes: '外贸车' },
+          { route: '渝-宜', number: '0', caft: '1500', calk: '5500', notes: '外贸车' },
+          { route: '下水小计', number: '', caft: '', calk: '', notes: '' },
+          { route: '品牌占比', number: '', caft: '', calk: '', notes: '' },
+        ],
         tableActiveState: false,
+        drawer: false,
       };
     },
     methods: {
       handleChangeActiveState() {
         this.tableActiveState = !this.tableActiveState;
+        console.log(this.tableData);
+      },
+      handleClickSetBrand() {
+        this.drawer = true;
+      },
+      handleClickInsertBrand(index) {
+        // console.log(index);
+        this.brandHeaders.splice(index + 1, 0, { name: '', prop: '' });
+      },
+      handleClickDeleteBrand(index) {
+        this.brandHeaders.splice(index, 1);
+      },
+      handleClickInsertPlan(scope) {
+        // console.log(scope);
+        this.tableData.splice(scope.$index + 1, 0, {});
+      },
+      handleClickDeletePlan(scope) {
+        if (this.tableData.length > 3) {
+          this.tableData.splice(scope.$index, 1);
+        } else {
+          this.tableData.splice(scope.$index, 1);
+          this.tableData.splice(0, 0, {});
+        }
+        
+      },
+      arraySpanMethod({ row, column, rowIndex, columnIndex }) {
+        if (rowIndex === this.tableData.length - 1 || rowIndex === this.tableData.length - 2) {
+          if (columnIndex === 0) {
+            return [0, 0];
+          } else if (columnIndex === 1) {
+            return [1, 2];
+          }
+        }
       },
     },
   };
