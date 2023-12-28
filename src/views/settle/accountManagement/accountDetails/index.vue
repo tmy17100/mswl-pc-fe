@@ -276,10 +276,6 @@
             value: 2,
             label: '预结算价',
           },
-          {
-            value: 3,
-            label: '未结算',
-          },
         ],
         actualSettTypeOption: [
           {
@@ -294,6 +290,10 @@
             value: '预结算价',
             label: '预结算价',
           },
+          {
+            value: '未结算',
+            label: '未结算',
+          }
         ],
         priceType: [
           { value: '0', lable: '收入' },
