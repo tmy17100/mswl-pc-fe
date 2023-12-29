@@ -37,9 +37,9 @@
                 </el-form-item>
                 <el-form-item label='主合同:' prop='contractId' v-if="modifyData.type ===1 ">
                   <el-select v-model='modifyData.contractId' filterable size='mini' placeholder='请选择主合同'
-                             value-key='id'>
-                    <el-option v-for='item in contactIdOption' :label='item.contractName'
-                               :value='item' :key='item.id'></el-option>
+                             value-key='contractId' @change="getContract">
+                    <el-option v-for='(item,index) in contactIdOption' :label='item.contractName' :value='item'
+                               :key='`${index}zht`'></el-option>
                   </el-select>
                 </el-form-item>
                 <el-form-item label='签约单位类型' prop='companyTypeId'>
@@ -423,10 +423,19 @@
            this.getContractIds()
         }
       },
+      getContract(val){
+        console.log(val)
+      },
       async getContractIds() {
         let res = await  contractIdSelectList();
         if (res.status !== null && res.status !== 0) return this.$message.error(res.message);
-        this.contactIdOption = res.data
+        this.contactIdOption = res.data.map((item) =>{
+          return {
+            contractName: item.contractName,
+            contractId: item.id,
+            codeZ: item.codeNumber
+          }
+        })
       },
       async _contractTypeSelectList() {
         let res = await contractTypeSelectList({ contractTypeName: '' });
@@ -508,7 +517,9 @@
           urgent,
           type,
           addPeopleId,
-          contractNameZ
+          contractNameZ,
+          contractId,
+          codeZ
         } = res.data;
         //判断是否有履约保证金
         if (margin && marginType) this.bondFlag = true;
@@ -536,7 +547,11 @@
           urgent: urgent,//紧急程度
           type: type,//是否为主合同
           content: content,
-          contractId: contractNameZ,//主合同
+          contractId: {
+            contractName: contractNameZ,
+            contractId: contractId,
+            codeZ: codeZ
+          },//主合同
           bond: margin,//履约保证金
           mode: marginType,//缴纳方式
           img: [],
@@ -725,11 +740,10 @@
                 isMargin: this.bondFlag ? '1' : '0',
                 attachmentIdStr: fileId,
                 type: type,
-                contractId:  contractId.id,
-                codeZ: contractId.codeNumber,
+                contractId:  contractId.contractId,
+                codeZ: contractId.codeZ,
                 contractNameZ: contractId.contractName
               };
-              console.log(data);
               let res = await contractAdd(data);
               this.addLoad = false;
               if (res.status !== 0) return this.$message.error(res.message);
@@ -778,12 +792,10 @@
                 isMargin: this.bondFlag ? '1' : '0',
                 attachmentIdStr: fileId,
                 type: type,
-                contractId:  contractId.id,
-                codeZ: contractId.codeNumber,
+                contractId:  contractId.contractId,
+                codeZ: contractId.codeZ,
                 contractNameZ: contractId.contractName
-
               };
-              console.log(data);
               let res = await contractUpdate(data);
               this.addLoad = false;
               if (res.status !== 0) return this.$message.error(res.message);
