@@ -167,7 +167,11 @@
           <el-table-column prop="taxContractPrice2" label="含税费用" align="center" min-width="100px" />
           <el-table-column prop="paySettNo" label="支出对账单编号" align="center" min-width="180px" />
           <el-table-column prop="taxActualPrice2" label="实际结算含税金额" align="center" min-width="100px" />
-          <el-table-column prop="actualSettType2" label="实际结算方式" align="center" min-width="100px" />
+          <el-table-column label="实际结算方式" align="center" min-width="100px">
+            <template slot-scope="scope">
+              {{ scope.row.actualSettType2 === null ?'未结算': scope.row.actualSettType2  }}
+            </template>
+          </el-table-column>
           <el-table-column prop="taxPriceDiffer2" label="差额" align="center" min-width="100px" />
           <el-table-column prop="isAccount" label="是否生成台账" align="center" min-width="100px">
             <template slot-scope="scope">
