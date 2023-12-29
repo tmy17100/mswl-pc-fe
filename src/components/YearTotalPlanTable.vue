@@ -102,7 +102,7 @@
       },
       handleClickDeleteBrand(index) {
         this.brandHeaders.splice(index, 1);
-        if (!(this.brandHeaders.length > 1)) {
+        if (!(this.brandHeaders.length > 0)) {
           this.brandHeaders.splice(0, 0, { name: '', prop: '' })
         }
       },
@@ -112,7 +112,7 @@
       },
       handleClickDeletePlan(scope) {
         this.tableData.splice(scope.$index, 1);
-        if (!(this.tableData.length > 3)) {
+        if (!(this.tableData.length > 2)) {
           this.tableData.splice(0, 0, {});
         }
       },
