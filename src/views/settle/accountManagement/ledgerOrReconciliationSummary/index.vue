@@ -56,12 +56,17 @@
           <!--          <el-table-column prop='ledgerNumber' label='金额' align='center' />-->
           <el-table-column prop="createTime" label="提交时间" align="center" />
           <!--          <el-table-column prop='ledgerNumber' label='提交人' align='center' />-->
+          <el-table-column prop="isSend" label="是否推送" align="center">
+            <template slot-scope="scope">
+              <span>{{ scope.row.isSend == 0 ? '未推送' : scope.row.isSend == 1 ? '部分推送' : scope.row.isSend == 2 ? '全部成功推送' : '' }}</span>
+            </template>
+          </el-table-column>
           <el-table-column label="操作" align="center">
             <template slot-scope="scope">
               <el-button size="mini" class="searchBtn btns" type="primary" @click="btnClick('info', scope.row)">明细 </el-button>
               <el-button size="mini" class="searchBtn btns" type="primary" @click="btnClick('edit', scope.row)">编辑 </el-button>
               <el-button size="mini" class="searchBtn btns" type="primary" @click="btnClick('delete', scope.row)">删除 </el-button>
-              <el-button size="mini" class="searchBtn btns" type="primary" @click="btnClick('push', scope.row)" :loading="loadingPushFunc(scope.row)">推送 </el-button>
+              <el-button size="mini" class="searchBtn btns" type="primary" @click="btnClick('push', scope.row)" :loading="loadingPushFunc(scope.row)" v-if="scope.row.isSend == 0 || scope.row.isSend == 1">推送 </el-button>
             </template>
           </el-table-column>
         </el-table>
