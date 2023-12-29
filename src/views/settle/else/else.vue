@@ -1250,7 +1250,7 @@
           settNo: '',
           title: '',
           companyNameNew: '',
-          companyId: '',
+          companyName: '',
           settlementId: '', //行数据id
           page: 1,
           size: 10,
@@ -2076,7 +2076,7 @@
           ...this.addData,
           page: this.page,
           rows: this.rows,
-          companyId: this.modifyData.companyId.id,
+          companyName: this.modifyData.companyId.name,
         };
         this.contractLoad = true;
         let res = await getContract(obj);
@@ -2100,7 +2100,7 @@
       },
       //添加合同
       contractBtn(){
-        if (!this.modifyData.companyId || this.modifyData.companyId === '') {
+        if (!this.modifyData.companyId.name || this.modifyData.companyId.name === '') {
           return this.$message.error('请选择公司！');
         }
         this.selectContract = '';
@@ -2142,7 +2142,7 @@
       referClick(row) {
         this.billDialogVisible = true;
         this.billData.settlementId = row.id;
-        this.billData.companyId = row.companyId;
+        this.billData.companyName = row.companyName;
         this.otherId = row.id;
         this.billSearch();
       },
@@ -2195,7 +2195,7 @@
       async billSearch() {
         this.billTableLoad = true;
         let obj = {
-          companyId: this.billData.companyId,
+          companyName: this.billData.companyName,
           settNo: this.billData.settNo,
           title: this.billData.title,
           page: 1,
