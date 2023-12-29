@@ -19,7 +19,7 @@
           <el-table-column label="序号" type="index" header-align="center" align="center" width="100"></el-table-column>
           <el-table-column label="航线" header-align="center" prop="route" align="center">
             <template slot-scope="scope">
-              <el-input v-model="scope.row.route" v-if="tableActiveState && scope.$index != (tableData.length - 1) && scope.$index != (tableData.length - 2)" size="mini"></el-input>
+              <el-input v-model="scope.row.route" v-if="tableActiveState && scope.$index != tableData.length - 1 && scope.$index != tableData.length - 2" size="mini"></el-input>
               <span v-else>{{ scope.row.route }}</span>
             </template>
           </el-table-column>
@@ -29,7 +29,7 @@
           <el-table-column :label="index + 1 + ''" header-align="center" v-for="(item, index) in brandHeaders">
             <el-table-column :label="item.name" header-align="center" :prop="item.prop" align="center">
               <template slot-scope="scope">
-                <el-input v-model="scope.row[item.prop]" v-if="tableActiveState && scope.$index != (tableData.length - 1) && scope.$index != (tableData.length - 2)" size="mini"></el-input>
+                <el-input v-model="scope.row[item.prop]" @input="handleInputPlan($event, scope, item.prop)" v-if="tableActiveState && scope.$index != tableData.length - 1 && scope.$index != tableData.length - 2" size="mini"></el-input>
                 <span v-else>{{ scope.row[item.prop] }}</span>
               </template>
             </el-table-column>
@@ -37,14 +37,14 @@
         </el-table-column>
         <el-table-column label="备注" prop="notes" header-align="center" align="center">
           <template slot-scope="scope">
-            <el-input v-model="scope.row.notes" v-if="tableActiveState && scope.$index != (tableData.length - 1) && scope.$index != (tableData.length - 2)" size="mini"></el-input>
+            <el-input v-model="scope.row.notes" v-if="tableActiveState && scope.$index != tableData.length - 1 && scope.$index != tableData.length - 2" size="mini"></el-input>
             <span v-else>{{ scope.row.notes }}</span>
           </template>
         </el-table-column>
         <el-table-column label="操作" header-align="center" align="center" width="180">
           <template slot-scope="scope">
-            <el-button v-if="scope.$index != (tableData.length - 1) && scope.$index != (tableData.length - 2)" @click="handleClickInsertPlan(scope)" type="primary" size="mini">添加</el-button>
-            <el-button v-if="scope.$index != (tableData.length - 1) && scope.$index != (tableData.length - 2)" @click="handleClickDeletePlan(scope)" type="danger" size="mini">删除</el-button>
+            <el-button v-if="scope.$index != tableData.length - 1 && scope.$index != tableData.length - 2" @click="handleClickInsertPlan(scope)" type="primary" size="mini">添加</el-button>
+            <el-button v-if="scope.$index != tableData.length - 1 && scope.$index != tableData.length - 2" @click="handleClickDeletePlan(scope)" type="danger" size="mini">删除</el-button>
           </template>
         </el-table-column>
       </el-table-column>
@@ -78,13 +78,9 @@
     data() {
       return {
         tableTitle: '2024年民生物流商品车滚装板块 年度总计划表',
-        brandHeaders: [
-          { name: '长安福特', prop: 'caft' },
-          { name: '长安林肯', prop: 'calk' },
-        ],
+        brandHeaders: [{ name: '', prop: '' }],
         tableData: [
-          { route: '渝-宜', number: '0', caft: '1500', calk: '5500', notes: '外贸车' },
-          { route: '渝-宜', number: '0', caft: '1500', calk: '5500', notes: '外贸车' },
+          { route: '', number: '', notes: '' },
           { route: '下水小计', number: '', caft: '', calk: '', notes: '' },
           { route: '品牌占比', number: '', caft: '', calk: '', notes: '' },
         ],
@@ -95,7 +91,7 @@
     methods: {
       handleChangeActiveState() {
         this.tableActiveState = !this.tableActiveState;
-        console.log(this.tableData);
+        // console.log(this.tableData);
       },
       handleClickSetBrand() {
         this.drawer = true;
@@ -106,19 +102,19 @@
       },
       handleClickDeleteBrand(index) {
         this.brandHeaders.splice(index, 1);
+        if (!(this.brandHeaders.length > 1)) {
+          this.brandHeaders.splice(0, 0, { name: '', prop: '' })
+        }
       },
       handleClickInsertPlan(scope) {
         // console.log(scope);
         this.tableData.splice(scope.$index + 1, 0, {});
       },
       handleClickDeletePlan(scope) {
-        if (this.tableData.length > 3) {
-          this.tableData.splice(scope.$index, 1);
-        } else {
-          this.tableData.splice(scope.$index, 1);
+        this.tableData.splice(scope.$index, 1);
+        if (!(this.tableData.length > 3)) {
           this.tableData.splice(0, 0, {});
         }
-        
       },
       arraySpanMethod({ row, column, rowIndex, columnIndex }) {
         if (rowIndex === this.tableData.length - 1 || rowIndex === this.tableData.length - 2) {
@@ -128,6 +124,38 @@
             return [1, 2];
           }
         }
+      },
+      handleInputPlan(value, scope, col) {
+        this.countTotals();
+      },
+      countTotals() {
+        this.tableData.forEach((row, i) => {
+          if (i != this.tableData.length - 1 && i != this.tableData.length - 2) {
+            let num = 0;
+            Object.keys(row).forEach(colKey => {
+              if (colKey != 'route' && colKey != 'number' && colKey != 'notes') {
+                if (Boolean(Number(row[colKey]))) num += Number(row[colKey]);
+              }
+            });
+            this.tableData[i]['number'] = num;
+          }
+        });
+
+        let numberAddTo = 0;
+        this.tableData.forEach((row, i) => {
+          if (i != this.tableData.length - 1 && i != this.tableData.length - 2) numberAddTo += Number(row['number']);
+        });
+        this.tableData[this.tableData.length - 2]['number'] = numberAddTo;
+
+        this.brandHeaders.forEach(rowCol => {
+          let colAddTo = 0;
+          this.tableData.forEach((row, i) => {
+            if (i != this.tableData.length - 1 && i != this.tableData.length - 2) {
+              if (Boolean(Number(row[rowCol.prop]))) colAddTo += Number(row[rowCol.prop]);
+            }
+          });
+          this.tableData[this.tableData.length - 2][rowCol.prop] = colAddTo;
+        });
       },
     },
   };

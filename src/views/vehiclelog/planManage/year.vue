@@ -1,5 +1,5 @@
 <template>
-  <div class="mainContainer" v-if="true">
+  <div class="mainContainer" v-if="false">
     <div class="tabs">
       <div v-has="'pc_month_plan_manage'" @click="typeFun(2)" class="left" :class="{ active: planType === 2 }">月计划</div>
       <div v-has="'pc_year_plan_manage'" @click="typeFun(1)" class="right" :class="{ active: planType === 1 }">年计划</div>
