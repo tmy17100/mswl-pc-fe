@@ -229,7 +229,7 @@
             };
             break;
           case 'delete':
-            this.fenceDelete(row.id, str);
+            this.fenceDelete(row, str);
             break;
           case 'push':
             // this.activeId = row.id;
@@ -311,15 +311,27 @@
         });
       },
       //删除
-      fenceDelete(id) {
+      fenceDelete(row) {
         this.$confirm('确认删除当前选中数据？', '提示', {
           confirmButtonText: '确定',
           cancelButtonText: '取消',
           type: 'warning',
         }).then(async () => {
           this.tableLoading = true;
-          // const { status, message } = await deleteTheLedgerCode({ id: id });
-          const { status, message } = await deleteAccount({ id: id });
+          let status = null;
+          let message = null;
+          if (row.plate == '1') {
+            const res = await deleteTheLedgerCode({ id: row.id });
+            status = res.status;
+            message = res.message;
+          } else if (row.plate == '2') {
+            this.$message.warning('请联系管理员！');
+            return;
+          }else if (row.plate == '3') {
+            const res = await deleteAccount({ id: row.id });
+            status = res.status;
+            message = res.message;
+          }
           this.tableLoading = false;
           if (status !== 0) return this.$message.warning(message);
           this.$message.success(message);
