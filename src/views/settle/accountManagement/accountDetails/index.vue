@@ -145,7 +145,7 @@
           <el-table-column prop="zxPriceDiffer" label="装卸费差额" align="center" min-width="100px" />
           <el-table-column prop="tztzbatch" label="收入调账批次" align="center" min-width="100px"> </el-table-column>
           <el-table-column prop="isoffset2" label="收入是否冲抵" align="center" min-width="100px">
-            <template slot-scope='scope'>
+            <template slot-scope="scope">
               {{ scope.row.isOffset2 == 1 ? '是' : '否' }}
             </template>
           </el-table-column>
@@ -169,7 +169,7 @@
           <el-table-column prop="taxActualPrice2" label="实际结算含税金额" align="center" min-width="100px" />
           <el-table-column label="实际结算方式" align="center" min-width="100px">
             <template slot-scope="scope">
-              {{ scope.row.actualSettType2 === null ?'未结算': scope.row.actualSettType2  }}
+              {{ scope.row.actualSettType2 === null ? '未结算' : scope.row.actualSettType2 }}
             </template>
           </el-table-column>
           <el-table-column prop="taxPriceDiffer2" label="差额" align="center" min-width="100px" />
@@ -184,7 +184,7 @@
                            min-width='100px'/>-->
           <el-table-column prop="ryjsbatch2" label="燃油结算批次" align="center" min-width="100px" />
           <el-table-column prop="isoffset" label="支出是否冲抵" align="center" min-width="100px">
-            <template slot-scope='scope'>
+            <template slot-scope="scope">
               {{ scope.row.isOffset == 1 ? '是' : '否' }}
             </template>
           </el-table-column>
@@ -297,7 +297,7 @@
           {
             value: '未结算',
             label: '未结算',
-          }
+          },
         ],
         priceType: [
           { value: '0', lable: '收入' },
@@ -536,6 +536,121 @@
       // 合并相同列
       objectSpanMethod({ row, column, rowIndex, columnIndex }) {
         // data ：需要修改的列数和列的属性 第一列从0开始
+        // const data = [
+        //   {
+        //     columnIndex: 1,
+        //     value: 'consignorName',
+        //   },
+        //   {
+        //     columnIndex: 2,
+        //     value: 'standingBookMonth',
+        //   },
+        //   {
+        //     columnIndex: 3,
+        //     value: 'waybillNo',
+        //   },
+        //   {
+        //     columnIndex: 4,
+        //     value: 'frameNumber',
+        //   },
+        //   {
+        //     columnIndex: 5,
+        //     value: 'brandName',
+        //   },
+        //   {
+        //     columnIndex: 6,
+        //     value: 'modelName',
+        //   },
+        //   {
+        //     columnIndex: 7,
+        //     value: 'departurePlace',
+        //   },
+        //   {
+        //     columnIndex: 8,
+        //     value: 'departurePort',
+        //   },
+        //   {
+        //     columnIndex: 9,
+        //     value: 'arrivePort',
+        //   },
+
+        //   {
+        //     columnIndex: 10,
+        //     value: 'arrivePlace',
+        //   },
+        //   {
+        //     columnIndex: 11,
+        //     value: 'plannedDate',
+        //   },
+        //   {
+        //     columnIndex: 12,
+        //     value: 'transType',
+        //   },
+        //   {
+        //     columnIndex: 13,
+        //     value: 'oilPrice',
+        //   },
+        //   {
+        //     columnIndex: 14,
+        //     value: 'taxContractPrice',
+        //   },
+        //   {
+        //     columnIndex: 15,
+        //     value: 'taxGlPrice',
+        //   },
+        //   {
+        //     columnIndex: 16,
+        //     value: 'taxSlPrice',
+        //   },
+        //   {
+        //     columnIndex: 17,
+        //     value: 'taxMdglPrice',
+        //   },
+        //   {
+        //     columnIndex: 18,
+        //     value: 'freightSettNo',
+        //   },
+        //   {
+        //     columnIndex: 19,
+        //     value: 'taxActualPrice',
+        //   },
+        //   {
+        //     columnIndex: 20,
+        //     value: 'actualSettType',
+        //   },
+        //   {
+        //     columnIndex: 21,
+        //     value: 'taxPriceDiffer',
+        //   },
+        //   {
+        //     columnIndex: 22,
+        //     value: 'operationSettNo',
+        //   },
+        //   {
+        //     columnIndex: 23,
+        //     value: 'taxZxPrice',
+        //   },
+        //   {
+        //     columnIndex: 24,
+        //     value: 'zxActualPrice',
+        //   },
+        //   {
+        //     columnIndex: 25,
+        //     value: 'zxPriceDiffer',
+        //   },
+        //   {
+        //     columnIndex: 26,
+        //     value: 'zxActualPrice',
+        //   },
+        //   {
+        //     columnIndex: 27,
+        //     value: 'zxPriceDiffer',
+        //   },
+        //   {
+        //     columnIndex: 28,
+        //     value: 'tztzbatch',
+        //   },
+        // ];
         const data = [
           {
             columnIndex: 1,
@@ -573,7 +688,6 @@
             columnIndex: 9,
             value: 'arrivePort',
           },
-
           {
             columnIndex: 10,
             value: 'arrivePlace',
@@ -584,59 +698,59 @@
           },
           {
             columnIndex: 12,
-            value: 'transType',
+            value: 'deliveryDate1',
           },
           {
             columnIndex: 13,
-            value: 'oilPrice',
+            value: 'transType',
           },
           {
             columnIndex: 14,
-            value: 'taxContractPrice',
+            value: 'oilPrice',
           },
           {
             columnIndex: 15,
-            value: 'taxGlPrice',
+            value: 'taxContractPrice',
           },
           {
             columnIndex: 16,
-            value: 'taxSlPrice',
+            value: 'taxGlPrice',
           },
           {
             columnIndex: 17,
-            value: 'taxMdglPrice',
+            value: 'taxSlPrice',
           },
           {
             columnIndex: 18,
-            value: 'freightSettNo',
+            value: 'taxMdglPrice',
           },
           {
             columnIndex: 19,
-            value: 'taxActualPrice',
+            value: 'freightSettNo',
           },
           {
             columnIndex: 20,
-            value: 'actualSettType',
+            value: 'ryjsbatch',
           },
           {
             columnIndex: 21,
-            value: 'taxPriceDiffer',
+            value: 'taxActualPrice',
           },
           {
             columnIndex: 22,
-            value: 'operationSettNo',
+            value: 'actualSettType',
           },
           {
             columnIndex: 23,
-            value: 'taxZxPrice',
+            value: 'taxPriceDiffer',
           },
           {
             columnIndex: 24,
-            value: 'zxActualPrice',
+            value: 'taxZxPrice',
           },
           {
             columnIndex: 25,
-            value: 'zxPriceDiffer',
+            value: 'operationSettNo',
           },
           {
             columnIndex: 26,
@@ -649,6 +763,10 @@
           {
             columnIndex: 28,
             value: 'tztzbatch',
+          },
+          {
+            columnIndex: 29,
+            value: 'isoffset2',
           },
         ];
         for (let index = 0; index < data.length; index++) {

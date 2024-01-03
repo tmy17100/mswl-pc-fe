@@ -95,7 +95,7 @@
 </template>
 
 <script>
-  import { deleteTheLedgerCode, editTheLedgerCode, pageSbmCountList, pushOne, deleteAccount } from '@/service/account';
+  import { deleteTheLedgerCode, editTheLedgerCode, pageSbmCountList, pushOne, deleteAccount, detele2 } from '@/service/account';
   import Info from './components/info';
   import ImportStatement from '@/views/settle/entrust/components/import-statement.vue';
   import { getSessionStore } from '@/config/mUtils';
@@ -325,8 +325,10 @@
             status = res.status;
             message = res.message;
           } else if (row.plate == '2') {
-            this.$message.warning('请联系管理员！');
-            return;
+            // this.$message.warning('请联系管理员！'); // detele2
+            const res = await detele2({ id: row.id, ledgerNumber: row.ledgerNumber });
+            status = res.status;
+            message = res.message;
           }else if (row.plate == '3') {
             const res = await deleteAccount({ id: row.id });
             status = res.status;
