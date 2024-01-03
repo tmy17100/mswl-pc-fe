@@ -37,7 +37,7 @@
                   </el-col>
                   <el-col :span="12">
                     <el-form-item label="税率：" :rules="rules.taxRate" :prop="`formData.${index}.taxRate`">
-                      <el-input v-model="item.taxRate" :disabled="true" placeholder="请输入税率" @input="priceFormat($event, index)" size="mini">
+                      <el-input v-model="item.taxRate" placeholder="请输入税率" @input="priceFormat($event, index)" size="mini">
                         <template slot="append">%</template>
                       </el-input>
                     </el-form-item>

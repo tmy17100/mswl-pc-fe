@@ -1,151 +1,127 @@
 <template>
-  <div class='mainContainer' v-loading='loading'>
-    <div class='nav'>
-      <el-form :model='searchForm' label-width='130px' :inline='true'>
-        <el-form-item label='委托商：'>
-          <el-input v-model='searchForm.consignorName' size='mini' placeholder='请输入委托商' />
+  <div class="mainContainer" v-loading="loading">
+    <div class="nav">
+      <el-form :model="searchForm" label-width="130px" :inline="true">
+        <el-form-item label="委托商：">
+          <el-input v-model="searchForm.consignorName" size="mini" placeholder="请输入委托商" />
         </el-form-item>
-        <el-form-item label='供应商：'>
-          <el-input v-model='searchForm.supplierName' size='mini' placeholder='请输入供应商' />
+        <el-form-item label="供应商：">
+          <el-input v-model="searchForm.supplierName" size="mini" placeholder="请输入供应商" />
         </el-form-item>
-        <el-form-item label='结算类型：'>
-          <el-select v-model='searchForm.settlementType' filterable size='mini'
-                     placeholder='请选择结算类型'>
-            <el-option label='全部' value=''></el-option>
-            <el-option label='港口' :value='0'></el-option>
-            <el-option label='库房' :value='1'></el-option>
+        <el-form-item label="结算类型：">
+          <el-select v-model="searchForm.settlementType" filterable size="mini" placeholder="请选择结算类型">
+            <el-option label="全部" value=""></el-option>
+            <el-option label="港口" :value="0"></el-option>
+            <el-option label="库房" :value="1"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label='港口/库房名称：'>
-          <el-input v-model='searchForm.name' size='mini' placeholder='请输入港口/库房名称' />
+        <el-form-item label="港口/库房名称：">
+          <el-input v-model="searchForm.name" size="mini" placeholder="请输入港口/库房名称" />
         </el-form-item>
-        <el-form-item label='作业类型：'>
-          <el-select v-model='searchForm.workTypeId' filterable size='mini' placeholder='请选择作业类型'>
-            <el-option label='全部' value=''></el-option>
-            <el-option v-for='item in taskTypeOptions' :key='item.id' :label='item.workType'
-                       :value='item.id' />
+        <el-form-item label="作业类型：">
+          <el-select v-model="searchForm.workTypeId" filterable size="mini" placeholder="请选择作业类型">
+            <el-option label="全部" value=""></el-option>
+            <el-option v-for="item in taskTypeOptions" :key="item.id" :label="item.workType" :value="item.id" />
           </el-select>
         </el-form-item>
-        <el-form-item label='台账月：'>
-          <el-input v-model='searchForm.standingBookMonth' size='mini' placeholder='请输入台账月' />
+        <el-form-item label="台账月：">
+          <el-input v-model="searchForm.standingBookMonth" size="mini" placeholder="请输入台账月" />
         </el-form-item>
-        <el-form-item label='品牌：'>
-          <el-input v-model='searchForm.brand' size='mini' placeholder='请输入品牌' />
+        <el-form-item label="品牌：">
+          <el-input v-model="searchForm.brand" size="mini" placeholder="请输入品牌" />
         </el-form-item>
-        <el-form-item label='是否生成台账：'>
-          <el-select v-model='searchForm.isAccount' filterable size='mini' placeholder='请选择是否生成台账'>
-            <el-option label='全部' value=''></el-option>
-            <el-option label='是' value='1'></el-option>
-            <el-option label='否' value='0'></el-option>
+        <el-form-item label="是否生成台账：">
+          <el-select v-model="searchForm.isAccount" filterable size="mini" placeholder="请选择是否生成台账">
+            <el-option label="全部" value=""></el-option>
+            <el-option label="是" value="1"></el-option>
+            <el-option label="否" value="0"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label='是否提交收入调账：' label-width="140px">
-          <el-select v-model='searchForm.isAdjust1' filterable size='mini' placeholder='请选择是否提交调账'>
-            <el-option label='全部' value=''></el-option>
-            <el-option label='是' value='1'></el-option>
-            <el-option label='否' value='0'></el-option>
+        <el-form-item label="是否提交收入调账：" label-width="140px">
+          <el-select v-model="searchForm.isAdjust1" filterable size="mini" placeholder="请选择是否提交调账">
+            <el-option label="全部" value=""></el-option>
+            <el-option label="是" value="1"></el-option>
+            <el-option label="否" value="0"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label='是否提交支出调账：' label-width="140px">
-          <el-select v-model='searchForm.isAdjust2' filterable size='mini' placeholder='请选择是否提交调账'>
-            <el-option label='全部' value=''></el-option>
-            <el-option label='是' value='1'></el-option>
-            <el-option label='否' value='0'></el-option>
+        <el-form-item label="是否提交支出调账：" label-width="140px">
+          <el-select v-model="searchForm.isAdjust2" filterable size="mini" placeholder="请选择是否提交调账">
+            <el-option label="全部" value=""></el-option>
+            <el-option label="是" value="1"></el-option>
+            <el-option label="否" value="0"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item>
-          <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
-          <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
-          <el-button size='small' type='primary' @click='refreshAccount'>刷新台账</el-button>
-          <el-button size='small' type='primary' @click='generateAccount'>生成台账</el-button>
-          <el-button size='small' type='primary' @click='submitReconciliation'>提交调账</el-button>
+          <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
+          <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>
+          <el-button size="small" type="primary" @click="refreshAccount">刷新台账</el-button>
+          <el-button size="small" type="primary" @click="generateAccount">生成台账</el-button>
+          <el-button size="small" type="primary" @click="submitReconciliation">提交调账</el-button>
         </el-form-item>
       </el-form>
     </div>
     <el-row>
-      <el-col :span='24'>
-        <span class='right font-size-14 pointer' style='color:#3388ff'
-              @click='exportData'>导出数据</span>
+      <el-col :span="24">
+        <span class="right font-size-14 pointer" style="color: #3388ff" @click="exportData">导出数据</span>
       </el-col>
     </el-row>
-    <div class='content'>
-      <div class='tableContainer'>
-        <el-table
-          ref='registerTable'
-          v-loading='tableLoading'
-          :data='tableData'
-          style='width: 100%'
-          border
-          :header-cell-style='headerCellStyle'
-          @selection-change="selectionDataChange"
-          :row-style="rowStyle"
-        >
-          <el-table-column type='selection' align='center' min-width='80px' />
-          <el-table-column prop='consignorName' label='委托商' align='center' min-width='240px' />
-          <el-table-column prop='standingBookMonth' label='台账月' align='center' min-width='100px' />
-          <el-table-column prop='settlementType' label='结算类型' align='center' min-width='120px'
-                           :formatter='settlementTypeFormat' />
-          <el-table-column prop='name' label='港口/库房名称' align='center' min-width='200px' />
-          <el-table-column prop='brand' label='品牌' align='center' min-width='100px' />
-          <el-table-column prop='consignorTaskCount' label='委托商作业数量' align='center' min-width='120px' />
-          <el-table-column prop='consignorTaxRate' label='税率(%)' align='center' min-width='100px' />
-          <el-table-column prop='consignorTaxPrice' label='含税费用' align='center' min-width='180px' />
-          <el-table-column prop='consignorSettlementPrice' label='实际结算费用' align='center'
-                           min-width='100px' />
-          <el-table-column prop='consignorPriceDifference' label='差价' align='center'
-                           min-width='100px' />
-          <el-table-column prop='isAdjust1' label='是否提交收入调账' align='center' min-width='100px'>
-            <template slot-scope='scope'>
+    <div class="content">
+      <div class="tableContainer">
+        <el-table ref="registerTable" v-loading="tableLoading" :data="tableData" style="width: 100%" border :header-cell-style="headerCellStyle" @selection-change="selectionDataChange" :row-style="rowStyle">
+          <el-table-column type="selection" align="center" min-width="80px" />
+          <el-table-column prop="consignorName" label="委托商" align="center" min-width="240px" />
+          <el-table-column prop="standingBookMonth" label="台账月" align="center" min-width="100px" />
+          <el-table-column prop="settlementType" label="结算类型" align="center" min-width="120px" :formatter="settlementTypeFormat" />
+          <el-table-column prop="name" label="港口/库房名称" align="center" min-width="200px" />
+          <el-table-column prop="brand" label="品牌" align="center" min-width="100px" />
+          <el-table-column prop="consignorTaskCount" label="委托商作业数量" align="center" min-width="120px" />
+          <el-table-column prop="consignorTaxRate" label="税率(%)" align="center" min-width="100px" />
+          <el-table-column prop="consignorTaxPrice" label="含税费用" align="center" min-width="180px" />
+          <el-table-column prop="consignorSettlementPrice" label="实际结算费用" align="center" min-width="100px" />
+          <el-table-column prop="consignorPriceDifference" label="差价" align="center" min-width="100px" />
+          <el-table-column prop="isAdjust1" label="是否提交收入调账" align="center" min-width="100px">
+            <template slot-scope="scope">
               {{ scope.row.isAdjust1 ? '是' : '否' }}
             </template>
           </el-table-column>
-          <el-table-column prop='srDzdNo' label='收入对账单编号' align='center'
-                           min-width='140px' />
-          <el-table-column prop='srTz1No' label='收入台账编号' align='center'
-                           min-width='140px' />
-          <el-table-column prop='srTz2No' label='收入调账编号' align='center'
-                           min-width='140px' />
-          <el-table-column prop='supplierName' label='供应商' align='center' min-width='180px' />
-          <el-table-column prop='workType' label='作业类型' align='center' min-width='100px' />
-          <el-table-column prop='taskDate' label='作业时间' align='center' min-width='100px' />
-          <el-table-column prop='supplierTaskCount' label='供应商作业数量' align='center' min-width='120px' />
-          <el-table-column prop='supplierTaxRate' label='税率(%)' align='center'
-                           min-width='100px' />
-          <el-table-column prop='supplierTaxPrice' label='含税费用' align='center'
-                           min-width='100px' />
-          <el-table-column prop='supplierSettlementPrice' label='实际结算含税费用' align='center'
-                           min-width='100px' />
-          <el-table-column prop='supplierPriceDifference' label='差价' align='center'
-                           min-width='100px' />
-          <el-table-column prop='isAdjust2' label='是否提交支出调账' align='center' min-width='100px'>
-            <template slot-scope='scope'>
+          <el-table-column label="是否生成收入对账单" align="center" min-width="100px">
+            <template slot-scope="scope">
+              {{ scope.row.srDzdNo ? '是' : '否' }}
+            </template>
+          </el-table-column>
+          <el-table-column prop="srDzdNo" label="收入对账单编号" align="center" min-width="140px" />
+          <el-table-column prop="srTz1No" label="收入台账编号" align="center" min-width="140px" />
+          <el-table-column prop="srTz2No" label="收入调账编号" align="center" min-width="140px" />
+          <el-table-column prop="supplierName" label="供应商" align="center" min-width="180px" />
+          <el-table-column prop="workType" label="作业类型" align="center" min-width="100px" />
+          <el-table-column prop="taskDate" label="作业时间" align="center" min-width="100px" />
+          <el-table-column prop="supplierTaskCount" label="供应商作业数量" align="center" min-width="120px" />
+          <el-table-column prop="supplierTaxRate" label="税率(%)" align="center" min-width="100px" />
+          <el-table-column prop="supplierTaxPrice" label="含税费用" align="center" min-width="100px" />
+          <el-table-column prop="supplierSettlementPrice" label="实际结算含税费用" align="center" min-width="100px" />
+          <el-table-column prop="supplierPriceDifference" label="差价" align="center" min-width="100px" />
+          <el-table-column prop="isAdjust2" label="是否提交支出调账" align="center" min-width="100px">
+            <template slot-scope="scope">
               {{ scope.row.isAdjust2 ? '是' : '否' }}
             </template>
           </el-table-column>
-          <el-table-column prop='isAccount' label='是否生成台账' align='center' min-width='100px'>
-            <template slot-scope='scope'>
+          <el-table-column prop="isAccount" label="是否生成台账" align="center" min-width="100px">
+            <template slot-scope="scope">
               {{ scope.row.isAccount ? '是' : '否' }}
             </template>
           </el-table-column>
-          <el-table-column prop='zcDzdNo' label='支出对账单编号' align='center'
-                           min-width='140px' />
-          <el-table-column prop='zcTz1No' label='支出台账编号' align='center'
-                           min-width='140px' />
-          <el-table-column prop='zcTz2No' label='支出调账编号' align='center'
-                           min-width='140px' />
+          <el-table-column label="是否生成支出对账单" align="center" min-width="100px">
+            <template slot-scope="scope">
+              {{ scope.row.zcDzdNo ? '是' : '否' }}
+            </template>
+          </el-table-column>
+          <el-table-column prop="zcDzdNo" label="支出对账单编号" align="center" min-width="140px" />
+          <el-table-column prop="zcTz1No" label="支出台账编号" align="center" min-width="140px" />
+          <el-table-column prop="zcTz2No" label="支出调账编号" align="center" min-width="140px" />
         </el-table>
       </div>
-      <div class='paginationContainer'>
-        <el-pagination
-          background
-          :page-sizes='[10, 20, 30, 40]'
-          layout='total, sizes, prev, pager, next, jumper'
-          :total='total'
-          @size-change='contractSizeChange'
-          @current-change='contractCurrentChange'
-          :current-page.sync='searchForm.page'
-          :page-size='searchForm.rows'
-        />
+      <div class="paginationContainer">
+        <el-pagination background :page-sizes="[10, 20, 30, 40]" layout="total, sizes, prev, pager, next, jumper" :total="total" @size-change="contractSizeChange" @current-change="contractCurrentChange" :current-page.sync="searchForm.page" :page-size="searchForm.rows" />
       </div>
     </div>
     <el-dialog :title="dialogAccoutTitle" :visible.sync="dialogAccoutVisible" width="450px" center top="10vh" @close="dialogAccoutClose" :close-on-click-modal="false">
@@ -162,26 +138,16 @@
       </div>
     </el-dialog>
 
-    <account-and-reconciliation ref='accountAndReconciliation' @getTableData='getTableData' />
+    <account-and-reconciliation ref="accountAndReconciliation" @getTableData="getTableData" />
   </div>
 </template>
 
 <script>
-  import AccountAndReconciliation
-    from '@/views/settle/accountManagement/accountDetails/components/accountAndReconciliation';
-  import {
-    getAccountDetail,
-    getAccountList,
-    refreshAccountList
-  } from '@/service/account';
+  import AccountAndReconciliation from '@/views/settle/accountManagement/accountDetails/components/accountAndReconciliation';
+  import { getAccountDetail, getAccountList, refreshAccountList } from '@/service/account';
   import { getSessionStore } from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
-  import {
-    getTaskType, portWarehouseLedgerGenerate,
-    portWarehouseLedgerList,
-    portWarehouseLedgerRefresh,
-    generateAccountByDifferenceBatch
-  } from '@/service/warehouse';
+  import { getTaskType, portWarehouseLedgerGenerate, portWarehouseLedgerList, portWarehouseLedgerRefresh, generateAccountByDifferenceBatch } from '@/service/warehouse';
 
   export default {
     name: 'accountDetails',
@@ -208,10 +174,10 @@
         tableLoading: false,
         tableData: [],
         headerCellStyle: {
-          'color': '#3B3B3B',
+          color: '#3B3B3B',
           'font-size': '13px',
-          'height': '48px',
-          'background': '#E8E8E8',
+          height: '48px',
+          background: '#E8E8E8',
         },
         total: 0,
         checkTableData: [],
@@ -223,19 +189,15 @@
     },
     mounted() {
       this.defaultSearchForm = JSON.parse(JSON.stringify(this.searchForm));
-    //  this.searchBtn();
+      //  this.searchBtn();
       this.getTaskType();
     },
     methods: {
       async getTaskType() {
-        const {
-          status,
-          message,
-          data,
-        } = await getTaskType();
+        const { status, message, data } = await getTaskType();
         if (status !== 0) return this.$message.warning(message);
         this.taskTypeOptions = [...data['warehouseWork'], ...data['portWork']];
-        console.log(this.taskTypeOptions)
+        console.log(this.taskTypeOptions);
       },
       settlementTypeFormat(r, c, cellValue) {
         switch (cellValue) {
@@ -257,10 +219,7 @@
       // 刷新台账
       async refreshAccount() {
         this.loading = true;
-        const {
-          status,
-          message,
-        } = await portWarehouseLedgerRefresh();
+        const { status, message } = await portWarehouseLedgerRefresh();
         this.loading = false;
         if (status !== 0) return this.$message.warning(message);
         this.$message.success(message);
@@ -269,10 +228,7 @@
       },
       // 生成台账
       async generateAccount() {
-        const {
-          status,
-          message,
-        } = await getAccountDetail({
+        const { status, message } = await getAccountDetail({
           standingBookMonth: this.searchForm.standingBookMonth,
           waybillNo: this.searchForm.waybillNo,
           frameNumber: this.searchForm.frameNumber,
@@ -282,7 +238,7 @@
           isAdjust2: this.searchForm.isAdjust2,
           brandName: this.searchForm.brandName,
           typeStr: this.searchForm.typeStr,
-          isContactPrice: this.searchForm.isContactPrice
+          isContactPrice: this.searchForm.isContactPrice,
         });
         if (status !== 0) return this.$message.warning(message);
         this.$message.success(message);
@@ -345,7 +301,7 @@
         try {
           const { status, message } = await generateAccountByDifferenceBatch({
             submitType: this.submitType,
-            standingBookMonth: this.searchForm.standingBookMonth
+            standingBookMonth: this.searchForm.standingBookMonth,
           });
           if (status !== 0) {
             this.$message.warning(message);
@@ -363,21 +319,17 @@
       //取消
       cancel() {
         this.dialogAccoutVisible = false;
-        this.submitType = ''
+        this.submitType = '';
       },
       dialogAccoutClose() {
         this.dialogAccoutVisible = false;
-        this.submitType = ''
+        this.submitType = '';
       },
 
       // 获取表格数据
       async getTableData() {
         this.tableLoading = true;
-        const {
-          data,
-          status,
-          message,
-        } = await portWarehouseLedgerList(this.searchForm);
+        const { data, status, message } = await portWarehouseLedgerList(this.searchForm);
         this.tableLoading = false;
         if (status !== 0) return this.$message.warning(message);
         this.tableData = data.records;
@@ -407,8 +359,7 @@
   };
 </script>
 
-
-<style lang='scss' scoped>
+<style lang="scss" scoped>
   .mainContainer {
     width: 100%;
     padding: 20px 15px 0 15px;
