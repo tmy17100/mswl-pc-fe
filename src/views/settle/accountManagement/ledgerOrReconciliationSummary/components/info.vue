@@ -145,6 +145,9 @@
           this.searchForm.submitType = 1;
           this.from.submitType = 1;
         }
+        this.searchForm.standingBookMonth = '';
+        this.searchForm.consignorName = '';
+        this.searchForm.supplierName = '';
         this.searchForm.ledgerNumber = ledgerNumber;
         this.searchForm.title = title;
         this.searchForm.summaryId = rowId;
@@ -402,28 +405,16 @@
             {
               ...this.from,
               number: this.searchForm.ledgerNumber,
-              title: this.searchForm.title === null ? '': this.searchForm.title
+              title: this.searchForm.title === null ? '' : this.searchForm.title,
             },
             '财务台账汇总表',
           );
         } else if (this.plate === 2) {
-          const {
-            standingBookMonth,
-            consignorName,
-            supplierName,
-            summaryId } = this.from;
-          window.location.href = `${baseUrl}/platform/settlement/portAndWarehouse/accountCollect/export?access_token=${token}&standingBookMonth=${standingBookMonth}&consignorName=${consignorName}&supplierName=${supplierName}&summaryId=${summaryId}&number=${this.searchForm.ledgerNumber}&title=${this.searchForm.title === null ? '':this.searchForm.title}`;
+          const { standingBookMonth, consignorName, supplierName, summaryId } = this.from;
+          window.location.href = `${baseUrl}/platform/settlement/portAndWarehouse/accountCollect/export?access_token=${token}&standingBookMonth=${standingBookMonth}&consignorName=${consignorName}&supplierName=${supplierName}&summaryId=${summaryId}&number=${this.searchForm.ledgerNumber}&title=${this.searchForm.title === null ? '' : this.searchForm.title}`;
         } else {
-          const {
-            standingBookMonth,
-            consignorName,
-            supplierName,
-            actualSbm,
-            submitType,
-            summaryId,
-            ledgerNumber,
-            title } = this.searchForm;
-          window.location.href = `${baseUrl}/platform/settlement/accountCollect/countExportXls?access_token=${token}&standingBookMonth=${standingBookMonth}&consignorName=${consignorName}&supplierName=${supplierName}&actualSbm=${actualSbm}&submitType=${submitType}&summaryId=${summaryId}&number=${ledgerNumber}&title=${title === null ? '':title}`;
+          const { standingBookMonth, consignorName, supplierName, actualSbm, submitType, summaryId, ledgerNumber, title } = this.searchForm;
+          window.location.href = `${baseUrl}/platform/settlement/accountCollect/countExportXls?access_token=${token}&standingBookMonth=${standingBookMonth}&consignorName=${consignorName}&supplierName=${supplierName}&actualSbm=${actualSbm}&submitType=${submitType}&summaryId=${summaryId}&number=${ledgerNumber}&title=${title === null ? '' : title}`;
         }
       },
     },

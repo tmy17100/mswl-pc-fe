@@ -96,7 +96,7 @@
 
 <script>
   import { deleteTheLedgerCode, editTheLedgerCode, pageSbmCountList, pushOne, deleteAccount, detele2 } from '@/service/account';
-  import Info from './components/info';
+  import Info from './components/info.vue';
   import ImportStatement from '@/views/settle/entrust/components/import-statement.vue';
   import { getSessionStore } from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
