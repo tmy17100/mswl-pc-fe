@@ -283,7 +283,7 @@
                 <el-col :span='24'>
                   <el-form-item label='供应商：' prop='entrust'>
                     <el-select v-model='modifyData.entrust' style='width:100%' value-key='id'
-                               filterable size='small' placeholder='请选择供应商'>
+                               filterable size='small' placeholder='请选择供应商' @change="getContract">
                       <el-option v-for='item in consignorOption' :key='item.id' :label='item.name'
                                  :value='item'></el-option>
                     </el-select>
@@ -329,14 +329,14 @@
                           <span class='set-up' @click='priceSetBtn'>设置</span>
                         </el-col>
                       </el-row>
-                      <el-row v-if='modifyData.companyName||modifyData.codeNumber'>
-                        <el-col :span='12'>
-                          <span class='item-span'>合同名称：{{ modifyData.companyName }}</span>
-                        </el-col>
-                        <el-col :span='12'>
-                          <span class='item-span'>合同编号：{{ modifyData.codeNumber }}</span>
-                        </el-col>
-                      </el-row>
+<!--                      <el-row v-if='modifyData.companyName||modifyData.codeNumber'>-->
+<!--                        <el-col :span='12'>-->
+<!--                          <span class='item-span'>合同名称：{{ modifyData.companyName }}</span>-->
+<!--                        </el-col>-->
+<!--                        <el-col :span='12'>-->
+<!--                          <span class='item-span'>合同编号：{{ modifyData.codeNumber }}</span>-->
+<!--                        </el-col>-->
+<!--                      </el-row>-->
                     </el-form-item>
                   </el-col>
                 </el-row>
@@ -375,6 +375,22 @@
                         @change='timeChange'
                       >
                       </el-date-picker>
+                    </el-form-item>
+                  </el-col>
+                </el-row>
+              </div-border>
+            </div>
+            <div>
+              <div-border label="合同设置" style='padding: 29px 20px'>
+                <el-row>
+                  <el-col :span='24'>
+                    <el-form-item label='合同：' prop='contract'>
+                      <el-select v-model="modifyData.contract" filterable style="width: 100%" size="small"
+                                 placeholder="请选择合同" value-key="id">
+                        <el-option
+                          v-for="item in contractOption" :key="item.id" :label="item.contractName"
+                          :value="item"></el-option>
+                      </el-select>
                     </el-form-item>
                   </el-col>
                 </el-row>
@@ -424,56 +440,56 @@
           </el-form-item>
         </el-form>
       </div-border>
-      <div-border :is-need='true' v-if='priceSetForm.type!=0' label='选择合同'
-                  style='padding: 29px 20px'>
-        <div class='nav'>
-          <div class='navContainer'>
-            <p>合同编号：</p>
-            <el-input v-model='condition.codeNumber' size='mini' style='width:150px'
-                      placeholder='请输入合同编号' />
-          </div>
-          <div class='navContainer'>
-            <p>合同名称：</p>
-            <el-input v-model='condition.contractName' size='mini' style='width:150px'
-                      placeholder='请输入合同名称' />
-          </div>
-          <div class='navContainer'>
-            <p>签约单位：</p>
-            <el-input v-model='condition.companyName' size='mini' style='width:150px'
-                      placeholder='请输入签约单位' />
-          </div>
-          <div class='navBtn'>
-            <el-button size='small' class='searchBtn' @click='_contractPageList'>查询</el-button>
-            <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
-          </div>
-        </div>
-        <el-table :data='contractData' highlight-current-row border ref='contractTable'
-                  @current-change='contractChange' v-loading='contractLoad'
-                  :header-cell-style="{color:'#3B3B3B','font-weight':'700','padding':'0px','font-size':'13px',height:'35px',background:'#E8E8E8',}"
-                  :cell-style="{ color:'#7F7F7F','font-size':'13px' }">
-          <el-table-column type='index' width='50' />
-          <el-table-column property='codeNumber' label='合同编号' min-width='150' align='center' />
-          <el-table-column property='contractName' label='合同名称' min-width='150' align='center' />
-          <el-table-column property='typeName' label='合同类型' min-width='100' align='center' />
-          <el-table-column property='companyName' label='签约单位' min-width='150' align='center' />
-          <el-table-column property='startDate' label='开始日期' min-width='100' :formatter='getDate'
-                           align='center' />
-          <el-table-column property='endDate' label='结束日期' min-width='100' :formatter='getDate'
-                           align='center' />
-        </el-table>
-        <div style='margin-top: 20px'>
-          <el-pagination
-            background
-            :page-sizes='[10, 20, 30, 40]'
-            layout='total, sizes, prev, pager, next, jumper'
-            :total='total'
-            @size-change='contractSizeChange'
-            @current-change='contractCurrentChange'
-            :current-page.sync='page'
-            :page-size='rows'
-          />
-        </div>
-      </div-border>
+<!--      <div-border :is-need='true' v-if='priceSetForm.type!=0' label='选择合同'-->
+<!--                  style='padding: 29px 20px'>-->
+<!--        <div class='nav'>-->
+<!--          <div class='navContainer'>-->
+<!--            <p>合同编号：</p>-->
+<!--            <el-input v-model='condition.codeNumber' size='mini' style='width:150px'-->
+<!--                      placeholder='请输入合同编号' />-->
+<!--          </div>-->
+<!--          <div class='navContainer'>-->
+<!--            <p>合同名称：</p>-->
+<!--            <el-input v-model='condition.contractName' size='mini' style='width:150px'-->
+<!--                      placeholder='请输入合同名称' />-->
+<!--          </div>-->
+<!--          <div class='navContainer'>-->
+<!--            <p>签约单位：</p>-->
+<!--            <el-input v-model='condition.companyName' size='mini' style='width:150px'-->
+<!--                      placeholder='请输入签约单位' />-->
+<!--          </div>-->
+<!--          <div class='navBtn'>-->
+<!--            <el-button size='small' class='searchBtn' @click='_contractPageList'>查询</el-button>-->
+<!--            <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>-->
+<!--          </div>-->
+<!--        </div>-->
+<!--        <el-table :data='contractData' highlight-current-row border ref='contractTable'-->
+<!--                  @current-change='contractChange' v-loading='contractLoad'-->
+<!--                  :header-cell-style="{color:'#3B3B3B','font-weight':'700','padding':'0px','font-size':'13px',height:'35px',background:'#E8E8E8',}"-->
+<!--                  :cell-style="{ color:'#7F7F7F','font-size':'13px' }">-->
+<!--          <el-table-column type='index' width='50' />-->
+<!--          <el-table-column property='codeNumber' label='合同编号' min-width='150' align='center' />-->
+<!--          <el-table-column property='contractName' label='合同名称' min-width='150' align='center' />-->
+<!--          <el-table-column property='typeName' label='合同类型' min-width='100' align='center' />-->
+<!--          <el-table-column property='companyName' label='签约单位' min-width='150' align='center' />-->
+<!--          <el-table-column property='startDate' label='开始日期' min-width='100' :formatter='getDate'-->
+<!--                           align='center' />-->
+<!--          <el-table-column property='endDate' label='结束日期' min-width='100' :formatter='getDate'-->
+<!--                           align='center' />-->
+<!--        </el-table>-->
+<!--        <div style='margin-top: 20px'>-->
+<!--          <el-pagination-->
+<!--            background-->
+<!--            :page-sizes='[10, 20, 30, 40]'-->
+<!--            layout='total, sizes, prev, pager, next, jumper'-->
+<!--            :total='total'-->
+<!--            @size-change='contractSizeChange'-->
+<!--            @current-change='contractCurrentChange'-->
+<!--            :current-page.sync='page'-->
+<!--            :page-size='rows'-->
+<!--          />-->
+<!--        </div>-->
+<!--      </div-border>-->
     </el-dialog>
     <!-- 阶梯 -->
     <el-dialog title='新增水路价格' :visible.sync='dialogShow' width='723px' @close='waterPriceAddClose'
@@ -583,6 +599,7 @@
             end_address_name: '',
           },
           entrust: '',  // 供应商
+          contract: '',//合同
           startTime: '',  // 有效期始
           endTime: '',   // 结束时间
           model: '',  // 适配车型
@@ -595,6 +612,7 @@
           priceBasicsLadders: [],  // 阶梯
           estimatePrice: '',   // 预估价
         },
+        contractOption: [],
         //总数据条数
         total: 0,
         //当前页数
@@ -655,6 +673,11 @@
           entrust: {
             required: true,
             message: '请选择供应商',
+            trigger: 'blur',
+          },
+          contract: {
+            required: true,
+            message: '请选择合同',
             trigger: 'blur',
           },
         },
@@ -722,7 +745,7 @@
       },
       // 修改默认数据
       async getRevise() {
-        this.formLoading = true;
+        this.formLoading = true
         let modelList = [];
         if (this.dataD.data.carModelList && this.dataD.data.carModelList.length > 0) {
           this.dataD.data.carModelList.forEach(item => {
@@ -733,6 +756,11 @@
         if (this.dataD.data.priceBasicsLadders && this.dataD.data.priceBasicsLadders.length > 0) {
           this.dataD.data.priceBasicsLadders.sort(this.compare('sort'));
         }
+        let json  = {
+          id: this.dataD.data.contractId,
+          contractName :this.dataD.data.contractName
+        }
+        this.contractOption.push(json)
         this.modifyData = {
           id: this.dataD.data.id,
           startTime: formatDateTime(this.dataD.data.startDate, 'yyyy-mm-dd hh:ii:ss'),
@@ -750,6 +778,7 @@
             id: this.dataD.data.waterwayId,
             name: this.dataD.data.waterwayName,
           },  // 供应商
+          contract: json,//合同
           model: modelList,  // 适配车型
           taxRate: this.dataD.data.taxRate,    // 税率
           priceType: this.dataD.data.contractType == 2 ? '3' : this.dataD.data.contractType == 1 ? '1' : this.dataD.data.contractType == 0 ? '2' : '',    // 结算类型
@@ -761,6 +790,7 @@
           codeNumber: this.dataD.data.contractCode,    // 合同编号
           estimatePrice: this.dataD.data.estimatePrice,   // 预估价
         };
+        await this._contractPageList()
         let res = await publicSelectLine({ type: 2 });
         if (res.status !== 0) return this.$message.error(res.message);
         this.lineOption = res.data;
@@ -827,28 +857,31 @@
       init() {
         this.uploadUrl = baseUrl + '/web/attachment/upload';
       },
-
+      getContract(val){
+        this.modifyData.contract = ''
+        this._contractPageList(val)
+      },
       // 选择合同 —— 分页查询
       async _contractPageList() {
         let obj = {
-          ...this.condition,
+          // ...this.condition,
           id: this.modifyData.entrust.id,
-          page: this.page,
-          rows: this.rows,
+          // page: this.page,
+          // rows: this.rows,
         };
         this.contractLoad = true;
         let res = await contractPageList(obj);
         this.contractLoad = false;
         if (res.status !== 0) return this.$message.error(res.message);
-        this.contractData = res.data.records;
-        this.total = res.data.total || 0;
-        if (this.modifyData.companyId && this.contractData.length > 0) {
-          this.contractData.forEach(item => {
-            if (item.id == this.modifyData.companyId) {
-              this.$refs.contractTable.setCurrentRow(item);
-            }
-          });
-        }
+        this.contractOption = res.data.records;
+        // this.total = res.data.total || 0;
+        // if (this.modifyData.companyId && this.contractData.length > 0) {
+        //   this.contractData.forEach(item => {
+        //     if (item.id == this.modifyData.companyId) {
+        //       this.$refs.contractTable.setCurrentRow(item);
+        //     }
+        //   });
+        // }
       },
       // 重置
       resetBtn() {
@@ -878,8 +911,8 @@
           price: this.modifyData.price ? this.modifyData.price : '',
           conType: this.modifyData.conType || '',
         };
-        this.selectContract = '';
-        this._contractPageList();
+        // this.selectContract = '';
+        // this._contractPageList();
         this.priceSetVisible = true;
       },
       // 结算价格设置 —— 确认
@@ -997,6 +1030,7 @@
               endTime,
               line,
               entrust,
+              contract,
               priceType,
               companyId,
               taxRate,
@@ -1008,13 +1042,13 @@
             if (priceType != 3 && (!price || price == '') && (!estimatePrice || estimatePrice == '')) {
               return this.$message.warning('结算价格与预估价格至少有一个值！');
             }
-            this.loading = true;
             if (this.dataD.showNumber === 1) {
+              this.loading = true;
               let obj = {
                 lineId: line.id,
                 waterwayId: entrust.id,
                 waterwayName: entrust.name,
-                contractId: companyId,
+                contractId: contract.id,
                 startDate: startTime,
                 endDate: endTime,
                 taxRate: taxRate,
@@ -1032,18 +1066,19 @@
                   };
                 }),
               };
-              let res = await waterwayLineAdd(obj);
               this.loading = false;
+              let res = await waterwayLineAdd(obj);
               if (res.status !== 0) return this.$message.error(res.message);
               this.$message.success(res.message);
             } else {
+              this.loading = true;
               //修改
               let obj = {
                 id: this.modifyData.id,
                 lineId: line.id,
                 waterwayId: entrust.id,
                 waterwayName: entrust.name,
-                contractId: companyId,
+                contractId: contract.id,
                 startDate: startTime,
                 endDate: endTime,
                 taxRate: taxRate,
@@ -1077,8 +1112,8 @@
                 //   }),
                 // }],
               };
-              let res = await waterwayLineUpdate(obj);
               this.loading = false;
+              let res = await waterwayLineUpdate(obj);
               if (res.status !== 0) return this.$message.error(res.message);
               this.$message.success(res.message);
             }
@@ -1102,6 +1137,7 @@
             end_address_name: '',
           },
           entrust: '',  // 供应商
+          contract: '',//合同
           startTime: '',  // 有效期始
           endTime: '',   // 结束时间
           model: '',  // 适配车型

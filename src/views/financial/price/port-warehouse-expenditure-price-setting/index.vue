@@ -53,6 +53,9 @@
               :value="item.value" />
           </el-select>
         </el-form-item>
+        <el-form-item label="录入人员:">
+          <el-input placeholder="请输入录入人员" size="mini" v-model="searchForm.createByName"></el-input>
+        </el-form-item>
         <el-form-item>
           <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
           <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>
@@ -341,6 +344,7 @@
         },
         searchForm: {
           contractType: '',
+          createByName: '',
           status: '',
           page: 1,
           rows: 10,

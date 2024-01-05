@@ -26,9 +26,19 @@
           <el-col :span='12'>
             <el-form-item label='供应商：' prop='supplierId'>
               <el-select v-model='form.supplierId' size='mini' filterable style='width:100%'
-                         placeholder='请选择供应商' value-key='id'>
+                         placeholder='请选择供应商' value-key='id' @change="nameChange">
                 <el-option v-for='item in supplierOptions' :key='item.id'
                            :label='item.name' :value='item' />
+              </el-select>
+            </el-form-item>
+          </el-col>
+          <el-col :span='12'>
+            <el-form-item label='合同：' prop='contract'>
+              <el-select v-model="form.contract" filterable style="width: 100%" size="mini"
+                         placeholder="请选择合同" value-key="id">
+                <el-option
+                  v-for="item in contractOption" :key="item.id" :label="item.contractName"
+                  :value="item.id"></el-option>
               </el-select>
             </el-form-item>
           </el-col>
@@ -95,19 +105,19 @@
                   <span class='set-up' @click='priceSetBtn'>设置</span>
                 </el-col>
               </el-row>
-              <el-row
-                v-if='this.dialogForm.selectContract.companyName || this.dialogForm.selectContract.codeNumber'>
-                <el-col :span='12'>
-                  <span class='item-span'>
-                    合同名称：{{ this.dialogForm.selectContract.companyName }}
-                  </span>
-                </el-col>
-                <el-col :span='12'>
-                  <span class='item-span'>
-                    合同编号：{{ this.dialogForm.selectContract.codeNumber }}
-                  </span>
-                </el-col>
-              </el-row>
+<!--              <el-row-->
+<!--                v-if='this.dialogForm.selectContract.companyName || this.dialogForm.selectContract.codeNumber'>-->
+<!--                <el-col :span='12'>-->
+<!--                  <span class='item-span'>-->
+<!--                    合同名称：{{ this.dialogForm.selectContract.companyName }}-->
+<!--                  </span>-->
+<!--                </el-col>-->
+<!--                <el-col :span='12'>-->
+<!--                  <span class='item-span'>-->
+<!--                    合同编号：{{ this.dialogForm.selectContract.codeNumber }}-->
+<!--                  </span>-->
+<!--                </el-col>-->
+<!--              </el-row>-->
             </el-form-item>
           </el-col>
         </el-row>
@@ -134,6 +144,7 @@
     portWarehouseSupplierPriceSettingAdd,
     portWarehouseSupplierPriceSettingUpdate,
   } from '@/service/warehouse';
+  import {contractPageList} from "@/service/financial";
 
   export default {
     name: 'portWarehouseExpenditurePriceSettingForm',
@@ -157,13 +168,22 @@
           supplierId:{
             id: '',
             name: ''
-          }
+          },
+          contract: '',//合同
         },
+        contractOption: [],
         rules: {
           supplierId: [
             {
               required: true,
               message: '请选择供应商',
+              trigger: 'blur',
+            },
+          ],
+          contract: [
+            {
+              required: true,
+              message: '请选择合同',
               trigger: 'blur',
             },
           ],
@@ -241,6 +261,19 @@
       this.defaultDialogForm = JSON.parse(JSON.stringify(this.dialogForm));
     },
     methods: {
+      nameChange(val) {
+        this.form.contract = ''
+        this._contractPageList(val);
+      },
+      // 合同设置 —— 分页查询
+      async _contractPageList() {
+        let obj = {
+          companyName: this.form.supplierId.name,
+        };
+        let res = await contractPageList(obj);
+        if (res.status !== 0) return this.$message.error(res.message);
+        this.contractOption = res.data.records;
+      },
       selectAll() {
         this.form.brandIdList = [];
         if (this.checked) {
@@ -256,7 +289,7 @@
       },
       selectedChange(dialogForm) {
         this.dialogForm = dialogForm;
-        this.form.contractId = dialogForm.selectContract.id;
+        // this.form.contractId = dialogForm.selectContract.id;
         switch (dialogForm.type) {
           case 1:
             this.form.contractPrice = dialogForm.price;
@@ -327,19 +360,24 @@
         if (row) this.rowFormat(row);
         this.dialogVisible = true;
       },
-      rowFormat(row) {
+      async rowFormat(row) {
         this.form = row
+        this.form.contract = row.contractId
         this.form.supplierId = row.supplierName;
         this.form.nameId = row.name
         this.form.date = [row.startDate, row.endDate];
         this.dialogForm = {
           type: row.estimatePrice ? 0 : row.contractPrice ? 1 : 2,
           price: row.contractPrice || row.preparePrice || row.estimatePrice,
-          selectContract: {
-            companyName: row.companyName,
-            codeNumber: row.codeNumber,
-          },
+          // selectContract: {
+          //   companyName: row.companyName,
+          //   codeNumber: row.codeNumber,
+          // },
         };
+        let obj = {companyName: this.form.supplierId,};
+        let res = await contractPageList(obj);
+        if (res.status !== 0) return this.$message.error(res.message);
+        this.contractOption = res.data.records;
       },
       dialogClose() {
         this.dialogVisible = false;
@@ -372,7 +410,7 @@
                 supplierName: this.form.supplierId.name,
                 contractPrice:  this.form.contractPrice,
                 preparePrice: this.form.preparePrice,
-                contractId: this.form.contractId,
+                contractId: this.form.contract,
                 brandIds: this.form.brandIdList.join(','),
                 startDate: this.form.date[0],
                 endDate: this.form.date[1],
@@ -390,7 +428,7 @@
                 estimatePrice: this.form.estimatePrice,
                 contractPrice:  this.form.contractPrice,
                 preparePrice: this.form.preparePrice,
-                contractId: this.form.contractId,
+                contractId: this.form.contract,
                 supplierId: this.form.supplierId.id,
                 brandIds: this.form.brandIdList.join(','),
                 startDate: this.form.date[0],

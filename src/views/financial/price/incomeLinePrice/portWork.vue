@@ -40,6 +40,10 @@
             :value="item.value" />
         </el-select>
       </div>
+      <div class="navContainer" style="width: 230px">
+        <p>录入人员：</p>
+        <el-input v-model="queryParams.createByName" size="mini" style="width: 150px" placeholder="请输入录入人员" />
+      </div>
       <div class="navBtn">
         <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
         <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>
@@ -363,7 +367,8 @@
                     size="mini"
                     style="width: 100%"
                     placeholder="请选择供应商"
-                    value-key="id">
+                    value-key="id"
+                  @change="getContract">
                     <el-option
                       v-for="item in nameOption"
                       :key="item.id"
@@ -440,24 +445,36 @@
           </div-border>
           <div-border label="合同设置" divStyle="margin-top: 10px">
             <el-row>
-              <el-col :span="24">
-                <el-form-item label="合同设置：">
-                  <el-row>
-                    <el-col :span="12">
-                      <span class="set-up" @click="contractBtn">设置</span>
-                    </el-col>
-                  </el-row>
-                  <el-row v-if="companyData.companyName || companyData.codeNumber">
-                    <el-col :span="24">
-                      <span class="item-span">合同名称：{{ companyData.companyName }}</span>
-                    </el-col>
-                    <el-col :span="15">
-                      <span class="item-span">合同编号：{{ companyData.codeNumber }}</span>
-                    </el-col>
-                  </el-row>
+              <el-col :span='24'>
+                <el-form-item label='合同：' prop='contract' style="margin-top: 15px">
+                  <el-select v-model="companyData.contract" filterable style="width: 100%" size="small"
+                             placeholder="请选择合同" value-key="id">
+                    <el-option
+                      v-for="item in contractOption" :key="item.id" :label="item.contractName"
+                      :value="item"></el-option>
+                  </el-select>
                 </el-form-item>
               </el-col>
             </el-row>
+<!--            <el-row>-->
+<!--              <el-col :span="24">-->
+<!--                <el-form-item label="合同设置：">-->
+<!--                  <el-row>-->
+<!--                    <el-col :span="12">-->
+<!--                      <span class="set-up" @click="contractBtn">设置</span>-->
+<!--                    </el-col>-->
+<!--                  </el-row>-->
+<!--                  <el-row v-if="companyData.companyName || companyData.codeNumber">-->
+<!--                    <el-col :span="24">-->
+<!--                      <span class="item-span">合同名称：{{ companyData.companyName }}</span>-->
+<!--                    </el-col>-->
+<!--                    <el-col :span="15">-->
+<!--                      <span class="item-span">合同编号：{{ companyData.codeNumber }}</span>-->
+<!--                    </el-col>-->
+<!--                  </el-row>-->
+<!--                </el-form-item>-->
+<!--              </el-col>-->
+<!--            </el-row>-->
           </div-border>
           <div-border label="费用设置" divStyle="padding:10px 10px 10px">
             <el-row>
@@ -639,6 +656,7 @@
           status: '',
           departurePort: '',
           arrivePort: '',
+          createByName: '',
           rows: 10,
           page: 1,
         },
@@ -678,10 +696,12 @@
             id: '',
             name: '',
           },
+          contract: '',
           companyId: '', // 合同id
           companyName: '', // 合同名称
           codeNumber: '', // 合同编号
         },
+        contractOption: [],
 
         // 表单验证
         rules: {
@@ -689,6 +709,13 @@
             {
               required: true,
               message: '请选择供应商',
+              trigger: 'change',
+            },
+          ],
+          contract:[
+            {
+              required: true,
+              message: '请选择合同',
               trigger: 'change',
             },
           ],
@@ -811,27 +838,31 @@
       this.uploadUrl = getImport('/platform/price/portIntercept/batchImport');
     },
     methods: {
+      getContract(val){
+        this.companyData.contract = ''
+        this._contractPageList(val)
+      },
       // 合同设置 —— 分页查询
       async _contractPageList() {
         let obj = {
-          ...this.addData,
-          page: this.page,
-          rows: this.rows,
+          // ...this.addData,
+          // page: this.page,
+          // rows: this.rows,
           id: this.companyData.name.id,
         };
         this.contractLoad = true;
         let res = await contractPageList(obj);
         this.contractLoad = false;
         if (res.status !== 0) return this.$message.error(res.message);
-        this.contractData = res.data.records;
-        this.total = res.data.total || 0;
-        if (this.companyData.companyId && this.addData.length > 0) {
-          this.addData.forEach(item => {
-            if (item.id === this.companyData.companyId) {
-              this.$refs.contractTable.setCurrentRow(item);
-            }
-          });
-        }
+        this.contractOption = res.data.records;
+        // this.total = res.data.total || 0;
+        // if (this.companyData.companyId && this.addData.length > 0) {
+        //   this.addData.forEach(item => {
+        //     if (item.id === this.companyData.companyId) {
+        //       this.$refs.contractTable.setCurrentRow(item);
+        //     }
+        //   });
+        // }
       },
       //合同设置-重置
       resetContractBtn() {
@@ -974,7 +1005,7 @@
               return this.$message.warning('装车费、卸车费、过驳费、转船费至少要有一个！');
             }
             const obj = {
-              contractId: this.companyData.companyId,
+              contractId: this.companyData.contract.id,
               supplierId: this.companyData.name.id,
               startDate: this.companyData.start,
               endDate: this.companyData.end,
@@ -1156,6 +1187,10 @@
             id: res.data.lineId,
             line_name: res.data.lineName,
           },
+          contract:{
+            id: res.data.contractId,
+            contractName: res.data.contractName,
+          },
           start: res.data.startDate,
           end: res.data.endDate,
           isLoad: res.data.isLoading,
@@ -1163,6 +1198,8 @@
           refute: res.data.isExchange,
           isExchangeShip: res.data.isExchangeShip,
         };
+        console.log(this.companyData)
+        await this._contractPageList()
         this.dialogVisible = true;
       },
       // 查询

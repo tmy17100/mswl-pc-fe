@@ -50,8 +50,8 @@
             <el-option label="已失效" value="2"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="录入人员:" v-if="false">
-          <el-input placeholder="请输入录入人员" size="mini" v-model="form.contractName"></el-input>
+        <el-form-item label="录入人员:">
+          <el-input placeholder="请输入录入人员" size="mini" v-model="form.createByName"></el-input>
         </el-form-item>
         <el-form-item>
           <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
@@ -269,10 +269,10 @@
                 </el-button>
                 <el-button
                   v-if="scope.row.status === 0 || scope.row.status === 1"
-                  :loading="editBtnLoading"
+                  :loading="scope.row.editBtnLoading"
                   size="mini"
                   type="primary"
-                  @click="changeClick(scope.row.id, scope.row.status, scope.row.createByName)"
+                  @click="changeClick(scope.row.id, scope.row.status, scope.row.createByName,scope.row)"
                   class="yellow-bg">
                   {{ scope.row.status === 0 ? '修改' : '修改车型' }}
                 </el-button>
@@ -849,6 +849,7 @@
           endAddressName: '', //起运地
           customerCarName: '', //交车地
           transportType: '',
+          createByName: '',// 录入人员
           status: '',
           page: 1,
           rows: 10,
@@ -1153,8 +1154,8 @@
         });
       },
       // 修改
-      async changeClick(id, type, createByName) {
-        this.editBtnLoading = true;
+      async changeClick(id, type, createByName,row) {
+        row.editBtnLoading = true;
         this.editType = type;
         let res = await lineConfigDetail(id);
         if (res.status !== 0) return this.$message.error(res.message);
@@ -1167,7 +1168,7 @@
           this.$refs.LinePriceAdd.getDetail();
         });
         this.addType = false;
-        this.editBtnLoading = false;
+        row.editBtnLoading = false;
         this.addflag = true;
 
       },

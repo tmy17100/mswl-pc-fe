@@ -33,6 +33,10 @@
           <el-option v-for="item in contractTypeOption" :key="item.label" :label="item.label" :value="item.value" />
         </el-select>
       </div>
+      <div class="navContainer" style="width: 230px">
+        <p>录入人员：</p>
+        <el-input v-model="condition.createByName" size="mini" style="width: 150px" placeholder="请输入录入人员" />
+      </div>
       <div class="navBtn">
         <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
         <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>
@@ -91,7 +95,7 @@
             <template slot-scope="scope">
               <div>
                 <el-button size="mini" class="searchBtn" type="primary" @click="detailClick(scope.row)">详情 </el-button>
-                <el-button size="mini" class="yellow-bg" v-if="scope.row.status === 0 || scope.row.status === 1" :loading="changeLoad" type="primary" @click="changeClick(scope.row, scope.row.status)">
+                <el-button size="mini" class="yellow-bg" v-if="scope.row.status === 0 || scope.row.status === 1" :loading="scope.row.changeLoad" type="primary" @click="changeClick(scope.row, scope.row.status)">
                   {{ !scope.row.status ? '修改' : '修改车型' }}
                 </el-button>
                 <el-button size="mini" v-if="scope.row.status == 0" type="primary" @click="enableClick(scope.row.id)">启用 </el-button>
@@ -252,7 +256,8 @@
             <el-row>
               <el-col v-if="editType === 0">
                 <el-form-item label="港口名称：" style="margin-top: 10px" prop="portName">
-                  <el-select v-model="companyData.portName" size="mini" style="width: 100%" filterable placeholder="请选择港口名称" value-key="id" @change="nameChange">
+                  <el-select v-model="companyData.portName" size="mini" style="width: 100%" filterable placeholder="请选择港口名称"
+                             value-key="id" @change="nameChange">
                     <el-option v-for="item in portOption" :key="item.id" :label="item.supplier_name" :value="item" />
                   </el-select>
                 </el-form-item>
@@ -280,6 +285,20 @@
               <el-col :span="12" v-if="editType === 0">
                 <el-form-item label="结束时间：" prop="end">
                   <el-date-picker v-model="companyData.end" size="mini" type="datetime" style="width: 100%" value-format="yyyy-MM-dd HH:mm:ss" placeholder="请选择有效结束时间" />
+                </el-form-item>
+              </el-col>
+            </el-row>
+          </div-border>
+          <div-border label="合同设置" divStyle="margin-top: 10px">
+            <el-row>
+              <el-col :span='24'>
+                <el-form-item label='合同：' prop='contract' style="margin-top: 15px">
+                  <el-select v-model="companyData.contract" filterable style="width: 100%" size="small"
+                             placeholder="请选择合同" value-key="id" @change="getPortName">
+                    <el-option
+                      v-for="item in contractOption" :key="item.id" :label="item.contractName"
+                      :value="item"></el-option>
+                  </el-select>
                 </el-form-item>
               </el-col>
             </el-row>
@@ -449,7 +468,19 @@
   import { formatDateTime, getSessionStore } from '@/config/mUtils';
   import divBorder from '@/components/divBorder';
   import cascader from '@/components/cascader';
-  import { addStockpiled, reviseStockpiled, stockpiledList, detailsList, enableStockpiled, disableStockpiled, deleteStockpiled, getCarSerieList, getContractInfo, deleteContractInfo } from '@/service/financial';
+  import {
+    addStockpiled,
+    reviseStockpiled,
+    stockpiledList,
+    detailsList,
+    enableStockpiled,
+    disableStockpiled,
+    deleteStockpiled,
+    getCarSerieList,
+    getContractInfo,
+    deleteContractInfo,
+    contractPageList
+  } from '@/service/financial';
   import { supplierPublicSelectPort } from '@/service/vehiclelog';
   import { baseUrl } from '@/config/env';
 
@@ -465,6 +496,7 @@
           // startTime: '', // 有效起始
           status: '', // 状态
           contractType: '', // 类型
+          createByName: '',
         },
         stateOption: [
           {
@@ -518,12 +550,14 @@
         modelOption: [], // 新增/修改弹窗适配车型数据
         modelMap: new Map(), // 型号的map
         brandMap: new Map(), // 品牌的map
+        contractOption: [],// 新增/修改弹窗合同数据
         companyData: {
           portName: '', // 港口名称
           model: '', // 适配车型
           start: '', // 有效期始
           end: '', // 结束时间
           tax: '', // 税率
+          contract: '',//合同
           heapFree: '', // 免堆数量
           heapUnit: '1', // 免堆数量单位
           freeNumLower: '', // 免堆数量
@@ -544,6 +578,13 @@
             {
               required: true,
               message: '请选择港口名称',
+              trigger: 'change',
+            },
+          ],
+          contract: [
+            {
+              required: true,
+              message: '请选择合同',
               trigger: 'change',
             },
           ],
@@ -707,7 +748,6 @@
         return this.checkTableData.includes(row) ? { background: 'rgb(197 226 255)' } : {};
       },
       stateUpdate() {
-        debugger;
         this.companyData.flowType = '';
       },
       addImgClick(field) {
@@ -742,6 +782,7 @@
           // startTime:this.condition.startTime,
           status: this.condition.status,
           contractType: this.condition.contractType,
+          createByName: this.condition.createByName,
           rows: this.size,
           page: this.page,
         });
@@ -809,11 +850,25 @@
       },
       // 港口名称改变
       nameChange(val) {
-        console.log(val);
+        this.companyData.contract = ''
+        this._contractPageList(val);
+      },
+      getPortName(){
+        if(this.companyData.portName === '') return  this.$message.warning('请先选择港口！');
+        this._contractPageList()
+      },
+      // 合同设置 —— 分页查询
+      async _contractPageList() {
+        let obj = {
+          id: this.companyData.portName.supplier_id,
+        };
+        let res = await contractPageList(obj);
+        if (res.status !== 0) return this.$message.error(res.message);
+        this.contractOption = res.data.records;
       },
       // 新增/修改
       addClick() {
-        console.log(this.companyData.model);
+        this.addLoad = true;
         this.$refs.ruleForm.validate(async valid => {
           if (valid) {
             if (!this.bjDate(this.companyData.start, this.companyData.end)) return this.$message.warning('结束时间不得小于开始时间！');
@@ -850,7 +905,6 @@
                 return this.$message.warning('请输入最后一行的结束天数');
               }
             }
-            // this.addLoad = true;
             let obj = {
               id: this.companyData.id || '',
               portName: this.companyData.portName.supplier_name, // 港口名称
@@ -872,6 +926,8 @@
               chargeType: this.companyData.contractType === -1 ? this.companyData.billingUnit : '', // 计费数量单位
               chargePrice: this.companyData.contractType === -1 ? this.companyData.price : '', // 计费单价
               status: this.companyData.status,
+              contractId: this.companyData.contract.id,
+              contractName: this.companyData.contract.contractName,
               contractType: this.companyData.contractType,
               freeNumLower: this.companyData.freeNumLower,
               freeTypeLower: this.companyData.freeTypeLower,
@@ -1040,6 +1096,7 @@
           start: '',
           end: '',
           tax: '',
+          contract: '',
           heapFree: '',
           heapUnit: '1',
           freeNumLower: '',
@@ -1058,11 +1115,11 @@
       // 打开修改弹窗
       async changeClick(row, type) {
         this.editType = type;
-        this.changeLoad = true;
-        this.getPort();
-        this._getCarSerieList();
+        row.changeLoad = true;
+        await this.getPort();
+        await this._getCarSerieList();
         let res = await detailsList(row.id);
-        this.changeLoad = false;
+        row.changeLoad = false;
         if (res.status !== 0) return this.$message.error(res.message);
         let model = [];
         if (res.data.carModelList.length > 0) {
@@ -1070,6 +1127,11 @@
             model.push([item.brandId, item.modelId]);
           });
         }
+        let json  = {
+          id: res.data.contractId,
+          contractName :res.data.contractName
+        }
+        this.contractOption.push(json)
         this.companyData = {
           id: res.data.id,
           status: res.data.status,
@@ -1077,6 +1139,7 @@
             supplier_name: res.data.portName,
             id: res.data.portId,
           }, // 港口名称
+          contract:json, // 合同
           model: model, // 适配车型
           start: res.data.startDate, // 有效期始
           end: res.data.endDate, // 结束时间
@@ -1095,6 +1158,7 @@
           ladderListUpper: res.data.ladderListUpper ? res.data.ladderListUpper : [{ startNum: 0 }],
           ladderListLower: res.data.ladderListLower ? res.data.ladderListLower : [{ startNum: 0 }],
         };
+        console.log(this.companyData)
         this.dialogTitle = '修改港口价格';
         this.dialogVisible = true;
         this.$nextTick(() => {

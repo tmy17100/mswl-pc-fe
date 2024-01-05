@@ -48,6 +48,14 @@
             :value="item.value" />
         </el-select>
       </div>
+      <div class="navContainer" style="width: 230px">
+        <p>录入人员：</p>
+        <el-input
+          v-model="createByName"
+          size="mini"
+          style="width: 150px"
+          placeholder="请输入录入人员" />
+      </div>
       <div class="navBtn">
         <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
         <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>
@@ -171,8 +179,9 @@
                   v-if="scope.row.status == 0 || scope.row.status == 1"
                   size="mini"
                   class="yellow-bg"
+                  :loading="scope.row.changeLoad"
                   type="primary"
-                  @click="changeClick(scope.row.id, scope.row.status)">
+                  @click="changeClick(scope.row.id, scope.row.status,scope.row)">
                   {{ scope.row.status == 0 ? '修改' : '修改车型' }}
                 </el-button>
                 <el-button
@@ -627,6 +636,20 @@
               </el-col>
             </el-row>
           </div-border>
+          <div-border label="合同设置" style='padding: 29px 20px'>
+            <el-row>
+              <el-col :span='24'>
+                <el-form-item label='合同：' prop='contract'>
+                  <el-select v-model="companyData.contract" filterable style="width: 100%" size="small"
+                    placeholder="请选择合同" value-key="id" @change="getContract">
+                    <el-option
+                      v-for="item in contractOption" :key="item.id" :label="item.contractName"
+                      :value="item"></el-option>
+                  </el-select>
+                </el-form-item>
+              </el-col>
+            </el-row>
+          </div-border>
           <div class="btnContainer">
             <el-button size="medium" class="searchBtn" :loading="addLoad" @click="addClick"
               >确定
@@ -798,6 +821,7 @@
   import { publicSelectLine } from '@/service/vehiclelog';
   import { baseUrl } from '@/config/env';
   import { getImport } from '@/service/getIP';
+  import {contractPageList, contractSelectPageList} from "@/service/contract";
   export default {
     components: {
       steps,
@@ -818,6 +842,7 @@
         portIpt: '',
         endport: '',
         modelIpt: '',
+        createByName: '',
         stateIpt: '',
         stateOption: [
           {
@@ -866,12 +891,14 @@
         dialogVisible: false,
         dialogTitle: '',
         addLoad: false,
+        changeLoad: false,
         nameOption: [],
         portOption: [],
         // 线路
         lineOption: [],
         lineData: {},
         modelOption: [],
+        contractOption: [],
         modelMap: new Map(),
         brandMap: new Map(),
         companyData: {},
@@ -965,6 +992,13 @@
             {
               required: true,
               message: '请输入税率',
+              trigger: 'change',
+            },
+          ],
+          contract: [
+            {
+              required: true,
+              message: '请选择合同',
               trigger: 'change',
             },
           ],
@@ -1073,6 +1107,7 @@
           endPort: this.endport,
           customerCarName: this.modelIpt,
           status: this.stateIpt,
+          createByName: this.createByName,
           rows: this.size,
           page: this.page,
         });
@@ -1101,6 +1136,7 @@
         this.endport = '';
         this.modelIpt = '';
         this.stateIpt = '';
+        this.createByName = ''
       },
       // 获取 线路、委托商
       async _oherList() {
@@ -1172,7 +1208,9 @@
             ) {
               return this.$message.error('系统默认装车费、卸车费有并且都不单独结算！');
             }
+            this.addLoad = true;
             const obj = {
+              contractId: this.companyData.contract.id,
               customerId: this.companyData.name,
               // portId:this.companyData.port.id,
               lineId: this.companyData.line.id,
@@ -1204,7 +1242,6 @@
               obj.status = this.companyData.status;
             }
             // return false
-            this.addLoad = true;
             const res =
               this.dialogTitle == '添加港口作业单价'
                 ? await addConsignorOther(obj)
@@ -1221,7 +1258,22 @@
         });
       },
       // 委托商改变
-      nameChange() {},
+      nameChange() {
+        this.companyData.contract = ''
+        this._contractPageList()
+      },
+      getContract(){
+        this.$forceUpdate()
+      },
+      // 选择合同 —— 查询
+      async _contractPageList() {
+        let obj = {
+          id: this.companyData.name,
+        };
+        let res = await contractSelectPageList(obj);
+        if (res.status !== 0) return this.$message.error(res.message);
+        this.contractOption = res.data.records;
+      },
       // 选择适配车型 -- 已选择车型
       selectRemove(item) {
         this.selectCar.splice(this.selectCar.indexOf(item), 1);
@@ -1423,9 +1475,15 @@
         this.editType = type;
         await this._oherList();
         await this._getCarSerieList();
+        await this._contractPageList()
         this.dialogTitle = '修改港口作业单价';
         const res = await getCarSerDetail(id);
         if (res.status !== 0) return this.$message.error(res.message);
+        let json  = {
+          id: res.data.contractId,
+          contractName :res.data.contractName
+        }
+        this.contractOption.push(json)
         this.companyData = {
           ...res.data,
           name: res.data.customerId,
@@ -1434,6 +1492,7 @@
             id: res.data.lineId,
             line_name: res.data.lineName,
           },
+          contract:  json,
           model:
             res.data.carModelList.length > 0
               ? res.data.carModelList.map(r => {

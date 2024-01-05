@@ -33,6 +33,9 @@
             <el-option label="预估" value="2"></el-option>
           </el-select>
         </el-form-item>
+        <el-form-item label="录入人员:">
+          <el-input placeholder="请输入录入人员" size="mini" v-model="form.createByName"></el-input>
+        </el-form-item>
         <el-form-item>
           <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
           <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>
@@ -924,6 +927,7 @@
           waterwayName: '', // 供应商
           startPort: '', // 起始港
           endPort: '', // 交车港
+          createByName: '',
           status: '',
           type: '',
           page: 1,

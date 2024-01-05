@@ -10,10 +10,20 @@
               <el-select v-model='form.customerId' size='mini' filterable style='width:100%'
                          placeholder='请选择委托商' value-key='id' @change="getCustomerId">
                 <el-option v-for='item in customerOptions' :key='item.id'
-                           :label='item.customer_name' :value='item' />
+                           :label='item.customer_name' :value='item'/>
               </el-select>
             </el-form-item>
           </el-col>
+            <el-col :span='12'>
+              <el-form-item label='合同：' prop='contract'>
+                  <el-select v-model="form.contract" filterable style="width: 100%" size="mini"
+                           placeholder="请选择合同" value-key="id"  @change="getContractId">
+                  <el-option
+                    v-for="item in contractOption" :key="item.id" :label="item.contractName"
+                    :value="item.id"></el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
           <el-col :span='12'>
             <el-form-item label='结算类型：' prop='settlementType'>
               <el-select v-model='form.settlementType' size='mini' filterable style='width:100%'
@@ -95,19 +105,19 @@
                   <span class='set-up' @click='priceSetBtn'>设置</span>
                 </el-col>
               </el-row>
-              <el-row
-                v-if='this.dialogForm.selectContract.companyName || this.dialogForm.selectContract.codeNumber'>
-                <el-col :span='12'>
-                  <span class='item-span'>
-                    合同名称：{{ this.dialogForm.selectContract.companyName }}
-                  </span>
-                </el-col>
-                <el-col :span='12'>
-                  <span class='item-span'>
-                    合同编号：{{ this.dialogForm.selectContract.codeNumber }}
-                  </span>
-                </el-col>
-              </el-row>
+<!--              <el-row-->
+<!--                v-if='this.dialogForm.selectContract.companyName || this.dialogForm.selectContract.codeNumber'>-->
+<!--                <el-col :span='12'>-->
+<!--                  <span class='item-span'>-->
+<!--                    合同名称：{{ this.dialogForm.selectContract.companyName }}-->
+<!--                  </span>-->
+<!--                </el-col>-->
+<!--                <el-col :span='12'>-->
+<!--                  <span class='item-span'>-->
+<!--                    合同编号：{{ this.dialogForm.selectContract.codeNumber }}-->
+<!--                  </span>-->
+<!--                </el-col>-->
+<!--              </el-row>-->
             </el-form-item>
           </el-col>
         </el-row>
@@ -125,7 +135,7 @@
 </template>
 
 <script>
-  import { customerInfoSelectList } from '@/service/financial';
+import {contractPageList, customerInfoSelectList} from '@/service/financial';
   import SettlementPriceSetting
     from '@/views/financial/price/harbor-warehouse-income-price-setting/components/settlement-price-setting';
   import {
@@ -134,10 +144,11 @@
     portWarehouseConsignorPriceSettingUpdate,
   } from '@/service/warehouse';
   import { getModelList } from '@/service/vehiclelog';
+  import divBorder from "@/components/divBorder.vue";
 
   export default {
     name: 'harborWarehouseIncomePriceSettingForm',
-    components: { SettlementPriceSetting },
+    components: {divBorder, SettlementPriceSetting },
     data() {
       return {
         checked: false,
@@ -150,6 +161,7 @@
             id: '',
             name: ''
           },
+          contract:'',
           brandIdList: '',
           taskTypeId: '',
           date: '',
@@ -160,11 +172,19 @@
             customer_name: ''
           }
         },
+        contractOption: [],
         rules: {
           customerId: [
             {
               required: true,
               message: '请选择委托商',
+              trigger: 'blur',
+            },
+          ],
+          contract: [
+            {
+              required: true,
+              message: '请选择合同',
               trigger: 'blur',
             },
           ],
@@ -256,7 +276,7 @@
       },
       selectedChange(dialogForm) {
         this.dialogForm = dialogForm;
-        this.form.contractId = dialogForm.selectContract.id;
+        // this.form.contractId = dialogForm.selectContract.id;
         switch (dialogForm.type) {
           case 1:
             this.form.contractPrice = dialogForm.price;
@@ -274,6 +294,11 @@
       },
       clearData() {
         if (this.form.nameId) this.form.nameId = '';
+      },
+      async getTableData() {
+        let res = await contractPageList({companyName: this.form.customerId.customer_name});
+        if (res.status !== 0) return this.$message.error(res.message);
+        this.contractOption = res.data.records;
       },
       // 获取委托商
       async getCustomerInfoSelectList() {
@@ -328,25 +353,33 @@
         this.dialogVisible = true;
       },
       getCustomerId(val){
-        console.log(val)
+        this.form.contract = ''
+        this.getTableData(val)
       },
       getNameId(val){
         console.log(val,"111")
       },
-      rowFormat(row) {
+      getContractId(val){
+        this.$forceUpdate()
+        console.log(val,"3333")
+      },
+      async rowFormat(row) {
         this.form = row
-        console.log(this.form)
+        this.form.contract = row.contractId
         this.form.customerId = row.customerName
         this.form.nameId = row.name
         this.form.date = [row.startDate, row.endDate];
         this.dialogForm = {
           type: row.estimatePrice ? 0 : row.contractPrice ? 1 : 2,
           price: row.contractPrice || row.preparePrice || row.estimatePrice,
-          selectContract: {
-            companyName: row.companyName,
-            codeNumber: row.codeNumber,
-          },
+          // selectContract: {
+          //   companyName: row.companyName,
+          //   codeNumber: row.codeNumber,
+          // },
         };
+        let res = await contractPageList({companyName: row.customerName});
+        if (res.status !== 0) return this.$message.error(res.message);
+        this.contractOption = res.data.records;
       },
       dialogClose() {
         this.dialogVisible = false;
@@ -367,7 +400,6 @@
                 id: this.form.id,
                 settlementType: this.form.settlementType,
                 nameId: this.form.nameId.id,
-                name: this.form.nameId.name,
                 brandIdList: this.form.brandIdList,
                 taskTypeId: this.form.taskTypeId,
                 date: this.form.date,
@@ -377,7 +409,7 @@
                 customerName: this.form.customerId.customer_name,
                 contractPrice:  this.form.contractPrice,
                 preparePrice: this.form.preparePrice,
-                contractId: this.form.contractId,
+                contractId: this.form.contract,
                 brandIds: this.form.brandIdList.join(','),
                 startDate: this.form.date[0],
                 endDate: this.form.date[1],
@@ -388,15 +420,17 @@
               data = await portWarehouseConsignorPriceSettingAdd({
                 settlementType: this.form.settlementType,
                 nameId: this.form.nameId.id,
+                name: this.form.nameId.name,
                 brandIdList: this.form.brandIdList,
                 taskTypeId: this.form.taskTypeId,
                 date: this.form.date,
                 taxRate: this.form.taxRate,
                 estimatePrice: this.form.estimatePrice,
                 customerId: this.form.customerId.id,
+                customerName: this.form.customerId.customer_name,
                 contractPrice:  this.form.contractPrice,
                 preparePrice: this.form.preparePrice,
-                contractId: this.form.contractId,
+                contractId: this.form.contract,
                 brandIds: this.form.brandIdList.join(','),
                 startDate: this.form.date[0],
                 endDate: this.form.date[1],

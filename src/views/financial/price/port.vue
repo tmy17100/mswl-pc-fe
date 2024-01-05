@@ -7,7 +7,7 @@
           v-model="entrustIpt"
           size="mini"
           style="width: 150px"
-          placeholder="请输入委托商名称" />
+          placeholder="请输入港口名称" />
       </div>
       <div class="navContainer" style="width: 230px">
         <p>作业类型：</p>
@@ -53,6 +53,10 @@
             :label="item.label"
             :value="item.value" />
         </el-select>
+      </div>
+      <div class="navContainer" style="width: 230px">
+        <p>录入人员：</p>
+        <el-input v-model="createByName" size="mini" style="width: 150px" placeholder="请输入录入人员" />
       </div>
       <div class="navBtn">
         <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
@@ -150,7 +154,7 @@
                 <el-button
                   v-if="!scope.row.status || scope.row.status === 1"
                   size="mini"
-                  :loading="changeLoad"
+                  :loading="scope.row.changeLoad"
                   class="yellow-bg"
                   type="primary"
                   @click="changeClick(scope.row, scope.row.status)">
@@ -488,24 +492,36 @@
           </div-border>
           <div-border label="合同设置" divStyle="margin-top: 10px">
             <el-row>
-              <el-col :span="24">
-                <el-form-item label="合同设置：">
-                  <el-row>
-                    <el-col :span="12">
-                      <span class="set-up" @click="contractBtn">设置</span>
-                    </el-col>
-                  </el-row>
-                  <el-row v-if="companyData.companyName || companyData.codeNumber">
-                    <el-col :span="24">
-                      <span class="item-span">合同名称：{{ companyData.companyName }}</span>
-                    </el-col>
-                    <el-col :span="15">
-                      <span class="item-span">合同编号：{{ companyData.codeNumber }}</span>
-                    </el-col>
-                  </el-row>
+              <el-col :span='24'>
+                <el-form-item label='合同：' prop='contractId'>
+                  <el-select v-model="companyData.contractId" filterable style="width: 100%" size="small"
+                             placeholder="请选择合同" value-key="id"  :disabled="dialogTitle == '修改港口价格'">
+                    <el-option
+                      v-for="item in contractOption" :key="item.id" :label="item.contractName"
+                      :value="item"></el-option>
+                  </el-select>
                 </el-form-item>
               </el-col>
             </el-row>
+<!--            <el-row>-->
+<!--              <el-col :span="24">-->
+<!--                <el-form-item label="合同设置：">-->
+<!--                  <el-row>-->
+<!--                    <el-col :span="12">-->
+<!--                      <span class="set-up" @click="contractBtn">设置</span>-->
+<!--                    </el-col>-->
+<!--                  </el-row>-->
+<!--                  <el-row v-if="companyData.companyName || companyData.codeNumber">-->
+<!--                    <el-col :span="24">-->
+<!--                      <span class="item-span">合同名称：{{ companyData.companyName }}</span>-->
+<!--                    </el-col>-->
+<!--                    <el-col :span="15">-->
+<!--                      <span class="item-span">合同编号：{{ companyData.codeNumber }}</span>-->
+<!--                    </el-col>-->
+<!--                  </el-row>-->
+<!--                </el-form-item>-->
+<!--              </el-col>-->
+<!--            </el-row>-->
           </div-border>
           <div-border label="基础信息" divStyle="margin-top: 10px" v-if="editType === 0">
             <el-row>
@@ -1195,6 +1211,7 @@
         typeIpt: '',
         stateIpt: '',
         contractTypeIpt: '',
+        createByName: '',
         stateOption: [
           {
             value: '',
@@ -1276,15 +1293,24 @@
             name: '',
             supplier_id: ''
           },
+          contractId:'',
           companyId: '', // 合同id
           companyName: '', // 合同名称
           codeNumber: '', // 合同编号
           },
+        contractOption: [],
         rules: {
           name: [
             {
               required: true,
-              message: '请选择委港口',
+              message: '请选择港口',
+              trigger: 'change',
+            },
+          ],
+          contractId: [
+            {
+              required: true,
+              message: '请选择合同',
               trigger: 'change',
             },
           ],
@@ -1550,24 +1576,13 @@
       // 合同设置 —— 分页查询
       async contractPageList() {
         const obj = {
-          ...this.addData,
-          page: this.page,
-          rows: this.rows,
           id: this.companyData.name.supplier_id
         };
         this.contractLoad = true;
         let res = await contractPageList(obj);
         this.contractLoad = false;
         if (res.status !== 0) return this.$message.error(res.message);
-        this.contractData = res.data.records;
-        this.total = res.data.total || 0;
-        if (this.companyData.companyId && this.addData.length > 0) {
-          this.addData.forEach(item => {
-            if (item.id === this.companyData.companyId) {
-              this.$refs.contractTable.setCurrentRow(item);
-            }
-          });
-        }
+        this.contractOption = res.data.records;
       },
       //合同设置-重置
       resetContractBtn() {
@@ -1579,8 +1594,8 @@
         if (!this.companyData.name || this.companyData.name === '') {
           return this.$message.error('请选择港口！');
         }
-        this.selectContract = '';
-        this.contractPageList();
+        // this.selectContract = '';
+        // this.contractPageList();
         this.addVisible = true;
       },
       // 合同设置 —— 确认
@@ -1670,6 +1685,7 @@
           workType: this.typeIpt,
           status: this.stateIpt,
           contractType: this.contractTypeIpt,
+          createByName:this.createByName,
           rows: this.size,
           page: this.page,
         });
@@ -1764,6 +1780,7 @@
       },
       // 新增/修改 —— 确认
       addClick() {
+        this.btnLoad = true;
         this.$refs.ruleForm.validate(async valid => {
           if (valid) {
             if (!this.bjDate(this.companyData.start, this.companyData.end))
@@ -1789,7 +1806,6 @@
                   return this.$message.warning('最后一行起始数量不能高于结束数量！');
               }
             }
-            this.btnLoad = true;
             let {
               priceType,
               way,
@@ -1840,9 +1856,10 @@
               }),
               startDate: this.companyData.start,
               endDate: this.companyData.end,
-              contractId: this.selectContract.id,
-              contractCode: this.selectContract.codeNumber,
-              contractName: this.selectContract.contractName
+              contractId: this.companyData.contractId.id,
+              // contractId: this.selectContract.id,
+              // contractCode: this.selectContract.codeNumber,
+              // contractName: this.selectContract.contractName
             };
             if (this.dialogTitle == '修改港口价格') {
               obj.status = this.companyData.status;
@@ -1862,7 +1879,9 @@
           }
         });
       },
-      nameChange() {},
+      nameChange(val) {
+        this.contractPageList(val)
+      },
       carClick() {
         this.carVisible = true;
         this.selectCar = [...this.selectedCar];
@@ -2143,16 +2162,22 @@
       // 修改
       async changeClick(row, type) {
         this.editType = type;
-        this.changeLoad = true;
+        row.changeLoad = true;
         let res = await portConfigureDetail(row.id);
-        this.changeLoad = false;
+        row.changeLoad = false;
         if (res.status !== 0) return this.$message.error(res.message);
+        let json  = {
+          id: res.data.contractId,
+          contractName :res.data.contractName
+        }
+        this.contractOption.push(json)
         this.companyData = {
           ...res.data,
           name: {
             supplier_name: res.data.portName,
             id: res.data.portId,
           },
+          contractId:json,
           type: res.data.workType || '',
           model:
             res.data.carModelList.length > 0
@@ -2178,7 +2203,6 @@
         if (this.detailData.table && this.detailData.table.length > 0) {
           this.companyData.table.sort(this.compare('sort'));
         }
-        console.log(this.companyData);
         this.dialogVisible = true;
         this.dialogTitle = '修改港口价格';
         this.$nextTick(() => {

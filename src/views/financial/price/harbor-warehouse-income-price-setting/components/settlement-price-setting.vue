@@ -22,61 +22,61 @@
           </el-form-item>
         </el-form>
       </div-border>
-      <div-border :is-need='true' v-if='dialogForm.type !== 0' label='选择合同' class='p20'>
-        <div class='nav' style='display: flex'>
-          <div class='navContainer'>
-            <p>合同编号：</p>
-            <el-input v-model='searchForm.codeNumber' size='mini' style='width:150px'
-                      placeholder='请输入合同编号' />
-          </div>
-          <div class='navContainer'>
-            <p>合同名称：</p>
-            <el-input v-model='searchForm.contractName' size='mini' style='width:150px'
-                      placeholder='请输入合同名称' />
-          </div>
-          <div class='navContainer'>
-            <p>签约单位：</p>
-            <el-input v-model='searchForm.companyName' size='mini' style='width:150px'
-                      placeholder='请输入签约单位' />
-          </div>
-          <div class='navBtn'>
-            <el-button size='small' class='searchBtn' @click='btnClick("search")'>查询</el-button>
-            <el-button size='small' class='resetBtn' @click='btnClick("reset")'>重置</el-button>
-          </div>
-        </div>
-        <el-table :data='tableData' border ref='contractTable' @current-change='currentChange'
-                  v-loading='tableLoading' :header-cell-style='headerCellStyle'
-                  :cell-style='cellStyle' max-height='400'>
-          <el-table-column type='index' width='50' />
-          <el-table-column property='codeNumber' label='合同编号' min-width='200' align='center' />
-          <el-table-column property='contractName' label='合同名称' min-width='300' align='center' />
-          <el-table-column property='typeName' label='合同类型' min-width='100' align='center' />
-          <el-table-column property='companyName' label='签约单位' min-width='250' align='center' />
-          <el-table-column property='startDate' label='开始日期' min-width='100' :formatter='dateFormat'
-                           align='center' />
-          <el-table-column property='endDate' label='结束日期' min-width='100' :formatter='dateFormat'
-                           align='center' />
-          <el-table-column label='操作' width='120px' align='center'>
-            <template slot-scope='scope'>
-              <el-button size='mini' class='searchBtn' @click='handlePictureCardPreview(scope.row)'>
-                预览
-              </el-button>
-            </template>
-          </el-table-column>
-        </el-table>
-        <div style='margin-top: 20px'>
-          <el-pagination
-            background
-            :page-sizes='[10, 20, 30, 40]'
-            layout='total, sizes, prev, pager, next, jumper'
-            :total='total'
-            @size-change='contractSizeChange'
-            @current-change='contractCurrentChange'
-            :current-page.sync='searchForm.page'
-            :page-size='searchForm.rows'
-          />
-        </div>
-      </div-border>
+<!--      <div-border :is-need='true' v-if='dialogForm.type !== 0' label='选择合同' class='p20'>-->
+<!--        <div class='nav' style='display: flex'>-->
+<!--          <div class='navContainer'>-->
+<!--            <p>合同编号：</p>-->
+<!--            <el-input v-model='searchForm.codeNumber' size='mini' style='width:150px'-->
+<!--                      placeholder='请输入合同编号' />-->
+<!--          </div>-->
+<!--          <div class='navContainer'>-->
+<!--            <p>合同名称：</p>-->
+<!--            <el-input v-model='searchForm.contractName' size='mini' style='width:150px'-->
+<!--                      placeholder='请输入合同名称' />-->
+<!--          </div>-->
+<!--          <div class='navContainer'>-->
+<!--            <p>签约单位：</p>-->
+<!--            <el-input v-model='searchForm.companyName' size='mini' style='width:150px'-->
+<!--                      placeholder='请输入签约单位' />-->
+<!--          </div>-->
+<!--          <div class='navBtn'>-->
+<!--            <el-button size='small' class='searchBtn' @click='btnClick("search")'>查询</el-button>-->
+<!--            <el-button size='small' class='resetBtn' @click='btnClick("reset")'>重置</el-button>-->
+<!--          </div>-->
+<!--        </div>-->
+<!--        <el-table :data='tableData' border ref='contractTable' @current-change='currentChange'-->
+<!--                  v-loading='tableLoading' :header-cell-style='headerCellStyle'-->
+<!--                  :cell-style='cellStyle' max-height='400'>-->
+<!--          <el-table-column type='index' width='50' />-->
+<!--          <el-table-column property='codeNumber' label='合同编号' min-width='200' align='center' />-->
+<!--          <el-table-column property='contractName' label='合同名称' min-width='300' align='center' />-->
+<!--          <el-table-column property='typeName' label='合同类型' min-width='100' align='center' />-->
+<!--          <el-table-column property='companyName' label='签约单位' min-width='250' align='center' />-->
+<!--          <el-table-column property='startDate' label='开始日期' min-width='100' :formatter='dateFormat'-->
+<!--                           align='center' />-->
+<!--          <el-table-column property='endDate' label='结束日期' min-width='100' :formatter='dateFormat'-->
+<!--                           align='center' />-->
+<!--          <el-table-column label='操作' width='120px' align='center'>-->
+<!--            <template slot-scope='scope'>-->
+<!--              <el-button size='mini' class='searchBtn' @click='handlePictureCardPreview(scope.row)'>-->
+<!--                预览-->
+<!--              </el-button>-->
+<!--            </template>-->
+<!--          </el-table-column>-->
+<!--        </el-table>-->
+<!--        <div style='margin-top: 20px'>-->
+<!--          <el-pagination-->
+<!--            background-->
+<!--            :page-sizes='[10, 20, 30, 40]'-->
+<!--            layout='total, sizes, prev, pager, next, jumper'-->
+<!--            :total='total'-->
+<!--            @size-change='contractSizeChange'-->
+<!--            @current-change='contractCurrentChange'-->
+<!--            :current-page.sync='searchForm.page'-->
+<!--            :page-size='searchForm.rows'-->
+<!--          />-->
+<!--        </div>-->
+<!--      </div-border>-->
     </el-dialog>
 
     <PDFPreview ref='PDFPreviewRef' />
@@ -139,7 +139,7 @@
       },
       dialogOpen(companyName, dialogForm) {
         this.dialogVisible = true;
-        this.companyName = companyName;
+        // this.companyName = companyName;
         if (dialogForm) {
           this.dialogForm = dialogForm;
           this.btnClick('search');
@@ -150,7 +150,7 @@
       },
       dialogSubmit() {
         if (this.dialogForm.type === 1 && (!this.dialogForm.price || this.dialogForm.price === '')) return this.$message.warning('请输入价格！');
-        if (this.dialogForm.type === 1 && (!this.dialogForm.selectContract.id || this.dialogForm.selectContract.id === '')) return this.$message.warning('请选择合同！');
+        // if (this.dialogForm.type === 1 && (!this.dialogForm.selectContract.id || this.dialogForm.selectContract.id === '')) return this.$message.warning('请选择合同！');
         this.$emit('selectedChange', this.dialogForm);
         this.dialogVisible = false;
       },

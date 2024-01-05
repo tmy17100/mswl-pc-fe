@@ -36,7 +36,9 @@
             <el-option label="预估" value="2"></el-option>
           </el-select>
         </el-form-item>
-
+        <el-form-item label="录入人员:">
+          <el-input placeholder="请输入录入人员" size="mini" v-model="form.createByName"></el-input>
+        </el-form-item>
         <el-form-item>
           <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
           <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>
@@ -214,7 +216,8 @@
                   v-if="scope.row.status == 0 || scope.row.status == 1"
                   size="mini"
                   type="primary"
-                  @click="changeClick(scope.row.id, scope.row.status)"
+                  :loading="scope.row.changeLoad"
+                  @click="changeClick(scope.row.id, scope.row.status,scope.row)"
                   class="yellow-bg">
                   {{ scope.row.status == 0 ? '修改' : '修改车型' }}
                 </el-button>
@@ -831,12 +834,14 @@
           startAddressName: '',
           endAddressName: '',
           status: '',
+          createByName: '',
           type: '',
           page: 1,
           rows: 10,
         },
         total: 0,
         tableLoad: false,
+        changeLoad: false,
         TableDatas: [],
         activeName: 'default',
         detailDialogVisible: false,

@@ -30,6 +30,10 @@
             :value="item.value" />
         </el-select>
       </div>
+      <div class="navContainer" style="width: 230px">
+        <p>录入人员：</p>
+        <el-input v-model="createByName" size="mini" style="width: 150px" placeholder="请输入录入人员" />
+      </div>
       <div class="navBtn">
         <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
         <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>
@@ -132,10 +136,10 @@
                 <el-button
                   v-if="scope.row.status === 0 || scope.row.status === 1"
                   size="mini"
-                  :loading="changeLoad"
+                  :loading="scope.row.changeLoad"
                   class="yellow-bg"
                   type="primary"
-                  @click="changeClick(scope.row.id, scope.row.status)">
+                  @click="changeClick(scope.row.id, scope.row.status,scope.row)">
                   {{ !scope.row.status ? '修改' : '修改车型' }}
                 </el-button>
                 <el-button
@@ -286,7 +290,8 @@
                     size="mini"
                     filterable
                     style="width: 100%"
-                    placeholder="请选择供应商">
+                    placeholder="请选择供应商"
+                    @change="nameChange">
                     <el-option
                       v-for="item in supplierList"
                       :key="item.id"
@@ -301,8 +306,7 @@
                     size="mini"
                     style="width: 100%"
                     placeholder="请选择委托商"
-                    value-key="id"
-                    @change="nameChange">
+                    value-key="id">
                     <el-option
                       v-for="item in nameOption"
                       :key="item.id"
@@ -354,6 +358,16 @@
                       v-for="item in startPortList"
                       :key="item.id"
                       :label="item.supplier_name"
+                      :value="item"></el-option>
+                  </el-select>
+                </el-form-item>
+              </el-col>
+              <el-col :span='24'>
+                <el-form-item label='合同：' prop='contract' style="margin-top: 15px">
+                  <el-select v-model="companyData.contract" filterable style="width: 100%" size="small"
+                             placeholder="请选择合同" value-key="id">
+                    <el-option
+                      v-for="item in contractOption" :key="item.id" :label="item.contractName"
                       :value="item"></el-option>
                   </el-select>
                 </el-form-item>
@@ -506,7 +520,7 @@
     getContractInfo,
     getContractPageList,
     addContract,
-    deleteContractInfo,
+    deleteContractInfo, contractPageList,
   } from '@/service/financial';
   import {
     supplierPublicSelectDistributor,
@@ -528,6 +542,7 @@
         supplierList: [],
         entrustIpt: '',
         stateIpt: '',
+        createByName: '',
         timeIpt: ['', ''],
         stateOption: [
           {
@@ -583,6 +598,7 @@
         },
         startAddress: '',
         companyData: {},
+        contractOption: [],
         rules: {
           supplier: [
             {
@@ -602,6 +618,13 @@
             {
               required: true,
               message: '请选择委托商',
+              trigger: 'change',
+            },
+          ],
+          contract: [
+            {
+              required: true,
+              message: '请选择合同',
               trigger: 'change',
             },
           ],
@@ -737,6 +760,19 @@
       this.startPosition = JSON.parse(sessionStorage.getItem('areaList'));
     },
     methods: {
+      nameChange(val) {
+        this.companyData.contract = ''
+        this._contractPageList(val);
+      },
+      // 合同设置 —— 分页查询
+      async _contractPageList() {
+        let obj = {
+          id: this.companyData.supplier,
+        };
+        let res = await contractPageList(obj);
+        if (res.status !== 0) return this.$message.error(res.message);
+        this.contractOption = res.data.records;
+      },
       async batchEnable() {
         if (this.checkTableData === null || this.checkTableData.length === 0)
           return this.$message.warning('请选择数据后启用！');
@@ -784,6 +820,7 @@
           status: this.stateIpt,
           rows: this.size,
           page: this.page,
+          createByName: this.createByName,
           // startDate:this.timeIpt[0]?this.timeIpt[0]:'',
           // endDate:this.timeIpt[1]?this.timeIpt[1]:'',
         });
@@ -891,6 +928,7 @@
               consignorId: this.companyData.name,
               supplierType: this.companyData.supperType,
               supplierId: this.companyData.supplier,
+              contractId: this.companyData.contract.id,
               // 提车区域
               shipmentId: '',
               shipmentName: '',
@@ -945,7 +983,6 @@
           }
         });
       },
-      nameChange() {},
       async positionChange(type) {
         this.companyData.address = {};
         if (type === 1) {
@@ -1169,12 +1206,12 @@
         this.detailDialogVisible = true;
       },
       // 修改
-      async changeClick(id, type) {
+      async changeClick(id, type,row) {
         this.editType = type;
-        this.changeLoad = true;
+        row.changeLoad = true;
         this.dialogTitle = '修改提车费';
         const { data, message, status } = await consignorDetail(id);
-        this.changeLoad = false;
+        row.changeLoad = false;
         if (status !== 0) return this.$message.error(message);
         console.log(status, data);
         await this.supplier(data.supplierType);
@@ -1183,6 +1220,10 @@
           supperType: data.supplierType,
           supplier: data.supplierId,
           name: data.consignorId,
+          contract:{
+            id: data.contractId,
+            contractName: data.contractName
+          },
           model:
             data.carModelList.length > 0
               ? data.carModelList.map(r => {
@@ -1196,7 +1237,7 @@
           start: data.startDate,
           end: data.endDate,
         };
-        console.log(this.companyData);
+        await this._contractPageList()
         await this._getSelectPort(data.regionId.split(',')[data.regionId.split(',').length - 1], 1);
         // 默认为港口及其他
         await this.positionChange(2);
@@ -1220,7 +1261,7 @@
           address: '',
         };
         // 默认为港口及其他
-        this.positionChange(2);
+        await this.positionChange(2);
       },
       resetBtn() {
         this.entrustIpt = '';
