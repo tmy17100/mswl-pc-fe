@@ -1780,7 +1780,7 @@
       async expensepaging() {
         const params = {
           page: this.page,
-          row: this.size,
+          rows: this.size,
           costNum: this.shipIpt, //费用编号
           companyType: this.voyageIpt, //公司类型
           companyName: this.numberIpt, //公司名称
