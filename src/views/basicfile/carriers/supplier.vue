@@ -32,7 +32,7 @@
         <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
 <!--        <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>-->
 <!--        <el-button size='small' type='primary' @click='addBtn'>新增</el-button>-->
-        <el-button size='small' type='primary' @click='synchronization'>同步数据</el-button>
+        <el-button size='small' type='primary' @click='synchronize'>同步数据</el-button>
       </div>
     </div>
     <div class='content'>
@@ -135,7 +135,12 @@
 
 import {getSessionStore} from "@/config/mUtils";
 import {baseUrl} from "@/config/env";
-import {getIncrement, getPageList, getMasterDate,} from '@/service/basicfile';
+import {
+  getIncrement,
+  getPageList,
+  getMasterDate,
+  getSupplierMasterDate,
+} from '@/service/basicfile';
 export default {
   data(){
     return{
@@ -295,18 +300,12 @@ export default {
       }
     },
     //同步数据
-    async synchronization() {
-      const {
-        status,
-        message,
-      } = await getIncrement({dic: 'MDMPartner'})
+    async synchronize() {
+      this.pageLoading = true
+      const {status, message} = await getSupplierMasterDate({type: 2})
+      this.pageLoading = false
       if (status !== 0) return this.$message.warning(message);
-      if (status === 'success') {
-        await this.getMasterDate();
-      } else {
-        console.error('Error:', message);
-        await this.getPageList();
-      }
+      this.$message.success(message);
     },
     async getMasterDate() {
       const { status, message } =  await getMasterDate({dic:'MDMPartner'});

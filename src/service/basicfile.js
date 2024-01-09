@@ -126,7 +126,7 @@ export const getIncrement = data => fetch('/platform/inspur/getIncrement', data,
 
 export const getMasterDate = data => fetch('platform/inspur/getMasterDate', data, 'POST');
 
-export const getPageList = data => fetch('/platform/supplier/pageList', data, 'GET');
+export const getPageList = data => fetch('/platform/supplierInfoTransition/pageList', data, 'GET');
 
 export const dropDownData = data => fetch('/platform/sys/customerInfo/dropDownData', data, 'GET');
 
