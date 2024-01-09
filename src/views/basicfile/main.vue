@@ -58,7 +58,7 @@
             <i class='el-icon-s-ticket' style='color:#335483'/>
             <span>供应商档案</span>
           </template>
-          <el-menu-item-group>
+          <el-menu-item-group v-if="false">
             <el-menu-item index='/basicfile/supplier'>供应商管理</el-menu-item>
           </el-menu-item-group>
           <el-menu-item-group v-has="'pc_supplier_highway'">
