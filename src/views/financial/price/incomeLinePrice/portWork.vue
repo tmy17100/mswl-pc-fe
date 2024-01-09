@@ -438,7 +438,8 @@
                     type="datetime"
                     style="width: 100%"
                     value-format="yyyy-MM-dd HH:mm:ss"
-                    placeholder="请选择有效结束时间" />
+                    placeholder="请选择有效结束时间"
+                    default-time="23:59:59"/>
                 </el-form-item>
               </el-col>
             </el-row>

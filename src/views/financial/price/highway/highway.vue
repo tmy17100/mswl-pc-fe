@@ -974,7 +974,7 @@
       getTime(val) {
         if (val) {
           // return formatDateTime(val, "yyyy-mm-dd hh:ii:ss")
-          return formatDateTime(val, 'yyyy-mm-dd');
+          return formatDateTime(val, 'yyyy-mm-dd hh:ii:ss');
         } else {
           return '';
         }

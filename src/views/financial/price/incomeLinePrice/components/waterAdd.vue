@@ -373,6 +373,7 @@
                         placeholder='选择结束时间'
                         value-format='yyyy-MM-dd HH:mm:ss'
                         @change='timeChange'
+                        default-time="23:59:59"
                       >
                       </el-date-picker>
                     </el-form-item>

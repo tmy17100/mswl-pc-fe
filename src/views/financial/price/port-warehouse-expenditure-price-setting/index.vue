@@ -433,7 +433,7 @@
     filters: {
       //有效期
       validityDady(val) {
-        return formatTime(val, 'yyyy-mm-dd');
+        return formatTime(val, 'yyyy-mm-dd hh:ii:ss');
       },
       getCreatTime(val) {
         if (val) {

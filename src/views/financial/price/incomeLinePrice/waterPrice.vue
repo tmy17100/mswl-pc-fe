@@ -181,15 +181,17 @@
           <el-table-column
             prop="startDate"
             label="有效起始"
-            :formatter="getDate"
             align="center"
-            width="160" />
+            width="110" >
+            <template slot-scope="scope">{{ scope.row.startDate | getCreatTime }}</template>
+          </el-table-column>
           <el-table-column
             prop="endDate"
             label="结束时间"
-            :formatter="getDate"
             align="center"
-            width="160" />
+            width="110" >
+            <template slot-scope="scope">{{ scope.row.endDate | getCreatTime }}</template>
+          </el-table-column>
           <el-table-column prop="status" label="状态" align="center" width="100">
             <template slot-scope="scope">{{ scope.row.status | statusFormat }}</template>
           </el-table-column>

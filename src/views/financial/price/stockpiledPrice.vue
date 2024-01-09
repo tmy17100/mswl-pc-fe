@@ -284,7 +284,7 @@
               </el-col>
               <el-col :span="12" v-if="editType === 0">
                 <el-form-item label="结束时间：" prop="end">
-                  <el-date-picker v-model="companyData.end" size="mini" type="datetime" style="width: 100%" value-format="yyyy-MM-dd HH:mm:ss" placeholder="请选择有效结束时间" />
+                  <el-date-picker v-model="companyData.end" size="mini" type="datetime" style="width: 100%" value-format="yyyy-MM-dd HH:mm:ss" default-time="23:59:59" placeholder="请选择有效结束时间" />
                 </el-form-item>
               </el-col>
             </el-row>

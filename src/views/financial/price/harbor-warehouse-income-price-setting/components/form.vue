@@ -67,12 +67,15 @@
           <el-col :span='12'>
             <el-form-item label='有效期始：' prop='date'>
               <el-date-picker
-                v-model='form.date'
-                style='width: 100%;'
-                size='mini'
-                type='daterange'
-                value-format='yyyy-MM-dd'
-                placeholder='请选择有效期始'>
+                v-model="form.date"
+                type="datetimerange"
+                align="right"
+                size="mini"
+                start-placeholder="开始日期"
+                end-placeholder="结束日期"
+                style='width:100%'
+                value-format="yyyy-MM-dd HH:mm:ss"
+                :default-time="['00:00:00', '23:59:59']">
               </el-date-picker>
             </el-form-item>
           </el-col>
