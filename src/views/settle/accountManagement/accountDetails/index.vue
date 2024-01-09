@@ -144,7 +144,7 @@
           <el-table-column prop="zxActualPrice" label="实际结算含税装卸费" align="center" min-width="100px" />
           <el-table-column prop="zxPriceDiffer" label="装卸费差额" align="center" min-width="100px" />
           <el-table-column prop="tztzbatch" label="收入调账批次" align="center" min-width="100px"> </el-table-column>
-          <el-table-column prop="isoffset2" label="收入是否冲抵" align="center" min-width="100px">
+          <el-table-column label="收入是否冲抵" align="center" min-width="100px">
             <template slot-scope="scope">
               {{ scope.row.isOffset2 == 1 ? '是' : '否' }}
             </template>
@@ -183,7 +183,7 @@
           <!--          <el-table-column prop='TZTZBatch' label='调整台账批次' align='center'
                            min-width='100px'/>-->
           <el-table-column prop="ryjsbatch2" label="燃油结算批次" align="center" min-width="100px" />
-          <el-table-column prop="isoffset" label="支出是否冲抵" align="center" min-width="100px">
+          <el-table-column label="支出是否冲抵" align="center" min-width="100px">
             <template slot-scope="scope">
               {{ scope.row.isOffset == 1 ? '是' : '否' }}
             </template>
@@ -766,7 +766,7 @@
           },
           {
             columnIndex: 29,
-            value: 'isoffset2',
+            value: 'isOffset2',
           },
         ];
         for (let index = 0; index < data.length; index++) {
