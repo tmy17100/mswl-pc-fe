@@ -3,69 +3,29 @@
     <div class="nav">
       <div class="navContainer" style="width: 230px">
         <p>费用编号：</p>
-        <el-input v-model="shipIpt"  size="mini" style="width: 150px" placeholder="请输入费用编号"/>
+        <el-input v-model="shipIpt" size="mini" style="width: 150px" placeholder="请输入费用编号" />
       </div>
       <div class="navContainer" style="width: 230px">
         <p>公司类型：</p>
-        <el-select
-          v-model="voyageIpt"
-          filterable
-          clearable
-          size="mini"
-          style="width: 150px"
-          placeholder="请选择公司类型">
-          <el-option
-            v-for="item in companyOptions"
-            :key="item.val"
-            :label="item.label"
-            :value="item.val" />
+        <el-select v-model="voyageIpt" filterable clearable size="mini" style="width: 150px" placeholder="请选择公司类型">
+          <el-option v-for="item in companyOptions" :key="item.val" :label="item.label" :value="item.val" />
         </el-select>
       </div>
       <div class="navContainer" style="width: 230px">
         <p>公司名称：</p>
-        <el-input
-          v-model="numberIpt"
-          size="mini"
-          style="width: 150px"
-          placeholder="请输入公司名称" />
+        <el-input v-model="numberIpt" size="mini" style="width: 150px" placeholder="请输入公司名称" />
       </div>
       <div class="navContainer" style="width: 230px">
         <p>费用类型：</p>
-        <el-select
-          v-model="batchIpt"
-          filterable
-          clearable
-          size="mini"
-          style="width: 150px"
-          placeholder="请选择费用类型">
-          <el-option
-            v-for="item in companyListfee"
-            :key="item.typeId"
-            :label="item.typeName"
-            :value="item.typeId" />
+        <el-select v-model="batchIpt" filterable clearable size="mini" style="width: 150px" placeholder="请选择费用类型">
+          <el-option v-for="item in companyListfee" :key="item.typeId" :label="item.typeName" :value="item.typeId" />
         </el-select>
       </div>
       <div class="navContainer" style="width: 400px">
         <p>费用时间：</p>
-        <el-date-picker
-          v-model="timeIpt[0]"
-          size="mini"
-          style="width: 150px"
-          value-format="yyyy-MM-dd HH:mm:ss"
-          @change="dateChange"
-          type="date"
-          placeholder="开始日期" />
-        <span style="display: inline-block; width: 15px; text-align: center; font-size: 18px"
-          >-</span
-        >
-        <el-date-picker
-          v-model="timeIpt[1]"
-          size="mini"
-          style="width: 150px"
-          value-format="yyyy-MM-dd HH:mm:ss"
-          @change="dateChange"
-          type="date"
-          placeholder="结束日期" />
+        <el-date-picker v-model="timeIpt[0]" size="mini" style="width: 150px" value-format="yyyy-MM-dd HH:mm:ss" @change="dateChange" type="date" placeholder="开始日期" />
+        <span style="display: inline-block; width: 15px; text-align: center; font-size: 18px">-</span>
+        <el-date-picker v-model="timeIpt[1]" size="mini" style="width: 150px" value-format="yyyy-MM-dd HH:mm:ss" @change="dateChange" type="date" placeholder="结束日期" />
       </div>
       <!--      <div class="navContainer" style="width: 270px">-->
       <!--        <p>是否生成对账单：</p>-->
@@ -86,64 +46,36 @@
       <div class="navContainer" style="width: 240px">
         <p>生成对账单：</p>
         <el-select v-model="typeIpt" filterable size="mini" style="width: 150px">
-          <el-option
-            v-for="item in typeOption"
-            :key="item.label"
-            :label="item.label"
-            :value="item.value" />
+          <el-option v-for="item in typeOption" :key="item.label" :label="item.label" :value="item.value" />
         </el-select>
       </div>
       <div class="navContainer" style="width: 250px">
         <p>是否生成台账：</p>
         <el-select v-model="isStandingBook" filterable size="mini" style="width: 150px">
-          <el-option
-            v-for="item in isStandingBookOption"
-            :key="item.label"
-            :label="item.label"
-            :value="item.value" />
+          <el-option v-for="item in isStandingBookOption" :key="item.label" :label="item.label" :value="item.value" />
         </el-select>
       </div>
       <div class="navContainer" style="width: 230px">
         <p>结算人员：</p>
-        <el-input
-          v-model="settlementPersonnel"
-          size="mini"
-          style="width: 150px"
-          placeholder="请输入结算人员" />
+        <el-input v-model="settlementPersonnel" size="mini" style="width: 150px" placeholder="请输入结算人员" />
       </div>
       <div class="navContainer" style="width: 230px">
         <p>录入人员：</p>
-        <el-input
-          v-model="createBy"
-          size="mini"
-          style="width: 150px"
-          placeholder="请输入录入人员" />
+        <el-input v-model="createBy" size="mini" style="width: 150px" placeholder="请输入录入人员" />
       </div>
       <div class="navContainer" style="width: 230px">
         <p>台账月：</p>
-        <el-input
-          v-model="standingBookMonthi"
-          size="mini"
-          style="width: 150px"
-          placeholder="请输入台账月" />
+        <el-input v-model="standingBookMonthi" size="mini" style="width: 150px" placeholder="请输入台账月" />
       </div>
       <div class="navContainer" style="width: 250px">
         <p>是否有附件：</p>
         <el-select v-model="auditTypei" filterable size="mini" style="width: 150px">
-          <el-option
-            v-for="item in auditTypeOption"
-            :key="item.label"
-            :label="item.label"
-            :value="item.value" />
+          <el-option v-for="item in auditTypeOption" :key="item.label" :label="item.label" :value="item.value" />
         </el-select>
       </div>
       <div class="navContainer" style="width: 280px">
         <p style="width: 100px">台账生成编号：</p>
-        <el-input
-          v-model="code"
-          size="mini"
-          style="width: 180px"
-          placeholder="请输入台账生成编号" />
+        <el-input v-model="code" size="mini" style="width: 180px" placeholder="请输入台账生成编号" />
       </div>
       <div class="navBtn">
         <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
@@ -158,30 +90,10 @@
     <div class="content">
       <div class="tableContainer">
         <div class="tableContainerNav">
-          <span
-            class="el-icon-download el-icon--right"
-            style="
-              cursor: pointer;
-              font-size: 16px;
-              margin-right: 20px;
-              color: rgba(51, 136, 255, 1);
-              display: flex;
-              align-items: center;
-            "
-            @click="download"
-            >模板下载</span
-          >
+          <span class="el-icon-download el-icon--right" style="cursor: pointer; font-size: 16px; margin-right: 20px; color: rgba(51, 136, 255, 1); display: flex; align-items: center" @click="download">模板下载</span>
           <span @click="exportClick" style="cursor: pointer; font-size: 16px">导出数据</span>
           <span style="cursor: pointer">
-            <el-upload
-              ref="upload"
-              class="upload-demo"
-              :action="importUrl"
-              :auto-upload="true"
-              :show-file-list="false"
-              :data="uploadData1"
-              :on-success="planOnSuccess"
-              :before-upload="beforeUpload">
+            <el-upload ref="upload" class="upload-demo" :action="importUrl" :auto-upload="true" :show-file-list="false" :data="uploadData1" :on-success="planOnSuccess" :before-upload="beforeUpload">
               <i class="el-icon-upload el-icon--right">批量导入</i>
             </el-upload>
           </span>
@@ -209,37 +121,18 @@
             background: '#E8E8E8',
           }"
           :cell-style="{ color: '#7F7F7F', 'font-size': '13px', height: '52px' }">
-          <el-table-column
-            type="selection"
-            align="center"
-            width="50px"
-            :reserve-selection="true" />
-<!--            :selectable="selectable"-->
+          <el-table-column type="selection" align="center" width="50px" :reserve-selection="true" />
+          <!--            :selectable="selectable"-->
           <el-table-column label="序号" align="center" width="50px" type="index" />
           <el-table-column prop="costNum" label="费用编号" align="center" width="130" show-overflow-tooltip />
           <el-table-column prop="standingBookMonth" label="台账月" align="center" />
           <el-table-column prop="companyType" label="公司类型" align="center">
             <span slot-scope="scope">{{ scope.row.companyType | getCompanyType }}</span>
           </el-table-column>
-          <el-table-column
-            prop="companyName"
-            label="公司名称"
-            align="center"
-            width="130"
-            show-overflow-tooltip />
-          <el-table-column
-            prop="offlineNumber"
-            label="线下审批号"
-            align="center"
-            width="150"
-            show-overflow-tooltip />
+          <el-table-column prop="companyName" label="公司名称" align="center" width="130" show-overflow-tooltip />
+          <el-table-column prop="offlineNumber" label="线下审批号" align="center" width="150" show-overflow-tooltip />
           <el-table-column prop="costTypeName" label="费用类型" align="center" />
-          <el-table-column
-            prop="costInstruction"
-            label="费用说明"
-            align="center"
-            width="150"
-            show-overflow-tooltip />
+          <el-table-column prop="costInstruction" label="费用说明" align="center" width="150" show-overflow-tooltip />
           <el-table-column prop="costTime" label="费用时间" align="center" show-overflow-tooltip />
           <el-table-column prop="taxRate" label="税率(%)" align="center" />
           <el-table-column prop="costAmount" label="费用金额" align="center" />
@@ -249,12 +142,7 @@
           <el-table-column prop="isStatement" label="生成对账单" min-width="80" align="center">
             <span slot-scope="scope">{{ scope.row.isStatement === 1 ? '是' : '否' }}</span>
           </el-table-column>
-          <el-table-column
-            prop="settNo"
-            label="对账单编号"
-            width="160px"
-            align="center"
-            show-overflow-tooltip />
+          <el-table-column prop="settNo" label="对账单编号" width="160px" align="center" show-overflow-tooltip />
           <el-table-column prop="title" label="对账单标题" align="center" />
           <el-table-column prop="createBy" label="录入人" align="center" />
           <el-table-column prop="code" label="台账生成编号" align="center" width="130" />
@@ -262,179 +150,65 @@
           <el-table-column prop="contractCode" label="合同号" align="center" width="160" />
           <el-table-column label="操作" width="530" align="center" fixed="right">
             <template slot-scope="scope">
-              <el-button size="mini" type="primary" @click="detailClick(scope.row.id)"
-                >详情
-              </el-button>
-              <el-button
-                v-if="scope.row.isStatement == 0"
-                size="mini"
-                type="primary"
-                @click="modify(scope.row)"
-                class="yellow-bg"
-                >修改
-              </el-button>
+              <el-button size="mini" type="primary" @click="detailClick(scope.row.id)">详情 </el-button>
+              <el-button v-if="scope.row.isStatement == 0" size="mini" type="primary" @click="modify(scope.row)" class="yellow-bg">修改 </el-button>
               <!--              <el-button v-if='scope.row.auditType==1' size='mini' type='info'-->
               <!--                         @click='cancelClick(scope.row)'>取消审核-->
               <!--              </el-button>-->
-              <el-button
-                v-if="scope.row.auditType == 4"
-                size="mini"
-                type="primary"
-                @click="againClick(scope.row)"
-                >重新提交
-              </el-button>
-              <el-button
-                v-if="scope.row.isStatement == 0"
-                size="mini"
-                type="danger"
-                @click="disableClick(scope.row.id)"
-                >删除
-              </el-button>
-              <el-button
-                v-if="scope.row.auditType == 2 && scope.row.isStatement !== 1"
-                size="mini"
-                type="primary"
-                @click="referClick(scope.row)"
-                >提交对账
-              </el-button>
-              <el-button
-                v-if="scope.row.isStatement === 1"
-                size="mini"
-                type="primary"
-                @click="cancelReferClick(scope.row.id)"
-                >取消对账
-              </el-button>
-              <el-button
-                size="mini"
-                type="primary"
-                @click="confirmBtn(scope.row.id, scope.row.standingBookMonth)">
+              <el-button v-if="scope.row.auditType == 4" size="mini" type="primary" @click="againClick(scope.row)">重新提交 </el-button>
+              <el-button v-if="scope.row.isStatement == 0" size="mini" type="danger" @click="disableClick(scope.row.id)">删除 </el-button>
+              <el-button v-if="scope.row.auditType == 2 && scope.row.isStatement !== 1" size="mini" type="primary" @click="referClick(scope.row)">提交对账 </el-button>
+              <el-button v-if="scope.row.isStatement === 1" size="mini" type="primary" @click="cancelReferClick(scope.row.id)">取消对账 </el-button>
+              <el-button size="mini" type="primary" @click="confirmBtn(scope.row.id, scope.row.standingBookMonth)">
                 {{ scope.row.standingBookMonth === null ? '添加台账月' : '修改台账月' }}
               </el-button>
-              <el-button size="mini" type="primary" @click="addAttachmentClick(scope.row)"
-                >添加附件
-              </el-button>
-              <el-button
-                size="mini"
-                type="primary"
-                @click="onClickEditSettlementPersonnel(scope.row)"
-                >修改结算人员
-              </el-button>
+              <el-button size="mini" type="primary" @click="addAttachmentClick(scope.row)">添加附件 </el-button>
+              <el-button size="mini" type="primary" @click="onClickEditSettlementPersonnel(scope.row)">修改结算人员 </el-button>
             </template>
           </el-table-column>
         </el-table>
       </div>
       <div class="paginationContainer">
         <span>共{{ total }}条</span>
-        <el-pagination
-          background
-          :page-sizes="[10, 20, 30, 40]"
-          layout="sizes,prev, pager, next,jumper"
-          :total="total"
-          @size-change="contractSizeChange"
-          @current-change="contractCurrentChange"
-          @prev-click="contractCurrentChange"
-          @next-click="contractCurrentChange" />
+        <el-pagination background :page-sizes="[10, 20, 30, 40]" layout="sizes,prev, pager, next,jumper" :total="total" @size-change="contractSizeChange" @current-change="contractCurrentChange" @prev-click="contractCurrentChange" @next-click="contractCurrentChange" />
       </div>
     </div>
-    <el-dialog
-      :title="dialogTitle"
-      :visible.sync="dialogVisible"
-      width="900px"
-      center
-      @close="dialogClose"
-      :close-on-click-modal="false"
-      top="10vh">
+    <el-dialog :title="dialogTitle" :visible.sync="dialogVisible" width="900px" center @close="dialogClose" :close-on-click-modal="false" top="10vh">
       <div class="company" v-loading="formLoading">
         <el-form :model="modifyData" label-width="95px" :rules="rules" ref="ruleForm">
           <div-border label="基础信息" prop="infor">
             <el-form-item label="公司类型：" prop="companyTypeId" style="margin-top: 10px">
-              <el-radio-group
-                v-model="modifyData.companyTypeId"
-                @change="companyTypeChange"
-                value-key="companyTypeName">
-                <el-radio
-                  v-for="(item, index) in companyTypeList"
-                  :label="item.companyTypeId"
-                  :key="`${index}tr`"
-                  >{{ item.companyTypeName }}
-                </el-radio>
+              <el-radio-group v-model="modifyData.companyTypeId" @change="companyTypeChange" value-key="companyTypeName">
+                <el-radio v-for="(item, index) in companyTypeList" :label="item.companyTypeId" :key="`${index}tr`">{{ item.companyTypeName }} </el-radio>
               </el-radio-group>
             </el-form-item>
             <el-form-item label="公司名称：" prop="companyId">
-              <el-select
-                v-model="modifyData.companyId"
-                style="width: 100%"
-                filterable
-                placeholder="请选择公司名称"
-                size="mini"
-                value-key="id">
-                <el-option
-                  v-for="(item, index) in companyList"
-                  :label="item.name"
-                  :value="item"
-                  :key="`${index}sds`"></el-option>
+              <el-select v-model="modifyData.companyId" style="width: 100%" filterable placeholder="请选择公司名称" size="mini" value-key="id">
+                <el-option v-for="(item, index) in companyList" :label="item.name" :value="item" :key="`${index}sds`"></el-option>
               </el-select>
             </el-form-item>
             <el-form-item label="费用类型：" prop="costTypeName">
-              <el-select
-                v-model="modifyData.costTypeName"
-                style="width: 100%"
-                filterable
-                placeholder="请选择费用类型"
-                size="mini"
-                value-key="typeId">
-                <el-option
-                  v-for="(item, index) in companyListfee"
-                  :label="item.typeName"
-                  :value="item"
-                  :key="`${index}sds`"></el-option>
+              <el-select v-model="modifyData.costTypeName" style="width: 100%" filterable placeholder="请选择费用类型" size="mini" value-key="typeId">
+                <el-option v-for="(item, index) in companyListfee" :label="item.typeName" :value="item" :key="`${index}sds`"></el-option>
               </el-select>
             </el-form-item>
             <el-form-item label="费用说明：" prop="content">
-              <el-input
-                type="textarea"
-                placeholder="请输入内容"
-                v-model="modifyData.content"
-                size="mini" />
+              <el-input type="textarea" placeholder="请输入内容" v-model="modifyData.content" size="mini" />
             </el-form-item>
             <el-form-item label="费用时间：" prop="startTime">
-              <el-date-picker
-                v-model="modifyData.startTime"
-                type="datetime"
-                size="mini"
-                style="width: 100%"
-                value-format="yyyy-MM-dd HH:mm:ss"
-                placeholder="选择日期时间">
-              </el-date-picker>
+              <el-date-picker v-model="modifyData.startTime" type="datetime" size="mini" style="width: 100%" value-format="yyyy-MM-dd HH:mm:ss" placeholder="选择日期时间"> </el-date-picker>
             </el-form-item>
             <el-form-item label="线下审批号：" prop="offlineNumber">
-              <el-input
-                type="text"
-                placeholder="请输入内容"
-                v-model="modifyData.offlineNumber"
-                size="mini" />
+              <el-input type="text" placeholder="请输入内容" v-model="modifyData.offlineNumber" size="mini" />
             </el-form-item>
             <el-form-item label="费用金额：" prop="contentes">
-              <el-input
-                type="text"
-                placeholder="请输入内容"
-                v-model="modifyData.contentes"
-                size="mini" />
+              <el-input type="text" placeholder="请输入内容" v-model="modifyData.contentes" size="mini" />
             </el-form-item>
             <el-form-item label="税率：" prop="rate">
-              <el-input
-                type="text"
-                placeholder="请输入内容"
-                v-model="modifyData.rate"
-                size="mini" />
+              <el-input type="text" placeholder="请输入内容" v-model="modifyData.rate" size="mini" />
             </el-form-item>
             <el-form-item label="结算人员：" prop="settlementPersonnel">
-              <el-input
-                type="text"
-                placeholder="请输入内容"
-                v-model="modifyData.settlementPersonnel"
-                size="mini"
-                :disabled="dialogTitle == '添加其他费用' ? false : true" />
+              <el-input type="text" placeholder="请输入内容" v-model="modifyData.settlementPersonnel" size="mini" :disabled="dialogTitle == '添加其他费用' ? false : true" />
             </el-form-item>
           </div-border>
           <div-border label="合同设置" divStyle="margin-top: 10px">
@@ -461,38 +235,17 @@
           <div-border label="上传附件" :is-need="true">
             <el-form-item style="margin-top: 15px">
               <div class="imgUp">
-                <el-upload
-                  ref="upload"
-                  class="upload-demo"
-                  :action="uploadUrl"
-                  :auto-upload="true"
-                  :before-upload="beforeAvatarUpload"
-                  :show-file-list="false"
-                  :data="uploadData"
-                  :on-change="uploadChange"
-                  :on-success="res => uploadImgFun(res, 2)"
-                  :file-list="modifyData.img"
-                  :limit="5">
+                <el-upload ref="upload" class="upload-demo" :action="uploadUrl" :auto-upload="true" :before-upload="beforeAvatarUpload" :show-file-list="false" :data="uploadData" :on-change="uploadChange" :on-success="res => uploadImgFun(res, 2)" :file-list="modifyData.img" :limit="5">
                   <!--                    <i class="el-icon-plus"/>-->
                   <el-button size="small" type="primary">点击上传</el-button>
-                  <div slot="tip" style="margin-top: 6px; margin-left: 10px">
-                    支持扩展名：.rar .zip .doc .docx .pdf .jpg...
-                  </div>
+                  <div slot="tip" style="margin-top: 6px; margin-left: 10px">支持扩展名：.rar .zip .doc .docx .pdf .jpg...</div>
                 </el-upload>
                 <div v-for="(item, index) in modifyData.img">
                   <div class="upload" style="display: flex; justify-content: space-between">
                     {{ item.name }}
                     <div>
                       <i class="el-icon-loading" v-if="item.status !== 'success'"></i>
-                      <i
-                        class="el-icon-zoom-in"
-                        @click="handlePictureCardPreview(item, index)"
-                        v-if="
-                          item.name.substring(item.name.indexOf('.')) == '.jpeg' ||
-                          item.name.substring(item.name.indexOf('.')) == '.jpg' ||
-                          item.name.substring(item.name.indexOf('.')) == '.png' ||
-                          item.name.substring(item.name.indexOf('.')) == '.gif'
-                        "></i>
+                      <i class="el-icon-zoom-in" @click="handlePictureCardPreview(item, index)" v-if="item.name.substring(item.name.indexOf('.')) == '.jpeg' || item.name.substring(item.name.indexOf('.')) == '.jpg' || item.name.substring(item.name.indexOf('.')) == '.png' || item.name.substring(item.name.indexOf('.')) == '.gif'"></i>
                       <i class="el-icon-upload2" @click="uploadClick(item, index)"></i>
                       <i class="el-icon-delete" @click="handleRemove(item, index)"></i>
                     </div>
@@ -502,9 +255,7 @@
             </el-form-item>
           </div-border>
           <div class="btnContainer">
-            <el-button size="medium" class="searchBtn" :loading="addLoad" @click="addClick()"
-              >确认
-            </el-button>
+            <el-button size="medium" class="searchBtn" :loading="addLoad" @click="addClick()">确认 </el-button>
             <el-button size="medium" class="resetBtn" @click="dialogClose">关闭</el-button>
           </div>
         </el-form>
@@ -574,9 +325,7 @@
               </el-row>
             </el-form>
           </div>
-          <div
-            class="operation"
-            v-if="detailData.attachmentList && detailData.attachmentList.length > 0">
+          <div class="operation" v-if="detailData.attachmentList && detailData.attachmentList.length > 0">
             <div class="operationTitle">
               <div class="line" />
               <span>附件信息</span>
@@ -584,11 +333,7 @@
             <div class="baseInfoContent">
               <div style="display: flex">
                 <el-form :model="detailData" label-position="left" style="width: 100%">
-                  <el-row
-                    :gutter="30"
-                    style="width: 100%"
-                    v-for="(item, index) in detailData.img"
-                    :key="`${index}b`">
+                  <el-row :gutter="30" style="width: 100%" v-for="(item, index) in detailData.img" :key="`${index}b`">
                     <el-col :span="14">
                       <el-form-item>
                         {{ item.name }}
@@ -599,15 +344,7 @@
                     </el-col>
                     <el-col :span="3">
                       <el-form-item>
-                        <i
-                          class="el-icon-zoom-in"
-                          @click="handlePictureCardPreview(item, index)"
-                          v-if="
-                            item.name.substring(item.name.indexOf('.')) == '.jpeg' ||
-                            item.name.substring(item.name.indexOf('.')) == '.jpg' ||
-                            item.name.substring(item.name.indexOf('.')) == '.png' ||
-                            item.name.substring(item.name.indexOf('.')) == '.gif'
-                          "></i>
+                        <i class="el-icon-zoom-in" @click="handlePictureCardPreview(item, index)" v-if="item.name.substring(item.name.indexOf('.')) == '.jpeg' || item.name.substring(item.name.indexOf('.')) == '.jpg' || item.name.substring(item.name.indexOf('.')) == '.png' || item.name.substring(item.name.indexOf('.')) == '.gif'"></i>
                       </el-form-item>
                       <el-col :span="2">
                         <i class="el-icon-download pointer" @click="downloadClick(item.id)" />
@@ -638,28 +375,15 @@
     <el-dialog title="图片预览" :visible.sync="dialogImageVisible" append-to-body>
       <img width="100%" :src="dialogImageUrl" alt="" />
     </el-dialog>
-    <el-dialog
-      :title="dialogBillTitle"
-      :visible.sync="billDialogVisible"
-      center
-      @before-close="dialogBillClose"
-      :close-on-click-modal="false">
+    <el-dialog :title="dialogBillTitle" :visible.sync="billDialogVisible" center @before-close="dialogBillClose" :close-on-click-modal="false">
       <div class="nav">
         <div class="navContainer">
           <p style="width: 120px; display: inline-block; text-align: right">对账单编号：</p>
-          <el-input
-            v-model="billData.settNo"
-            size="mini"
-            style="width: 160px"
-            placeholder="请输入对账单编号" />
+          <el-input v-model="billData.settNo" size="mini" style="width: 160px" placeholder="请输入对账单编号" />
         </div>
         <div class="navContainer">
           <p style="width: 60px; display: inline-block; text-align: right">标题：</p>
-          <el-input
-            v-model="billData.title"
-            size="mini"
-            style="width: 120px"
-            placeholder="请输入标题" />
+          <el-input v-model="billData.title" size="mini" style="width: 120px" placeholder="请输入标题" />
         </div>
         <div class="navBtn" style="display: flex; justify-content: flex-end">
           <el-button size="small" class="searchBtn" @click="billSearchBtn">查询</el-button>
@@ -668,56 +392,26 @@
         </div>
       </div>
       <div class="tableContent">
-        <el-table
-          ref="billRef"
-          :data="billTable.table"
-          v-loading="billTableLoad"
-          style="width: 100%"
-          border
-          :header-cell-style="headerCellStyle"
-          highlight-current-row
-          @current-change="handleCurrentChange">
+        <el-table ref="billRef" :data="billTable.table" v-loading="billTableLoad" style="width: 100%" border :header-cell-style="headerCellStyle" highlight-current-row @current-change="handleCurrentChange">
           <el-table-column align="center" width="50px">
             <template v-slot="{ row, $index }">
-              <el-radio v-model="radioId" :label="row.id" @change="val => handleChange(val, row.id)"
-                >&nbsp;
-              </el-radio>
+              <el-radio v-model="radioId" :label="row.id" @change="val => handleChange(val, row.id)">&nbsp; </el-radio>
             </template>
           </el-table-column>
-          <el-table-column
-            property="settNo"
-            align="center"
-            label="对账单编号"
-            width="139"></el-table-column>
-          <el-table-column
-            property="title"
-            align="center"
-            label="标题"
-            width="130"></el-table-column>
-          <el-table-column
-            property="companyNameNew"
-            align="center"
-            label="公司"
-            width="140"></el-table-column>
+          <el-table-column property="settNo" align="center" label="对账单编号" width="139"></el-table-column>
+          <el-table-column property="title" align="center" label="标题" width="130"></el-table-column>
+          <el-table-column property="companyNameNew" align="center" label="公司" width="140"></el-table-column>
           <el-table-column label="合计含税费用" align="center">
-            <template
-              slot-scope="scope"
-              style="display: flex; align-items: center; justify-content: center">
+            <template slot-scope="scope" style="display: flex; align-items: center; justify-content: center">
               <div>
                 <span v-if="scope.row.settType === 1">{{ scope.row.taxPrice }}</span>
                 <span v-else-if="scope.row.settType === 2">{{ scope.row.taxSettPrice }}</span>
-                <span v-else>{{
-                  scope.row.taxPrice != null && scope.row.taxPrice > 0
-                    ? scope.row.taxPrice
-                    : scope.row.taxSettPrice
-                }}</span>
+                <span v-else>{{ scope.row.taxPrice != null && scope.row.taxPrice > 0 ? scope.row.taxPrice : scope.row.taxSettPrice }}</span>
               </div>
             </template>
           </el-table-column>
           <el-table-column label="合计不含税费用" align="center">
-            <template
-              slot-scope="scope"
-              style="display: flex; align-items: center; justify-content: center">
+            <template slot-scope="scope" style="display: flex; align-items: center; justify-content: center">
               <div>
                 <span v-if="scope.row.settType === 1">{{ scope.row.noTaxPrice }}</span>
                 <span v-else>{{ scope.row.noTaxSettPrice }}</span>
@@ -728,99 +422,40 @@
       </div>
       <div class="paginationContainer" style="margin-top: 10px">
         <span>共{{ billDataTotal }}条</span>
-        <el-pagination
-          :page-sizes="[100, 200, 300, 400]"
-          :page-size="100"
-          layout=" sizes, prev, pager, next, jumper"
-          :total="billDataTotal"
-          @size-change="billSizeChange"
-          @current-change="billCurrentChange" />
+        <el-pagination :page-sizes="[100, 200, 300, 400]" :page-size="100" layout=" sizes, prev, pager, next, jumper" :total="billDataTotal" @size-change="billSizeChange" @current-change="billCurrentChange" />
       </div>
     </el-dialog>
-    <el-dialog
-      :title="dialogLedgerTitle"
-      :visible.sync="ledgerVisible"
-      width="400px"
-      center
-      @close="ledgerClose">
+    <el-dialog :title="dialogLedgerTitle" :visible.sync="ledgerVisible" width="400px" center @close="ledgerClose">
       <div class="leader-input">
         <span>请输入台账月：</span>
-        <el-date-picker
-          v-model="standingBookMonth"
-          size="mini"
-          value-format="yyyy-MM"
-          type="month"
-          placeholder="请选择台账月" />
-        <div
-          style="
-            display: inline-block;
-            width: calc(100% - 130px);
-            text-align: right;
-            margin-top: 10px;
-          ">
+        <el-date-picker v-model="standingBookMonth" size="mini" value-format="yyyy-MM" type="month" placeholder="请选择台账月" />
+        <div style="display: inline-block; width: calc(100% - 130px); text-align: right; margin-top: 10px">
           <el-button size="small" class="searchBtn" @click="dialogSubmit(id)">确 定</el-button>
           <el-button size="small" class="resetBtn" @click="dialogMouthClose">取 消</el-button>
         </div>
       </div>
     </el-dialog>
-    <el-dialog
-      :title="importShow ? '导入生成对账单' : '生成对账单'"
-      :visible.sync="dialogElseVisible"
-      width="950px"
-      center
-      @close="dialogElseClose">
-      <else-Add-account
-        :check-table-data="JSON.parse(JSON.stringify(checkTableData))"
-        :import-show="importShow"
-        @selectionTable="selectChange"
-        ref="accountState">
+    <el-dialog :title="importShow ? '导入生成对账单' : '生成对账单'" :visible.sync="dialogElseVisible" width="950px" center @close="dialogElseClose">
+      <else-Add-account :check-table-data="JSON.parse(JSON.stringify(checkTableData))" :import-show="importShow" @selectionTable="selectChange" :initType="'else'" ref="accountState">
         <template slot="label">基础信息</template>
       </else-Add-account>
     </el-dialog>
-    <el-dialog
-      title="添加附件"
-      :visible.sync="dialogAddVisible"
-      width="900px"
-      center
-      @close="dialogAddClose"
-      :close-on-click-modal="false"
-      top="20vh">
+    <el-dialog title="添加附件" :visible.sync="dialogAddVisible" width="900px" center @close="dialogAddClose" :close-on-click-modal="false" top="20vh">
       <el-form :model="modifyData" label-width="95px" ref="ruleForm">
         <div-border label="上传附件" :is-need="true">
           <el-form-item style="margin-top: 15px" prop="img">
             <div class="imgUp">
-              <el-upload
-                ref="upload"
-                class="upload-demo"
-                :action="uploadUrl"
-                :auto-upload="true"
-                :before-upload="beforeAvatarUpload"
-                :show-file-list="false"
-                :data="uploadData"
-                :on-change="uploadChange"
-                :on-success="res => uploadImgFun(res, 2)"
-                :file-list="modifyData.img"
-                :limit="5">
+              <el-upload ref="upload" class="upload-demo" :action="uploadUrl" :auto-upload="true" :before-upload="beforeAvatarUpload" :show-file-list="false" :data="uploadData" :on-change="uploadChange" :on-success="res => uploadImgFun(res, 2)" :file-list="modifyData.img" :limit="5">
                 <!--                    <i class="el-icon-plus"/>-->
                 <el-button size="small" type="primary">点击上传</el-button>
-                <div slot="tip" style="margin-top: 6px; margin-left: 10px">
-                  支持扩展名：.rar .zip .doc .docx .pdf .jpg...
-                </div>
+                <div slot="tip" style="margin-top: 6px; margin-left: 10px">支持扩展名：.rar .zip .doc .docx .pdf .jpg...</div>
               </el-upload>
               <div v-for="(item, index) in modifyData.img">
                 <div class="upload" style="display: flex; justify-content: space-between">
                   {{ item.name }}
                   <div>
                     <i class="el-icon-loading" v-if="item.status !== 'success'"></i>
-                    <i
-                      class="el-icon-zoom-in"
-                      @click="handlePictureCardPreview(item, index)"
-                      v-if="
-                        item.name.substring(item.name.indexOf('.')) == '.jpeg' ||
-                        item.name.substring(item.name.indexOf('.')) == '.jpg' ||
-                        item.name.substring(item.name.indexOf('.')) == '.png' ||
-                        item.name.substring(item.name.indexOf('.')) == '.gif'
-                      "></i>
+                    <i class="el-icon-zoom-in" @click="handlePictureCardPreview(item, index)" v-if="item.name.substring(item.name.indexOf('.')) == '.jpeg' || item.name.substring(item.name.indexOf('.')) == '.jpg' || item.name.substring(item.name.indexOf('.')) == '.png' || item.name.substring(item.name.indexOf('.')) == '.gif'"></i>
                     <i class="el-icon-upload2" @click="uploadClick(item, index)"></i>
                     <i class="el-icon-delete" @click="handleRemove(item, index)"></i>
                   </div>
@@ -830,15 +465,13 @@
           </el-form-item>
         </div-border>
         <div class="btnContainer">
-          <el-button size="medium" class="searchBtn" :loading="addLoad" @click="addAttachmentBtn()">
-            确认
-          </el-button>
+          <el-button size="medium" class="searchBtn" :loading="addLoad" @click="addAttachmentBtn()"> 确认 </el-button>
           <el-button size="medium" class="resetBtn" @click="dialogAddClose">关闭</el-button>
         </div>
       </el-form>
     </el-dialog>
     <el-dialog title="修改结算人员" :visible.sync="dialogFormVisibleEditSP" width="600px" @close="handleCloseEditSP">
-      <el-form :model="formEditSP" label-width="90px" style="margin-top: 20px;" :rules="rulesEditSP" ref="formEditSP">
+      <el-form :model="formEditSP" label-width="90px" style="margin-top: 20px" :rules="rulesEditSP" ref="formEditSP">
         <el-form-item label="结算人员" prop="settlementPersonnel">
           <el-input v-model="formEditSP.settlementPersonnel" autocomplete="off"></el-input>
         </el-form-item>
@@ -848,36 +481,19 @@
         <el-button type="primary" @click="onClickSureEditSP" size="medium" :loading="loadingSureEditSP">确 定</el-button>
       </div>
     </el-dialog>
-    <el-dialog
-      :title="dialogContratTitle"
-      :visible.sync="addVisible"
-      :close-on-click-modal="false"
-      append-to-body
-      width="910px">
+    <el-dialog :title="dialogContratTitle" :visible.sync="addVisible" :close-on-click-modal="false" append-to-body width="910px">
       <div class="navContract">
         <div class="navContainer">
           <p>合同编号：</p>
-          <el-input
-            v-model="addData.codeNumber"
-            size="mini"
-            style="width: 150px"
-            placeholder="请输入合同编号" />
+          <el-input v-model="addData.codeNumber" size="mini" style="width: 150px" placeholder="请输入合同编号" />
         </div>
         <div class="navContainer">
           <p>合同名称：</p>
-          <el-input
-            v-model="addData.contractName"
-            size="mini"
-            style="width: 150px"
-            placeholder="请输入合同名称" />
+          <el-input v-model="addData.contractName" size="mini" style="width: 150px" placeholder="请输入合同名称" />
         </div>
         <div class="navContainer">
           <p>签约单位：</p>
-          <el-input
-            v-model="addData.companyName"
-            size="mini"
-            style="width: 150px"
-            placeholder="请输入签约单位" />
+          <el-input v-model="addData.companyName" size="mini" style="width: 150px" placeholder="请输入签约单位" />
         </div>
         <div class="navBtn">
           <el-button size="small" class="searchBtn" @click="_contractPageList">查询</el-button>
@@ -906,29 +522,11 @@
         <el-table-column property="contractName" label="合同名称" min-width="150" align="center" />
         <el-table-column property="typeName" label="合同类型" min-width="100" align="center" />
         <el-table-column property="companyName" label="签约单位" min-width="150" align="center" />
-        <el-table-column
-          property="startDate"
-          label="开始日期"
-          min-width="100"
-          :formatter="getDate"
-          align="center" />
-        <el-table-column
-          property="endDate"
-          label="结束日期"
-          min-width="100"
-          :formatter="getDate"
-          align="center" />
+        <el-table-column property="startDate" label="开始日期" min-width="100" :formatter="getDate" align="center" />
+        <el-table-column property="endDate" label="结束日期" min-width="100" :formatter="getDate" align="center" />
       </el-table>
       <div style="margin-top: 20px">
-        <el-pagination
-          background
-          :page-sizes="[10, 20, 30, 40]"
-          layout="total, sizes, prev, pager, next, jumper"
-          :total="total"
-          @size-change="addContractSizeChange"
-          @current-change="addContractCurrentChange"
-          :current-page.sync="page"
-          :page-size="rows" />
+        <el-pagination background :page-sizes="[10, 20, 30, 40]" layout="total, sizes, prev, pager, next, jumper" :total="total" @size-change="addContractSizeChange" @current-change="addContractCurrentChange" :current-page.sync="page" :page-size="rows" />
       </div>
     </el-dialog>
   </div>
@@ -936,29 +534,8 @@
 
 <script>
   import { baseUrl } from '@/config/env';
-  import {
-    otherExpenses,
-    toExamine,
-    othernewInvoice,
-    delOtherNew,
-    feeId,
-    cancelAudit,
-    otherinvoicingModification,
-    againOtherNew,
-    detailList,
-    getReconciliation,
-    settlementId,
-    addStandingBookMonth,
-    addAttachment,
-    cancelRefer,
-    generateAccount,
-    updatePersonnel, getContract,
-  } from '@/service/contract';
-  import {
-    contractPageList,
-    highwayLineSelectList,
-    highwayLineSelectWaterSupplier
-  } from '@/service/financial';
+  import { otherExpenses, toExamine, othernewInvoice, delOtherNew, feeId, cancelAudit, otherinvoicingModification, againOtherNew, detailList, getReconciliation, settlementId, addStandingBookMonth, addAttachment, cancelRefer, generateAccount, updatePersonnel, getContract } from '@/service/contract';
+  import { contractPageList, highwayLineSelectList, highwayLineSelectWaterSupplier } from '@/service/financial';
   import { assignVehicle, supplierListSelectPort } from '@/service/vehiclelog';
   import { changeTitle, customerInfoSelectList, selectListBySourceId } from '@/service/getData';
   import divBorder from '@/components/divBorder';
@@ -984,9 +561,7 @@
     data() {
       return {
         rulesEditSP: {
-          settlementPersonnel: [
-            { required: true, message: '请输入结算人员', trigger: 'blur' }
-          ],
+          settlementPersonnel: [{ required: true, message: '请输入结算人员', trigger: 'blur' }],
         },
         loadingSureEditSP: false,
         formEditSP: {
@@ -1333,7 +908,7 @@
     methods: {
       handleSearch() {
         const searchTerms = this.shipIpt.split(',').map(term => term.trim());
-        const searchTerm = searchTerms.toString()
+        const searchTerm = searchTerms.toString();
         console.log(searchTerm); // 打印多条件查询数组
       },
       handleCloseEditSP() {
@@ -1344,7 +919,7 @@
         // console.log(this.formEditSP);
         const res = await updatePersonnel(this.formEditSP);
         console.log(res);
-        if (res.status !=0) {
+        if (res.status != 0) {
           this.$message.error(res.message);
           this.loadingSureEditSP = false;
         } else {
@@ -1395,12 +970,7 @@
       handlePictureCardPreview(item, index) {
         console.log(item);
         let token = getSessionStore('token');
-        this.dialogImageUrl =
-          baseUrl +
-          '/web/attachmentFtp/download?attachmentId=' +
-          (item.id || item.response.data.id) +
-          '&access_token=' +
-          token;
+        this.dialogImageUrl = baseUrl + '/web/attachmentFtp/download?attachmentId=' + (item.id || item.response.data.id) + '&access_token=' + token;
 
         this.dialogImageVisible = true;
       },
@@ -1437,9 +1007,7 @@
           if (valid) {
             this.addLoad = true;
             if (this.modifyData.img && this.modifyData.img.length > 0) {
-              this.modifyData.attachmentIdStr = this.modifyData.img
-                .map(item => item.id || item.response.data.id)
-                .join(',');
+              this.modifyData.attachmentIdStr = this.modifyData.img.map(item => item.id || item.response.data.id).join(',');
             }
             if (this.typeid === '0') {
               const data = {
@@ -1552,9 +1120,7 @@
       },
       async addAttachmentBtn() {
         if (this.modifyData.img && this.modifyData.img.length > 0) {
-          this.modifyData.attachmentIdStr = this.modifyData.img
-            .map(item => item.response.data.id)
-            .join(',');
+          this.modifyData.attachmentIdStr = this.modifyData.img.map(item => item.response.data.id).join(',');
         }
         const { status, message } = await addAttachment({
           attachmentIdStr: this.modifyData.attachmentIdStr, //附件id
@@ -1728,8 +1294,7 @@
       //详情附件下载
       downloadClick(id) {
         let token = getSessionStore('token');
-        window.location.href =
-          baseUrl + '/web/attachmentFtp/download?attachmentId=' + id + '&access_token=' + token;
+        window.location.href = baseUrl + '/web/attachmentFtp/download?attachmentId=' + id + '&access_token=' + token;
       },
       // 重新提交
       againClick(row) {
@@ -1808,11 +1373,7 @@
       },
       // 结束时间
       dateChange(val) {
-        if (
-          this.timeIpt[1] &&
-          this.timeIpt[0] &&
-          this.compareDate(this.timeIpt[0], this.timeIpt[1])
-        ) {
+        if (this.timeIpt[1] && this.timeIpt[0] && this.compareDate(this.timeIpt[0], this.timeIpt[1])) {
           if (val == this.timeIpt[1]) this.timeIpt[1] = '';
           if (val == this.timeIpt[0]) this.timeIpt[0] = '';
           this.$forceUpdate();
@@ -1876,19 +1437,7 @@
       //导出
       exportClick() {
         let token = getSessionStore('token');
-        window.location.href = `${baseUrl}/platform/othercost/exportResourcesCarXls?access_token=${token}&costNum=${
-          this.shipIpt
-        }&companyType=${this.voyageIpt}&companyName=${this.numberIpt}&costTypeId=${
-          this.batchIpt
-        }&startTime=${
-          this.timeIpt[0] === undefined ? '' : this.timeIpt[0]
-        }&endTime=${this.timeIpt[1] === undefined ? '' : this.timeIpt[1]}&isStatement=${
-          this.typeIpt
-        }&isStandingBook=${this.isStandingBook}&settlementPersonnel=${
-          this.settlementPersonnel
-        }&createBy=${this.createBy}&standingBookMonth=${this.standingBookMonthi}&auditType=${
-          this.auditTypei
-        }&code=${this.code}`;
+        window.location.href = `${baseUrl}/platform/othercost/exportResourcesCarXls?access_token=${token}&costNum=${this.shipIpt}&companyType=${this.voyageIpt}&companyName=${this.numberIpt}&costTypeId=${this.batchIpt}&startTime=${this.timeIpt[0] === undefined ? '' : this.timeIpt[0]}&endTime=${this.timeIpt[1] === undefined ? '' : this.timeIpt[1]}&isStatement=${this.typeIpt}&isStandingBook=${this.isStandingBook}&settlementPersonnel=${this.settlementPersonnel}&createBy=${this.createBy}&standingBookMonth=${this.standingBookMonthi}&auditType=${this.auditTypei}&code=${this.code}`;
       },
       //生成对账单
       createBtn() {
@@ -1989,9 +1538,7 @@
         this.$nextTick(() => {
           val.forEach(row => {
             // 只有使用表格原数据，才会生效   从表格原数据中赛选  重新勾选
-            this.$refs.multipleTable.toggleRowSelection(
-              this.TableDatas.find(item => row.id === item.id),
-            );
+            this.$refs.multipleTable.toggleRowSelection(this.TableDatas.find(item => row.id === item.id));
           });
         });
       },
@@ -2099,7 +1646,7 @@
         }
       },
       //添加合同
-      contractBtn(){
+      contractBtn() {
         if (!this.modifyData.companyId.name || this.modifyData.companyId.name === '') {
           return this.$message.error('请选择公司！');
         }
@@ -2115,8 +1662,7 @@
         this.modifyData.contractId = this.selectContract.id;
         this.modifyData.codeNumber = this.selectContract.codeNumber;
         this.modifyData.companyName = this.selectContract.contractName;
-        if (this.selectContract.startDate)
-          this.modifyData.startTime = this.selectContract.startDate;
+        if (this.selectContract.startDate) this.modifyData.startTime = this.selectContract.startDate;
         if (this.selectContract.endDate) this.modifyData.endTime = this.selectContract.endDate;
         this.addVisible = false;
       },
@@ -2165,10 +1711,7 @@
       confirmBtn(id, standingBookMonth) {
         //打开弹窗
         this.ledgerVisible = true;
-        this.standingBookMonth =
-          standingBookMonth.slice(0, standingBookMonth.length - 2) +
-          '-' +
-          standingBookMonth.slice(standingBookMonth.length - 2, standingBookMonth.length);
+        this.standingBookMonth = standingBookMonth.slice(0, standingBookMonth.length - 2) + '-' + standingBookMonth.slice(standingBookMonth.length - 2, standingBookMonth.length);
         this.settlement = id;
         // this.searchBtn();
       },
