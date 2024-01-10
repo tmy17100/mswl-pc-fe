@@ -12,6 +12,7 @@
     </div>-->
     <div class='tabs'>
       <div @click='typeFun(0)' class="left"  :class='{ active: planType === 0}'>港口费用结算</div>
+      <div @click='typeFun(2)' :class='{ active: planType === 2 }'>堆存费</div>
       <div @click='typeFun(5)' class="right" :class='{ active: planType === 5 }'>港口费用补结算</div>
     </div>
     <div class='componentsContainer'>
@@ -88,7 +89,7 @@
       margin-top: 2px;
       display: flex;
       justify-content: space-between;
-      width: 480px;
+      width: 550px;
       margin-bottom: 20px;
 
       div {
