@@ -38,8 +38,8 @@
           <el-table-column label="操作" width="530" align="center">
             <template slot-scope="scope">
               <el-button size="mini" type="primary" @click="detailClick(scope.row.id, scope.row.companyType)">详情 </el-button>
-              <el-button v-if="(scope.row.title === null) & (scope.row.isReconciliation == null)" type="warning" size="mini" @click="addBtn(scope.row, 0)">添加标题 </el-button>
-              <el-button v-if="(scope.row.title !== null) & (scope.row.isReconciliation == null)" size="mini" v-else type="success" @click="editBtn(scope.row)">修改标题 </el-button>
+              <el-button v-if="(scope.row.title === null) & (scope.row.isReconciliation == null || scope.row.isReconciliation == 0)" type="warning" size="mini" @click="addBtn(scope.row, 0)">添加标题 </el-button>
+              <el-button v-if="(scope.row.title != null) & (scope.row.isReconciliation == null || scope.row.isReconciliation == 0)" size="mini" type="success" @click="editBtn(scope.row)">修改标题 </el-button>
               <el-button size="mini" type="danger" @click="btnClick('deleted', scope.row)">删除 </el-button>
               <el-button v-if="scope.row.isReconciliation === null || scope.row.isReconciliation === 0" size="mini" type="primary" @click="referClick(scope.row)">提交对账 </el-button>
               <el-button v-if="scope.row.isReconciliation === 1" size="mini" type="primary" @click="cancelReferClick(scope.row.id)">取消对账 </el-button>

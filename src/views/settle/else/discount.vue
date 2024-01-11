@@ -88,6 +88,14 @@
           <el-table-column prop="instruction" label="说明" align="center" max-width="150" show-overflow-tooltip />
           <el-table-column prop="createdTime" label="添加时间" align="center" show-overflow-tooltip />
           <el-table-column prop="auditType" label="状态" align="center" />
+          <el-table-column prop="costTime" label="费用时间" align="center" />
+          <el-table-column prop="createBy" label="录入人员" align="center" />
+          <el-table-column prop="settlementPersonnel" label="结算人员" align="center" />
+          <el-table-column prop="standingBookMonth" label="台账月" align="center" />
+          <el-table-column label="是否生成对账单" align="center">
+            <template slot-scope="scope">{{ scope.row.isStatement == 1 ? '是' : '否' }}</template>
+          </el-table-column>
+          <el-table-column prop="settNo" label="对账单编号" align="center" />
           <el-table-column label="操作" width="230" align="center">
             <template slot-scope="scope">
               <div>
@@ -95,6 +103,9 @@
                 <el-button v-if="scope.row.auditType == '待审核' || scope.row.auditType == '已拒绝'" size="mini" type="primary" @click="changeClick(scope.row)" class="yellow-bg">修改</el-button>
                 <el-button v-if="scope.row.auditType == '待审核'" size="mini" type="info" @click="cancelClick(scope.row)">取消审核</el-button>
                 <el-button v-if="scope.row.auditType == '已取消'" size="mini" type="primary" @click="againClick(scope.row)">重新提交</el-button>
+                <el-button size="mini" type="primary" @click="editLedgerMonthClick(scope.row)" v-if="false">
+                  {{ scope.row.standingBookMonth ? '修改台账月' : '添加台账月' }}
+                </el-button>
                 <el-button v-if="scope.row.auditType == '已取消' || scope.row.auditType == '已拒绝'" size="mini" type="danger" @click="disableClick(scope.row.id)">删除</el-button>
               </div>
             </template>
@@ -156,10 +167,10 @@
           <div class="operationTable">
             <el-table :data="detailData.operationData2" border>
               <el-table-column label="序号" align="center" width="50px" type="index" />
-              <el-table-column prop="numb" label="对账单号" align="center" />
+              <el-table-column prop="settNo" label="编号" align="center" />
               <el-table-column prop="title" label="标题" align="center" />
-              <el-table-column prop="time" label="抵扣时间" align="center" />
-              <el-table-column prop="price" label="抵扣金额" align="center" />
+              <el-table-column prop="createTime" label="抵扣时间" align="center" />
+              <el-table-column prop="taxPrice" label="抵扣金额" align="center" />
             </el-table>
           </div>
         </div>
@@ -222,6 +233,16 @@
       <else-Add-account :check-table-data="JSON.parse(JSON.stringify(checkTableData))" :import-show="importShow" @selectionTable="selectChange" :initType="'discount'" ref="accountState">
         <template slot="label">基础信息</template>
       </else-Add-account>
+    </el-dialog>
+    <el-dialog :title="dialogLedgerTitle" :visible.sync="ledgerVisible" width="400px" center @close="ledgerClose">
+      <div class="leader-input">
+        <span>请输入台账月：</span>
+        <el-date-picker v-model="standingBookMonth" size="mini" value-format="yyyy-MM" type="month" placeholder="请选择台账月" />
+        <div style="display: inline-block; width: calc(100% - 130px); text-align: right; margin-top: 10px">
+          <el-button size="small" class="searchBtn" @click="dialogSubmit(id)">确 定</el-button>
+          <el-button size="small" class="resetBtn" @click="dialogMouthClose">取 消</el-button>
+        </div>
+      </div>
     </el-dialog>
   </div>
 </template>
@@ -333,6 +354,8 @@
           { value: 0, label: '否' },
         ],
         checkTableData: [],
+        ledgerVisible: false,
+        dialogLedgerTitle: '修改台账月',
       };
     },
     mounted() {
@@ -358,6 +381,28 @@
       this.searchBtn();
     },
     methods: {
+      async dialogSubmit() {
+        const { status, message } = await addStandingBookMonth({
+          month: this.standingBookMonth,
+          id: this.settlement,
+        });
+        if (status !== 0) return this.$message.warning(message);
+        this.$message.success(message);
+        this.searchBtn();
+        this.dialogMouthClose();
+      },
+      dialogMouthClose() {
+        this.ledgerVisible = false;
+      },
+      //关闭弹窗
+      ledgerClose() {
+        this.ledgerVisible = false;
+      },
+      editLedgerMonthClick(row) {
+        this.ledgerVisible = true;
+        this.standingBookMonth = row.standingBookMonth.slice(0, row.standingBookMonth.length - 2) + '-' + row.standingBookMonth.slice(row.standingBookMonth.length - 2, row.standingBookMonth.length);
+        this.settlement = row.id;
+      },
       rowStyle({ row }) {
         return this.checkTableData.includes(row) ? { background: 'rgb(197 226 255)' } : {};
       },
@@ -399,6 +444,7 @@
         this.dialogElseVisible = true;
         this.$nextTick(() => {
           this.$refs.accountState.$nextTick(() => {
+            this.$refs.accountState.closeFormData();
             this.$refs.accountState.init1(this.checkTableData);
           });
           this.importShow = false;
@@ -498,7 +544,7 @@
       },
       searchBtni() {
         this.page = 1;
-        this.searchBtn()
+        this.searchBtn();
       },
       // 查询
       searchBtn() {

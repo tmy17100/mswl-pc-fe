@@ -163,6 +163,10 @@
       };
     },
     methods: {
+      closeFormData() {
+        this.informationData.title = '';
+        this.informationData.remark = '';
+      },
       init(data) {
         this.tableData = JSON.parse(JSON.stringify(data));
         this.informationData.sumIncluded = this.calculation(this.tableData, 'costAmount');
