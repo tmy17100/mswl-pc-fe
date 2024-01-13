@@ -81,7 +81,7 @@
               <span>操作记录</span>
             </div>
             <div class="operationTable">
-              <el-table :data="dialogData.operationData" border>
+              <el-table :data="dialogData.operateRecordList" border>
                 <el-table-column label="操作时间" align="center" width="160px">
                   <div slot-scope="scope">{{ scope.row.createTime | timeFormat }}</div>
                 </el-table-column>

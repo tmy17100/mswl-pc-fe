@@ -1088,7 +1088,7 @@
         return formatTime(val, 'yyyy-mm-dd hh:ii:ss');
       },
       validityDady(val) {
-        return formatTime(val, 'yyyy-mm-dd');
+        return formatTime(val, 'yyyy-mm-dd hh:ii:ss');
       },
       status(val) {
         let text = '';

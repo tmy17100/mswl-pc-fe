@@ -1,5 +1,5 @@
 <template>
-  <div class="mainContainer">
+  <div class="mainContainer" v-loading="importLoading">
     <div class="nav">
       <div class="navContainer" style="width: 230px">
         <p>公司类型：</p>
@@ -57,6 +57,15 @@
       </div>
     </div>
     <div class="content">
+      <div class="tableContainerNav" style="width: 100%; display: flex; justify-content: right;">
+        <span class="el-icon-download el-icon--right" style="cursor: pointer; font-size: 16px; margin-right: 20px; color: rgba(51, 136, 255, 1); display: flex; align-items: center" @click="downloadTemplate">模板下载</span>
+        <span @click="onClickExportData" style="cursor: pointer; font-size: 16px; color: rgba(51, 136, 255, 1);">导出数据</span>
+        <span style="cursor: pointer; margin-left: 10px;">
+          <el-upload ref="upload" class="upload-demo" :action="importUrl" :auto-upload="true" :show-file-list="false" :data="uploadData1" :on-success="planOnSuccess" :before-upload="beforeUpload">
+            <i class="el-icon-upload el-icon--right" style="color: rgba(51, 136, 255, 1);">批量导入</i>
+          </el-upload>
+        </span>
+      </div>
       <div class="tableContainer">
         <el-table
           ref="multipleTable"
@@ -96,16 +105,17 @@
             <template slot-scope="scope">{{ scope.row.isStatement == 1 ? '是' : '否' }}</template>
           </el-table-column>
           <el-table-column prop="settNo" label="对账单编号" align="center" />
-          <el-table-column label="操作" width="230" align="center">
+          <el-table-column label="操作" width="310" align="center">
             <template slot-scope="scope">
               <div>
                 <el-button size="mini" class="searchBtn" type="primary" @click="detailClick(scope.row.id)">详情</el-button>
                 <el-button v-if="scope.row.auditType == '待审核' || scope.row.auditType == '已拒绝'" size="mini" type="primary" @click="changeClick(scope.row)" class="yellow-bg">修改</el-button>
                 <el-button v-if="scope.row.auditType == '待审核'" size="mini" type="info" @click="cancelClick(scope.row)">取消审核</el-button>
                 <el-button v-if="scope.row.auditType == '已取消'" size="mini" type="primary" @click="againClick(scope.row)">重新提交</el-button>
-                <el-button size="mini" type="primary" @click="editLedgerMonthClick(scope.row)" v-if="false">
+                <el-button size="mini" type="primary" @click="editLedgerMonthClick(scope.row)">
                   {{ scope.row.standingBookMonth ? '修改台账月' : '添加台账月' }}
                 </el-button>
+                <el-button size="mini" type="primary" @click="editSPClick(scope.row)">修改结算人员</el-button>
                 <el-button v-if="scope.row.auditType == '已取消' || scope.row.auditType == '已拒绝'" size="mini" type="danger" @click="disableClick(scope.row.id)">删除</el-button>
               </div>
             </template>
@@ -159,7 +169,31 @@
             </div>
           </div>
         </div>
-        <div class="operation">
+        <div class="baseInfo">
+          <div class="baseInfoTitle">
+            <div class="line" />
+            <span>抵扣对账单</span>
+          </div>
+          <div class="baseInfoContent">
+            <div class="baseInfoContentItem specialItem">
+              <div class="specialOne">
+                <span class="span1">编号：</span>
+                <span>{{ detailData.reconciliationSettlementInfo ? detailData.reconciliationSettlementInfo['settNo'] : '' }}</span>
+              </div>
+              <div>
+                <span class="span1">标题：</span>
+                <span>{{ detailData.reconciliationSettlementInfo ? detailData.reconciliationSettlementInfo['title'] : '' }}</span>
+              </div>
+            </div>
+            <div class="baseInfoContentItem specialItem">
+              <div>
+                <span class="span1">抵扣金额：</span>
+                <span>{{ detailData.reconciliationSettlementInfo ? detailData.reconciliationSettlementInfo['taxPrice'] : '' }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="operation" v-if="false">
           <div class="operationTitle">
             <div class="line" />
             <span>抵扣对账单</span>
@@ -182,7 +216,7 @@
           <div class="operationTable">
             <el-table :data="detailData.operateRecordList" border>
               <el-table-column label="操作时间" align="center" width="160px">
-                <div slot-scope="scope">{{ scope.row.create_time }}</div>
+                <div slot-scope="scope">{{ scope.row.createTime }}</div>
               </el-table-column>
               <el-table-column prop="operateType" label="操作类型" align="center" />
               <el-table-column prop="operationName" label="操作人" align="center" />
@@ -237,10 +271,20 @@
     <el-dialog :title="dialogLedgerTitle" :visible.sync="ledgerVisible" width="400px" center @close="ledgerClose">
       <div class="leader-input">
         <span>请输入台账月：</span>
-        <el-date-picker v-model="standingBookMonth" size="mini" value-format="yyyy-MM" type="month" placeholder="请选择台账月" />
+        <el-date-picker v-model="standingBookMonthi" size="mini" value-format="yyyy-MM" type="month" placeholder="请选择台账月" />
         <div style="display: inline-block; width: calc(100% - 130px); text-align: right; margin-top: 10px">
           <el-button size="small" class="searchBtn" @click="dialogSubmit(id)">确 定</el-button>
           <el-button size="small" class="resetBtn" @click="dialogMouthClose">取 消</el-button>
+        </div>
+      </div>
+    </el-dialog>
+    <el-dialog title="修改结算人员" :visible.sync="dialogFormVisibleEditSP" width="400px" center @close="editSPClose">
+      <div class="leader-input">
+        <span>结算人员：</span>
+        <el-input v-model="formEditSP.settlementPersonnel" size="mini" autocomplete="off" style="width: 80%"></el-input>
+        <div style="display: inline-block; width: calc(100% - 130px); text-align: right; margin-top: 10px">
+          <el-button size="small" class="searchBtn" @click="dialogSubmitSP" :loading="dialogSubmitSPLoading">确 定</el-button>
+          <el-button size="small" class="resetBtn" @click="dialogFormVisibleEditSP = false">取 消</el-button>
         </div>
       </div>
     </el-dialog>
@@ -251,10 +295,12 @@
   import divBorder from '@/components/divBorder';
   import elseAddAccount from '@/views/settle/else/components/elseAddAccount.vue';
   import accountState from '@/views/settle/supplier/components/accountState.vue';
-  import { discountPagination, newInvoice, invoicingDelete, invoicingModification, viewDetails, cancelDiscount, againDiscount } from '@/service/contract';
+  import { discountPagination, newInvoice, invoicingDelete, invoicingModification, viewDetails, cancelDiscount, againDiscount, updateStandingBookMonth, updatePersonneli } from '@/service/contract';
   import { highwayLineSelectList, highwayLineSelectWaterSupplier } from '@/service/financial';
   import { supplierListSelectPort } from '@/service/vehiclelog';
   import { customerInfoSelectList } from '@/service/getData';
+  import { getSessionStore } from '@/config/mUtils';
+  import { baseUrl } from '@/config/env';
 
   export default {
     components: {
@@ -275,6 +321,7 @@
         createBy: '', // 录入人员
         settlementPersonnel: '', // 结算人员
         standingBookMonth: '', // 台账月
+        standingBookMonthi: '',
         settNo: '', // 对账单编号
         typeIpt: '',
         dialogElseVisible: false,
@@ -356,6 +403,16 @@
         checkTableData: [],
         ledgerVisible: false,
         dialogLedgerTitle: '修改台账月',
+        settlement: '', // 生成对账单时的结算方式
+        dialogFormVisibleEditSP: false,
+        formEditSP: {
+          settlementPersonnel: '',
+          id: '',
+        },
+        dialogSubmitSPLoading: false,
+        importUrl: '', //导入地址
+        uploadData1: { mFile: '' },
+        importLoading: false,
       };
     },
     mounted() {
@@ -379,11 +436,65 @@
     },
     created() {
       this.searchBtn();
+      let token = getSessionStore('token');
+      this.importUrl = baseUrl + `/platform/deductionInvoicingCost/import?access_token=${token}`;
     },
     methods: {
+      beforeUpload(file) {
+        // console.log(file);
+        if (file.name.split('.')[1] == 'xls' || file.name.split('.')[1] == 'xlsx') {
+          this.uploadData1.mFile = file.name;
+          this.importLoading = true;
+        } else {
+          this.$message.error('请选择excel文件导入！！！');
+          return false;
+        }
+      },
+      planOnSuccess(res) {
+        this.importLoading = false;
+        // if (res.status !== 0) return this.$message.error(res.message);
+        // this.$message.success(res.message);
+        // this.TableDatas = res.data;
+        // this._customerInfoPageList();
+        this.$alert(res.message, '提示', {
+          confirmButtonText: '关闭',
+          callback: async () => {
+            // this.TableDatas = res.data;
+            await this.searchBtn();
+          },
+        });
+      },
+      onClickExportData() {
+        let token = getSessionStore('token');
+        let id = this.checkTableData.map(item => item.id).join(',');
+        window.location.href = `${baseUrl}/platform/deductionInvoicingCost/export?access_token=${token}&id=${id}&typeIpt=${this.typeIpt}&nameIpt=${this.nameIpt}&stateIpt=${this.stateIpt}&deductionNum=${this.deductionNum}&startTime=${this.startTime}&endTime=${this.endTime}&isStatement=${this.isStatement}&createBy=${this.createBy}&settlementPersonnel=${this.settlementPersonnel}&standingBookMonth=${this.standingBookMonth}&settNo=${this.settNo}`;
+      },
+      downloadTemplate() {
+        window.location.href = '/file/抵扣费用模板.xlsx';
+      },
+      editSPClick(row) {
+        this.formEditSP.id = row.id;
+        this.formEditSP.settlementPersonnel = row.settlementPersonnel;
+        this.dialogFormVisibleEditSP = true;
+      },
+      dialogMouthCloseSP() {},
+      async dialogSubmitSP() {
+        this.dialogSubmitSPLoading = true;
+        const res = await updatePersonneli(this.formEditSP);
+        if (res.status != 0) {
+          this.$message.error(res.message);
+          this.dialogSubmitSPLoading = false;
+        } else {
+          this.$message.success(res.message);
+          this.dialogSubmitSPLoading = false;
+          this.searchBtn();
+          this.dialogFormVisibleEditSP = false;
+        }
+      },
+      editSPClose() {},
       async dialogSubmit() {
-        const { status, message } = await addStandingBookMonth({
-          month: this.standingBookMonth,
+        const { status, message } = await updateStandingBookMonth({
+          month: this.standingBookMonthi,
           id: this.settlement,
         });
         if (status !== 0) return this.$message.warning(message);
@@ -399,8 +510,13 @@
         this.ledgerVisible = false;
       },
       editLedgerMonthClick(row) {
+        console.log(row);
         this.ledgerVisible = true;
-        this.standingBookMonth = row.standingBookMonth.slice(0, row.standingBookMonth.length - 2) + '-' + row.standingBookMonth.slice(row.standingBookMonth.length - 2, row.standingBookMonth.length);
+        if (row.standingBookMonth) {
+          this.standingBookMonthi = row.standingBookMonth.slice(0, row.standingBookMonth.length - 2) + '-' + row.standingBookMonth.slice(row.standingBookMonth.length - 2, row.standingBookMonth.length);
+        } else {
+          this.standingBookMonthi = row.standingBookMonth;
+        }
         this.settlement = row.id;
       },
       rowStyle({ row }) {
@@ -977,6 +1093,40 @@
     }
     .el-dialog__body {
       padding: 0;
+    }
+  }
+
+  ::v-deep {
+    .tableContainerNav span i.el-icon-upload.el-icon--right {
+      font-size: 16px;
+    }
+
+    .el-dialog__header {
+      padding: 9px 20px 9px;
+      background: #335483;
+    }
+
+    .el-dialog__title {
+      line-height: 24px;
+      font-size: 14px;
+      color: #ffffff;
+    }
+
+    .el-dialog__headerbtn {
+      top: 9px;
+    }
+
+    .el-dialog__headerbtn .el-dialog__close {
+      color: #fff;
+      font-size: 25px;
+    }
+
+    .el-dialog__body {
+      padding: 0;
+    }
+
+    .el-input--mini .el-input__inner {
+      padding: 0 25px;
     }
   }
 </style>

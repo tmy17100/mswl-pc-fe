@@ -189,6 +189,8 @@ export const getPageListSCFI = obj => fetch(`/platform/customer/accountPrice/pag
  * @constructor
  */
 export const getPageListSOCI = obj => fetch(`/platform/customer/accountOther/pageListSOCI?accountId=${obj.id}&page=${obj.page}&rows=${obj.rows}`, {}, 'GET');
+export const pageListSDLC = data => fetch('/platform/customer/account/pageListSDLC', data, 'GET');
+
 export const getSelectInvoice = data => fetch('/platform/finance/audit/selectInvoice', data, 'GET');
 
 // 对账单获取开票信息

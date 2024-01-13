@@ -2,6 +2,7 @@ import fetch from '@/config/fetch';
 
 
 export const updatePersonnel = (data) => fetch('/platform/othercost/updatePersonnel', data, 'POST');
+export const updatePersonneli = (data) => fetch('/platform/deductionInvoicingCost/updatePersonnel', data, 'POST');
 
 /**
  * 合同类型配置
@@ -142,6 +143,7 @@ export let settlementId = (otherId, settId) => fetch(`/platform/othercost/mergeR
 export const elseAdd = data => fetch('/platform/customer/account/add', data, 'POST');
 //添加台账月
 export const addStandingBookMonth = (data) => fetch(`/platform/othercost/addStandingBookMonth`, data, 'GET');
+export const updateStandingBookMonth = (data) => fetch(`/platform/deductionInvoicingCost/updateStandingBookMonth`, data, 'GET');
 //添加附件
 export const addAttachment = (data) => fetch('/platform/othercost/addAttachment', data, 'POST');
 

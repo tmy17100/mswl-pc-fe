@@ -64,16 +64,16 @@
             </el-tooltip>
           </template>
         </el-table-column>
-        <el-table-column prop="counts" label="数量" align="center" width="90px" />
+        <el-table-column v-if="$route.path != '/settle/supplierDeductionExpenses'" prop="counts" label="数量" align="center" width="90px" />
         <el-table-column prop="settlementPrice" label="结算金额（含税）" align="center" width="140px" />
-        <el-table-column prop="otherPrice" label="其他费用金额（含税）" align="center" width="160px" />
+        <el-table-column v-if="$route.path != '/settle/supplierDeductionExpenses'" prop="otherPrice" label="其他费用金额（含税）" align="center" width="160px" />
         <el-table-column prop="taxPrice" label="合计金额（含税）" align="center" width="130px">
           <template slot-scope="scope" style="display: flex; align-items: center; justify-content: center">
             <span>{{ scope.row.settType === 1 ? scope.row.taxPrice : scope.row.taxSettPrice }}</span>
           </template>
         </el-table-column>
-        <el-table-column prop="taxRate" label="税率（%）" align="center" width="90" />
-        <el-table-column prop="deductAmount" label="抵扣费用" align="center" width="150" show-overflow-tooltip />
+        <el-table-column v-if="$route.path != '/settle/supplierDeductionExpenses'" prop="taxRate" label="税率（%）" align="center" width="90" />
+        <el-table-column v-if="$route.path != '/settle/supplierDeductionExpenses'" prop="deductAmount" label="抵扣费用" align="center" width="150" show-overflow-tooltip />
         <el-table-column label="发票号" align="center" width="150" show-overflow-tooltip>
           <template slot-scope="scope" style="display: flex; align-items: center; justify-content: center">
             <span> {{ getInvoiceNo(scope.row) }}</span>
@@ -355,6 +355,7 @@
       },
     },
     mounted() {
+      console.log(this.$route.path);
       this.defaultSearchForm = JSON.parse(JSON.stringify(this.searchForm));
       //  this.searchBtn();
     },
@@ -429,9 +430,9 @@
         return this.checkTableData.includes(row) ? { background: 'rgb(197 226 255)' } : {};
       },
       //填写发票
-      fillInInvoice(id,reconciliator, row) {
+      fillInInvoice(id, reconciliator, row) {
         this.$refs.invoiceInformation.openDialog(id);
-        this.$refs.invoiceInformation.setTaxRate(row.taxRate)
+        this.$refs.invoiceInformation.setTaxRate(row.taxRate);
         this.searchBtn();
       },
       //寄送发票
@@ -484,7 +485,7 @@
       },
       async accountList() {
         const obj = {
-          type: 17, // 供应商提车费结算对账单
+          type: 19, // 供应商提车费结算对账单
           settNo: this.searchForm.settNo,
           title: this.searchForm.title,
           companyName: this.searchForm.companyName,

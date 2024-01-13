@@ -30,12 +30,12 @@
                       <el-input v-model="item.taxPrice" :disabled="dialogTitle === '详情'" placeholder="请输入含税金额" @change="handleChangeTaxPrice($event, index)" type="number" size="mini" />
                     </el-form-item>
                   </el-col>
-                  <el-col :span="12">
+                  <el-col :span="12" v-if="$route.path != '/settle/supplierDeductionExpenses'">
                     <el-form-item label="不含税金额：" :rules="rules.price" :prop="`formData.${index}.price`">
                       <el-input v-model="item.price" :disabled="dialogTitle === '详情'" placeholder="请输入不含税金额" type="number" size="mini" />
                     </el-form-item>
                   </el-col>
-                  <el-col :span="12">
+                  <el-col :span="12" v-if="$route.path != '/settle/supplierDeductionExpenses'">
                     <el-form-item label="税率：" :rules="rules.taxRate" :prop="`formData.${index}.taxRate`">
                       <el-input v-model="item.taxRate" placeholder="请输入税率" @input="priceFormat($event, index)" size="mini">
                         <template slot="append">%</template>
