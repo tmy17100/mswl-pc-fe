@@ -143,7 +143,7 @@
           <el-table-column prop="operationSettNo" label="装卸费对账单编号" align="center" min-width="120px" />
           <el-table-column prop="zxActualPrice" label="实际结算含税装卸费" align="center" min-width="100px" />
           <el-table-column prop="zxPriceDiffer" label="装卸费差额" align="center" min-width="100px" />
-          <el-table-column prop="tztzbatch" label="收入调账批次" align="center" min-width="100px"> </el-table-column>
+          <el-table-column prop="TZTZBatch" label="收入调账批次" align="center" min-width="100px"> </el-table-column>
           <el-table-column label="收入是否冲抵" align="center" min-width="100px">
             <template slot-scope="scope">
               {{ scope.row.isOffset2 == 1 ? '是' : '否' }}
@@ -178,7 +178,7 @@
               {{ scope.row.isAccount ? '是' : '否' }}
             </template>
           </el-table-column>
-          <el-table-column prop="tztzbatch2" label="支出调账批次" align="center" min-width="100px"> </el-table-column>
+          <el-table-column prop="TZTZBatch2" label="支出调账批次" align="center" min-width="100px"> </el-table-column>
           <el-table-column prop="ledgeNumber" label="提交台账批次" align="center" min-width="100px" />
           <!--          <el-table-column prop='TZTZBatch' label='调整台账批次' align='center'
                            min-width='100px'/>-->
