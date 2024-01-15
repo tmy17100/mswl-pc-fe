@@ -63,13 +63,15 @@
                 </el-form-item> -->
                 <el-form-item label='开始日期:' prop='startTime'>
                   <el-date-picker v-model='modifyData.startTime'
-                                  type='date' placeholder='开始日期' size='mini'
-                                  value-format='yyyy-MM-dd HH:mm:ss' />
+                                  type='datetime' placeholder='开始日期' size='mini'
+                                  value-format='yyyy-MM-dd HH:mm:ss'
+                                  default-time="00:00:00"/>
                 </el-form-item>
                 <el-form-item label='结束日期:' prop='endTime'>
-                  <el-date-picker v-model='modifyData.endTime' type='date'
+                  <el-date-picker v-model='modifyData.endTime' type='datetime'
                                   placeholder='结束日期' size='mini'
-                                  value-format='yyyy-MM-dd HH:mm:ss' />
+                                  value-format='yyyy-MM-dd HH:mm:ss'
+                                  default-time="23:59:59"/>
                 </el-form-item>
                 <el-form-item label='主要内容:' prop='content'>
                   <el-input

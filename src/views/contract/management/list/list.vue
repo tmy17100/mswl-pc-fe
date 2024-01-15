@@ -183,7 +183,7 @@
             </template>
           </el-table-column>
           <!-- <el-table-column prop="SignatoryTime" label="签约日期" align="center"/> -->
-          <el-table-column prop="validityStart" label="有效期" align="center" width="180">
+          <el-table-column prop="validityStart" label="有效期" align="center" width="150">
             <template slot-scope="scope">
               {{ scope.row.startDate | validityDady }}--{{ scope.row.endDate | validityDady }}
             </template>
