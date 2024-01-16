@@ -23,7 +23,12 @@
           <el-input v-model="searchForm.supplierName" size="mini" placeholder="请输入供应商名称"></el-input>
         </el-form-item>
         <el-form-item label="台账月：">
-          <el-input v-model="searchForm.standingBookMonthStr" size="mini" placeholder="请输入台账月" />
+          <el-input v-model="searchForm.standingBookMonthStr" size="mini" placeholder="请输入台账月"
+                    @paste.native.capture.prevent="
+              value => {
+                return searchCopyFormat(value, 'standingBookMonthStr');
+              }
+            "/>
         </el-form-item>
         <el-form-item label="品牌：">
           <el-input v-model="searchForm.brandName" size="mini" placeholder="请输入品牌" />
@@ -104,7 +109,8 @@
       </el-form>
     </div>
     <el-row>
-      <el-col :span="24" style="text-align: end; font-size: 14px !important" class="exportButton">
+      <el-col :span="24" style="text-align: end; font-size: 14px !important;" class="exportButton">
+        <span style="color: red">{{message}}</span>
         <span @click="exportData">导出数据</span>
       </el-col>
     </el-row>
@@ -267,6 +273,7 @@
           page: 1,
           rows: 10,
         },
+        message: '',
         settTypeOption: [
           {
             value: '',
@@ -340,6 +347,9 @@
         switch (flag) {
           case 'frameNumber':
             this.searchForm.frameNumber = splitArr.length > 1 ? splitArr.join(',') : splitArr[0];
+            break;
+          case 'standingBookMonthStr':
+            this.searchForm.standingBookMonthStr = splitArr.length > 1 ? splitArr.join(',') : splitArr[0];
             break;
         }
       },
@@ -516,6 +526,7 @@
         this.tableLoading = false;
         if (status !== 0) return this.$message.warning(message);
         this.tableData = data.records;
+        this.message = message
         this.total = data.total;
       },
       contractSizeChange(row) {
