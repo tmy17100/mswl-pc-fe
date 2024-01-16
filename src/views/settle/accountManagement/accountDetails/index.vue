@@ -23,12 +23,15 @@
           <el-input v-model="searchForm.supplierName" size="mini" placeholder="请输入供应商名称"></el-input>
         </el-form-item>
         <el-form-item label="台账月：">
-          <el-input v-model="searchForm.standingBookMonthStr" size="mini" placeholder="请输入台账月"
-                    @paste.native.capture.prevent="
+          <el-input
+            v-model="searchForm.standingBookMonthStr"
+            size="mini"
+            placeholder="请输入台账月"
+            @paste.native.capture.prevent="
               value => {
                 return searchCopyFormat(value, 'standingBookMonthStr');
               }
-            "/>
+            " />
         </el-form-item>
         <el-form-item label="品牌：">
           <el-input v-model="searchForm.brandName" size="mini" placeholder="请输入品牌" />
@@ -98,7 +101,7 @@
         <el-form-item>
           <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
           <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>
-<!--                   <el-button size='small' type='primary' @click='refreshAccount'>刷新台账</el-button>-->
+          <!--                   <el-button size='small' type='primary' @click='refreshAccount'>刷新台账</el-button>-->
           <el-button size="small" type="primary" @click="generateAccount">生成台账</el-button>
           <el-button size="small" type="primary" @click="submitReconciliation">提交调账</el-button>
           <el-button size="small" type="primary" @click="priceRefreshBtn">价格刷新</el-button>
@@ -109,8 +112,8 @@
       </el-form>
     </div>
     <el-row>
-      <el-col :span="24" style="text-align: end; font-size: 14px !important;" class="exportButton">
-        <span style="color: red">{{message}}</span>
+      <el-col :span="24" style="text-align: end; font-size: 14px !important" class="exportButton">
+        <span style="color: red">{{ message }}</span>
         <span @click="exportData">导出数据</span>
       </el-col>
     </el-row>
@@ -526,7 +529,7 @@
         this.tableLoading = false;
         if (status !== 0) return this.$message.warning(message);
         this.tableData = data.records;
-        this.message = message
+        this.message = message;
         this.total = data.total;
       },
       contractSizeChange(row) {
@@ -542,7 +545,8 @@
         this.checkTableData = selection;
       },
       rowStyle({ row }) {
-        return this.checkTableData.includes(row) ? { background: 'rgb(197 226 255)' } : {};
+        // console.log(row);
+        return this.checkTableData.includes(row) ? { background: 'rgb(197 226 255)' } : row.isOffset == 1?{ background: 'rgb(178,209,255)' }:{};
       },
       // 合并相同列
       objectSpanMethod({ row, column, rowIndex, columnIndex }) {
