@@ -61,5 +61,26 @@ export const
     portWarehouseLedgerList = (data) => fetch('/platform/settlement/portAndWarehouse/getPage', data, 'GET'),
     portWarehouseLedgerRefresh = (data) => fetch('/platform/settlement/portAndWarehouse/flashStandingBook', data, 'GET'),
     portWarehouseLedgerGenerate = (data) => fetch('/platform/settlement/portAndWarehouse/addStandingBook', data, 'GET'),
-    generateAccountByDifferenceBatch = data => fetch('/platform/settlement/portAndWarehouse/submit', data, 'POST');
+    generateAccountByDifferenceBatch = data => fetch('/platform/settlement/portAndWarehouse/submit', data, 'POST'),
+    // 结算管理-台账管理-港口库房台账-END
+    // 结算管理-对账管理-根据收入结算-START
+    getPageList = (data) => fetch('/platform/reconciliation/management/settlement/list', data, 'POST'),
+    addRevenue = (data) => fetch('/platform/reconciliation/management/settlement/add', data, 'POST'),
+    getSupplierPortOtherInfo = (data) => fetch('/platform/reconciliation/management/settlement/getSupplierPortOtherInfo', data, 'GET'),
+    updateRevenue = (data) => fetch('/platform/reconciliation/management/settlement/update', data, 'POST'),
+    updateState = (data) => fetch('/platform/reconciliation/management/settlement/updateState', data, 'POST'),
+    updateState2 = (data) => fetch('/platform/reconciliation/management/settlement/updateState2', data, 'POST'),
+    deleteRevenue = (ids) => fetch(`/platform/reconciliation/management/settlement/deleteMore/${ids}`, {}, 'POST'),
+    detailRevenue = (id) => fetch(`/platform/reconciliation/management/settlement/get/${id}`, {}, 'GET'),
+    // 结算管理-对账管理-根据收入结算-END
+    // 结算管理-对账管理-根据合同-START
+    getContractPageListInfo = (data) => fetch('/platform/reconciliation/management/settlement/contract/list', data, 'POST'),
+    addContracts= (data) => fetch('/platform/reconciliation/management/settlement/contract/add', data, 'POST'),
+    updateContract = (data) => fetch('/platform/reconciliation/management/settlement/contract/update', data, 'POST'),
+    updateContractState = (data) => fetch('/platform/reconciliation/management/settlement/contract/updateState', data, 'POST'),
+    updateContractState2 = (data) => fetch('/platform/reconciliation/management/settlement/contract/updateState2', data, 'POST'),
+    deleteContract = (ids) => fetch(`/platform/reconciliation/management/settlement/contract/deleteMore/${ids}`, {}, 'POST'),
+    detailContract = (id) => fetch(`/platform/reconciliation/management/settlement/contract/get/${id}`, {}, 'GET');
+// 结算管理-对账管理-根据合同-END
+
 

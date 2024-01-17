@@ -50,6 +50,8 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
     paying = r => require.ensure([], () => r(require('./views/settle/bill/paying.vue')), 'paying'),
     elsePrice = r => require.ensure([], () => r(require('./views/settle/else/else.vue')), 'elsePrice'),
     recordAdjust = r => require.ensure([], () => r(require('./views/settle/recordAdjust/index.vue')), 'recordAdjust'),
+    revenueSettlement = r => require.ensure([], () => r(require('./views/settle/reconciliation/revenueSettlement/index.vue')), 'revenueSettlement'),
+    contractSettlement = r => require.ensure([], () => r(require('./views/settle/reconciliation/contractSettlement/index.vue')), 'contractSettlement'),
     discount = r => require.ensure([], () => r(require('./views/settle/else/discount.vue')), 'discount'),
     oilPrice = r => require.ensure([], () => r(require('./views/settle/else/oilPrice.vue')), 'oilPrice'),
     statement = r => require.ensure([], () => r(require('./views/settle/bill/statement.vue')), 'statement'),
@@ -1093,6 +1095,18 @@ export default new Router({
                             'path': '/settle/settlementAnalysisStatement/revenueSegmentation',
                             'name': 'revenueSegmentation',
                             'component': revenueSegmentation
+                        },
+                        // 根据收入结算
+                        {
+                            'path': '/settle/reconciliation/revenueSettlement',
+                            'name': 'revenueSettlement',
+                            'component': revenueSettlement
+                        },
+                        // 根据合同
+                        {
+                            'path': '/settle/reconciliation/contractSettlement',
+                            'name': 'contractSettlement',
+                            'component': contractSettlement
                         }
                     ]
                 },

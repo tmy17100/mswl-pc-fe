@@ -165,6 +165,16 @@
             <el-menu-item index="/settle/settlementAnalysisStatement/revenueSegmentation"> 收入分段统计表 </el-menu-item>
           </el-menu-item-group>
         </el-submenu>
+        <el-submenu index='/settle/reconciliation/revenueSettlement' v-has="'pc_receipt_manage'">
+          <template slot='title'>
+            <i class='el-icon-s-tools' style='color:#335483' />
+            <span>对账管理</span>
+          </template>
+          <el-menu-item-group>
+            <el-menu-item index='/settle/reconciliation/revenueSettlement'>根据收入结算</el-menu-item>
+            <el-menu-item index='/settle/reconciliation/contractSettlement'>根据合同</el-menu-item>
+          </el-menu-item-group>
+        </el-submenu>
       </el-menu>
     </div>
     <div class="content2" :style="`width:${isHidden ? '100%' : 'calc(100% - 221px)'}`" style="background-color: rgb(244, 247, 251)">
