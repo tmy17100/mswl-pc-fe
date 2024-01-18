@@ -117,6 +117,9 @@ export default {
       selectedData: []
     }
   },
+  mounted() {
+    this.defaultSearchForm = JSON.parse(JSON.stringify(this.searchForm));
+  },
   methods:{
     getType(r, c, cellValue) {
       switch (cellValue) {
