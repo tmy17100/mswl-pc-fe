@@ -189,6 +189,9 @@
           <el-menu-item-group >
             <el-menu-item index='/vehicle/portInformation'>集港信息统计</el-menu-item>
           </el-menu-item-group>
+          <el-menu-item-group >
+            <el-menu-item index='/vehicle/pickupTruckInformation'>零星车统计报表</el-menu-item>
+          </el-menu-item-group>
         </el-submenu>
         <el-submenu index='/vehicle/line' v-has="'pc_logistics_configure'">
           <template slot='title' v-has="'pc_logistics_configure'">

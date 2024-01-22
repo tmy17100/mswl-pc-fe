@@ -198,6 +198,8 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
     shippingStatistics = r => require.ensure([], () => r(require('./views/vehiclelog/statisticalAnalysisReport/shippingStatistics/index')), 'shippingStatistics'),
     operateRecordReport = r => require.ensure([], () => r(require('./views/vehiclelog/statisticalAnalysisReport/operateRecordReport/index')), 'operateRecordReport'),
     portInformation = r => require.ensure([], () => r(require('./views/vehiclelog/statisticalAnalysisReport/portInformation/index')), 'portInformation'),
+    pickupTruckInformation = r => require.ensure([], () => r(require('./views/vehiclelog/statisticalAnalysisReport/pickupTruckInformation/index')), 'pickupTruckInformation'),
+
     // 库房 START
     consignorWarehouseNew = r => require.ensure([], () => r(require('./views/basicfile/warehouseManagement/index')), 'consignorWarehouseNew'),
     portWarehouseCharges = r => require.ensure([], () => r(require('./views/warehouseManagement/port-warehouse-charges/index')), 'portWarehouseCharges'),
@@ -765,6 +767,12 @@ export default new Router({
                             'path': '/vehicle/operateRecordReport',
                             'name': 'operateRecordReport',
                             'component': operateRecordReport
+                        },
+                        //零星车统计报表
+                        {
+                            'path': '/vehicle/pickupTruckInformation',
+                            'name': 'pickupTruckInformation',
+                            'component': pickupTruckInformation
                         },
                         // 线路设置
                         {
