@@ -13,6 +13,11 @@
             <el-option v-for="item in typeOption" :key="item.label" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
+        <el-form-item label="是否推送：" label-width="80px">
+          <el-select v-model="searchForm.isSend" filterable size="mini" style="width: 150px" placeholder="请选择是否推送">
+            <el-option v-for="item in isSendOption" :key="item.label" :label="item.label" :value="item.value" />
+          </el-select>
+        </el-form-item>
         <el-form-item label="台账编号：" label-width="110px">
           <!--          <el-date-picker v-model='searchForm.actualSbm' size='mini' value-format='yyyyMM'-->
           <!--                          type='month' placeholder='请选择台账月' />-->
@@ -21,6 +26,19 @@
         <el-form-item label="标题：" label-width="60px">
           <el-input v-model="searchForm.title" size="mini" placeholder="请输入标题" style="width: 170px" />
         </el-form-item>
+        <el-form-item label="提交人：" label-width="80px">
+          <el-input v-model="searchForm.createBy" size="mini" placeholder="请输入提交人" style="width: 170px" />
+        </el-form-item>
+        <div class="navContainer" style="width: 400px">
+          <p>提交日期：</p>
+          <el-date-picker
+            v-model="dealersIpt[0]"  size="mini" style="width: 150px" value-format="yyyy-MM-dd"
+            @change="dateChange2" type="date" placeholder="开始日期" />
+          <span style="display: inline-block; width: 15px; text-align: center; font-size: 18px">-</span>
+          <el-date-picker
+            v-model="dealersIpt[1]"   size="mini" style="width: 150px"
+            value-format="yyyy-MM-dd" @change="dateChange2" type="date" placeholder="结束日期" />
+        </div>
         <el-form-item>
           <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
           <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>
@@ -115,9 +133,14 @@
           ledgerNumber: '',
           title: '',
           submitType: '',
+          createBy : '',
           page: 1,
           rows: 10,
+          isSend: '',
+          createStartDate:'',
+          createEndDate:  '',
         },
+        dealersIpt: ['', ''], // 交车日期
         plateOption: [
           {
             label: '全部',
@@ -152,6 +175,24 @@
           {
             label: '调整台账',
             value: '3',
+          },
+        ],
+        isSendOption: [
+          {
+            label: '全部',
+            value: '',
+          },
+          {
+            label: '未推送',
+            value: '0',
+          },
+          {
+            label: '部分推送',
+            value: '1',
+          },
+          {
+            label: '全部推送',
+            value: '2',
           },
         ],
         defaultSearchForm: {},
@@ -260,12 +301,23 @@
       // 查询
       searchBtn() {
         this.searchForm.page = 1;
+        this.searchForm.createStartDate= this.dealersIpt ? this.dealersIpt[0] || '' : '';
+        this.searchForm.createEndDate=this.dealersIpt ? this.dealersIpt[1] || '' : '';
         this.getTableData();
       },
       // 重置
       resetBtn() {
+        this.dealersIpt = ['', ''];
         this.searchForm = JSON.parse(JSON.stringify(this.defaultSearchForm));
         this.searchBtn();
+      },
+      dateChange2(val) {
+        if (this.dealersIpt[1] && this.dealersIpt[0] && this.dealersIpt[1] <= this.dealersIpt[0]) {
+          if (val == this.dealersIpt[1]) this.dealersIpt[1] = '';
+          if (val == this.dealersIpt[0]) this.dealersIpt[0] = '';
+          this.$forceUpdate();
+          return this.$message.warning('结束日期必须大于开始日期！');
+        }
       },
       // 获取表格数据
       async getTableData() {

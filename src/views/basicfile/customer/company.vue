@@ -959,6 +959,8 @@
               return '合作中';
             case 2:
               return '已退出';
+            case 3:
+              return '待完善';
           }
         };
       },
@@ -1161,7 +1163,7 @@
           this.$message({
             type: 'info',
             message: '取消输入'
-          });       
+          });
         });
         // this.pageLoading = true;
         // const { status, message } = await getSupplierMasterDate({ type: 1 });

@@ -365,6 +365,8 @@ export default {
             return '已拒绝'
           case state ===4 &&operationPower ===1:
             return '已取消'
+          case state ===5 &&operationPower ===1:
+            return '待完善'
         }
       };
     },
