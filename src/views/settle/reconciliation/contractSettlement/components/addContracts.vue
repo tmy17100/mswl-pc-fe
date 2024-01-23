@@ -13,7 +13,7 @@
           <el-col>
             <el-form-item label="供应商类型：" style="margin-top: 10px" prop="type" label-width="130px">
               <el-select
-                v-model="companyData.type" filterable disabled size="small" style="width: 100%"
+                v-model="companyData.type" filterable  :disabled="disabled" size="small" style="width: 100%"
                 placeholder="请选择供应商类型" value-key="id"  @change="supplierName">
                 <el-option label='公路' :value='0' />
                 <el-option label='水路' :value='1' />
@@ -24,7 +24,7 @@
           <el-col>
             <el-form-item label="供应商："  prop="supplierName">
               <el-select
-                v-model="companyData.supplierName" size="small" filterable clearable disabled
+                v-model="companyData.supplierName" size="small" filterable clearable  :disabled="disabled"
                 style="width: 100%" placeholder="请选择供应商" value-key="id"  @change="getContract">
                 <el-option
                   v-for="item in supplierList" :key="item.id"
@@ -35,7 +35,7 @@
           <el-col>
             <el-form-item label="合同名称：" style="margin-top: 10px; margin-bottom: 10px" prop="contractName">
               <el-select
-                v-model="companyData.contractName" filterable clearable disabled size="small" style="width: 100%"
+                v-model="companyData.contractName" filterable clearable  :disabled="disabled" size="small" style="width: 100%"
                 placeholder="请选择合同" value-key="id" @change="selectContract">
                 <el-option
                   v-for="item in contractList" :key="item.id"
@@ -55,29 +55,29 @@
               <el-input v-model="companyData.dayAfter" size="small" style="width: 97px"  placeholder="请输入日期"/><span>日之前的账</span>
             </el-form-item>
           </el-col>
-          <el-col :span="12">
-            <el-form-item label="开始时间：" prop="startDate" style="margin-bottom: 20px">
-              <el-date-picker
-                v-model="companyData.startDate"
-                size="small"
-                type="datetime"
-                style="width: 100%"
-                value-format="yyyy-MM-dd HH:mm:ss"
-                placeholder="请选择有效开始时间" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="结束时间：" prop="endDate">
-              <el-date-picker
-                v-model="companyData.endDate"
-                size="small"
-                type="datetime"
-                style="width: 100%"
-                value-format="yyyy-MM-dd HH:mm:ss"
-                placeholder="请选择有效结束时间"
-                default-time="23:59:59"/>
-            </el-form-item>
-          </el-col>
+<!--          <el-col :span="12">-->
+<!--            <el-form-item label="开始时间：" prop="startDate" style="margin-bottom: 20px">-->
+<!--              <el-date-picker-->
+<!--                v-model="companyData.startDate"-->
+<!--                size="small"-->
+<!--                type="datetime"-->
+<!--                style="width: 100%"-->
+<!--                value-format="yyyy-MM-dd HH:mm:ss"-->
+<!--                placeholder="请选择有效开始时间" />-->
+<!--            </el-form-item>-->
+<!--          </el-col>-->
+<!--          <el-col :span="12">-->
+<!--            <el-form-item label="结束时间：" prop="endDate">-->
+<!--              <el-date-picker-->
+<!--                v-model="companyData.endDate"-->
+<!--                size="small"-->
+<!--                type="datetime"-->
+<!--                style="width: 100%"-->
+<!--                value-format="yyyy-MM-dd HH:mm:ss"-->
+<!--                placeholder="请选择有效结束时间"-->
+<!--                default-time="23:59:59"/>-->
+<!--            </el-form-item>-->
+<!--          </el-col>-->
         </el-row>
         <div class="btnContainer">
           <el-button size="medium" class="searchBtn" :loading="addLoad" @click="addClick">确定
@@ -120,6 +120,7 @@ export default {
       contractList: [],
       supplierList: [],
       typeList: [],
+      disabled: false,
       addLoad: false,
       checked: false,
       rules: {
@@ -196,6 +197,7 @@ export default {
     dialogOpen(title,row) {
       this.dialogTitle = title;
       if(title === '修改'){
+        this.disabled = true
         this.companyData = {
           ...row,
           supplierName: {

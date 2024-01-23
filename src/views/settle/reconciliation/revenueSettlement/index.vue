@@ -47,8 +47,8 @@
         <el-table-column prop='supplierName' label='供应商名称' align='center' min-width='100px' show-overflow-tooltip/>
         <el-table-column prop='brandNames' label='品牌' align='center' min-width='100px' show-overflow-tooltip/>
         <el-table-column prop='createBy' label='录入人员' align='center' min-width='100px' />
-        <el-table-column prop='startDate' label='开始时间' align='center' min-width='80px' />
-        <el-table-column prop='endDate' label='结束时间' align='center' min-width='80px' />
+<!--        <el-table-column prop='startDate' label='开始时间' align='center' min-width='80px' />-->
+<!--        <el-table-column prop='endDate' label='结束时间' align='center' min-width='80px' />-->
         <el-table-column prop='state' label='状态' align='center' min-width='100px' :formatter="getState"/>
         <el-table-column label='操作' align='center' min-width='230px'>
           <template slot-scope='scope'>

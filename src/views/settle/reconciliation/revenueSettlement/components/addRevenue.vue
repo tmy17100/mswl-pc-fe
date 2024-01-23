@@ -12,7 +12,7 @@
           <el-col>
             <el-form-item label="委托商：" style="margin-top: 10px; margin-bottom: 10px" prop="consignorName">
               <el-select
-                v-model="companyData.consignorName" filterable disabled size="small" style="width: 100%"
+                v-model="companyData.consignorName" filterable :disabled="disabled"  size="small" style="width: 100%"
                 placeholder="请选择委托商" value-key="id"  @change="getConsignor">
                 <el-option
                   v-for="item in consignorList" :key="item.id"
@@ -23,7 +23,7 @@
           <el-col>
             <el-form-item label="供应商类型：" style="margin-top: 10px" prop="type" label-width="130px">
               <el-radio-group
-                disabled
+                :disabled="disabled"
                 @change="supplierName(companyData.type)"
                 v-model="companyData.type">
                 <el-radio :label="0">公路</el-radio>
@@ -35,7 +35,7 @@
           <el-col>
             <el-form-item label="供应商："  prop="supplierName">
               <el-select
-                v-model="companyData.supplierName" size="mini" filterable clearable disabled
+                v-model="companyData.supplierName" size="mini" filterable clearable :disabled="disabled"
                 style="width: 100%" placeholder="请选择供应商" value-key="id" @change="getSupplier">
                 <el-option
                   v-for="item in supplierList" :key="item.id"
@@ -54,29 +54,29 @@
               </el-select>
             </el-form-item>
           </el-col>
-          <el-col :span="12">
-            <el-form-item label="开始日期：" prop="startDate" style="margin-bottom: 20px">
-              <el-date-picker
-                v-model="companyData.startDate"
-                size="small"
-                type="datetime"
-                style="width: 100%"
-                value-format="yyyy-MM-dd HH:mm:ss"
-                placeholder="请选择有效开始时间" />
-            </el-form-item>
-          </el-col>
-          <el-col :span="12">
-            <el-form-item label="结束日期：" prop="endDate">
-              <el-date-picker
-                v-model="companyData.endDate"
-                size="small"
-                type="datetime"
-                style="width: 100%"
-                value-format="yyyy-MM-dd HH:mm:ss"
-                placeholder="请选择有效结束时间"
-                default-time="23:59:59"/>
-            </el-form-item>
-          </el-col>
+<!--          <el-col :span="12">-->
+<!--            <el-form-item label="开始日期：" prop="startDate" style="margin-bottom: 20px">-->
+<!--              <el-date-picker-->
+<!--                v-model="companyData.startDate"-->
+<!--                size="small"-->
+<!--                type="datetime"-->
+<!--                style="width: 100%"-->
+<!--                value-format="yyyy-MM-dd HH:mm:ss"-->
+<!--                placeholder="请选择有效开始时间" />-->
+<!--            </el-form-item>-->
+<!--          </el-col>-->
+<!--          <el-col :span="12">-->
+<!--            <el-form-item label="结束日期：" prop="endDate">-->
+<!--              <el-date-picker-->
+<!--                v-model="companyData.endDate"-->
+<!--                size="small"-->
+<!--                type="datetime"-->
+<!--                style="width: 100%"-->
+<!--                value-format="yyyy-MM-dd HH:mm:ss"-->
+<!--                placeholder="请选择有效结束时间"-->
+<!--                default-time="23:59:59"/>-->
+<!--            </el-form-item>-->
+<!--          </el-col>-->
         </el-row>
         <div class="btnContainer">
           <el-button size="medium" class="searchBtn" :loading="addLoad" @click="addClick">确定
@@ -114,6 +114,7 @@ export default {
       consignorList: [],
       supplierList: [],
       brandOptions: [],
+      disabled: false,
       addLoad: false,
       checked: false,
       rules: {
@@ -170,6 +171,7 @@ export default {
     async dialogOpen(title, row) {
       this.dialogTitle = title;
       if(title == '修改'){
+        this.disabled = true
         let brandIdsArray = row.brandIds.split(',');
         let uniqueBrandIds = Array.from(new Set(brandIdsArray));
         this.companyData = {

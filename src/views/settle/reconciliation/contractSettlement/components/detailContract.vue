@@ -27,18 +27,18 @@
               </el-form-item>
             </el-col>
           </el-row>
-          <el-row>
-            <el-col :span="12">
-              <el-form-item label="开始时间:">
-                <span>{{ detailData.startDate }}</span>
-              </el-form-item>
-            </el-col>
-            <el-col :span="12">
-              <el-form-item label="结束时间:">
-                <span>{{ detailData.endDate }}</span>
-              </el-form-item>
-            </el-col>
-          </el-row>
+<!--          <el-row>-->
+<!--            <el-col :span="12">-->
+<!--              <el-form-item label="开始时间:">-->
+<!--                <span>{{ detailData.startDate }}</span>-->
+<!--              </el-form-item>-->
+<!--            </el-col>-->
+<!--            <el-col :span="12">-->
+<!--              <el-form-item label="结束时间:">-->
+<!--                <span>{{ detailData.endDate }}</span>-->
+<!--              </el-form-item>-->
+<!--            </el-col>-->
+<!--          </el-row>-->
           <el-row>
             <el-col :span="12">
               <el-form-item label="对账时间:">
