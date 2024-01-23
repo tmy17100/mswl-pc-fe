@@ -94,7 +94,10 @@
                 <!-- 转船 卸车 -->
                 <el-button size="mini" v-if="scope.row.status == 1 && scope.row.taskType == 1" type="primary" class="yellow-bg" @click="refuteFinish(scope.row)">过驳完成 </el-button>
                 <el-button size="mini" v-if="(scope.row.status == 0 || scope.row.status == 1) && scope.row.taskType == 2 && planType" type="primary" @click="addBtn(3, scope.row)">卸车 </el-button>
-                <el-button size="mini" v-if="(scope.row.status == 1 || scope.row.status == 0) && !planType && scope.row.taskType != 1 && scope.row.loadingNum == 0" type="primary" class="yellow-bg" @click="loadingFinish(scope.row.id)"> 装车完成 </el-button>
+                <!-- <el-button size="mini" v-if="(scope.row.status == 1 || scope.row.status == 0) && !planType && scope.row.taskType != 1 && scope.row.loadingNum == 0" type="primary" class="yellow-bg" @click="loadingFinish(scope.row.id)"> 装车完成 </el-button> -->
+
+                <el-button size="mini" v-if="(scope.row.status == 1 && !planType && scope.row.taskType != 1) || (scope.row.status == 0 && scope.row.loadingNum == 0)" type="primary" class="yellow-bg" @click="loadingFinish(scope.row.id)"> 装车完成 </el-button>
+
                 <el-button size="mini" v-if="scope.row.status == 1 && planType && scope.row.taskType != 1" type="primary" class="yellow-bg" @click="unloadFinish(scope.row.id)">卸车完成 </el-button>
                 <!--                <el-button size='mini' v-if='(scope.row.status==0||scope.row.status==1)'
                            type='primary' @click='allotBtn(scope.row)'>分配委托车
