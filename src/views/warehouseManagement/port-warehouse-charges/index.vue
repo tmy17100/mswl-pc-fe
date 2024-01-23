@@ -39,6 +39,20 @@
             :picker-options='pickerOptions'>
           </el-date-picker>
         </el-form-item>
+        <el-form-item label='收入是否生成对账单:' label-width="150px">
+          <el-select v-model='searchForm.isSrReconciliation' size='mini' placeholder='请选择收入是否生成对账单'>
+            <el-option label='全部' value='' />
+            <el-option label='是' :value='1' />
+            <el-option label='否' :value='0' />
+          </el-select>
+        </el-form-item>
+        <el-form-item label='支出是否生成对账单:' label-width="150px">
+          <el-select v-model='searchForm.isZcReconciliation' size='mini' placeholder='请选择支出是否生成对账单'>
+            <el-option label='全部' value='' />
+            <el-option label='是' :value='1' />
+            <el-option label='否' :value='0' />
+          </el-select>
+        </el-form-item>
         <el-form-item>
           <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
           <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
@@ -175,6 +189,8 @@
           settlementType: '',
           name: '',
           taskTypeId: '',
+          isSrReconciliation: '',
+          isZcReconciliation: '',
           page: 1,
           rows: 10,
         },
@@ -376,9 +392,11 @@
           settlementType,
           name,
           taskTypeId,
+          isSrReconciliation,
+          isZcReconciliation
         } = this.searchForm;
         const [creatTimeStart, creatTimeEnd] = this.creatTime;
-        window.location.href = `${baseUrl}/platform/portWarehouseCost/export?access_token=${token}&customer=${customer}&supplier=${supplier}&settlementType=${settlementType}&name=${name}&taskTypeId=${taskTypeId}&creatTimeStart=${creatTimeStart || ''}&creatTimeEnd=${creatTimeEnd || ''}`;
+        window.location.href = `${baseUrl}/platform/portWarehouseCost/export?access_token=${token}&customer=${customer}&supplier=${supplier}&settlementType=${settlementType}&name=${name}&taskTypeId=${taskTypeId}&creatTimeStart=${creatTimeStart || ''}&creatTimeEnd=${creatTimeEnd || ''}&isSrReconciliation=${isSrReconciliation}&isZcReconciliation=${isZcReconciliation}`;
       },
     },
   };
