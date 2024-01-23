@@ -301,7 +301,7 @@ import {contractPageList, customerInfoSelectList} from '@/service/financial';
       async getTableData() {
         let res = await contractPageList({companyName: this.form.customerId.customer_name});
         if (res.status !== 0) return this.$message.error(res.message);
-        this.contractOption = res.datawaterway;
+        this.contractOption = res.data;
       },
       // 获取委托商
       async getCustomerInfoSelectList() {
