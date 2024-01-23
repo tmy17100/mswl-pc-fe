@@ -864,7 +864,7 @@
         };
         let res = await contractPageList(obj);
         if (res.status !== 0) return this.$message.error(res.message);
-        this.contractOption = res.data.records;
+        this.contractOption = res.data;
       },
       // 新增/修改
       addClick() {

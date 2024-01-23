@@ -896,7 +896,7 @@
         };
         let res = await contractPageList(obj);
         if (res.status !== 0) return this.$message.error(res.message);
-        this.contractOption = res.data.records;
+        this.contractOption = res.data;
         // this.total = res.data.total || 0;
         // console.log(this.modifyData);
         // if (this.modifyData.companyId && this.contractData.length > 0) {

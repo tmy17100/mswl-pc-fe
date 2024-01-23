@@ -772,7 +772,7 @@
         };
         let res = await contractPageList(obj);
         if (res.status !== 0) return this.$message.error(res.message);
-        this.contractOption = res.data.records;
+        this.contractOption = res.data;
       },
       async batchEnable() {
         if (this.checkTableData === null || this.checkTableData.length === 0)

@@ -855,7 +855,7 @@
         let res = await contractPageList(obj);
         this.contractLoad = false;
         if (res.status !== 0) return this.$message.error(res.message);
-        this.contractOption = res.data.records;
+        this.contractOption = res.data;
         // this.total = res.data.total || 0;
         // if (this.companyData.companyId && this.addData.length > 0) {
         //   this.addData.forEach(item => {

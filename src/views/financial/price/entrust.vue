@@ -1273,7 +1273,7 @@
         };
         let res = await contractSelectPageList(obj);
         if (res.status !== 0) return this.$message.error(res.message);
-        this.contractOption = res.data.records;
+        this.contractOption = res.data;
       },
       // 选择适配车型 -- 已选择车型
       selectRemove(item) {

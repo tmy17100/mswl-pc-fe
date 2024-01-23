@@ -119,7 +119,7 @@ export const lineConsignorLineList = (data) => fetch('/platform/price/consignorL
 
 export const lineConfigSelectOpt = (data) => fetch('/platform/sys/lineConfig/selectOpt', data, 'GET');
 // 合同 —— 分页
-export const contractPageList = (data) => fetch('/platform/contractAffairs/pageSelectList', data, 'GET');
+export const contractPageList = (data) => fetch('/platform/contractAffairs/getByCompanyId', data, 'GET');
 //详情-补录合同查询
 export const getContractInfo = (id) => fetch(`/platform/supplementary/contract/query?id=${id}`, {}, 'GET');
 //详情-补录合同-查询

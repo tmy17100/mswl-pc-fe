@@ -75,7 +75,7 @@ export const trainParticipatorDelete = (id) => fetch(`/platform/busi/trainPartic
 
 export const contractPageList = (data) => fetch('/platform/contractAffairs/pageList', data, 'GET');
 //合同列表下拉框
-export const contractSelectPageList = (data) => fetch('/platform/contractAffairs/pageSelectList', data, 'GET');
+export const contractSelectPageList = (data) => fetch('/platform/contractAffairs/getByCompanyId', data, 'GET');
 
 // 修改
 export const contractUpdate = (data) => fetch('/platform/contractAffairs/update', data, 'POST');

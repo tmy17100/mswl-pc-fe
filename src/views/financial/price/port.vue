@@ -1583,7 +1583,7 @@
         let res = await contractPageList(obj);
         this.contractLoad = false;
         if (res.status !== 0) return this.$message.error(res.message);
-        this.contractOption = res.data.records;
+        this.contractOption = res.data;
       },
       //合同设置-重置
       resetContractBtn() {
