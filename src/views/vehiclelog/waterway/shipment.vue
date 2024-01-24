@@ -284,7 +284,7 @@
                 </el-radio-group>
               </el-form-item>
             </div-border>
-            <div-border label="作业车辆：" style="padding: 10px">
+            <div-border label="作业车辆：" style="padding: 10px" v-loading="loadingWorkVehicles">
               <div class="nav">
                 <div class="navContainer" style="flex: 4; justify-content: center">
                   <p style="width: 60px; display: inline-block; text-align: right">批次号：</p>
@@ -437,6 +437,7 @@
     components: { divBorder },
     data() {
       return {
+        loadingWorkVehicles: false,
         importLoading: false,
         htLoading: false,
         options: [
@@ -1459,7 +1460,9 @@
           page: this.condition.page,
           rows: this.condition.size,
         };
+        this.loadingWorkVehicles = true;
         let res = await refutePageList(obj);
+        this.loadingWorkVehicles = false;
         if (res.status !== 0) return this.$message.error(res.message);
         this.teamData.table = res.data.records;
         this.condition.total = res.data.total;
@@ -1610,7 +1613,9 @@
           page: this.condition.page,
           rows: 99999,
         };
+        this.loadingWorkVehicles = true;
         let res = await refutePageList(obj);
+        this.loadingWorkVehicles = false;
         if (this.teamData.selection && res.data.records) {
           this.teamData.selection.forEach(selectionRes => {
             res.data.records.forEach(tableRes => {
