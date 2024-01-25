@@ -249,7 +249,7 @@ export default {
       };
       let res = await contractPageList(obj);
       if (res.status !== 0) return this.$message.error(res.message);
-      this.contractList = res.data.records.map(item =>{
+      this.contractList = res.data.map(item =>{
         return {
           id: item.id,
           contractName: item.contractName,
