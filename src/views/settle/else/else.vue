@@ -204,8 +204,9 @@
             <el-form-item label="费用金额：" prop="contentes">
               <el-input type="text" placeholder="请输入内容" v-model="modifyData.contentes" size="mini" />
             </el-form-item>
-            <el-form-item label="税率：" prop="rate">
-              <el-input type="text" placeholder="请输入内容" v-model="modifyData.rate" size="mini" />
+            <el-form-item label="税率(%)：" prop="rate">
+              <el-input type="number" placeholder="请输入内容" v-model="modifyData.rate" size="mini" />
+              <!-- <el-input-number v-model="modifyData.rate" controls-position="right" @change="handleChange" size="mini" placeholder="请输入内容" style="width: 100%"></el-input-number> -->
             </el-form-item>
             <el-form-item label="结算人员：" prop="settlementPersonnel">
               <el-input type="text" placeholder="请输入内容" v-model="modifyData.settlementPersonnel" size="mini" :disabled="dialogTitle == '添加其他费用' ? false : true" />
