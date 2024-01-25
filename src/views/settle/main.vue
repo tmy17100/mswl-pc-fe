@@ -173,6 +173,7 @@
           <el-menu-item-group>
             <el-menu-item index='/settle/reconciliation/revenueSettlement'>根据收入结算</el-menu-item>
             <el-menu-item index='/settle/reconciliation/contractSettlement'>根据合同</el-menu-item>
+            <el-menu-item index='/settle/reconciliation/tenderDocumentSettlement'>根据交单</el-menu-item>
           </el-menu-item-group>
         </el-submenu>
       </el-menu>

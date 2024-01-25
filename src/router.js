@@ -52,6 +52,7 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
     recordAdjust = r => require.ensure([], () => r(require('./views/settle/recordAdjust/index.vue')), 'recordAdjust'),
     revenueSettlement = r => require.ensure([], () => r(require('./views/settle/reconciliation/revenueSettlement/index.vue')), 'revenueSettlement'),
     contractSettlement = r => require.ensure([], () => r(require('./views/settle/reconciliation/contractSettlement/index.vue')), 'contractSettlement'),
+    tenderDocumentSettlement = r => require.ensure([], () => r(require('./views/settle/reconciliation/tenderDocumentSettlement/index.vue')), 'tenderDocumentSettlement'),
     discount = r => require.ensure([], () => r(require('./views/settle/else/discount.vue')), 'discount'),
     oilPrice = r => require.ensure([], () => r(require('./views/settle/else/oilPrice.vue')), 'oilPrice'),
     statement = r => require.ensure([], () => r(require('./views/settle/bill/statement.vue')), 'statement'),
@@ -1115,6 +1116,12 @@ export default new Router({
                             'path': '/settle/reconciliation/contractSettlement',
                             'name': 'contractSettlement',
                             'component': contractSettlement
+                        },
+                        // 根据交单
+                        {
+                            'path': '/settle/reconciliation/tenderDocumentSettlement',
+                            'name': 'tenderDocumentSettlement',
+                            'component': tenderDocumentSettlement
                         }
                     ]
                 },

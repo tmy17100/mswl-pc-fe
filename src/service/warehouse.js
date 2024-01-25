@@ -80,7 +80,16 @@ export const
     updateContractState = (data) => fetch('/platform/reconciliation/management/settlement/contract/updateState', data, 'POST'),
     updateContractState2 = (data) => fetch('/platform/reconciliation/management/settlement/contract/updateState2', data, 'POST'),
     deleteContract = (ids) => fetch(`/platform/reconciliation/management/settlement/contract/deleteMore/${ids}`, {}, 'POST'),
-    detailContract = (id) => fetch(`/platform/reconciliation/management/settlement/contract/get/${id}`, {}, 'GET');
-// 结算管理-对账管理-根据合同-END
+    detailContract = (id) => fetch(`/platform/reconciliation/management/settlement/contract/get/${id}`, {}, 'GET'),
+    // 结算管理-对账管理-根据合同-END
+    // 结算管理-对账管理-根据交单-START
+    getDocumentsPageList = (data) => fetch('/platform/reconciliation/management/settlement/documents/list', data, 'POST'),
+    addDocuments= (data) => fetch('/platform/reconciliation/management/settlement/documents/add', data, 'POST'),
+    updateDocuments = (data) => fetch('/platform/reconciliation/management/settlement/documents/update', data, 'POST'),
+    updateDocumentsState = (data) => fetch('/platform/reconciliation/management/settlement/documents/updateState', data, 'POST'),
+    updateDocumentsState2 = (data) => fetch('/platform/reconciliation/management/settlement/documents/updateState2', data, 'POST'),
+    deleteDocuments = (ids) => fetch(`/platform/reconciliation/management/settlement/documents/deleteMore/${ids}`, {}, 'POST'),
+    detailDocuments = (id) => fetch(`/platform/reconciliation/management/settlement/documents/get/${id}`, {}, 'GET');
+// 结算管理-对账管理-根据交单-END
 
 
