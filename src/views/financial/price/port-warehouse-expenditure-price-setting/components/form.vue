@@ -380,7 +380,7 @@
         let obj = {companyName: this.form.supplierId,};
         let res = await contractPageList(obj);
         if (res.status !== 0) return this.$message.error(res.message);
-        this.contractOption = res.data.records;
+        this.contractOption = res.data;
       },
       dialogClose() {
         this.dialogVisible = false;

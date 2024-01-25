@@ -824,7 +824,7 @@
         };
         let data = await contractPageList({id: this.dataD.data.customer_id});
         if (data.status !== 0) return this.$message.error(data.message);
-        this.contractOption = data.data.records;
+        this.contractOption = data.data;
         let res = await publicSelectLine({ type: this.dataD.data.transport_type });
         if (res.status !== 0) return this.$message.error(res.message);
         this.lineOption = res.data;

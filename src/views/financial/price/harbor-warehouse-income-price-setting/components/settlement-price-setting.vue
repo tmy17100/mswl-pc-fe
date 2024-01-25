@@ -170,7 +170,7 @@
         let res = await contractPageList({...this.searchForm,companyName: this.companyName});
         this.contractLoad = false;
         if (res.status !== 0) return this.$message.error(res.message);
-        this.tableData = res.data.records;
+        this.tableData = res.data;
         this.total = res.data.total || 0;
       },
       // 时间长度处理

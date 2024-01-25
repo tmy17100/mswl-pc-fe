@@ -161,7 +161,7 @@
         let res = await contractPageList(this.searchForm);
         this.tableLoading = false;
         if (res.status !== 0) return this.$message.error(res.message);
-        this.tableData = res.data.records;
+        this.tableData = res.data;
         this.total = res.data.total || 0;
         if (this.selectContract.id && this.tableData.length > 0) {
           this.tableData.forEach(item => {
