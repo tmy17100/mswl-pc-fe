@@ -442,6 +442,13 @@
                     default-time="23:59:59"/>
                 </el-form-item>
               </el-col>
+              <el-col :span='24'>
+                <el-form-item label='适配车型：' prop='model'>
+                  <cascader ref='cascader' :options='modelOption' :props='props'
+                            :filed='"model"'
+                            @getValue='getValue' />
+                </el-form-item>
+              </el-col>
             </el-row>
           </div-border>
           <div-border label="合同设置" divStyle="margin-top: 10px">
@@ -640,7 +647,7 @@
     getContractInfo,
     getContractPageList,
     addContract,
-    deleteContractInfo,
+    deleteContractInfo, getCarSerieList,
   } from '@/service/financial';
   import { baseUrl } from '@/config/env';
   import { getImport } from '@/service/getIP';
@@ -691,19 +698,28 @@
         addLoad: false, // 新增/修改确认加载状态
         nameOption: [], // 供应商
         portOption: [], // 港口
+        modelOption: [],
         companyData: {
           // 新增/修改弹窗页面数据
           name: {
             id: '',
             name: '',
           },
+          model: '',  // 适配车型
           contract: '',
           companyId: '', // 合同id
           companyName: '', // 合同名称
           codeNumber: '', // 合同编号
         },
+        modelMap: new Map(),
+        brandMap: new Map(),
         contractOption: [],
-
+        props: {
+          value: 'id',
+          label: 'model',
+          children: 'carModel',
+          multiple: true,
+        },
         // 表单验证
         rules: {
           name: [
@@ -741,6 +757,11 @@
               trigger: 'change',
             },
           ],
+          model: {
+            required: true,
+            message: '请选择车型',
+            trigger: 'blur',
+          },
           isLoad: [
             {
               required: true,
@@ -970,6 +991,30 @@
         if (res2.status !== 0) return this.$message.error(res2.message);
         this.lineOption = res2.data;
       },
+      // 品牌/型号
+      async _getCarSerieList() {
+        let res = await getCarSerieList();
+        if (res.status !== 0) return this.$message.error(res.message);
+        this.modelOption = res.data.filter(item => {
+          return item.carModel.length != 0;
+        });
+        this.modelOption = this.modelOption.map(item => {
+          item.carModel.forEach((item, index) => {
+            this.modelMap.set(item.id, item.model);
+            this.brandMap.set(item.brand_id, item.brand_name);
+          });
+          return {
+            ...item,
+            model: item.brand,
+
+          };
+        });
+        // console.log(this.modelOption)
+        this.modelOption.unshift({
+          model: '全选',
+          id: '全选',
+        });
+      },
       // 数据大小
       contractSizeChange(sizes) {
         this.queryParams.rows = sizes;
@@ -1005,6 +1050,9 @@
             ) {
               return this.$message.warning('装车费、卸车费、过驳费、转船费至少要有一个！');
             }
+            let {
+              model,
+            } = this.modifyData;
             const obj = {
               contractId: this.companyData.contract.id,
               supplierId: this.companyData.name.id,
@@ -1019,6 +1067,14 @@
               isExchange: this.companyData.refute,
               // 转船费
               isExchangeShip: this.companyData.isExchangeShip,
+              carModelList: model.map((item) => {
+                return {
+                  modelId: item[1],
+                  modelName: this.modelMap.get(item[1]),
+                  brandId: item[0],
+                  brandName: this.brandMap.get(item[0]),
+                };
+              }),
             };
             if (this.dialogTitle != '添加港口作业费拦截') {
               obj.id = this.companyData.id;
@@ -1175,9 +1231,17 @@
       // 修改
       async changeClick(id) {
         await this._allList();
+        await this._getCarSerieList()
         this.dialogTitle = '修改港口作业费拦截';
         const res = await portWorkDetail(id);
         if (res.status !== 0) return this.$message.error(res.message);
+        let modelList = [];
+        if (res.data.carModelList && res.data.carModelList.length > 0) {
+          res.data.carModelList.forEach(item => {
+            modelList.push([item.brandId, item.modelId]);
+          });
+        }
+        this.$refs.cascader.value = modelList;
         this.companyData = {
           ...res.data,
           name: {
@@ -1198,8 +1262,8 @@
           isUnload: res.data.isUnload,
           refute: res.data.isExchange,
           isExchangeShip: res.data.isExchangeShip,
+          model: modelList,  // 适配车型
         };
-        console.log(this.companyData)
         await this._contractPageList()
         this.dialogVisible = true;
       },
@@ -1220,6 +1284,7 @@
         this.lineData = {};
         this.dialogVisible = true;
         this._allList();
+        this._getCarSerieList()
       },
       // 重置
       resetBtn() {
