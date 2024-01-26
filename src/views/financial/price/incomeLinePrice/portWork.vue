@@ -442,7 +442,7 @@
                     default-time="23:59:59"/>
                 </el-form-item>
               </el-col>
-              <el-col :span='24'>
+              <el-col :span="24">
                 <el-form-item label='适配车型：' prop='model'>
                   <cascader ref='cascader' :options='modelOption' :props='props'
                             :filed='"model"'
@@ -650,11 +650,13 @@
     deleteContractInfo, getCarSerieList,
   } from '@/service/financial';
   import { baseUrl } from '@/config/env';
+  import cascader from '@/components/cascader';
   import { getImport } from '@/service/getIP';
   export default {
     components: {
       steps,
       divBorder,
+      cascader
     },
     data() {
       return {
@@ -1014,6 +1016,12 @@
           model: '全选',
           id: '全选',
         });
+      },
+      getValue(filed, data, isAll) {
+        let subData = JSON.parse(JSON.stringify(data));
+        isAll ? subData.shift() : '';
+        this.modifyData[filed] = subData;
+        console.log(this.modifyData);
       },
       // 数据大小
       contractSizeChange(sizes) {
