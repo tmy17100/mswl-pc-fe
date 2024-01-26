@@ -932,9 +932,9 @@
           this.modifyData.priceType = this.priceSetForm.type;
         }
 
-        if (this.priceSetForm.type == 1 && (!this.selectContract.id || this.selectContract.id == '')) {
-          return this.$message.warning('请选择合同！');
-        }
+        // if (this.priceSetForm.type == 1 && (!this.selectContract.id || this.selectContract.id == '')) {
+        //   return this.$message.warning('请选择合同！');
+        // }
         if (this.priceSetForm.type == 0) {
           this.modifyData.price = '';
           this.modifyData.companyId = '';
