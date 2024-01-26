@@ -456,7 +456,7 @@
               <el-col :span='24'>
                 <el-form-item label='合同：' prop='contract' style="margin-top: 15px">
                   <el-select v-model="companyData.contract" filterable style="width: 100%" size="small"
-                             placeholder="请选择合同" value-key="id">
+                             placeholder="请选择合同" value-key="id" @change="getContracts">
                     <el-option
                       v-for="item in contractOption" :key="item.id" :label="item.contractName"
                       :value="item"></el-option>
@@ -862,9 +862,12 @@
       this.uploadUrl = getImport('/platform/price/portIntercept/batchImport');
     },
     methods: {
-      getContract(val){
+      getContract(){
         this.companyData.contract = ''
-        this._contractPageList(val)
+        this._contractPageList()
+      },
+      getContracts(){
+        this.$forceUpdate()
       },
       // 合同设置 —— 分页查询
       async _contractPageList() {
@@ -1020,7 +1023,7 @@
       getValue(filed, data, isAll) {
         let subData = JSON.parse(JSON.stringify(data));
         isAll ? subData.shift() : '';
-        this.modifyData[filed] = subData;
+        this.companyData[filed] = subData;
         console.log(this.modifyData);
       },
       // 数据大小
@@ -1060,7 +1063,7 @@
             }
             let {
               model,
-            } = this.modifyData;
+            } = this.companyData;
             const obj = {
               contractId: this.companyData.contract.id,
               supplierId: this.companyData.name.id,
