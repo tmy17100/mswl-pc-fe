@@ -319,6 +319,31 @@
             </div>
           </div>
         </div>
+        <div class="baseInfoTitle">
+          <div class="line" />
+          <span>适配车型</span>
+        </div>
+        <div class="baseInfoContent">
+          <el-table
+            :data="detailData.carModelList"
+            style="width: 100%"
+            border
+            :header-cell-style="{
+                  color: '#3B3B3B',
+                  'font-size': '13px',
+                  height: '35px',
+                  background: '#E8E8E8',
+                }"
+            :cell-style="{ color: '#7F7F7F', 'font-size': '13px' }"
+            ref="carTableRef">
+            <el-table-column type="index" label="序号" width="50" align="center"></el-table-column>
+            <el-table-column label="品牌" prop="brandName" align="center" />
+            <el-table-column label="型号" prop="modelName" align="center" />
+            <el-table-column label="状态" prop="status" align="center">
+              <template slot-scope="scope">{{ scope.row.status | statusFormat }}</template>
+            </el-table-column>
+          </el-table>
+        </div>
         <div class="operation">
           <div class="operationTitle">
             <div class="line" />
@@ -822,6 +847,16 @@
           return formatDateTime(val, 'yyyy-mm-dd hh:ii:ss');
         } else {
           return '';
+        }
+      },
+      statusFormat(value) {
+        switch (value) {
+          case 0:
+            return '待生效';
+          case 1:
+            return '生效中';
+          case 2:
+            return '已失效';
         }
       },
     },

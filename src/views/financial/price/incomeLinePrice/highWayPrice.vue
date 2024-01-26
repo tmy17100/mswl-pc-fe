@@ -375,27 +375,6 @@
             <div class="operation">
               <div class="operationTitle">
                 <div class="line" />
-                <span>操作信息</span>
-              </div>
-              <div class="operationTable">
-                <el-table
-                  :data="detailData.operateRecordList"
-                  border
-                  :header-cell-style="{ background: '#E8E8E8', color: '#3B3B3B', height: '35px' }">
-                  <el-table-column
-                    prop="createTime"
-                    label="操作时间"
-                    align="center"
-                    width="160px" />
-                  <el-table-column prop="operateType" label="操作类型" align="center" />
-                  <el-table-column prop="operationName" label="操作人" align="center" />
-                  <el-table-column prop="remark" label="备注" align="center" />
-                </el-table>
-              </div>
-            </div>
-            <div class="operation">
-              <div class="operationTitle">
-                <div class="line" />
                 <span>补录合同</span>
               </div>
               <div class="operationTable">
