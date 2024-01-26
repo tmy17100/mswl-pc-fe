@@ -269,6 +269,10 @@
               <span class="span1">线路：</span>
               <span>{{ detailData.lineName }}</span>
             </div>
+            <div class="baseInfoContentItem">
+              <span class="span1">适配车型：</span>
+              <span>{{ detailData.customerCarName }}</span>
+            </div>
             <div class="baseInfoContentItem specialItem">
               <div class="specialOne">
                 <span class="span1">起始港：</span>
