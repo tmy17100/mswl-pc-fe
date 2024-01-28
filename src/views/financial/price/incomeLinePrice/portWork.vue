@@ -153,6 +153,12 @@
             align="center"
             max-width="120"
             show-overflow-tooltip />
+          <el-table-column
+            prop="customerCarName"
+            label="适配车型"
+            align="center"
+            max-width="120"
+            show-overflow-tooltip />
           <el-table-column prop="isLoading" label="装车费" align="center">
             <div slot-scope="scope">{{ scope.row.isLoading ? '拦截' : '不拦截' }}</div>
           </el-table-column>
