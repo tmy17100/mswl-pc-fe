@@ -477,10 +477,10 @@
                     default-time="23:59:59"/>
                 </el-form-item>
               </el-col>
-              <el-col :span="24">
+              <el-col>
                 <el-form-item label='适配车型：' prop='model'>
                   <cascader ref='cascader' :options='modelOption' :props='props'
-                            :filed='"model"'
+                            :filed='"model"' size="mini"
                             @getValue='getValue' />
                 </el-form-item>
               </el-col>
@@ -1069,7 +1069,6 @@
         let subData = JSON.parse(JSON.stringify(data));
         isAll ? subData.shift() : '';
         this.companyData[filed] = subData;
-        console.log(this.modifyData);
       },
       // 数据大小
       contractSizeChange(sizes) {
@@ -1089,8 +1088,9 @@
       },
       // 新增/修改 —— 取消
       dialogClose() {
-        this.dialogVisible = false;
-        this.$refs.ruleForm.resetFields();
+        this.$refs.ruleForm.resetFields()
+        this.$refs.cascader.value = []
+        this.dialogVisible = false
       },
       // 新增/修改 —— 确认
       addClick() {
@@ -1146,8 +1146,7 @@
             this.addLoad = false;
             if (res.status !== 0) return this.$message.error(res.message);
             this.$message.success(res.message);
-            this.dialogVisible = false;
-            this.$refs.ruleForm.resetFields();
+            this.dialogClose();
             await this._portWorkList();
           } else {
             return false;
