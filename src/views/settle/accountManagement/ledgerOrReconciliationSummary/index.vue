@@ -275,7 +275,7 @@
           case 'push':
             // this.activeId = row.id;
             this.tableLoading = true;
-            const res = await pushOne({ id: row.id });
+            const res = await pushOne({ id: row.id ,plate: row.plate});
             console.log(res);
             setTimeout(() => {
               if (res.status == 0) {
