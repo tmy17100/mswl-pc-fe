@@ -151,12 +151,12 @@
           <el-table-column label="操作" width="530" align="center" fixed="right">
             <template slot-scope="scope">
               <el-button size="mini" type="primary" @click="detailClick(scope.row.id)">详情 </el-button>
-              <el-button v-if="scope.row.isStatement == 0" size="mini" type="primary" @click="modify(scope.row)" class="yellow-bg">修改 </el-button>
+              <el-button v-if="scope.row.isStatement == 0 && scope.row.code == null" size="mini" type="primary" @click="modify(scope.row)" class="yellow-bg">修改 </el-button>
               <!--              <el-button v-if='scope.row.auditType==1' size='mini' type='info'-->
               <!--                         @click='cancelClick(scope.row)'>取消审核-->
               <!--              </el-button>-->
               <el-button v-if="scope.row.auditType == 4" size="mini" type="primary" @click="againClick(scope.row)">重新提交 </el-button>
-              <el-button v-if="scope.row.isStatement == 0" size="mini" type="danger" @click="disableClick(scope.row.id)">删除 </el-button>
+              <el-button v-if="scope.row.isStatement == 0 && scope.row.code == null" size="mini" type="danger" @click="disableClick(scope.row.id)">删除 </el-button>
               <el-button v-if="scope.row.auditType == 2 && scope.row.isStatement !== 1" size="mini" type="primary" @click="referClick(scope.row)">提交对账 </el-button>
               <el-button v-if="scope.row.isStatement === 1" size="mini" type="primary" @click="cancelReferClick(scope.row.id)">取消对账 </el-button>
               <el-button size="mini" type="primary" @click="confirmBtn(scope.row.id, scope.row.standingBookMonth)">
