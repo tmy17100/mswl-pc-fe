@@ -485,7 +485,7 @@
       },
       async accountList() {
         const obj = {
-          type: 19, // 供应商提车费结算对账单
+          type: 17, // 供应商提车费结算对账单
           settNo: this.searchForm.settNo,
           title: this.searchForm.title,
           companyName: this.searchForm.companyName,

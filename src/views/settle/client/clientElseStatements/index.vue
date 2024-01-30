@@ -175,7 +175,7 @@
         },
         settDate: ['', ''],
         searchForm: {
-          type: 18,
+          type: 16,
           settNo: '',
           title: '',
           companyName: '',
