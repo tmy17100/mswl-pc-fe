@@ -1,5 +1,43 @@
 <template>
-  <div>
+  <div v-if="pageState == 1" class="mainContainer">
+    <div class="nav">
+      <el-form :model="searchForm" label-width="120px" :inline="true">
+        <el-form-item label="标题：">
+          <el-input v-model="searchForm.title" size="mini" placeholder="请输入标题" />
+        </el-form-item>
+        <el-form-item>
+          <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
+          <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>
+          <el-button size="small" class="searchBtn" @click="addBtn">新增</el-button>
+        </el-form-item>
+      </el-form>
+    </div>
+    <el-row>
+      <el-col :span="24" style="text-align: end; font-size: 14px !important" class="exportButton">
+        <div style="display: flex; justify-content: flex-end">
+          <span @click="exportData">导出</span>
+        </div>
+      </el-col>
+    </el-row>
+    <div class="content">
+      <el-table ref="registerTable" row-key="id" v-loading="tableLoading" :data="tableData" style="width: 100%" border :header-cell-style="headerCellStyle" @selection-change="selectionChange" :row-style="rowStyle">
+        <el-table-column type="selection" align="center" width="50" />
+        <el-table-column label="标题" prop="customer"/>
+        <el-table-column label="操作" fixed="right" width="300" align="center">
+          <template slot-scope="scope">
+            <el-button size="mini" class="searchBtn" @click="btnClick('info', scope.row)">详情 </el-button>
+            <el-button size="mini" class="yellow-bg" @click="btnClick('edit', scope.row)">修改 </el-button>
+            <el-button size="mini" class="resetBtn" @click="btnClick('delete', scope.row)">删除 </el-button>
+            <el-button size="mini" class="yellow-bg" @click="btnClick('edit', scope.row)">修改标题 </el-button>
+          </template>
+        </el-table-column>
+      </el-table>
+      <div class="paginationContainer">
+        <el-pagination background :page-sizes="[10, 20, 30, 40]" layout="total, sizes, prev, pager, next, jumper" :total="total" @size-change="contractSizeChange" @current-change="contractCurrentChange" :current-page.sync="searchForm.page" :page-size="searchForm.rows" />
+      </div>
+    </div>
+  </div>
+  <div v-else-if="pageState == 2">
     <el-page-header title="" content="计划表" style="margin: 10px 0">
       <template #content>
         <div>
@@ -71,12 +109,18 @@
       </el-row>
     </el-drawer>
   </div>
+  <div v-else>error</div>
 </template>
 
 <script>
   export default {
     data() {
       return {
+        tableData: [],
+        tableLoading: false,
+        searchForm: {
+          title: '',
+        },
         tableTitle: '2024年民生物流商品车滚装板块 年度总计划表',
         brandHeaders: [{ name: '', prop: '' }],
         tableData: [
@@ -86,9 +130,15 @@
         ],
         tableActiveState: false,
         drawer: false,
+        pageState: 1, // 1 - 主页面   2 - 编辑页面
       };
     },
     methods: {
+      searchBtn() {},
+      resetBtn() {},
+      addBtn() {},
+      exportData() {},
+      btnClick(type, ) {},
       handleChangeActiveState() {
         this.tableActiveState = !this.tableActiveState;
         // console.log(this.tableData);
@@ -103,7 +153,7 @@
       handleClickDeleteBrand(index) {
         this.brandHeaders.splice(index, 1);
         if (!(this.brandHeaders.length > 0)) {
-          this.brandHeaders.splice(0, 0, { name: '', prop: '' })
+          this.brandHeaders.splice(0, 0, { name: '', prop: '' });
         }
       },
       handleClickInsertPlan(scope) {
@@ -161,4 +211,36 @@
   };
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+  .mainContainer {
+    width: 100%;
+    padding: 20px 15px 0 15px;
+    background-color: #fff;
+
+    .nav {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+
+      &Btn {
+        display: flex;
+        align-items: center;
+        margin-bottom: 5px;
+      }
+    }
+
+    .content {
+      .paginationContainer {
+        margin-right: auto;
+        display: flex;
+        align-items: center;
+        margin-top: 10px;
+
+        span {
+          font-size: 13px;
+        }
+      }
+    }
+  }
+</style>
