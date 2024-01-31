@@ -272,3 +272,8 @@ export const receiveInvoice = (id,reconciliator) => fetch(`/platform/invoice/man
 
 // 缓存错误信息记录表
 export const cahcacheDataPage = data => fetch('/platform/maintain/cahcacheDataPage', data, 'POST');
+/**
+ * 收入分段统计表
+ */
+//查询
+export const getSrfdPageList = data => fetch('/platform/statistical/report/getSrfdPage', data, 'GET');

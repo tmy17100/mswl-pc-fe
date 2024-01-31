@@ -3,23 +3,34 @@
     <div class='nav'>
       <el-form :model='searchForm' label-width='110px' :inline='true'
                class='demo-form-inline flex1' ref='searchForm'>
-        <el-form-item label='板块：'>
-          <el-input v-model='searchForm.plate' size='mini'
-                    placeholder='请输入台账月'></el-input>
+        <el-form-item label='台账月：'>
+          <el-input v-model='searchForm.standingBookMonth' size='mini' placeholder='请输入台账月'
+                    @paste.native.capture.prevent="
+              value => {
+                return searchCopyFormat(value, 'standingBookMonthStr');
+              }
+            "></el-input>
         </el-form-item>
         <el-form-item label='交车时间：'>
-          <el-input v-model='searchForm.standingBookMonth' size='mini'
-                    placeholder='请输入台账月'></el-input>
+          <el-date-picker v-model="searchForm.deliveryStartDate" size="mini" style="width: 150px" value-format="yyyy-MM-dd" @change="dateChange2" type="date" placeholder="开始日期" />
+          <span style="display: inline-block; width: 15px; text-align: center; font-size: 18px">-</span>
+          <el-date-picker v-model="searchForm.deliveryEndDate" size="mini" style="width: 150px" value-format="yyyy-MM-dd" @change="dateChange2" type="date" placeholder="结束日期" />
         </el-form-item>
         <el-form-item label='计划时间：'>
-          <el-input v-model='searchForm.consignorName' size='mini'
-                    placeholder='请输入委托商名称'></el-input>
+          <el-date-picker v-model="searchForm.plannedStartDate" size="mini" style="width: 150px" value-format="yyyy-MM-dd" @change="dateChange1" type="date" placeholder="开始日期" />
+          <span style="display: inline-block; width: 15px; text-align: center; font-size: 18px">-</span>
+          <el-date-picker v-model="searchForm.plannedEndDate" size="mini" style="width: 150px" value-format="yyyy-MM-dd" @change="dateChange1" type="date" placeholder="结束日期" />
         </el-form-item>
         <el-form-item label='委托单位：'>
-          <el-input v-model='searchForm.supplierName' size='mini' placeholder='请输入供应商名称'></el-input>
+          <el-input v-model='searchForm.consignorName' size='mini' placeholder='请输入委托单位'></el-input>
         </el-form-item>
         <el-form-item label='运输方式：'>
-          <el-input v-model='searchForm.supplierName' size='mini' placeholder='请输入供应商名称'></el-input>
+          <el-select v-model="searchForm.transportationTerms" filterable size="mini" placeholder="请选择运输方式">
+            <el-option label="全部" value=""></el-option>
+            <el-option label="公路" value="1"></el-option>
+            <el-option label="水路" value="2"></el-option>
+            <el-option label="水路联运" value="3"></el-option>
+          </el-select>
         </el-form-item>
         <el-form-item>
           <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
@@ -41,31 +52,31 @@
           border
           :header-cell-style='headerCellStyle'
         >
-          <el-table-column prop='standingBookMonth' label='品牌' align='center' min-width='100px' />
-          <el-table-column prop='consignorName' label='运输方式' align='center' min-width='100px' />
-          <el-table-column prop='consignorName' label='统计总数量' align='center' min-width='100px' />
-          <el-table-column prop='consignorName' label='统计总金额' align='center' min-width='100px' />
+          <el-table-column prop='brandName' label='品牌' align='center' min-width='100px' />
+          <el-table-column prop='transportationTerms' label='运输方式' align='center' min-width='100px' :formatter="getTransport"/>
+          <el-table-column prop='totalCount' label='统计总数量' align='center' min-width='100px' />
+          <el-table-column prop='totalPrice' label='统计总金额' align='center' min-width='100px' />
           <el-table-column label='进港环节' align='center' min-width='100px'>
-            <el-table-column prop='departurePlace' label='线路' align='center' min-width='100px' />
-            <el-table-column prop='standingBookMonth' label='数量' align='center' min-width='100px' />
-            <el-table-column prop='departurePort' label='数量占比' align='center' min-width='100px' />
-            <el-table-column prop='arrivePort' label='平均价' align='center' min-width='100px' />
+            <el-table-column prop='line1' label='线路' align='center' min-width='100px' />
+            <el-table-column prop='jg_Count' label='数量' align='center' min-width='100px' />
+            <el-table-column prop='jg_Percent' label='数量占比（%）' align='center' min-width='120px' />
+            <el-table-column prop='jg_Price' label='运费' align='center' min-width='100px' />
+            <el-table-column prop='jg_Average' label='平均价' align='center' min-width='100px' />
           </el-table-column>
           <el-table-column label='水运环节' align='center' min-width='100px'>
-            <el-table-column prop='departurePlace' label='线路' align='center' min-width='100px' />
-            <el-table-column prop='standingBookMonth' label='数量' align='center' min-width='100px' />
-            <el-table-column prop='departurePort' label='数量占比' align='center' min-width='100px' />
-            <el-table-column prop='taxZxPrice' label='运费' align='center' min-width='100px' />
-            <el-table-column prop='arrivePort' label='平均价' align='center' min-width='100px' />
+            <el-table-column prop='line2' label='线路' align='center' min-width='100px' />
+            <el-table-column prop='sl_Count' label='数量' align='center' min-width='100px' />
+            <el-table-column prop='sl_Percent' label='数量占比（%）' align='center' min-width='120px' />
+            <el-table-column prop='sl_Price' label='运费' align='center' min-width='100px' />
+            <el-table-column prop='sl_Average' label='平均价' align='center' min-width='100px' />
           </el-table-column>
           <el-table-column label='末端公路' align='center' min-width='100px'>
-            <el-table-column prop='departurePlace' label='线路' align='center' min-width='100px' />
-            <el-table-column prop='standingBookMonth' label='数量' align='center' min-width='100px' />
-            <el-table-column prop='departurePort' label='数量占比' align='center' min-width='100px' />
-            <el-table-column prop='taxZxPrice' label='运费' align='center' min-width='100px' />
-            <el-table-column prop='arrivePort' label='平均价' align='center' min-width='100px' />
+            <el-table-column prop='line3' label='线路' align='center' min-width='100px' />
+            <el-table-column prop='mdgl_Count' label='数量' align='center' min-width='100px' />
+            <el-table-column prop='mdgl_Percent' label='数量占比（%）' align='center' min-width='120px' />
+            <el-table-column prop='mdgl_Price' label='运费' align='center' min-width='100px' />
+            <el-table-column prop='mdgl_Average' label='平均价' align='center' min-width='100px' />
           </el-table-column>
-          <el-table-column prop='standingBookMonth' label='合计' align='center' min-width='100px' />
         </el-table>
       </div>
       <div class='paginationContainer'>
@@ -84,12 +95,21 @@
   </div>
 </template>
 <script>
+import {getSrfdPageList} from "@/service/getData";
+
 export default {
   data(){
     return{
       searchForm: {
         standingBookMonth: '',
-        consignorName: ''
+        deliveryStartDate: '',
+        deliveryEndDate: '',
+        plannedStartDate: '',
+        plannedEndDate: '',
+        consignorName: '',
+        transportationTerms: '',
+        page: 1,
+        rows: 10,
       },
       tableLoading: false,
       tableData: [],
@@ -103,13 +123,51 @@ export default {
     }
   },
   methods:{
+    searchCopyFormat(value, flag) {
+      let splitArr = value.clipboardData.getData('Text').replace(/\s/g, ',').split(',');
+      splitArr = splitArr.filter(item => item);
+      splitArr = splitArr[splitArr.length - 1] === '' ? splitArr.slice(0, splitArr.length - 1) : splitArr;
+      switch (flag) {
+        case 'standingBookMonthStr':
+          this.searchForm.standingBookMonthStr = splitArr.length > 1 ? splitArr.join(',') : splitArr[0];
+          break;
+      }
+    },
+    getTransport(r, c, cellValue) {
+      switch (cellValue) {
+        case 1:
+          return '公路';
+        case 2:
+          return '水路';
+        case 3:
+          return '水路联运';
+      }
+    },
     //查询
     searchBtn(){
-
+      this.searchForm.page = 1
+      this.getTableData()
+    },
+    // 获取表格数据
+    async getTableData() {
+      this.tableLoading = true;
+      const {
+        status,
+        message,
+        data,
+      } = await getSrfdPageList(this.searchForm);
+      this.tableLoading = false;
+      if (status !== 0) return this.$message.warning(message);
+      this.tableData = data.records;
+      this.total = data.total;
     },
     //重置
     resetBtn(){
-
+      for (const argumentsKey in this.searchForm) {
+        this.searchForm[argumentsKey] = '';
+      }
+      this.searchForm.page = 1;
+      this.searchForm.rows = 10;
     },
     contractSizeChange(row) {
       this.searchForm.rows = row;
@@ -120,11 +178,31 @@ export default {
       this.searchForm.page = page;
       this.getTableData();
     },
+    // 交车开始-结束日期验证
+    dateChange2(val) {
+      if (this.searchForm.deliveryEndDate && this.searchForm.deliveryStartDate && (this.searchForm.deliveryEndDate <= this.searchForm.deliveryStartDate)) {
+        if (val == this.searchForm.deliveryEndDate) this.searchForm.deliveryEndDate = '';
+        if (val == this.searchForm.deliveryStartDate) this.searchForm.deliveryStartDate= '';
+        this.$forceUpdate();
+        return this.$message.warning('结束日期必须大于开始日期！');
+      }
+    },
+    // 计划开始-结束日期验证
+    dateChange1(val) {
+      if (this.searchForm.plannedEndDate && this.searchForm.plannedStartDate && (this.searchForm.plannedEndDate <= this.searchForm.plannedStartDate)) {
+        if (val == this.searchForm.plannedEndDate) this.searchForm.plannedEndDate = '';
+        if (val == this.searchForm.plannedStartDate) this.searchForm.plannedStartDate = '';
+        this.$forceUpdate();
+        return this.$message.warning('结束日期必须大于开始日期！');
+      }
+    },
   }
 }
 </script>
 
 
 <style scoped lang="scss">
-
+.massLoss-list{
+  padding: 20px 15px 0 25px;
+}
 </style>

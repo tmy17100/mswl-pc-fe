@@ -161,7 +161,7 @@
           </template>
           <el-menu-item-group>
             <el-menu-item index="/settle/settlementAnalysisStatement/settlementProgress"> 结算进度统计表 </el-menu-item>
-            <el-menu-item index="/settle/settlementAnalysisStatement/IncomeStatistics"> 收入台账与开票 </el-menu-item>
+            <el-menu-item index="/settle/settlementAnalysisStatement/IncomeStatistics"> 收入/支出台账与开票 </el-menu-item>
             <el-menu-item index="/settle/settlementAnalysisStatement/revenueSegmentation"> 收入分段统计表 </el-menu-item>
           </el-menu-item-group>
         </el-submenu>
