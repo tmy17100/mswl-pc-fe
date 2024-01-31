@@ -600,3 +600,7 @@ export const getPortsList = (data) => fetch('/platform/portFocusManage/getPorts'
 export const getPortName = (data) => fetch('/platform/portFocusManage/getBrands', data, 'GET');
 //集港信息统计-集港信息查询
 export const getPageListByPB = (data) => fetch('/platform/portFocusManage/pageListByPB', data, 'GET');
+//零星车统计报表-查询
+export const getListPage = (data) => fetch('/platform/sporadicVehicleStatisticsReport/listPage', data, 'POST');
+
+
