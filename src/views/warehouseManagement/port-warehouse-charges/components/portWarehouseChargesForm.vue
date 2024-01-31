@@ -46,7 +46,7 @@
                        placeholder='请选择作业类型' value-key='id'>
               <el-option
                 v-for='item in taskTypeOptions[form.settlementType === 0 ? "warehouseWork" : form.settlementType === 1 ? "portWork" : ""]'
-                :key='item.id' :label='item.workType' :value='item.id' />
+                :key='item.id' :label='item.classaName' :value='item.id' />
             </el-select>
           </el-form-item>
         </el-col>
@@ -153,6 +153,7 @@
   import divBorder from '@/components/divBorder.vue';
   import { customerInfoSelectList } from '@/service/financial';
   import { getModelList, getUnitOfMeasurement } from '@/service/vehiclelog';
+  import {paramCategoryPageList} from "@/service/basicfile";
 
   export default {
     name: 'portWarehouseChargesForm',
@@ -281,7 +282,10 @@
         customerOptions: [],
         supplierOptions: [],
         nameOptions: [],
-        taskTypeOptions: [],
+        taskTypeOptions: {
+          portWork:[],//港口
+          warehouseWork:[]//仓库
+        },
         brandOptions: [],
         unitOptions: [],
         settlementTypeOptions: [
@@ -408,13 +412,32 @@
       },
       // 获取任务类型
       async getTaskType() {
-        const {
-          status,
-          message,
-          data,
-        } = await getTaskType();
-        if (status !== 0) return this.$message.warning(message);
-        this.taskTypeOptions = data;
+        let portWork = await paramCategoryPageList(
+          {
+            value:'',
+            status:'',
+            rows: 9999,
+            Page: 1,
+            classaName:'',
+            states:'',
+            paramId: 'f4c498ad4042497da07f30103b33c11c',//港口
+          },
+        );
+
+        let warehouseWork = await paramCategoryPageList(
+          {
+            value:'',
+            status:'',
+            rows: 9999,
+            Page: 1,
+            classaName:'',
+            states:'',
+            paramId: 'fbb12ba50bab4a7dba2a83bb4c94a709',//仓库
+          },
+        );
+        if (portWork.status !== 0) return this.$message.warning(portWork.message);
+
+        this.taskTypeOptions = {portWork:portWork.data.records,warehouseWork:warehouseWork.data.records};
       },
       dialogOpen(title, row) {
         this.dialogTitle = title;
