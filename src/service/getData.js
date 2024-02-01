@@ -277,3 +277,7 @@ export const cahcacheDataPage = data => fetch('/platform/maintain/cahcacheDataPa
  */
 //查询
 export const getSrfdPageList = data => fetch('/platform/statistical/report/getSrfdPage', data, 'GET');
+
+
+//
+export const documentAndInvoice = data => fetch('/platform/settlementStatement/settlementSchedule/documentAndInvoice', data, 'GET');
