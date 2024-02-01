@@ -7,7 +7,8 @@
     <div class="nav">
       <el-form :model="searchForm" label-width="110px" :inline="true" class="demo-form-inline flex1" ref="searchForm">
         <el-form-item label="台账月：">
-          <el-input v-model="searchForm.standingBookMonth" size="mini" placeholder="请输入台账月"></el-input>
+          <el-input v-model="searchForm.standingBookMonth" size="mini" placeholder="请输入台账月" v-if="false"></el-input>
+          <el-date-picker v-model="searchForm.standingBookMonth" type="month" placeholder="选择台账月" size="mini" value-format="yyyyMM"> </el-date-picker>
         </el-form-item>
         <el-form-item label="委托商：">
           <el-input v-model="searchForm.consignorName" size="mini" placeholder="请输入委托商"></el-input>
@@ -131,8 +132,8 @@
         const { status, message, data } = await documentAndInvoice(this.searchForm);
         this.tableLoading = false;
         if (status !== 0) return this.$message.warning(message);
-        this.tableData = data?data.records:[];
-        this.total = data?data.total:0;
+        this.tableData = data ? data.records : [];
+        this.total = data ? data.total : 0;
       },
       //重置
       resetBtn() {

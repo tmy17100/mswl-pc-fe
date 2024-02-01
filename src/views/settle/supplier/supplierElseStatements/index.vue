@@ -186,7 +186,7 @@
         },
         settDate: ['', ''],
         searchForm: {
-          type: 17,
+          type: this.$route.path != '/settle/supplierDeductionExpenses'?17:19,
           settNo: '',
           title: '',
           companyName: '',
@@ -485,7 +485,7 @@
       },
       async accountList() {
         const obj = {
-          type: 17, // 供应商提车费结算对账单
+          type: this.searchForm.type, // 供应商提车费结算对账单
           settNo: this.searchForm.settNo,
           title: this.searchForm.title,
           companyName: this.searchForm.companyName,
