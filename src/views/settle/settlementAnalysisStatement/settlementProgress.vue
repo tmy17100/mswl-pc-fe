@@ -1,5 +1,9 @@
 <template>
   <div class='massLoss-list'>
+    <div class='tabs'>
+      <div @click='typeFun(0)' class='left' :class='{ active: searchForm.type === 0 }'>收入</div>
+      <div @click='typeFun(1)'  class='right' :class='{ active: searchForm.type === 1 }'>支出</div>
+    </div>
     <div class='nav'>
       <el-form :model='searchForm' label-width='110px' :inline='true'
                class='demo-form-inline flex1' ref='searchForm'>
@@ -9,10 +13,10 @@
         </el-form-item>
         <el-form-item label='委托商：'>
           <el-input v-model='searchForm.consignorName' size='mini'
-                    placeholder='请输入委托商名称'></el-input>
+                    placeholder='请输入委托商'></el-input>
         </el-form-item>
         <el-form-item label='运单类型：'>
-          <el-select v-model="searchForm.stateIpt" filterable size="mini" style="width:150px" placeholder="请选择">
+          <el-select v-model="searchForm.stateIpt" filterable size="mini" style="width:150px" placeholder="请选择运单类型">
             <el-option v-for="item in stateOption" :key="item.label" :label="item.label" :value="item.value"/>
           </el-select>
         </el-form-item>
@@ -36,13 +40,29 @@
           style='width: 100%'
           border
           :header-cell-style='headerCellStyle'
+          v-if="searchForm.type === 0"
         >
           <el-table-column prop='standingBookMonth' label='台账月' align='center' min-width='100px' />
           <el-table-column prop='consignorName' label='委托商' align='center' min-width='80px' />
-          <el-table-column prop='departurePlace' label='运单类型' align='center' min-width='100px' />
+          <el-table-column prop='departurePlace' label='运单类型' align='center' min-width='100px' :formatter="getType"/>
           <el-table-column prop='departurePort' label='业务数量' align='center' min-width='100px' />
           <el-table-column prop='arrivePort' label='结算部交单数量' align='center' min-width='150px' />
           <el-table-column prop='arrivePlace' label='收入结算数量' align='center' min-width='150px' />
+        </el-table>
+        <el-table
+          v-loading='tableLoading'
+          :data='tableData'
+          style='width: 100%'
+          border
+          :header-cell-style='headerCellStyle'
+          v-else
+        >
+          <el-table-column prop='standingBookMonth' label='台账月' align='center' min-width='100px' />
+          <el-table-column prop='consignorName' label='委托商' align='center' min-width='80px' />
+          <el-table-column prop='departurePlace' label='承运商' align='center' min-width='100px' />
+          <el-table-column prop='departurePlace' label='环节' align='center' min-width='100px' :formatter="getLink"/>
+          <el-table-column prop='departurePlace' label='运单类型' align='center' min-width='100px' :formatter="getType"/>
+          <el-table-column prop='departurePort' label='业务数量' align='center' min-width='100px' />
           <el-table-column prop='srRate' label='供应商交单数量' align='center' min-width='150px' />
           <el-table-column prop='taxSrPrice' label='支出结算数量' align='center' min-width='150px' />
         </el-table>
@@ -74,7 +94,8 @@ export default {
       ],
       searchForm: {
         standingBookMonth: '',
-        consignorName: ''
+        consignorName: '',
+        type: 0
       },
       tableLoading: false,
       tableData: [],
@@ -88,6 +109,33 @@ export default {
     }
   },
   methods:{
+    //收入/支出
+    typeFun(val) {
+      this.searchForm.type = val;
+      this.$nextTick(() => {
+        this.total = 0;
+      });
+    },
+    getLink(r, c, cellValue) {
+      switch (cellValue) {
+        case 1:
+          return '进港公路';
+        case 2:
+          return '末端公路';
+        case 3:
+          return '全公路';
+      }
+    },
+    getType(r, c, cellValue) {
+      switch (cellValue) {
+        case 1:
+          return '电子运单';
+        case 2:
+          return '无运单';
+        case 3:
+          return '纸质运单';
+      }
+    },
     //查询
     searchBtn(){
 
@@ -111,5 +159,50 @@ export default {
 
 
 <style scoped lang="scss">
+.massLoss-list{
+  width: 100%;
+  padding: 20px 15px 0 25px;
+  display: flex;
+  flex-direction: column;
+  .tabs {
+    float: left;
+    margin-left: 20px;
+    margin-top: 2px;
+    display: flex;
+    justify-content: space-between;
+    width: 150px;
+    margin-bottom: 20px;
+
+    div {
+      //background: #ccc;
+      width: 120px;
+      height: 30px;
+      line-height: 30px;
+      color: #48599E;
+      text-align: center;
+      font-size: 13px;
+      cursor: pointer;
+      border: 1px solid #48599E;
+      font-weight: 700;
+      transition: all .3s;
+    }
+
+    .left {
+      border-top-left-radius: 10px;
+      border-bottom-left-radius: 10px;
+    }
+
+    .right {
+      /*width: 160px;*/
+      border-top-right-radius: 10px;
+      border-bottom-right-radius: 10px;
+    }
+
+    .active {
+      background: #48599E;
+      color: #fff;
+    }
+  }
+}
 
 </style>
