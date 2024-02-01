@@ -51,6 +51,21 @@ export const planDelete = (id) => fetch(`/platform/ym-plan-cv/delete/${id}`, {},
 export const planUpdate = (data) => fetch('/platform/ym-plan-cv/update', data, 'POST');
 
 export const planDetail = (id) => fetch(`/platform/ym-plan-cv/detail/${id}`, {}, 'GET');
+/**
+ * 年月计划管理
+ */
+//查询
+export const getPlanPageList = (data) => fetch(`/platform//summarize/all/list`, data, 'POST');
+//详情
+export const detailPlan = (id) => fetch(`/platform/summarize/all/get/${id}`, {}, 'GET');
+//新增
+export const addPlan = (data) => fetch('/platform/summarize/all/add', data, 'POST');
+//修改
+export const updatePlan = (data) => fetch('/platform/summarize/all/update', data, 'POST');
+//删除
+export const deletePlan = (ids) => fetch(`/platform/summarize/all/deleteMore/${ids}`, {}, 'POST');
+
+
 
 /**
  *运输计划
