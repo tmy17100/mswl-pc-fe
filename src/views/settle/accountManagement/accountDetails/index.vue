@@ -419,6 +419,8 @@
           const { status, message } = await generateAccount({
             ...this.searchForm,
             carList: this.searchForm.frameNumber.length > 0 ? this.searchForm.frameNumber.split(',') : [],
+            deliveryDateStart: this.searchForm.delivery[0],
+            deliveryDateEnd: this.searchForm.delivery[1],
           });
           this.loading = false;
           if (status !== 0) return this.$message.warning(message);
