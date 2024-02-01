@@ -7,7 +7,7 @@
           <el-input v-model='searchForm.standingBookMonth' size='mini' placeholder='请输入台账月'
                     @paste.native.capture.prevent="
               value => {
-                return searchCopyFormat(value, 'standingBookMonthStr');
+                return searchCopyFormat(value, 'standingBookMonth');
               }
             "></el-input>
         </el-form-item>
@@ -129,7 +129,7 @@ export default {
       splitArr = splitArr[splitArr.length - 1] === '' ? splitArr.slice(0, splitArr.length - 1) : splitArr;
       switch (flag) {
         case 'standingBookMonthStr':
-          this.searchForm.standingBookMonthStr = splitArr.length > 1 ? splitArr.join(',') : splitArr[0];
+          this.searchForm.standingBookMonth = splitArr.length > 1 ? splitArr.join(',') : splitArr[0];
           break;
       }
     },
