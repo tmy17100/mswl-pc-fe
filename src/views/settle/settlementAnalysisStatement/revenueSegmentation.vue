@@ -128,7 +128,7 @@ export default {
       splitArr = splitArr.filter(item => item);
       splitArr = splitArr[splitArr.length - 1] === '' ? splitArr.slice(0, splitArr.length - 1) : splitArr;
       switch (flag) {
-        case 'standingBookMonthStr':
+        case 'standingBookMonth':
           this.searchForm.standingBookMonth = splitArr.length > 1 ? splitArr.join(',') : splitArr[0];
           break;
       }
