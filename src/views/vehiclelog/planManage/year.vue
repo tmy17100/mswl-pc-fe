@@ -38,7 +38,11 @@
 <!--    </el-row>-->
     <div class="content">
       <div class="tableContainer">
-        <el-table v-loading="tableLoad" :data="TableDatas" style="width: 100%" border stripe :header-cell-style="{ color: '#3B3B3B', 'font-size': '13px', height: '48px', background: '#E8E8E8' }" :cell-style="{ color: '#7F7F7F', 'font-size': '13px', height: '52px' }">
+        <el-table v-loading="tableLoad" :data="TableDatas" style="width: 100%"
+                  border  :header-cell-style="{ color: '#3B3B3B', 'font-size': '13px', height: '48px', background: '#E8E8E8' }"
+                  :cell-style="{ color: '#7F7F7F', 'font-size': '13px', height: '52px' }"
+                  @selection-change='selectionDataChange'
+                  :row-style="rowStyle">
           <el-table-column type='selection' align='center' width='50' />
           <el-table-column label="序号" align="center" type="index" width="50px" />
           <el-table-column prop="title" label="标题" align="center" />
@@ -157,15 +161,7 @@
 </template>
 
 <script>
-import {
-  planPageList,
-  planAdd,
-  planDelete,
-  planUpdate,
-  planDetail,
-  yearSelectBrandByAll,
-  planAddAll, addPlan, updatePlan, getPlanPageList, deletePlan
-} from '@/service/vehiclelog';
+import {addPlan, updatePlan, getPlanPageList, deletePlan} from '@/service/vehiclelog';
   import { formatDateTime } from '@/config/mUtils';
   import YearTotalPlanTableVue from '@/components/YearTotalPlanTable.vue';
 import {update} from "@/service/basicfile";
@@ -204,6 +200,7 @@ import {update} from "@/service/basicfile";
         ],
         tableLoad: false,
         TableDatas: [],
+        selectedData: [],
         page: 1,
         size: 10,
         total: 0,
@@ -284,6 +281,12 @@ import {update} from "@/service/basicfile";
         this.pageState = type;
       },
       btnClick(type) {},
+      selectionDataChange(selection) {
+        this.selectedData = selection;
+      },
+      rowStyle({ row }) {
+        return this.selectedData.includes(row) ? { background: 'rgb(197 226 255)' } : {};
+      },
       //查询
       searchBtn() {
         this.page = 1;
