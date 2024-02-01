@@ -22,7 +22,7 @@
     <div class="content">
       <el-table ref="registerTable" row-key="id" v-loading="tableLoading" :data="tableData" style="width: 100%" border :header-cell-style="headerCellStyle" @selection-change="selectionChange" :row-style="rowStyle">
         <el-table-column type="selection" align="center" width="50" />
-        <el-table-column label="标题" prop="customer"/>
+        <el-table-column label="标题" prop="customer" />
         <el-table-column label="操作" fixed="right" width="300" align="center">
           <template slot-scope="scope">
             <el-button size="mini" class="searchBtn" @click="btnClick('info', scope.row)">详情 </el-button>
@@ -38,7 +38,7 @@
     </div>
   </div>
   <div v-else-if="pageState == 2">
-    <el-page-header title="" content="计划表" style="margin: 10px 0">
+    <el-page-header title="" @back="goBack" content="计划表" style="margin: 10px 0">
       <template #content>
         <div>
           <el-button type="primary" size="mini" @click="handleChangeActiveState" v-if="!tableActiveState">编辑</el-button>
@@ -116,11 +116,20 @@
   export default {
     data() {
       return {
-        tableData: [],
         tableLoading: false,
         searchForm: {
           title: '',
+          page: 1,
+          rows: 10,
         },
+        headerCellStyle: {
+          'color': '#3B3B3B',
+          'font-size': '13px',
+          'height': '48px',
+          'background': '#E8E8E8',
+        },
+        selectedData: [],
+        total: 0,
         tableTitle: '2024年民生物流商品车滚装板块 年度总计划表',
         brandHeaders: [{ name: '', prop: '' }],
         tableData: [
@@ -130,7 +139,7 @@
         ],
         tableActiveState: false,
         drawer: false,
-        pageState: 1, // 1 - 主页面   2 - 编辑页面
+        pageState: 2, // 1 - 主页面   2 - 编辑页面
       };
     },
     methods: {
@@ -138,7 +147,26 @@
       resetBtn() {},
       addBtn() {},
       exportData() {},
-      btnClick(type, ) {},
+      btnClick(type) {},
+      goBack() {
+        // console.log('go back');
+        this.$emit('changePage', 1);
+      },
+      rowStyle({ row }) {
+        return this.selectedData.includes(row) ? { background: 'rgb(197 226 255)' } : {};
+      },
+      selectionChange(selectionRow) {
+        this.selectedData = selectionRow;
+      },
+      contractSizeChange(row) {
+        this.searchForm.rows = row;
+        this.searchForm.page = 1;
+        this.getTableData();
+      },
+      contractCurrentChange(page) {
+        this.searchForm.page = page;
+        this.getTableData();
+      },
       handleChangeActiveState() {
         this.tableActiveState = !this.tableActiveState;
         // console.log(this.tableData);
@@ -212,35 +240,4 @@
 </script>
 
 <style lang="scss" scoped>
-  .mainContainer {
-    width: 100%;
-    padding: 20px 15px 0 15px;
-    background-color: #fff;
-
-    .nav {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-
-      &Btn {
-        display: flex;
-        align-items: center;
-        margin-bottom: 5px;
-      }
-    }
-
-    .content {
-      .paginationContainer {
-        margin-right: auto;
-        display: flex;
-        align-items: center;
-        margin-top: 10px;
-
-        span {
-          font-size: 13px;
-        }
-      }
-    }
-  }
 </style>

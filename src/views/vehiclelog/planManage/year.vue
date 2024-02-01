@@ -1,19 +1,23 @@
 <template>
-  <div class="mainContainer" v-if="false">
+  <div class="mainContainer" v-if="pageState == 1">
     <div class="tabs">
       <div v-has="'pc_month_plan_manage'" @click="typeFun(2)" class="left" :class="{ active: planType === 2 }">月计划</div>
       <div v-has="'pc_year_plan_manage'" @click="typeFun(1)" class="right" :class="{ active: planType === 1 }">年计划</div>
     </div>
     <div class="nav">
-      <div class="navContainer" style="width: 260px">
+      <div class="navContainer" style="width: 220px">
+        <p>标题：</p>
+        <el-input v-model="searchForm.title" size="mini" placeholder="请输入标题" style="width: 160px" />
+      </div>
+      <div class="navContainer" style="width: 260px" v-if="false">
         <p>起始计划时间：</p>
         <el-date-picker v-model="yearIpt" :type="planType === 1 ? 'year' : 'month'" size="mini" style="width: 160px" :value-format="planType === 1 ? 'yyyy' : 'yyyy-MM'" :placeholder="planType === 1 ? '请选择年计划时间' : '请选择月计划时间'" />
       </div>
-      <div class="navContainer" style="width: 260px">
+      <div class="navContainer" style="width: 260px" v-if="false">
         <p>结束计划时间：</p>
         <el-date-picker v-model="yearIpt2" :type="planType === 1 ? 'year' : 'month'" size="mini" style="width: 160px" :value-format="planType === 1 ? 'yyyy' : 'yyyy-MM'" :placeholder="planType === 1 ? '请选择年计划时间' : '请选择月计划时间'" />
       </div>
-      <div class="navContainer">
+      <div class="navContainer" v-if="false">
         <p>状态：</p>
         <el-select v-model="stateIpt" filterable size="mini" style="width: 150px" placeholder="请选择状态">
           <el-option v-for="item in stateOption" :key="item.label" :label="item.label" :value="item.value" />
@@ -25,9 +29,17 @@
         <el-button size="small" type="primary" @click="addBtn">新增</el-button>
       </div>
     </div>
+    <el-row>
+      <el-col :span="24" style="text-align: end; font-size: 14px !important" class="exportButton">
+        <div style="display: flex; justify-content: flex-end">
+          <span>导出</span>
+        </div>
+      </el-col>
+    </el-row>
     <div class="content">
       <div class="tableContainer">
         <el-table v-loading="tableLoad" :data="TableDatas" style="width: 100%" border stripe :header-cell-style="{ color: '#3B3B3B', 'font-size': '13px', height: '48px', background: '#E8E8E8' }" :cell-style="{ color: '#7F7F7F', 'font-size': '13px', height: '52px' }">
+          <el-table-column type='selection' align='center' width='50' />
           <el-table-column label="序号" align="center" type="index" width="50px" />
           <el-table-column label="类型" align="center">
             <div slot-scope="scope">{{ getType(scope.row.type) }}</div>
@@ -38,12 +50,13 @@
           <el-table-column label="状态" align="center">
             <div slot-scope="scope">{{ getState(scope.row.status) }}</div>
           </el-table-column>
-          <el-table-column label="操作" width="200" align="center">
+          <el-table-column label="操作" width="300" align="center">
             <template slot-scope="scope">
               <div style="display: flex; align-items: center; padding-left: 10px">
                 <el-button size="mini" class="searchBtn" type="primary" @click="detailClick(scope.row.id)">详情</el-button>
-                <el-button v-if="scope.row.status === 0" size="mini" type="primary" @click="changeClick(scope.row)" class="yellow-bg">修改</el-button>
-                <el-button v-if="scope.row.state !== 1" size="mini" type="danger" @click="disableClick(scope.row.id)">删除</el-button>
+                <el-button size="mini" type="primary" @click="changeClick(scope.row)" class="yellow-bg">修改</el-button>
+                <el-button size="mini" type="danger" @click="disableClick(scope.row.id)">删除</el-button>
+                <el-button size="mini" class="yellow-bg">修改标题 </el-button>
               </div>
             </template>
           </el-table-column>
@@ -143,10 +156,7 @@
     </el-dialog>
   </div>
   <!-- 测试1 YearTotalPlanTable -->
-  <div class="mainContainer" v-else>
-    <year-total-plan-table-vue />
-  </div>
-
+  <year-total-plan-table-vue @changePage="changePage" v-else />
   <!-- 测试2 -->
 </template>
 
@@ -174,6 +184,11 @@
         callback();
       };
       return {
+        pageState: 1,
+        tableLoading: false,
+        searchForm: {
+          title: '',
+        },
         planType: 2,
         yearIpt: '',
         yearIpt2: '',
@@ -185,7 +200,7 @@
           { value: '-1', label: '未通过' },
         ],
         tableLoad: false,
-        TableDatas: [],
+        TableDatas: [{}],
         page: 1,
         size: 10,
         total: 0,
@@ -264,6 +279,14 @@
     },
     mounted() {},
     methods: {
+      changePage(type) {
+        this.pageState = type;
+      },
+      searchBtn() {},
+      resetBtn() {},
+      addBtn() {},
+      exportData() {},
+      btnClick(type) {},
       async _planPageList() {
         this.tableLoad = true;
         const obj = {
@@ -347,18 +370,19 @@
         this.detailData = res.data;
       },
       async changeClick(item) {
-        this.planData = {
-          ...item,
-          time: item.planTime,
-          num: item.consignCount,
-          income: item.planIncome,
-          brand: { id: item.brandId, name: item.brandName, label: item.brandName },
-        };
-        this.dialogVisible = true;
-        this.dialogTitle = this.planType === 1 ? '修改年计划' : '修改月计划';
-        let res = await yearSelectBrandByAll();
-        if (res.status !== 0) return this.$message.error(res.message);
-        this.brandOption = res.data;
+        this.pageState = 2;
+        // this.planData = {
+        //   ...item,
+        //   time: item.planTime,
+        //   num: item.consignCount,
+        //   income: item.planIncome,
+        //   brand: { id: item.brandId, name: item.brandName, label: item.brandName },
+        // };
+        // this.dialogVisible = true;
+        // this.dialogTitle = this.planType === 1 ? '修改年计划' : '修改月计划';
+        // let res = await yearSelectBrandByAll();
+        // if (res.status !== 0) return this.$message.error(res.message);
+        // this.brandOption = res.data;
       },
       dialogClose() {
         this.dialogVisible = false;
