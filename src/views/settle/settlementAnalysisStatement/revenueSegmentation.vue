@@ -57,21 +57,21 @@
           <el-table-column prop='totalCount' label='统计总数量' align='center' min-width='100px' />
           <el-table-column prop='totalPrice' label='统计总金额' align='center' min-width='100px' />
           <el-table-column label='进港环节' align='center' min-width='100px'>
-            <el-table-column prop='line1' label='线路' align='center' min-width='100px' />
+            <el-table-column prop='line1' label='线路' align='center' min-width='100px' show-overflow-tooltip/>
             <el-table-column prop='jg_Count' label='数量' align='center' min-width='100px' />
             <el-table-column prop='jg_Percent' label='数量占比（%）' align='center' min-width='120px' />
             <el-table-column prop='jg_Price' label='运费' align='center' min-width='100px' />
             <el-table-column prop='jg_Average' label='平均价' align='center' min-width='100px' />
           </el-table-column>
           <el-table-column label='水运环节' align='center' min-width='100px'>
-            <el-table-column prop='line2' label='线路' align='center' min-width='100px' />
+            <el-table-column prop='line2' label='线路' align='center' min-width='100px' show-overflow-tooltip/>
             <el-table-column prop='sl_Count' label='数量' align='center' min-width='100px' />
             <el-table-column prop='sl_Percent' label='数量占比（%）' align='center' min-width='120px' />
             <el-table-column prop='sl_Price' label='运费' align='center' min-width='100px' />
             <el-table-column prop='sl_Average' label='平均价' align='center' min-width='100px' />
           </el-table-column>
           <el-table-column label='末端公路' align='center' min-width='100px'>
-            <el-table-column prop='line3' label='线路' align='center' min-width='100px' />
+            <el-table-column prop='line3' label='线路' align='center' min-width='100px' show-overflow-tooltip/>
             <el-table-column prop='mdgl_Count' label='数量' align='center' min-width='100px' />
             <el-table-column prop='mdgl_Percent' label='数量占比（%）' align='center' min-width='120px' />
             <el-table-column prop='mdgl_Price' label='运费' align='center' min-width='100px' />
@@ -151,15 +151,21 @@ export default {
     // 获取表格数据
     async getTableData() {
       this.tableLoading = true;
-      const {
-        status,
-        message,
-        data,
-      } = await getSrfdPageList(this.searchForm);
+      const res = await getSrfdPageList({
+        standingBookMonth: this.searchForm.standingBookMonth,
+        deliveryStartDate: this.searchForm.deliveryStartDate ? this.searchForm.deliveryStartDate : '',
+        deliveryEndDate: this.searchForm.deliveryEndDate ? this.searchForm.deliveryEndDate : '',
+        plannedStartDate: this.searchForm.plannedStartDate ? this.searchForm.plannedStartDate : '',
+        plannedEndDate: this.searchForm.plannedEndDate ? this.searchForm.plannedEndDate : '',
+        consignorName: this.searchForm.consignorName,
+        transportationTerms: this.searchForm.transportationTerms,
+        page: 1,
+        rows: 10,
+      });
       this.tableLoading = false;
-      if (status !== 0) return this.$message.warning(message);
-      this.tableData = data.records;
-      this.total = data.total;
+      if (res.status !== 0 && res.status !== -1) return this.$message.error(res.message)
+      this.tableData = res.data;
+      this.total = res.total;
     },
     //重置
     resetBtn(){
