@@ -113,8 +113,6 @@
           case 1:
             return '电子运单';
           case 2:
-            return '无运单';
-          case 3:
             return '纸质运单';
         }
       },
