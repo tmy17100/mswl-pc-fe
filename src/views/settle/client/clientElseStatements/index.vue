@@ -61,7 +61,7 @@
             <span>{{ scope.row.settType === 1 ? scope.row.taxPrice : scope.row.taxSettPrice }}</span>
           </template>
         </el-table-column>
-        <el-table-column v-if="$route.path != '/settle/clientDeductionExpenses'" prop="taxRate" label="税率（%）" align="center" width="90px" />
+        <el-table-column prop="taxRate" label="税率（%）" align="center" width="90px" />
         <el-table-column v-if="$route.path != '/settle/clientDeductionExpenses'" prop="deductAmount" label="抵扣费用" align="center" width="150" show-overflow-tooltip />
         <el-table-column label="发票号" align="center" width="150" show-overflow-tooltip>
           <template slot-scope="scope" style="display: flex; align-items: center; justify-content: center">

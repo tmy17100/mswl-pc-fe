@@ -24,6 +24,9 @@
           <el-form-item label="标题:" prop="title" label-width="120px">
             <el-input size="mini" placeholder="请输入对账单标题" v-model="informationData.title"></el-input>
           </el-form-item>
+          <el-form-item label="税率:" prop="taxRate" label-width="120px" v-if="$route.path == '/settle/discount'">
+            <el-input size="mini" placeholder="请输入税率" v-model="informationData.taxRate" type="number"></el-input>
+          </el-form-item>
           <el-form-item label="是否抵扣开票:" label-width="120px" prop="isInvoicing">
             <el-radio-group v-model="informationData.isInvoicing" @change="isInvoicingChange">
               <el-radio :label="0">否</el-radio>
@@ -108,6 +111,7 @@
         dialogWith: '950px',
         tableData: [],
         informationData: {
+          taxRate: '', // 税率
           company: '', // 公司名称
           setType: 1, // 结算方式
           sumIncluded: '', // 合计含税费用
@@ -133,6 +137,11 @@
           Deductible: '',
         },
         rules: {
+          taxRate: {
+            required: true,
+            message: '请输入税率',
+            trigger: 'blur',
+          },
           plan: {
             required: true,
             message: ' ',
@@ -198,7 +207,7 @@
       },
       async _customerAdd() {
         console.log(this.initType);
-        const { company, sumIncluded, sumNotIncluded, title, isInvoicing, instruction, IsoilPrice, Deductible, settIds, remark } = this.informationData;
+        const { company, sumIncluded, sumNotIncluded, title, isInvoicing, instruction, IsoilPrice, Deductible, settIds, remark, taxRate } = this.informationData;
         let otherCostIds = '';
         this.tableData.forEach((item, index) => {
           // 最后一个不加逗号
@@ -222,6 +231,10 @@
             type: this.tableData[0].companyType === 0 ? 18 : 19,
             settIds: settIds,
           };
+          if (this.$route.path == '/settle/discount') {
+            obj['taxRate'] = Number(taxRate);
+            obj['taxRateStr'] = taxRate;
+          }
           // if (isInvoicing === 1) {
           //   delete obj.deductAmount;
           // }
