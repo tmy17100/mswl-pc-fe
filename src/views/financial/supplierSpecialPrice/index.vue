@@ -36,6 +36,7 @@
           <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
           <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
           <el-button size='small' type='primary' @click='addSettlement'>添加结算</el-button>
+          <el-button size='small' type='primary' @click='searchHistoryBtn'>查询历史记录</el-button>
         </el-form-item>
       </el-form>
     </div>
@@ -143,7 +144,7 @@
 <script>
 import SupplierAddSettlement
   from '../compontens/supplierAddSettlement/index';
-import { getSpecialDeploymentPage } from '@/service/financial';
+import {getSpecialDeploymentPage, getSpecialHistoryPage} from '@/service/financial';
 import { getSessionStore } from '@/config/mUtils';
 import { baseUrl } from '@/config/env';
 import BatchImport from '@/components/batchImport';
@@ -210,8 +211,47 @@ export default {
     },
     // 添加结算
     addSettlement() {
+      const id = this.selectTable.map(item => item.supplierId);
+      const supplierName = this.selectTable.map(item => item.supplierName);
+      const batchNumber = this.selectTable.map(item => item.batchNumber);
+      const waybillNumber = this.selectTable.map(item => item.waybillNo);
+      const frameNumber = this.selectTable.map(item => item.frameNumber);
+      const brandId = this.selectTable.map(item => item.brandId);
+      const brandName = this.selectTable.map(item => item.brand);
+      const departurePlace = this.selectTable.map(item =>  `${item.startName}  ${item.startPortName ? '【' + item.startPortName + '】' : ''}`);
+      const arrivePlace = this.selectTable.map(item => `${item.deliveryName}  ${item.deliveryPortName ? '【' + item.deliveryPortName + '】' : ''}`);
+      const stringDate = this.selectTable.map(item => item.planDate);
       if (this.selectTable.length === 0) return this.$message.warning('请选择数据后添加结算！');
-      this.$refs.supplierAddSettlementRef.dialogOpen(this.selectTable);
+      let supplierFlag = false
+      if (this.selectTable.length > 0) {
+        const {
+          supplierId,
+        } = this.selectTable[0];
+        this.selectTable.forEach((item) => {
+          if (item.supplierId !== supplierId) {
+            supplierFlag = true;
+          }
+        })
+      }
+      if (supplierFlag) return this.$message.warning('只能选择同一家供应商数据！');
+      this.$refs.supplierAddSettlementRef.dialogOpen(this.selectTable,id,supplierName,batchNumber,waybillNumber,
+        frameNumber,brandId,brandName,departurePlace,arrivePlace,stringDate);
+    },
+
+    searchHistoryBtn(){
+      this.searchForm.page = 1;
+      this.getTableDataList();
+    },
+    // 获取表格数据
+    async getTableDataList() {
+      this.tableLoading = true;
+      const data = await getSpecialHistoryPage({
+        state: 1
+      });
+      if (data.status == null) return this.$message.warning(data.message);
+      this.tableLoading = false;
+      this.tableData = data.data.records;
+      this.total = data.data.total;
     },
     // 查询
     searchBtn() {
@@ -255,7 +295,7 @@ export default {
       this.selectTable = val;
     },
     rowStyle({ row }) {
-      return this.selectTable.includes(row) ? { background: '#409eff' } : {};
+      return this.selectTable.includes(row) ? { background: 'rgb(197 226 255)' } : {};
     },
     //模板下载
     download() {

@@ -43,6 +43,7 @@
           <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
           <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
           <el-button size='small' type='primary' @click='addSettlement'>添加结算</el-button>
+          <el-button size='small' type='primary' @click='searchHistoryBtn'>查询历史记录</el-button>
         </el-form-item>
       </el-form>
     </div>
@@ -130,7 +131,7 @@
 <script>
   import ConsignorAddSettlement
     from '../compontens/consignorAddSettlement/index';
-  import { getSpecialPage } from '@/service/financial';
+  import {getSpecialHistoryPage, getSpecialPage} from '@/service/financial';
   import { getSessionStore } from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
   import BatchImport from '@/components/batchImport';
@@ -206,8 +207,31 @@
       },
       // 添加结算
       addSettlement() {
+        const id = this.selectTable.map(item => item.consignorId);
+        const consignorName = this.selectTable.map(item => item.consignorName);
+        const batchNumber = this.selectTable.map(item => item.batchNumber);
+        const waybillNumber = this.selectTable.map(item => item.waybillNo);
+        const frameNumber = this.selectTable.map(item => item.frameNumber);
+        const brandId = this.selectTable.map(item => item.brandId);
+        const brandName = this.selectTable.map(item => item.brandName);
+        const departurePlace = this.selectTable.map(item =>  `${item.departurePlace}  ${item.departurePort ? '【' + item.departurePort + '】' : ''}`);
+        const arrivePlace = this.selectTable.map(item => `${item.arrivePlace}  ${item.arrivePort ? '【' + item.arrivePort + '】' : ''}`);
+        const stringDate = this.selectTable.map(item => item.planDate);
         if (this.selectTable.length === 0) return this.$message.warning('请选择数据后添加结算！');
-        this.$refs.consignorAddSettlementRef.dialogOpen(this.selectTable);
+        let consignorFlag = false
+        if (this.selectTable.length > 0) {
+          const {
+            consignorId,
+          } = this.selectTable[0];
+          this.selectTable.forEach((item) => {
+            if (item.consignorId !== consignorId) {
+              consignorFlag = true;
+            }
+          })
+        }
+        if (consignorFlag) return this.$message.warning('只能选择同一家委托商数据！');
+        this.$refs.consignorAddSettlementRef.dialogOpen(this.selectTable,id,consignorName,batchNumber,waybillNumber,
+          frameNumber,brandId,brandName,departurePlace,arrivePlace,stringDate);
       },
       // 查询
       searchBtn() {
@@ -218,10 +242,26 @@
       resetBtn() {
         this.searchForm = JSON.parse(JSON.stringify(this.defaultSearchForm));
       },
+      searchHistoryBtn(){
+        this.searchForm.page = 1;
+        this.getTableDataList();
+      },
+      // 获取表格数据
+      async getTableDataList() {
+        this.tableLoading = true;
+        const data = await getSpecialHistoryPage({
+          state: 0
+        });
+        if (data.status == null) return this.$message.warning(data.message);
+        this.tableLoading = false;
+        this.tableData = data.data.records;
+        this.total = data.data.total;
+      },
       // 获取表格数据
       async getTableData() {
         this.tableLoading = true;
         const data = await getSpecialPage(this.searchForm);
+        if (data.status == -1) return this.$message.warning(data.message);
         this.tableLoading = false;
         this.tableData = data.data.records;
         this.total = data.data.total;

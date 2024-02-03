@@ -214,10 +214,14 @@ export const financeExpenditureDetail = (id) => fetch(`/platform/finance/expendi
  */
 // 委托商-特殊结算-分页
 export const getSpecialPage = (data) => fetch('/platform/special/settlement/specialPage', data, 'GET');
+//查询历史记录
+export const getSpecialHistoryPage = (data) => fetch('/platform/special/history/list', data, 'POST');
 // 供应商-特殊结算-分页
 export const getSpecialDeploymentPage = (data) => fetch('/platform/special/settlement/specialDeploymentPage', data, 'GET');
 // 添加结算
 export const addSpecialGenerateSettlement = (data) => fetch('/platform/special/settlement/specialGenerateSettlement', data, 'POST');
+export const addSpecialSettlement = (data) => fetch('/platform/special/history/add', data, 'POST');
+
 
 
 // 对账调整-分页
