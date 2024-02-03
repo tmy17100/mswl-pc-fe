@@ -32,7 +32,8 @@
       </el-row>
       <div class="content">
         <div class="tableContainer">
-          <el-table v-loading="tableLoading" :data="tableData" style="width: 100%" border :header-cell-style="headerCellStyle" :span-method="objectSpanMethods" v-if="this.plate === 3">
+          <el-table v-loading="tableLoading" :data="tableDataList" style="width: 100%" border
+                    :header-cell-style="headerCellStyle" :span-method="objectSpanMethods" v-if="this.plate === 3">
             <el-table-column prop="standingBookMonth" label="台账月" align="center" min-width="100px" />
             <el-table-column prop="consignorName" label="委托商" align="center" min-width="240px" />
             <el-table-column prop="srCostTypeName" label="收入费用类型" align="center" min-width="100px" />
@@ -46,7 +47,8 @@
             <el-table-column prop="zcCostAmount" label="支出费用金额" align="center" min-width="100px" />
             <el-table-column prop="supplierName" label="供应商" align="center" min-width="100px" />
           </el-table>
-          <el-table v-loading="tableLoading" :data="tableData" style="width: 100%" border :header-cell-style="headerCellStyle" v-else-if="this.plate === 2">
+          <el-table v-loading="tableLoading" :data="TableData" style="width: 100%" border
+                    :header-cell-style="headerCellStyle" v-else-if="this.plate === 2">
             <el-table-column prop="standingBookMonth" label="台账月" align="center" min-width="100px" />
             <el-table-column prop="consignorName" label="委托商" align="center" min-width="240px" />
             <el-table-column prop="srRate" label="收入税率" align="center" min-width="100px" />
@@ -58,7 +60,8 @@
             <el-table-column prop="taxZcPrice" label="支出总金额" align="center" min-width="100px" />
             <el-table-column prop="supplierNum" label="供应商数量" align="center" min-width="100px" />
           </el-table>
-          <el-table v-loading="tableLoading" :data="tableData" style="width: 100%" border :header-cell-style="headerCellStyle" :span-method="objectSpanMethod" v-else>
+          <el-table v-loading="tableLoading" :data="tableData" style="width: 100%" border
+                    :header-cell-style="headerCellStyle" :span-method="objectSpanMethod" v-else-if="this.plate === 1">
             <el-table-column prop="standingBookMonth" label="台账月" align="center" min-width="100px" />
             <el-table-column label="收入端" align="center" min-width="100px">
               <el-table-column prop="consignorName" label="委托商" align="center" min-width="240px" />
@@ -81,6 +84,7 @@
               <el-table-column prop="supplierNum" label="供应商数量" align="center" min-width="100px" />
             </el-table-column>
           </el-table>
+          <div v-else></div>
         </div>
         <div class="paginationContainer">
           <el-pagination background :page-sizes="[10, 20, 30, 40]" layout="total, sizes, prev, pager, next, jumper" :total="total" @size-change="contractSizeChange" @current-change="contractCurrentChange" :current-page.sync="page" :page-size="rows" />
@@ -122,7 +126,9 @@
         },
         defaultSearchForm: {},
         tableLoading: false,
-        tableData: [],
+        tableData: [],//运输
+        tableDataList: [],//其他费用
+        TableData: [],//库房及其他
         headerCellStyle: {
           color: '#3B3B3B',
           'font-size': '13px',
@@ -152,14 +158,19 @@
         this.searchForm.title = title;
         this.searchForm.summaryId = rowId;
         this.from.summaryId = rowId;
-        this.plate = plate;
         this.defaultSearchForm = JSON.parse(JSON.stringify(this.searchForm));
         this.dialogVisible = true;
-        this.searchBtn();
+        this.plate = 1000
+        setTimeout(()=>{
+          this.plate = plate;
+          this.searchBtn();
+        },100)
       },
       dialogClose() {
         this.dialogVisible = false;
         this.tableData = [];
+        this.tableDataList = [];
+        this.TableData = [];
         this.total = 0;
       },
       getType(type) {
@@ -188,6 +199,7 @@
       searchBtn() {
         this.searchForm.page = 1;
         this.getTableData();
+
       },
       // 重置
       resetBtn() {
@@ -249,7 +261,7 @@
 
         for (let index = 0; index < data.length; index++) {
           if (columnIndex === data[index].columnIndex) {
-            const _row = this.filterDatas(this.tableData, data[index].value, data[index].anotherValue)[rowIndex];
+            const _row = this.filterDatas(this.tableDataList, data[index].value, data[index].anotherValue)[rowIndex];
             const _col = _row > 0 ? 1 : 0;
             return {
               rowspan: _row,
@@ -355,10 +367,9 @@
           });
           this.tableLoading = false;
           if (res.status !== 0) return this.$message.warning(res.message);
-          this.$nextTick(() => {
-            this.tableData = res.data.records;
-            this.total = res.data.total;
-          });
+          console.log(res.data.records)
+          this.tableDataList = res.data.records;
+          this.total = res.data.total;
         } else if (this.plate === 2) {
           this.tableLoading = true;
           const res = await getAccountCoDetail({
@@ -368,23 +379,19 @@
           });
           this.tableLoading = false;
           if (res.status !== 0) return this.$message.warning(res.message);
-          this.$nextTick(() => {
-            this.tableData = res.data.records;
-            this.total = res.data.total;
-          });
+          this.TableData = res.data.records;
+          this.total = res.data.total;
         } else {
           this.tableLoading = true;
-          const { status, message, data } = await getAccountCollectDetail({
+          const res = await getAccountCollectDetail({
             ...this.searchForm,
             page: this.page,
             rows: this.rows,
           });
           this.tableLoading = false;
-          if (status !== 0) return this.$message.warning(message);
-          this.$nextTick(() => {
-            this.tableData = data.records;
-            this.total = data.total;
-          });
+          if (res.status !== 0) return this.$message.warning(res.message);
+          this.tableData = res.data.records;
+          this.total = res.data.total;
         }
       },
       contractSizeChange(row) {
@@ -423,7 +430,7 @@
 
 <style lang="scss">
   .massLoss-list {
-    /*width:100%;*/
+    //width:100%;
     padding: 20px 15px 0 25px;
     height: 100%;
     /*overflow: auto;*/
