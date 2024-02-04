@@ -4,18 +4,18 @@
     <el-form :model='form' label-width='130px' label-position='right' :rules='rules'
              ref='ruleForm' class='settlement-form'>
       <el-form-item label='结算类型：' prop='type' style='margin-top: 15px'>
-        <el-select v-model='form.type' filterable size='mini' placeholder='请选择结算方式'
+        <el-select v-model='form.type' filterable size='mini' placeholder='请选择结算类型'
                    value-key='settlementTypeId'>
           <el-option v-for='item in settlementTypeArr' :label='item.label'
                      :value='item.value' :key='item.value'></el-option>
         </el-select>
       </el-form-item>
       <el-form-item label='结算方式：' prop='settType' style='margin-top: 15px'>
-        <el-radio-group v-model="form.settType">
-          <el-radio :label="0">合同价</el-radio>
-          <el-radio :label="1">预结算价</el-radio>
-          <el-radio :label="2">预估价</el-radio>
-        </el-radio-group>
+        <el-checkbox-group v-model="form.settType" @change="getType">
+          <el-checkbox :label="0" :disabled="disabled1" @change="selectType1">合同价</el-checkbox>
+          <el-checkbox :label="1" :disabled="disabled2" @change="selectType">预结算价</el-checkbox>
+          <el-checkbox :label="2" v-if="importShow">预估价</el-checkbox>
+        </el-checkbox-group>
       </el-form-item>
       <el-form-item label='合同：' prop='contract'>
         <el-select v-model="form.contract" filterable style="width: 100%" size="small"
@@ -66,13 +66,18 @@ import {
         form: {
           infoList: [],
           type: '',
-          settType: 0,
+          settType: [],
           contract: '',
           taxRate: '',
           taxPreparePrice: '',
           unloadTaxRate: '',
           unloadPrice: '',
         },
+        importShow: false,
+        disabled1: false,
+        disabled2: false,
+        typeName: [],
+        type: [],
         contractOption: [],
         rules: {
           type: [
@@ -171,6 +176,52 @@ import {
       },
       dialogClose() {
         this.dialogVisible = false;
+        this.form = {}
+        this.disabled1 = false
+        this.disabled2 = false
+        this.importShow = false
+      },
+      selectType(){
+        if (this.form.settType.includes(1)) {
+          this.disabled1 = true;
+          this.importShow = true
+        } else {
+          this.disabled1 = false;
+          this.importShow = false
+        }
+      },
+      selectType1(){
+        if (this.form.settType.includes(0)) {
+          this.disabled2 = true;
+        }else {
+          this.disabled2 = false;
+        }
+      },
+      getType(){
+        this.type = this.form.settType.map(value => {
+          switch(value) {
+            case 0:
+              return 1;
+            case 1:
+              return 2;
+            case 2:
+              return 2;
+            default:
+              return "";
+          }
+        });
+        this.typeName = this.form.settType.map(value => {
+          switch(value) {
+            case 0:
+              return "合同价";
+            case 1:
+              return "预结算价";
+            case 2:
+              return "预估价";
+            default:
+              return "";
+          }
+        });
       },
       submit() {
         this.$refs.ruleForm.validate(async (valid) => {
@@ -179,10 +230,26 @@ import {
             let {
               contract
             } = this.form
+            const typeArr = this.type.reduce((acc, cur) => {
+              const array = acc.find((item) => item.label === cur.label);
+              if (!array) {
+                acc.push(cur);
+              }
+              return acc;
+            }, []);
+            const typeIntArray = typeArr.map(item => parseInt(item.label, 10) || 0);
             const {
               status,
               message,
-            } = await addSpecialGenerateSettlement({...this.form});
+            } = await addSpecialGenerateSettlement({
+              infoList: this.form.infoList,
+              type: this.form.type,
+              settType: typeIntArray.join(),
+              taxRate: this.form.taxRate,
+              taxPreparePrice: this.form.taxPreparePrice,
+              unloadPrice: this.form.unloadPrice,
+              unloadTaxRate: this.form.unloadTaxRate,
+            });
             if (status !== 0) return this.$message.warning(message);
             const res = await addSpecialSettlement({
               consignorId: this.form.consignorId,
@@ -195,8 +262,9 @@ import {
               departurePlace: this.form.departurePlace,
               arrivePlace: this.form.arrivePlace,
               stringDate: this.form.stringDate,
-              type: this.form.type,
-              settType: this.form.settType,
+              types: this.form.type,
+              type: this.form.settType.join(','),
+              typeName: this.typeName.join(','),
               contractId: contract.id,
               contractName: contract.contractName,
               taxRate: this.form.taxRate,

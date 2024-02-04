@@ -64,23 +64,38 @@
           :row-style="rowStyle"
         >
           <el-table-column type='selection' align='center' min-width='80px'/>
-          <el-table-column prop='supplierName' label='供应商名称' align='center' min-width='180px'/>
+          <el-table-column label='供应商名称' align='center' min-width='180px'>
+            <template slot-scope='scope'>
+              {{scope.row.supplierName ? scope.row.supplierName: scope.row.consignorName}}
+            </template>
+          </el-table-column>
           <el-table-column prop='batchNumber' label='批次号' align='center' min-width='150px'/>
-          <el-table-column prop='waybillNo' label='运单编号' align='center' min-width='180px'/>
+          <el-table-column label='运单编号' align='center' min-width='180px'>
+            <template slot-scope='scope'>
+              {{scope.row.waybillNo ? scope.row.waybillNo: scope.row.waybillNumber}}
+            </template>
+          </el-table-column>
           <el-table-column prop='frameNumber' label='车架号' align='center' min-width='180px'/>
-          <el-table-column prop='brand' label='品牌' align='center' min-width='100px'/>
+          <el-table-column prop='brand' label='品牌' align='center' min-width='100px'>
+            <template slot-scope='scope'>
+              {{scope.row.brand ? scope.row.brand: scope.row.brandName}}
+            </template>
+          </el-table-column>
           <el-table-column prop='model' label='型号' align='center' min-width='100px'/>
+          <el-table-column prop='typeName' label='结算方式' align='center' min-width='150px' v-if="historyReveal"/>
           <el-table-column label='起运地' align='center' min-width='280px'>
             <template slot-scope='scope'>
               {{
-                `${scope.row.startName}  ${scope.row.startPortName ? '【' + scope.row.startPortName + '】' : ''}`
+                `${scope.row.startName ? scope.row.startName :scope.row.departurePlace}  ${scope.row.startPortName ? scope.row.startPortName
+                  :scope.row.departurePort ? '【' + scope.row.startPortName ? scope.row.startPortName :scope.row.departurePort + '】' : ''}`
               }}
             </template>
           </el-table-column>
           <el-table-column label='目的地' align='center' min-width='280px'>
             <template slot-scope='scope'>
               {{
-                `${scope.row.deliveryName}  ${scope.row.deliveryPortName ? '【' + scope.row.deliveryPortName + '】' : ''}`
+                `${scope.row.deliveryName ? scope.row.deliveryName : scope.row.arrivePlace}  ${scope.row.deliveryPortName ? scope.row.deliveryPortName : scope.row.arrivePort
+                  ? '【' + scope.row.deliveryPortName ? scope.row.deliveryPortName :scope.row.arrivePort + '】' : ''}`
               }}
             </template>
           </el-table-column>
@@ -165,6 +180,7 @@ export default {
         page: 1,
         rows: 10,
       },
+      historyReveal: false,
       planDate: [],
       defaultSearchForm: {},
       tableLoading: false,
@@ -239,6 +255,7 @@ export default {
     },
 
     searchHistoryBtn(){
+      this.historyReveal = true
       this.searchForm.page = 1;
       this.getTableDataList();
     },
@@ -248,7 +265,7 @@ export default {
       const data = await getSpecialHistoryPage({
         state: 1
       });
-      if (data.status == null) return this.$message.warning(data.message);
+      if (data.status == -1) return this.$message.warning(data.message);
       this.tableLoading = false;
       this.tableData = data.data.records;
       this.total = data.data.total;

@@ -72,10 +72,15 @@
           <el-table-column type='selection' align='center' min-width='80px' />
           <el-table-column prop='consignorName' label='委托商名称' align='center' min-width='220px' />
           <el-table-column prop='batchNumber' label='批次号' align='center' min-width='150px' />
-          <el-table-column prop='waybillNo' label='运单编号' align='center' min-width='140px' />
+          <el-table-column label='运单编号' align='center' min-width='180px'>
+            <template slot-scope='scope'>
+              {{scope.row.waybillNo ? scope.row.waybillNo: scope.row.waybillNumber}}
+            </template>
+          </el-table-column>
           <el-table-column prop='frameNumber' label='车架号' align='center' min-width='180px' />
           <el-table-column prop='brandName' label='品牌' align='center' min-width='100px' />
           <el-table-column prop='modelName' label='型号' align='center' min-width='120px' />
+          <el-table-column prop='typeName' label='结算方式' align='center' min-width='150px' v-if="historyReveal"/>
           <el-table-column prop='departurePlace' label='起运地' align='center' min-width='280px'>
             <template slot-scope='scope'>
               {{
@@ -154,6 +159,7 @@
           page: 1,
           rows: 10,
         },
+        historyReveal: false,
         defaultSearchForm: {},
         tableLoading: false,
         tableData: [],
@@ -243,6 +249,7 @@
         this.searchForm = JSON.parse(JSON.stringify(this.defaultSearchForm));
       },
       searchHistoryBtn(){
+        this.historyReveal = true
         this.searchForm.page = 1;
         this.getTableDataList();
       },
@@ -252,7 +259,7 @@
         const data = await getSpecialHistoryPage({
           state: 0
         });
-        if (data.status == null) return this.$message.warning(data.message);
+        if (data.status !== null) return this.$message.warning(data.message);
         this.tableLoading = false;
         this.tableData = data.data.records;
         this.total = data.data.total;
