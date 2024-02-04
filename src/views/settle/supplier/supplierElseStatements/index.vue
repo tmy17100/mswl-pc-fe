@@ -574,7 +574,7 @@
       btnClick(str, row) {
         switch (str) {
           case 'info':
-            this.$refs.SupplierElseStatementInfo.dialogOpen(row.id);
+            this.$refs.SupplierElseStatementInfo.dialogOpen(row.id, row.settNo);
             break;
           case 'submitReview':
             this.submitReview(row.id, row.reconciliator);

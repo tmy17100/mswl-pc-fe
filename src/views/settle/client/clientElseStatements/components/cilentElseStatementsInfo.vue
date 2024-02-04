@@ -179,6 +179,27 @@
             </div>
           </div>
         </el-tab-pane>
+        <el-tab-pane label="对账调整数据" name="ReconciliationAdjustment">
+          <div class="baseInfo">
+            <div class="operationTable" style="margin-top: 0">
+              <el-table :data="reconciliationAdjustmentData" border script>
+                <el-table-column prop="setType" label="结算类型" align="center" />
+                <el-table-column prop="companyName" label="公司名称" align="center" />
+                <el-table-column prop="batchNumber" label="批次号" align="center" />
+                <el-table-column prop="waybillNo" label="运单编号" align="center" />
+                <el-table-column prop="frameNumber" label="车架号" align="center" />
+                <el-table-column prop="taxRate" label="税率" align="center" />
+                <el-table-column prop="taxPrice" label="含税费用" align="center" />
+                <el-table-column prop="taxAdjustPrice" label="对账调整费用" align="center" />
+                <el-table-column prop="standingBookMonth" label="台账月" align="center" />
+              </el-table>
+            </div>
+            <div class="paginationContainer" style="display: flex; align-items: center; padding: 10px 20px">
+              <span>共{{ reconciliationAdjustmentDataTotal }}条</span>
+              <el-pagination background :page-sizes="[10, 20, 30, 40]" layout="sizes,prev, pager, next,jumper" :total="reconciliationAdjustmentDataTotal" @size-change="reconciliationAdjustmentSizeChange" @current-change="reconciliationAdjustmentCurrentChange" @prev-click="reconciliationAdjustmentCurrentChange" @next-click="reconciliationAdjustmentCurrentChange" />
+            </div>
+          </div>
+        </el-tab-pane>
       </el-tabs>
     </div>
   </el-dialog>
@@ -186,12 +207,13 @@
 
 <script>
   import { formatDateTime } from '@/config/mUtils';
-  import { accountDetail, getPageListSCFI, getPageListSOCI, infoInvoice, pageListSDLC } from '@/service/getData';
+  import { accountDetail, getPageListSCFI, getPageListSOCI, infoInvoice, pageListSDLC, pageListRA } from '@/service/getData';
 
   export default {
     name: 'info',
     data() {
       return {
+        actNo: '',
         loading: false,
         dialogVisible: false,
         settlement: 1,
@@ -214,8 +236,14 @@
           rows: 10,
           page: 1,
         },
+        reconciliationAdjustmentSearchForm: {
+          rows: 10,
+          page: 1,
+        },
         otherSettlementData: [],
+        reconciliationAdjustmentData: [],
         otherSettlementDataTotal: 0,
+        reconciliationAdjustmentDataTotal: 0,
         invoiceData: [],
       };
     },
@@ -243,13 +271,23 @@
         if (val === 'second') {
           this.getPageListSCFI();
         } else if (val === 'third') {
-          this.getPageListSOCI();
+          this.getPageListSOCIi();
+        } else if (val === 'ReconciliationAdjustment') {
+          this.getPageListRAi();
         }
       },
     },
     methods: {
-      dialogOpen(id) {
+      async getPageListRAi() {
+        const { status, message, data } = await pageListRA({ actNo: this.actNo, rows: this.reconciliationAdjustmentSearchForm.rows, page: this.reconciliationAdjustmentSearchForm.page });
+        if (status !== 0) return this.$message.warning(message);
+        this.reconciliationAdjustmentData = data ? data.records : [];
+        this.reconciliationAdjustmentDataTotal = data ? data.total : 0;
+      },
+      dialogOpen(id, settNo) {
+        this.activeName = 'first'
         this.dialogVisible = true;
+        this.actNo = settNo;
         this.getDetail(id);
       },
       async getDetail(id) {
@@ -300,13 +338,21 @@
       },
       otherSettlementSizeChange(rows) {
         this.otherSettlementSearchForm.rows = rows;
-        this.getPageListSOCI();
+        this.getPageListSOCIi();
+      },
+      reconciliationAdjustmentSizeChange(rows) {
+        this.reconciliationAdjustmentSearchForm.rows = rows;
+        this.getPageListRAi();
       },
       otherSettlementCurrentChange(page) {
         this.otherSettlementSearchForm.page = page;
-        this.getPageListSOCI();
+        this.getPageListSOCIi();
       },
-      async getPageListSOCI() {
+      reconciliationAdjustmentCurrentChange(page) {
+        this.reconciliationAdjustmentSearchForm.page = page;
+        this.getPageListRAi();
+      },
+      async getPageListSOCIi() {
         // console.log('<<<');
         // console.log(this.$route.path);
         if (this.$route.path != '/settle/clientDeductionExpenses') {
@@ -315,7 +361,7 @@
           this.otherSettlementData = data ? data.records : [];
           this.otherSettlementDataTotal = data ? data.total : 0;
         } else {
-          const { status, message, data } = await pageListSDLC({id: this.otherSettlementSearchForm.id, rows: this.otherSettlementSearchForm.rows, page: this.otherSettlementSearchForm.page});
+          const { status, message, data } = await pageListSDLC({ id: this.otherSettlementSearchForm.id, rows: this.otherSettlementSearchForm.rows, page: this.otherSettlementSearchForm.page });
           if (status !== 0) return this.$message.warning(message);
           this.otherSettlementData = data ? data.records : [];
           this.otherSettlementDataTotal = data ? data.total : 0;

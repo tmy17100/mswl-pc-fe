@@ -181,7 +181,7 @@
                     <i class="el-icon-warning" style="color: red; font-size: 18px; margin-right: 5px" />
                   </el-tooltip>
                   <el-button v-has="'pc_reckoning_supplier_freight_check'" v-if="scope.row.status === 0 || scope.row.status === -1" size="mini" class="searchBtn" type="primary" @click="changeClick(scope.row.id)">核对对账单 </el-button>
-                  <el-button size="mini" class="searchBtn" type="primary" @click="detailClick(scope.row.id)">详情 </el-button>
+                  <el-button size="mini" class="searchBtn" type="primary" @click="detailClick(scope.row.id, scope.row.settNo)">详情 </el-button>
                   <el-button v-has="'pc_reckoning_supplier_freight_submit'" v-if="scope.row.status === 0 || scope.row.status === -1" size="mini" type="primary" @click="auditClick(scope.row.id, scope.row.reconciliator)">提交审核 </el-button>
                   <el-button v-has="'pc_reckoning_supplier_freight_unapprove'" v-if="scope.row.status === 1" size="mini" type="danger" @click="disableClick(scope.row.id, scope.row.reconciliator)">取消审核 </el-button>
                   <el-button v-has="'pc_reckoning_supplier_freight_sendInvoice'" v-if="scope.row.status === 3" size="mini" type="primary" @click="invoiceClick(scope.row.id, scope.row.reconciliator)">寄送发票 </el-button>
@@ -569,6 +569,27 @@
                   </el-table-column>
                   <el-table-column prop="remark" label="备注" align="center" />
                 </el-table>
+              </div>
+            </div>
+          </el-tab-pane>
+          <el-tab-pane label="对账调整数据" name="ReconciliationAdjustment">
+            <div class="baseInfo">
+              <div class="operationTable" style="margin-top: 0">
+                <el-table :data="reconciliationAdjustmentData" border script>
+                  <el-table-column prop="setType" label="结算类型" align="center" />
+                  <el-table-column prop="companyName" label="公司名称" align="center" />
+                  <el-table-column prop="batchNumber" label="批次号" align="center" />
+                  <el-table-column prop="waybillNo" label="运单编号" align="center" />
+                  <el-table-column prop="frameNumber" label="车架号" align="center" />
+                  <el-table-column prop="taxRate" label="税率" align="center" />
+                  <el-table-column prop="taxPrice" label="含税费用" align="center" />
+                  <el-table-column prop="taxAdjustPrice" label="对账调整费用" align="center" />
+                  <el-table-column prop="standingBookMonth" label="台账月" align="center" />
+                </el-table>
+              </div>
+              <div class="paginationContainer" style="display: flex; align-items: center; padding: 10px 20px">
+                <span>共{{ reconciliationAdjustmentDataTotal }}条</span>
+                <el-pagination background :page-sizes="[10, 20, 30, 40]" layout="sizes,prev, pager, next,jumper" :total="reconciliationAdjustmentDataTotal" @size-change="reconciliationAdjustmentSizeChange" @current-change="reconciliationAdjustmentCurrentChange" @prev-click="reconciliationAdjustmentCurrentChange" @next-click="reconciliationAdjustmentCurrentChange" />
               </div>
             </div>
           </el-tab-pane>
@@ -998,7 +1019,7 @@
   import invoiceInformation from '@/components/invoiceInformation';
   import addInvoice from '@/views/settle/client/components/addInvoice';
   import { formatDateTime, formatTime, getSessionStore } from '@/config/mUtils';
-  import { accountDelete, accountDetail, accountList, cancelApplyFor, cancellation, dataPush, changeTitle, deleteInvoice, delOther, getInfoInvoice, getInvoiceList, getPageListSCFI, getPageListSOCI, infoInvoice, receiveInvoice, submitAuditInvoice, updateAndDeleteAmount } from '@/service/getData';
+  import { accountDelete, accountDetail, accountList, cancelApplyFor, cancellation, dataPush, changeTitle, deleteInvoice, delOther, getInfoInvoice, getInvoiceList, getPageListSCFI, getPageListSOCI, infoInvoice, receiveInvoice, submitAuditInvoice, updateAndDeleteAmount, pageListRA } from '@/service/getData';
   import { baseImgUrl, baseUrl } from '@/config/env';
   import { getImport } from '@/service/getIP';
   import AddContractPrice from '@/components/addContractPrice';
@@ -1024,6 +1045,13 @@
     },
     data() {
       return {
+        actNo: '',
+        reconciliationAdjustmentDataTotal: 0,
+        reconciliationAdjustmentData: [],
+        reconciliationAdjustmentSearchForm: {
+          rows: 10,
+          page: 1,
+        },
         planType: 4, // 公路水路切换
         activeName: 'first',
         detailActiveName: 'first',
@@ -1296,6 +1324,8 @@
           this.getPageListSCFI();
         } else if (val === 'third') {
           this.getPageListSOCI();
+        } else if (val === 'ReconciliationAdjustment') {
+          this.getPageListRAi();
         }
       },
     },
@@ -1479,6 +1509,20 @@
       this.uploadUrl1 = getImport('/platform/customer/account/checkAccountStatement');
     },
     methods: {
+      reconciliationAdjustmentCurrentChange(page) {
+        this.reconciliationAdjustmentSearchForm.page = page;
+        this.getPageListRAi();
+      },
+      reconciliationAdjustmentSizeChange(rows) {
+        this.reconciliationAdjustmentSearchForm.rows = rows;
+        this.getPageListRAi();
+      },
+      async getPageListRAi() {
+        const { status, message, data } = await pageListRA({ actNo: this.actNo, rows: this.reconciliationAdjustmentSearchForm.rows, page: this.reconciliationAdjustmentSearchForm.page });
+        if (status !== 0) return this.$message.warning(message);
+        this.reconciliationAdjustmentData = data ? data.records : [];
+        this.reconciliationAdjustmentDataTotal = data ? data.total : 0;
+      },
       //获取发票号
       getInvoiceNo(row) {
         if (row.invoiceManageList !== null) {
@@ -1829,7 +1873,8 @@
           })
           .catch(() => {});
       },
-      async detailClick(id) {
+      async detailClick(id, settNo) {
+        this.actNo = settNo;
         this.detailDialogVisible = true;
         this.detailLoading = true;
         const res = await accountDetail(id);
@@ -2215,7 +2260,7 @@
       },
       fillInInvoice(id, reconciliator, row) {
         this.$refs.invoiceInformation.openDialog(id, reconciliator);
-        this.$refs.invoiceInformation.setTaxRate(row.taxRate)
+        this.$refs.invoiceInformation.setTaxRate(row.taxRate);
       },
       addContractPrice(id) {
         this.$refs.addContractPrice.openDialog(id, this.planType);

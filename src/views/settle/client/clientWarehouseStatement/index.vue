@@ -475,7 +475,7 @@
         switch (str) {
           case 'info':
             console.log(row.id);
-            this.$refs.clientWarehouseStatementInfoRef.dialogOpen(row.id);
+            this.$refs.clientWarehouseStatementInfoRef.dialogOpen(row.id, row.settNo);
             break;
           case 'submitReview':
             this.$refs.submitReviewRef.dialogOpen(row.id, row.reconciliator);

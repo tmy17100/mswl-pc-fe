@@ -170,23 +170,51 @@
             </div>
           </div>
         </el-tab-pane>
+        <el-tab-pane label="对账调整数据" name="ReconciliationAdjustment">
+          <div class="baseInfo">
+            <div class="operationTable" style="margin-top: 0">
+              <el-table :data="reconciliationAdjustmentData" border script>
+                <el-table-column prop="setType" label="结算类型" align="center" />
+                <el-table-column prop="companyName" label="公司名称" align="center" />
+                <el-table-column prop="batchNumber" label="批次号" align="center" />
+                <el-table-column prop="waybillNo" label="运单编号" align="center" />
+                <el-table-column prop="frameNumber" label="车架号" align="center" />
+                <el-table-column prop="taxRate" label="税率" align="center" />
+                <el-table-column prop="taxPrice" label="含税费用" align="center" />
+                <el-table-column prop="taxAdjustPrice" label="对账调整费用" align="center" />
+                <el-table-column prop="standingBookMonth" label="台账月" align="center" />
+              </el-table>
+            </div>
+            <div class="paginationContainer" style="display: flex; align-items: center; padding: 10px 20px">
+              <span>共{{ reconciliationAdjustmentDataTotal }}条</span>
+              <el-pagination background :page-sizes="[10, 20, 30, 40]" layout="sizes,prev, pager, next,jumper" :total="reconciliationAdjustmentDataTotal" @size-change="reconciliationAdjustmentSizeChange" @current-change="reconciliationAdjustmentCurrentChange" @prev-click="reconciliationAdjustmentCurrentChange" @next-click="reconciliationAdjustmentCurrentChange" />
+            </div>
+          </div>
+        </el-tab-pane>
       </el-tabs>
     </div>
     <!-- 导出按钮 -->
-<!--    <div style="position: absolute; top: 70px; right: 30px;" v-if="activeName == 'second'">-->
-<!--      <el-button type="text" @click="onClickExport">导出</el-button>-->
-<!--    </div>-->
+    <!--    <div style="position: absolute; top: 70px; right: 30px;" v-if="activeName == 'second'">-->
+    <!--      <el-button type="text" @click="onClickExport">导出</el-button>-->
+    <!--    </div>-->
   </el-dialog>
 </template>
 
 <script>
   import { formatDateTime } from '@/config/mUtils';
-  import { accountDetail, getPageListSCFI, getPageListSOCI, infoInvoice } from '@/service/getData';
+  import { accountDetail, getPageListSCFI, getPageListSOCI, infoInvoice, pageListRA } from '@/service/getData';
 
   export default {
     name: 'info',
     data() {
       return {
+        actNo: '',
+        reconciliationAdjustmentDataTotal: 0,
+        reconciliationAdjustmentData: [],
+        reconciliationAdjustmentSearchForm: {
+          rows: 10,
+          page: 1,
+        },
         loading: false,
         dialogVisible: false,
         settlement: 1,
@@ -239,14 +267,31 @@
           this.getPageListSCFI();
         } else if (val === 'third') {
           this.getPageListSOCI();
+        } else if (val === 'ReconciliationAdjustment') {
+          this.getPageListRAi();
         }
       },
     },
     methods: {
-      onClickExport() {
-        this.$emit('exportData', this.settlementSearchForm)
+      reconciliationAdjustmentCurrentChange(page) {
+        this.reconciliationAdjustmentSearchForm.page = page;
+        this.getPageListRAi();
       },
-      dialogOpen(id) {
+      reconciliationAdjustmentSizeChange(rows) {
+        this.reconciliationAdjustmentSearchForm.rows = rows;
+        this.getPageListRAi();
+      },
+      async getPageListRAi() {
+        const { status, message, data } = await pageListRA({ actNo: this.actNo, rows: this.reconciliationAdjustmentSearchForm.rows, page: this.reconciliationAdjustmentSearchForm.page });
+        if (status !== 0) return this.$message.warning(message);
+        this.reconciliationAdjustmentData = data ? data.records : [];
+        this.reconciliationAdjustmentDataTotal = data ? data.total : 0;
+      },
+      onClickExport() {
+        this.$emit('exportData', this.settlementSearchForm);
+      },
+      dialogOpen(id, settNo) {
+        this.actNo = settNo;
         this.dialogVisible = true;
         this.getDetail(id);
       },
