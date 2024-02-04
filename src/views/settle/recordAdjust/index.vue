@@ -85,7 +85,7 @@
                 <el-button size="mini" class="searchBtn" type="primary" @click="onClickEdit(scope.row)">修改</el-button>
                 <el-button size="mini" class="searchBtn" type="primary" @click="onClickDelete(scope.row.id)">删除</el-button>
                 <el-button size="mini" class="searchBtn" type="primary" @click="onClickSubmitReconciliation(scope.row)">提交对账</el-button>
-                <el-button size="mini" class="searchBtn" type="primary">取消对账</el-button>
+                <el-button size="mini" class="searchBtn" type="primary" @click="cancelReferClick(scope.row.id)">取消对账</el-button>
               </div>
             </template>
           </el-table-column>
@@ -192,12 +192,12 @@
     </el-dialog>
     <!-- 提交对账单 -->
     <el-dialog title="提交对账单" :visible.sync="billDialogVisible" center :before-close="dialogBillClose" :close-on-click-modal="false">
-      <div class="nav" style="margin-bottom: 10px;">
+      <div class="nav" style="margin-bottom: 10px">
         <div class="navContainer">
           <p style="width: 120px; display: inline-block; text-align: right">对账单编号：</p>
           <el-input v-model="billData.settNo" size="mini" style="width: 160px" placeholder="请输入对账单编号" />
         </div>
-        <div class="navContainer" style="margin-right: 10px;">
+        <div class="navContainer" style="margin-right: 10px">
           <p style="width: 60px; display: inline-block; text-align: right">标题：</p>
           <el-input v-model="billData.title" size="mini" style="width: 120px" placeholder="请输入标题" />
         </div>
@@ -247,7 +247,7 @@
 <script>
   import RecordAdjustForm from './components/recordAdjustForm';
   import newDialog from './components/newDialog.vue';
-  import { getAdjustPageList, updateReconciliationAdjustment, deleteReconciliationAdjustment, addGenerateStatementAccount, getReconciliation, sureSubmitReconciliation } from '@/service/financial';
+  import { getAdjustPageList, updateReconciliationAdjustment, deleteReconciliationAdjustment, addGenerateStatementAccount, getReconciliation, sureSubmitReconciliation, cancelSubmitReconciliation } from '@/service/financial';
 
   export default {
     name: 'supplierSpecialPrice',
@@ -333,20 +333,34 @@
       };
     },
     methods: {
+      cancelReferClick(id) {
+        this.$confirm('确定要取消对账吗？', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning',
+        })
+          .then(async () => {
+            let res = await cancelSubmitReconciliation({ id: id });
+            if (res.status !== 0) return this.$message.error(res.message);
+            this.$message.success(res.message);
+            this.searchBtn();
+          })
+          .catch(() => {});
+      },
       billResetBtn() {
         this.billData.settNo = '';
-        this.billData.title = "";
+        this.billData.title = '';
         this.currentRow = null;
         console.log(this.$refs.billRef);
         this.radioId = '';
       },
-      submit() {        
+      submit() {
         this.$confirm(`确认选择该对账单？`, '提示', {
           confirmButtonText: '确定',
           cancelButtonText: '取消',
           type: 'warning',
         }).then(async () => {
-          const { status, message } = await sureSubmitReconciliation({adjustId: this.billData.adjustId, settlementId: this.currentRow.id});
+          const { status, message } = await sureSubmitReconciliation({ adjustId: this.billData.adjustId, settlementId: this.currentRow.id });
           if (status !== 0) return this.$message.warning(message);
           this.$message.success(message);
           this.dialogBillClose();
@@ -390,7 +404,7 @@
         this.currentRow = val;
       },
       dialogBillClose() {
-        console.log("<<<");
+        console.log('<<<');
         this.billResetBtn();
         this.billTable.table = [];
         this.billDialogVisible = false;
@@ -437,7 +451,6 @@
           this.dialogVisibleGenerateStatementAccount = true;
           this.informationData = {};
           this.informationData['taxAdjustPrice'] = addUp;
-
         } else {
           this.$message.warning('请选择同一个类型！');
         }
@@ -789,7 +802,7 @@
       }
     }
   }
-  
+
   .paginationContainer {
     margin-right: auto;
     display: flex;
