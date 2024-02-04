@@ -1,11 +1,6 @@
 <template>
-  <el-dialog
-    :title="dialogTitle"
-    :visible.sync="dialogVisible"
-    width="650px"
-    center
-    @close="dialogClose"
-    :close-on-click-modal="false">
+  <el-dialog :title="dialogTitle" :visible.sync="dialogVisible" width="650px"
+    center @close="dialogClose" :close-on-click-modal="false">
     <div class="depart">
       <el-form :model="companyData" label-width="100px" :rules="rules" ref="ruleForm">
         <el-row>
@@ -21,31 +16,8 @@
             </el-form-item>
           </el-col>
           <el-col>
-            <el-form-item label="供应商类型：" style="margin-top: 10px" prop="type" label-width="130px">
-              <el-radio-group
-                :disabled="disabled"
-                @change="supplierName(companyData.type)"
-                v-model="companyData.type">
-                <el-radio :label="0">公路</el-radio>
-                <el-radio :label="1">水路</el-radio>
-                <el-radio :label="2">港口及其他</el-radio>
-              </el-radio-group>
-            </el-form-item>
-          </el-col>
-          <el-col>
-            <el-form-item label="供应商："  prop="supplierName">
-              <el-select
-                v-model="companyData.supplierName" size="mini" filterable clearable :disabled="disabled"
-                style="width: 100%" placeholder="请选择供应商" value-key="id" @change="getSupplier">
-                <el-option
-                  v-for="item in supplierList" :key="item.id"
-                  :label="item.name" :value="item" />
-              </el-select>
-            </el-form-item>
-          </el-col>
-          <el-col>
             <el-form-item label='品牌：' prop='brandNames'>
-              <el-select v-model='companyData.brandNames' size='mini' filterable style='width:100%'
+              <el-select v-model='companyData.brandNames' size='mini' filterable style='width:100%;margin-top: 10px'
                          multiple @change='changeSelect' placeholder='请选择品牌' value-key='id'>
                 <el-checkbox class='my-checkbox' v-model='checked' @change='selectAll'>全选
                 </el-checkbox>
@@ -55,13 +27,13 @@
             </el-form-item>
           </el-col>
           <el-col>
-          <el-form-item label="交单类型：" style="margin-top: 10px" prop="typeDocuments" label-width="130px">
-            <el-radio-group
-              v-model="companyData.typeDocuments">
-              <el-radio :label="0">纸质交单</el-radio>
-              <el-radio :label="1">末端公路交单</el-radio>
-            </el-radio-group>
-          </el-form-item>
+            <el-form-item label="交单类型：" style="margin-top: 10px" prop="type" label-width="100px">
+              <el-checkbox-group v-model="companyData.type" >
+                <el-checkbox  :label="item.label" v-for="item of typeOptions" :key="item.label"
+                              @change="selectType(item)">{{ item.value }}
+                </el-checkbox>
+              </el-checkbox-group>
+            </el-form-item>
           </el-col>
           <!--          <el-col :span="12">-->
           <!--            <el-form-item label="开始日期：" prop="startDate" style="margin-bottom: 20px">-->
@@ -109,16 +81,28 @@ export default {
       dialogVisible: false,
       companyData:{
         consignorName: '',
-        supplierName: '',
-        type: '',
+        type: [],
         brandNames: [],
-        typeDocuments: '',
         startDate: '',
         endDate: ''
       },
       consignorList: [],
       supplierList: [],
       brandOptions: [],
+      typeOptions: [
+        {
+          label: 0,
+          value: '进港公路'
+        },
+        {
+          label: 1,
+          value: '末端公路'
+        },
+        {
+          label: 2,
+          value: '全公路'
+        },
+      ],
       addLoad: false,
       disabled: false,
       checked: false,
@@ -133,14 +117,7 @@ export default {
         type: [
           {
             required: true,
-            message: '请选择供应商类型',
-            trigger: 'blur',
-          },
-        ],
-        supplierName: [
-          {
-            required: true,
-            message: '请选择供应商',
+            message: '请选择交单类型',
             trigger: 'blur',
           },
         ],
@@ -148,13 +125,6 @@ export default {
           {
             required: true,
             message: '请选择品牌',
-            trigger: 'blur',
-          },
-        ],
-        typeDocuments: [
-          {
-            required: true,
-            message: '请选择交单类型',
             trigger: 'blur',
           },
         ],
@@ -178,8 +148,18 @@ export default {
   mounted() {
     this.getCustomerInfoSelectList()
     this.getBrand()
+    this.defaultForm = JSON.parse(JSON.stringify(this.companyData));
+
   },
   methods:{
+    mapTypeToLabel(type) {
+      const mapping = {
+        '01': 0,
+        '10': 1,
+        '00': 2,
+      };
+      return mapping[type] || 0;
+  },
     async dialogOpen(title, row) {
       this.dialogTitle = title;
       if(title == '修改'){
@@ -193,44 +173,25 @@ export default {
             id: row.consignorId,
             customer_name: row.consignorName
           },
-          supplierName: {
-            id: row.supplierId,
-            name: row.supplierName
-          }
         }
+        this.companyData.type = row.type.split(', ').map(selectedType => this.mapTypeToLabel(selectedType));
         await this.getCustomerInfoSelectList()
-        await this.supplierName(row.type)
         await this.getBrand()
+      }else if(title === '新增'){
+        this.companyData = JSON.parse(JSON.stringify(this.defaultForm));
+        this.disabled = false
       }
       this.dialogVisible = true
     },
     dialogClose() {
       this.dialogVisible = false
-        this.$refs.ruleForm.resetFields()
+      this.companyData = JSON.parse(JSON.stringify(this.defaultForm));
     },
     getConsignor(){
       this.$forceUpdate()
     },
     getSupplier(){
       this.$forceUpdate()
-    },
-    //获取供应商
-    async supplierName(type) {
-      if (type == 0) {
-        const res = await getHighwayParam('');
-        this.supplierList = res.data;
-      } else if (type == 1) {
-        const res = await highwayLineSelectWaterSupplier('');
-        this.supplierList = res.data;
-      }else {
-        const res = await getSupplierPortOtherInfo('');
-        this.supplierList = res.data.map(item =>{
-          return {
-            id: item.id,
-            name: item.supplierName
-          }
-        })
-      }
     },
     // 获取委托商
     async getCustomerInfoSelectList() {
@@ -265,6 +226,9 @@ export default {
     changeSelect(val) {
       this.checked = val.length === this.brandOptions.length;
     },
+    selectType(val){
+      this.checked = val.length === this.typeOptions.length;
+    },
     addClick(){
       this.$refs.ruleForm.validate(async (valid) => {
         if (valid) {
@@ -280,12 +244,13 @@ export default {
                 return brand ? brand.brand : null;
               }).join(','),
               brandIds: this.companyData.brandNames.join(','),
-              supplierName: this.companyData.supplierName.name,
-              supplierId: this.companyData.supplierName.id,
-              type: this.companyData.type,
+              type: this.companyData.type.join(','),
+              typeName: this.companyData.type.map(label => {
+                const value = this.typeOptions.find(option => option.label === label);
+                return value ? value.value : null;
+              }).join(','),
               startDate: this.companyData.startDate,
               endDate: this.companyData.endDate,
-              typeDocuments: this.companyData.typeDocuments,
               isDel: 0,
             });
             this.addLoad = false
@@ -299,12 +264,13 @@ export default {
                 return brand ? brand.brand : null;
               }).join(','),
               brandIds: this.companyData.brandNames.join(','),
-              supplierName: this.companyData.supplierName.name,
-              supplierId: this.companyData.supplierName.id,
-              type: this.companyData.type,
+              type: this.companyData.type.join(','),
+              typeName: this.companyData.type.map(label => {
+                const value = this.typeOptions.find(option => option.label === label);
+                return value ? value.value : null;
+              }).join(','),
               startDate: this.companyData.startDate,
               endDate: this.companyData.endDate,
-              typeDocuments: this.companyData.typeDocuments,
               isDel: 0,
             });
             this.addLoad = false

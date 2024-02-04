@@ -7,10 +7,6 @@
           <el-input v-model='searchForm.consignorName' size='mini'
                     placeholder='请输入委托商名称' />
         </el-form-item>
-        <el-form-item label='供应商：'>
-          <el-input v-model='searchForm.supplierName' size='mini'
-                    placeholder='请输入供应商名称' />
-        </el-form-item>
         <el-form-item label='品牌：'>
           <el-input v-model='searchForm.brandNames' size='mini' placeholder='请输入品牌' />
         </el-form-item>
@@ -23,11 +19,6 @@
         </el-form-item>
       </el-form>
     </div>
-    <!--    <el-row>-->
-    <!--      <el-col :span='24' style='text-align: end;font-size: 14px!important;' class='exportButton'>-->
-    <!--        <span @click='exportData'>导出数据</span>-->
-    <!--      </el-col>-->
-    <!--    </el-row>-->
     <div class='content'>
       <el-table
         ref='registerTable'
@@ -43,13 +34,11 @@
       >
         <el-table-column type='selection' align='center' min-width='50' />
         <el-table-column prop='consignorName' label='委托商' align='center' min-width='100px' show-overflow-tooltip/>
-        <el-table-column prop='type' label='供应商类型' align='center' min-width='100px' :formatter="getType"/>
-        <el-table-column prop='supplierName' label='供应商名称' align='center' min-width='100px' show-overflow-tooltip/>
         <el-table-column prop='brandNames' label='品牌' align='center' min-width='100px' show-overflow-tooltip/>
         <el-table-column prop='createBy' label='录入人员' align='center' min-width='100px' />
 <!--        <el-table-column prop='startDate' label='开始时间' align='center' min-width='80px' />-->
 <!--        <el-table-column prop='endDate' label='结束时间' align='center' min-width='80px' />-->
-        <el-table-column prop='typeDocuments' label='交单类型' align='center' min-width='100px' :formatter="getTypeDocuments"/>
+        <el-table-column prop='typeName' label='交单类型' align='center' min-width='100px'/>
         <el-table-column prop='state' label='状态' align='center' min-width='100px' :formatter="getState"/>
         <el-table-column label='操作' align='center' min-width='230px'>
           <template slot-scope='scope'>
@@ -143,10 +132,12 @@ export default {
     },
     getTypeDocuments(r, c, cellValue) {
       switch (cellValue) {
-        case 0:
-          return '纸质交单';
         case 1:
-          return '末端公路交单';
+          return '进港公路';
+        case 10:
+          return '末端公路';
+        case 0:
+          return '全公路';
       }
     },
     //查询
