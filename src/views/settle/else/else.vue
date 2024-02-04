@@ -866,12 +866,12 @@
         addData: {},
       };
     },
-    checkTableData(val) {
-      console.log(val);
-      this.sumNotIncluded = this.calculation(val, 'sumNotIncluded');
-      this.informationData.company = this.checkTableData[0].Waybill;
-      this.oldCompany = this.checkTableData[0].Waybill;
-    },
+    // checkTableData(val) {
+    //   console.log(val);
+    //   this.sumNotIncluded = this.calculation(val, 'sumNotIncluded');
+    //   this.informationData.company = this.checkTableData[0].Waybill;
+    //   this.oldCompany = this.checkTableData[0].Waybill;
+    // },
     filters: {
       getCompanyType(val) {
         switch (val) {
