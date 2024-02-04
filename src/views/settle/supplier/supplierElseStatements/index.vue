@@ -186,7 +186,7 @@
         },
         settDate: ['', ''],
         searchForm: {
-          type: this.$route.path != '/settle/supplierDeductionExpenses'?17:19,
+          type: this.$route.path != '/settle/supplierDeductionExpenses' ? (this.$route.path != '/settle/supplierReconciliationAdjustmentStatement' ? 17 : 29) : 19,
           settNo: '',
           title: '',
           companyName: '',

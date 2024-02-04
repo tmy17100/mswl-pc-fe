@@ -62,6 +62,7 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
     storeroom = r => require.ensure([], () => r(require('./views/settle/supplier/storeroom.vue')), 'storeroom'),
     supplierElseStatements = r => require.ensure([], () => r(require('./views/settle/supplier/supplierElseStatements/index.vue')), 'supplierElseStatements'),
     supplierDeductionExpenses = r => require.ensure([], () => r(require('./views/settle/supplier/supplierDeductionExpenses/index.vue')), 'supplierDeductionExpenses'),
+    supplierReconciliationAdjustmentStatement = r => require.ensure([], () => r(require('./views/settle/supplier/supplierReconciliationAdjustmentStatement/index.vue')), 'supplierElseStatements'),
 
     shippingCharges = r => require.ensure([], () => r(require('./views/settle/client/shippingCharges.vue')), 'shippingCharges'),
     // shippingCharges = r => require.ensure([], () => r(require('./views/settle/client/newShippingCharges.vue')), 'shippingCharges'),
@@ -1031,6 +1032,12 @@ export default new Router({
                             'path': '/settle/supplierDeductionExpenses',
                             'name': 'supplierDeductionExpenses',
                             'component': supplierDeductionExpenses
+                        },
+                        // 对账调整对账单（供应商）
+                        {
+                            'path': '/settle/supplierReconciliationAdjustmentStatement',
+                            'name': 'supplierReconciliationAdjustmentStatement',
+                            'component': supplierReconciliationAdjustmentStatement
                         },
                         // 台账明细
                         {

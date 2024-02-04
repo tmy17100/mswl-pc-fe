@@ -113,6 +113,7 @@
             <el-menu-item index="/settle/supplierWarehouseStatement" v-has="'pc_reckoning_supplier_portAndWarehouse'"> 港口库房对账单 </el-menu-item>
             <el-menu-item index="/settle/supplierElseStatements"> 其他费用对账单 </el-menu-item>
             <el-menu-item index="/settle/supplierDeductionExpenses"> 抵扣费用对账单 </el-menu-item>
+            <el-menu-item index="/settle/supplierReconciliationAdjustmentStatement"> 对账调整对账单 </el-menu-item>
           </el-menu-item-group>
         </el-submenu>
         <el-submenu index="/settle/otherBills" v-has="'pc_reckoning_other'">
