@@ -93,6 +93,7 @@
             <el-menu-item index="/settle/clientWarehouseStatement" v-has="'pc_reckoning_consignor_portAndWarehouse'"> 港口库房对账单 </el-menu-item>
             <el-menu-item index="/settle/clientElseStatements"> 其他费用对账单 </el-menu-item>
             <el-menu-item index="/settle/clientDeductionExpenses"> 抵扣费用对账单 </el-menu-item>
+            <el-menu-item index="/settle/reconciliationAdjustmentStatement"> 对账调整对账单 </el-menu-item>
             <!--            <el-menu-item index="/settle/unknown1" v-has="'pc_reckoning_consignor_unknown'">
                           未知费用对账单
                         </el-menu-item>-->

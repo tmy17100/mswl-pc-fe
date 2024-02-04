@@ -1680,6 +1680,8 @@
                       settlementQuantityCalculation
                     }}
                     其他数量：{{ auditData.otherNum }} 剩余其他未结算数量：{{ otherNumCalculation }}
+                    对账调整数量：{{ auditData.adjustNum }}
+                    剩余对账调整数量：{{ adjustNumCalculation }}
                   </div>
                 </el-col>
               </el-row>
@@ -2159,6 +2161,16 @@
       },
     },
     computed: {
+      adjustNumCalculation() {
+        let returnStr = this.auditData.adjustNum;
+        this.invoiceTableData.forEach(res => {
+          if (res.adjustNum) {
+            returnStr -= res.adjustNum;
+          }
+        });
+        this.adjustNum = returnStr;
+        return returnStr;
+      },
       stepState() {
         return function (state) {
           switch (state) {

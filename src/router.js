@@ -212,6 +212,7 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
     clientWarehouseStatement = r => require.ensure([], () => r(require('./views/settle/client/clientWarehouseStatement/index.vue')), 'clientWarehouseStatement'),
     clientElseStatements = r => require.ensure([], () => r(require('./views/settle/client/clientElseStatements/index.vue')), 'clientElseStatements'),
     clientDeductionExpenses = r => require.ensure([], () => r(require('./views/settle/client/clientDeductionExpenses/index.vue')), 'clientDeductionExpenses'),
+    reconciliationAdjustmentStatement = r => require.ensure([], () => r(require('./views/settle/client/reconciliationAdjustmentStatement/index.vue')), 'reconciliationAdjustmentStatement'),
 
     supplierWarehouseStatement = r => require.ensure([], () => r(require('./views/settle/supplier/supplier-warehouse-statement/index.vue')), 'supplierWarehouseStatement'),
     // 库房 END
@@ -976,6 +977,12 @@ export default new Router({
                             'path': '/settle/clientDeductionExpenses',
                             'name': 'clientDeductionExpenses',
                             'component': clientDeductionExpenses
+                        },
+                        // 对账调整对账单
+                        {
+                            'path': '/settle/reconciliationAdjustmentStatement',
+                            'name': 'reconciliationAdjustmentStatement',
+                            'component': reconciliationAdjustmentStatement
                         },
                         // 港口费用对账单
                         {
