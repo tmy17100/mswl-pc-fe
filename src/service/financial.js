@@ -381,4 +381,4 @@ export const deleteReconciliationAdjustment = data => fetch('/platform/customer/
 export const addGenerateStatementAccount = data => fetch('/platform/customer/account/add', data, 'POST');
 
 export const getReconciliation = data => fetch('/platform/customer/adjust/getReconciliation', data, 'GET');
-export const sureSubmitReconciliation = data => fetch(`/platform/customer/adjust/mergeReconciliation/${data.adjustId}/${data.settlementId}`, data, 'POST');
+export const sureSubmitReconciliation = data => fetch(`/platform/customer/adjust/mergeReconciliation/${data.adjustId}/${data.settlementId}`, {}, 'POST');
