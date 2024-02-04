@@ -27,6 +27,11 @@
             </el-form-item>
           </el-col>
           <el-col :span='12'>
+            <el-form-item label='对账调整数量：' prop='adjustNum' label-width='150px'>
+              <el-input v-model='invoiceData.adjustNum' type='number' />
+            </el-form-item>
+          </el-col>
+          <el-col :span='12'>
             <el-form-item label='含税金额：' prop='taxPrice' label-width='150px'>
               <el-input v-model='invoiceData.taxPrice' type='number' @change='calculateUnitPrice' />
             </el-form-item>
@@ -210,6 +215,7 @@
         otherNum: 0,
         // 发票数据
         invoiceData: {
+          adjustNum: 0,
           basicId: '',
           serviceName: '',
           settlementNum: 0,
@@ -244,6 +250,13 @@
             {
               required: true,
               message: '请输入结算数量',
+              trigger: 'blur',
+            },
+          ],
+          adjustNum: [
+          {
+              required: true,
+              message: '请输入对账调整数量',
               trigger: 'blur',
             },
           ],
