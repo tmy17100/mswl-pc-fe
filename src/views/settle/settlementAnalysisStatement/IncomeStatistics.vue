@@ -1,15 +1,15 @@
 <template>
   <div class='massLoss-list'>
     <div class='tabs'>
-      <div @click='typeFun(0)' class='left' :class='{ active: searchForm.type === 0 }'>收入台账与开票</div>
-      <div @click='typeFun(1)'  class='right' :class='{ active: searchForm.type === 1 }'>支出台账与开票</div>
+      <div @click='typeFun(1)' class='left' :class='{ active: searchForm.type === 1 }'>收入台账与开票</div>
+      <div @click='typeFun(2)'  class='right' :class='{ active: searchForm.type === 2 }'>支出台账与开票</div>
     </div>
     <div class='nav'>
       <el-form :model='searchForm' label-width='110px' :inline='true'
                class='demo-form-inline flex1' ref='searchForm'>
         <el-form-item label='板块：'>
           <el-input v-model='searchForm.plate' size='mini'
-                    placeholder='请输入台账月'></el-input>
+                    placeholder='请输入板块'></el-input>
         </el-form-item>
         <el-form-item label='台账月：'>
           <el-input v-model='searchForm.standingBookMonth' size='mini'
@@ -20,25 +20,22 @@
                     placeholder='请输入委托商名称'></el-input>
         </el-form-item>
         <el-form-item label='发票号：'>
-          <el-input v-model='searchForm.supplierName' size='mini' placeholder='请输入供应商名称'></el-input>
+          <el-input v-model='searchForm.invoiceNo' size='mini' placeholder='请输入发票号'></el-input>
         </el-form-item>
         <el-form-item label='对账编号：'>
-          <el-input v-model='searchForm.supplierName' size='mini' placeholder='请输入供应商名称'></el-input>
+          <el-input v-model='searchForm.settNo' size='mini' placeholder='请输入对账编号'></el-input>
         </el-form-item>
-        <el-form-item label='结算方式：'>
-          <el-input v-model='searchForm.supplierName' size='mini' placeholder='请输入供应商名称'></el-input>
-        </el-form-item>
+       <el-form-item label='结算方式：'>
+         <el-select v-model="searchForm.settType" size="mini" filterable placeholder="请选择结算方式" value-key="id">
+           <el-option v-for="item in settTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
+         </el-select>
+       </el-form-item>
         <el-form-item>
           <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
           <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
         </el-form-item>
       </el-form>
     </div>
-<!--    <el-row>-->
-<!--      <el-col :span='24' style='text-align: end;font-size: 14px!important;' class='exportButton'>-->
-<!--        <span @click='exportData'>导出数据</span>-->
-<!--      </el-col>-->
-<!--    </el-row>-->
     <div class='content'>
       <div class='tableContainer'>
         <el-table
@@ -46,25 +43,25 @@
           :data='tableData'
           style='width: 100%'
           border
-          :summary-method="getSumRol"
           :show-summary="true"
           :header-cell-style='headerCellStyle'
         >
-          <el-table-column prop='standingBookMonth' label='板块' align='center' min-width='100px' />
-          <el-table-column prop='consignorName' label='委托商' align='center' min-width='100px' />
+          <el-table-column prop=' plate' label='板块' align='center' min-width='100px' />
+          <el-table-column prop='consignorName' label='委托商' align='center' min-width='140px' v-if="this.searchForm.type === 1" show-overflow-tooltip/>
+          <el-table-column prop='supplierName' label='供应商' align='center' min-width='140px' v-else show-overflow-tooltip/>
           <el-table-column label='台账统计' align='center' min-width='100px'>
-            <el-table-column prop='departurePlace' label='台账编号' align='center' min-width='100px' />
+            <el-table-column prop='ledgerNumber' label='台账编号' align='center' min-width='100px' />
             <el-table-column prop='standingBookMonth' label='台账月' align='center' min-width='100px' />
-            <el-table-column prop='departurePort' label='台账数量' align='center' min-width='100px' />
-            <el-table-column prop='arrivePort' label='台账金额' align='center' min-width='100px' />
+            <el-table-column prop='ledgerNum' label='台账数量' align='center' min-width='100px' />
+            <el-table-column prop='ledgerPrice' label='台账金额' align='center' min-width='100px' />
           </el-table-column>
           <el-table-column label='开票统计' align='center' min-width='100px'>
-            <el-table-column prop='arrivePlace' label='对账编号' align='center' min-width='100px' />
-            <el-table-column prop='srRate' label='结算方式' align='center' min-width='100px' />
-            <el-table-column prop='taxSrPrice' label='开票数量' align='center' min-width='100px' />
-            <el-table-column prop='zxRate' label='开票金额' align='center' min-width='100px' />
-            <el-table-column prop='taxZxPrice' label='发票号' align='center' min-width='100px' />
-            <el-table-column prop='taxZxPrice' label='开票日期' align='center' min-width='100px' />
+            <el-table-column prop='settNo' label='对账编号' align='center' min-width='100px' />
+            <el-table-column prop='settType' label='结算方式' align='center' min-width='100px' :formatter="settTypeFormat"/>
+            <el-table-column prop='invoiceNum' label='开票数量' align='center' min-width='100px' />
+            <el-table-column prop='invoicePrice' label='开票金额' align='center' min-width='100px' />
+            <el-table-column prop='invoiceNo' label='发票号' align='center' min-width='100px' />
+            <el-table-column prop='invoiceTime' label='开票日期' align='center' min-width='100px' />
           </el-table-column>
         </el-table>
       </div>
@@ -84,14 +81,36 @@
   </div>
 </template>
 <script>
+import {getLedgerPageList} from "@/service/getData";
+
 export default {
   data(){
     return{
       searchForm: {
-        type: 0,
+        type: 1,
+        plate: '',
         standingBookMonth: '',
-        consignorName: ''
+        consignorName: '',
+        invoiceNo: '',
+        settNo: '',
+        settType: '',
+        page: 1,
+        rows: 10,
       },
+      settTypeOptions: [
+        {
+          label: '全部',
+          value: '',
+        },
+        {
+          label: '合同价',
+          value: '1',
+        },
+        {
+          label: '预结算价',
+          value: '2',
+        },
+      ],
       tableLoading: false,
       tableData: [],
       headerCellStyle: {
@@ -103,6 +122,9 @@ export default {
       total: 0,
     }
   },
+  mounted() {
+    this.defaultSearchForm = JSON.parse(JSON.stringify(this.searchForm));
+  },
   methods:{
     //收入台账与开票/支出台账与开票切换
     typeFun(val) {
@@ -111,13 +133,31 @@ export default {
         this.total = 0;
       });
     },
+    settTypeFormat(r, c, cellValue) {
+      switch (cellValue) {
+        case 1:
+          return '合同价';
+        case 2:
+          return '预结算价';
+      }
+    },
     //查询
     searchBtn(){
-
+      this.searchForm.page = 1
+      this.getTableData()
+    },
+    //获取表格数据
+   async getTableData(){
+      this.tableLoading = true
+      const res = await getLedgerPageList(this.searchForm)
+     this.tableLoading = false
+     if(res.status !== 0) return this.$message.error(res.message)
+     this.tableData = res.data
+     this.total = res.total
     },
     //重置
     resetBtn(){
-
+      this.searchForm = JSON.parse(JSON.stringify(this.defaultSearchForm));
     },
     //表尾合计行计算方法
     getSumRol(param) {
