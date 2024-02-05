@@ -386,6 +386,9 @@ import { supplierPublicSelectPort } from '@/service/vehiclelog';
               taxPreparePrice: this.form.taxPreparePrice,
               unloadPrice: this.form.unloadPrice,
               unloadTaxRate: this.form.unloadTaxRate,
+              transportType: this.form.transportType,
+              portId: this.form.portId,
+              workDate: this.form.workDate,
             })
             if (data.status !== 0) return this.$message.warning(data.message);
             const res = await addSpecialSettlement({
