@@ -134,10 +134,12 @@ import {
         settlementTypeArr: [{
           label: '委托商-托运费',
           value: '0',
-        }, {
-          label: '委托商-港口费',
-          value: '1',
-        }],
+        },
+        //   {
+        //   label: '委托商-港口费',
+        //   value: '1',
+        // }
+        ],
       };
     },
     mounted() {

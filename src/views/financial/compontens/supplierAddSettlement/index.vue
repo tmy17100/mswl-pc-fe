@@ -190,18 +190,18 @@ import { supplierPublicSelectPort } from '@/service/vehiclelog';
             label: '供应商-操作费',
             value: '3',
           },
-          {
-            label: '供应商-燃油费',
-            value: '4',
-          },
-          {
-            label: '供应商-堆存费',
-            value: '5',
-          },
-          {
-            label: '供应商-提车费',
-            value: '6',
-          },
+          // {
+          //   label: '供应商-燃油费',
+          //   value: '4',
+          // },
+          // {
+          //   label: '供应商-堆存费',
+          //   value: '5',
+          // },
+          // {
+          //   label: '供应商-提车费',
+          //   value: '6',
+          // },
         ],
         settlementType: [
           [
