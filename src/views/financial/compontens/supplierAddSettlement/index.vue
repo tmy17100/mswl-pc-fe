@@ -322,7 +322,7 @@ import { supplierPublicSelectPort } from '@/service/vehiclelog';
         this.importShow = false
       },
       selectType(){
-        if (this.form.settType.includes(1)) {
+        if (this.form.settType.includes(1) || this.form.settType.includes(2)) {
           this.disabled1 = true;
           this.importShow = true
         } else {
