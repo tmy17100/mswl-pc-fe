@@ -39,11 +39,11 @@
         </el-form-item>
       </el-form>
     </div>
-    <el-row>
-      <el-col :span='24' style='text-align: end;font-size: 14px!important;' class='exportButton'>
-        <span @click='exportData'>导出数据</span>
-      </el-col>
-    </el-row>
+<!--    <el-row>-->
+<!--      <el-col :span='24' style='text-align: end;font-size: 14px!important;' class='exportButton'>-->
+<!--        <span @click='exportData'>导出数据</span>-->
+<!--      </el-col>-->
+<!--    </el-row>-->
     <div class="content">
         <el-table
           v-loading = "tableLoading"
