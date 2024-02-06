@@ -46,7 +46,7 @@
           :show-summary="true"
           :header-cell-style='headerCellStyle'
         >
-          <el-table-column prop=' plate' label='板块' align='center' min-width='100px' />
+          <el-table-column prop='plate' label='板块' align='center' min-width='100px'  :formatter="getPlate"/>
           <el-table-column prop='consignorName' label='委托商' align='center' min-width='140px' v-if="this.searchForm.type === 1" show-overflow-tooltip/>
           <el-table-column prop='supplierName' label='供应商' align='center' min-width='140px' v-else show-overflow-tooltip/>
           <el-table-column label='台账统计' align='center' min-width='100px'>
@@ -152,12 +152,24 @@ export default {
       const res = await getLedgerPageList(this.searchForm)
      this.tableLoading = false
      if(res.status !== 0) return this.$message.error(res.message)
-     this.tableData = res.data
-     this.total = res.total
+     this.tableData = res.data.records
+     this.total = res.data.total
     },
     //重置
     resetBtn(){
       this.searchForm = JSON.parse(JSON.stringify(this.defaultSearchForm));
+    },
+    getPlate(plate) {
+      switch (plate) {
+        case 1:
+          return '运输台账';
+        case 2:
+          return '港口库房';
+        case 3:
+          return '其他费用';
+        default:
+          return '--';
+      }
     },
     //表尾合计行计算方法
     getSumRol(param) {
