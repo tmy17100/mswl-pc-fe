@@ -101,7 +101,7 @@
         <el-form-item>
           <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
           <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>
-                             <el-button size='small' type='primary' @click='refreshAccount'>刷新台账</el-button>
+<!--                             <el-button size='small' type='primary' @click='refreshAccount'>刷新台账</el-button>-->
           <el-button size="small" type="primary" @click="generateAccount">生成台账</el-button>
           <el-button size="small" type="primary" @click="submitReconciliation">提交调账</el-button>
           <el-button size="small" type="primary" @click="priceRefreshBtn">价格刷新</el-button>

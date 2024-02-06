@@ -73,6 +73,7 @@ import {
           unloadTaxRate: '',
           unloadPrice: '',
         },
+        formData: [],
         importShow: false,
         disabled1: false,
         disabled2: false,
@@ -182,6 +183,7 @@ import {
         this.disabled1 = false
         this.disabled2 = false
         this.importShow = false
+        this.submitLoading = false
       },
       selectType(){
         if (this.form.settType.includes(1) || this.form.settType.includes(2)) {
@@ -200,18 +202,25 @@ import {
         }
       },
       getType(){
-        this.type = this.form.settType.map(value => {
-          switch(value) {
+        this.type = this.form.settType.reduce((acc, value) => {
+          switch (value) {
             case 0:
-              return 1;
+              acc += 0;
+              break;
             case 1:
-              return 2;
+              acc += 1;
+              break;
             case 2:
-              return 2;
+              acc += 2;
+              break;
             default:
-              return "";
+              break;
           }
-        });
+          return acc;
+        }, 0);
+        if (this.form.settType.includes(1) && this.form.settType.includes(2)) {
+          this.type = 4;
+        }
         this.typeName = this.form.settType.map(value => {
           switch(value) {
             case 0:
@@ -232,28 +241,19 @@ import {
             let {
               contract
             } = this.form
-            const typeArr = this.type.reduce((acc, cur) => {
-              const array = acc.find((item) => item.label === cur.label);
-              if (!array) {
-                acc.push(cur);
-              }
-              return acc;
-            }, []);
-            const typeIntArray = typeArr.map(item => parseInt(item.label, 10) || 0);
-            const {
-              status,
-              message,
-            } = await addSpecialGenerateSettlement({
+            const data = await addSpecialGenerateSettlement({
               infoList: this.form.infoList,
               type: this.form.type,
-              settType: typeIntArray.join(),
+              settType: this.type,
               taxRate: this.form.taxRate,
               taxPreparePrice: this.form.taxPreparePrice,
               unloadPrice: this.form.unloadPrice,
               unloadTaxRate: this.form.unloadTaxRate,
             });
-            if (status !== 0) return this.$message.warning(message);
+            if (data.status !== 0) return this.$message.warning(data.message);
+            this.formData = data.data
             const res = await addSpecialSettlement({
+              id: this.formData,
               consignorId: this.form.consignorId,
               consignorName: this.form.consignorName,
               batchNumber: this.form.batchNumber,
@@ -276,7 +276,7 @@ import {
               state: 0})
             this.submitLoading = false;
             if (res.status !== -1) return this.$message.warning(res.message);
-            this.$message.success(message);
+            this.$message.success(res.message);
             this.$emit('searchBtn');
             this.dialogClose();
           }

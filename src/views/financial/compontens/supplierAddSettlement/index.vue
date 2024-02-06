@@ -93,6 +93,7 @@ import { supplierPublicSelectPort } from '@/service/vehiclelog';
         disabled2: false,
         typeName: [],
         type: [],
+        formData: [],
         contractOption: [],
         typeList: [
           {
@@ -320,6 +321,7 @@ import { supplierPublicSelectPort } from '@/service/vehiclelog';
         this.disabled1 = false
         this.disabled2 = false
         this.importShow = false
+        this.submitLoading = false
       },
       selectType(){
         if (this.form.settType.includes(1) || this.form.settType.includes(2)) {
@@ -338,18 +340,25 @@ import { supplierPublicSelectPort } from '@/service/vehiclelog';
         }
       },
       getType(){
-        this.type = this.form.settType.map(value => {
-          switch(value) {
+        this.type = this.form.settType.reduce((acc, value) => {
+          switch (value) {
             case 0:
-              return 1;
+              acc += 0;
+              break;
             case 1:
-              return 2;
+              acc += 1;
+              break;
             case 2:
-              return 2;
+              acc += 2;
+              break;
             default:
-              return "";
+              break;
           }
-        });
+          return acc;
+        }, 0);
+        if (this.form.settType.includes(1) && this.form.settType.includes(2)) {
+          this.type = 4;
+        }
         this.typeName = this.form.settType.map(value => {
           switch(value) {
             case 0:
@@ -370,18 +379,10 @@ import { supplierPublicSelectPort } from '@/service/vehiclelog';
             let {
               contract
             } = this.form
-            const typeArr = this.type.reduce((acc, cur) => {
-              const array = acc.find((item) => item.label === cur.label);
-              if (!array) {
-                acc.push(cur);
-              }
-              return acc;
-            }, []);
-            const typeIntArray = typeArr.map(item => parseInt(item, 10))
             const data = await addSpecialGenerateSettlement({
               carCvInfoList: this.form.carCvInfoList,
               type: this.form.type,
-              settType: typeIntArray.join(),
+              settType: this.type,
               taxRate: this.form.taxRate,
               taxPreparePrice: this.form.taxPreparePrice,
               unloadPrice: this.form.unloadPrice,
@@ -391,7 +392,9 @@ import { supplierPublicSelectPort } from '@/service/vehiclelog';
               workDate: this.form.workDate,
             })
             if (data.status !== 0) return this.$message.warning(data.message);
+            this.formData = data.data
             const res = await addSpecialSettlement({
+              id: this.formData,
               consignorId: this.form.consignorId,
               consignorName: this.form.consignorName,
               batchNumber: this.form.batchNumber,
