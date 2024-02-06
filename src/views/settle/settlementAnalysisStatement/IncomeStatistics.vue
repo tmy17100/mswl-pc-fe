@@ -43,6 +43,7 @@
           :data='tableData'
           style='width: 100%'
           border
+          :summary-method="getSumRol"
           :show-summary="true"
           :header-cell-style='headerCellStyle'
         >
@@ -131,7 +132,14 @@ export default {
       this.searchForm.type = val;
       this.$nextTick(() => {
         this.total = 0;
-      });
+        this.searchForm.plate = ''
+        this.searchForm.standingBookMonth = ''
+        this.searchForm.consignorName = ''
+        this.searchForm.invoiceNo = ''
+        this.searchForm.settNo = ''
+        this.searchForm.settType = ''
+      })
+      this.searchBtn()
     },
     settTypeFormat(r, c, cellValue) {
       switch (cellValue) {
@@ -139,6 +147,16 @@ export default {
           return '合同价';
         case 2:
           return '预结算价';
+      }
+    },
+    getPlate(r, c, cellValue) {
+      switch (cellValue) {
+        case 1:
+          return '运输';
+        case 2:
+          return '港口库房';
+        case 3:
+          return '其他费用';
       }
     },
     //查询
@@ -159,18 +177,6 @@ export default {
     resetBtn(){
       this.searchForm = JSON.parse(JSON.stringify(this.defaultSearchForm));
     },
-    getPlate(plate) {
-      switch (plate) {
-        case 1:
-          return '运输台账';
-        case 2:
-          return '港口库房';
-        case 3:
-          return '其他费用';
-        default:
-          return '--';
-      }
-    },
     //表尾合计行计算方法
     getSumRol(param) {
       const { columns, data } = param;
@@ -181,7 +187,7 @@ export default {
           return;
         }
         const values = data.map(item => Number(item[column.property]));
-        if (column.property === 'departurePort' || column.property ==='arrivePort' || column.property==='cardNum' || column.property==='cardNum' ) {
+        if (column.property === 'ledgerNum' || column.property ==='ledgerPrice' || column.property==='invoiceNum' || column.property==='invoicePrice' ) {
           sums[index] = values.reduce((prev, curr) => {
             const value = Number(curr);
             if (!isNaN(value)) {
