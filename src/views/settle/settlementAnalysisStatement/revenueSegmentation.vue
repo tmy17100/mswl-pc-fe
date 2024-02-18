@@ -159,8 +159,8 @@ export default {
         plannedEndDate: this.searchForm.plannedEndDate ? this.searchForm.plannedEndDate : '',
         consignorName: this.searchForm.consignorName,
         transportationTerms: this.searchForm.transportationTerms,
-        page: 1,
-        rows: 10,
+        page: this.searchForm.page,
+        rows: this.searchForm.rows,
       });
       this.tableLoading = false;
       if (res.status !== 0 && res.status !== -1) return this.$message.error(res.message)
