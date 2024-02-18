@@ -55,7 +55,7 @@ export const planDetail = (id) => fetch(`/platform/ym-plan-cv/detail/${id}`, {},
  * 年月计划管理
  */
 //查询
-export const getPlanPageList = (data) => fetch(`/platform//summarize/all/list`, data, 'POST');
+export const getPlanPageList = (data) => fetch('/platform//summarize/all/list', data, 'POST');
 //详情
 export const detailPlan = (id) => fetch(`/platform/summarize/all/get/${id}`, {}, 'GET');
 //新增
@@ -64,7 +64,6 @@ export const addPlan = (data) => fetch('/platform/summarize/all/add', data, 'POS
 export const updatePlan = (data) => fetch('/platform/summarize/all/update', data, 'POST');
 //删除
 export const deletePlan = (ids) => fetch(`/platform/summarize/all/deleteMore/${ids}`, {}, 'POST');
-
 
 
 /**
@@ -618,4 +617,4 @@ export const getPageListByPB = (data) => fetch('/platform/portFocusManage/pageLi
 //零星车统计报表-查询
 export const getListPage = (data) => fetch('/platform/sporadicVehicleStatisticsReport/listPage', data, 'POST');
 
-
+export const forceArrive = (data) => fetch('/platform/transportChild/forceArrive', data, 'POST');

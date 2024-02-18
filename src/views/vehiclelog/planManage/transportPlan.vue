@@ -187,6 +187,7 @@
                 <el-radio label="Unlock_vehicle">解锁委托车</el-radio>
                 <el-radio label="arrive_place">修改目的地</el-radio>
                 <el-radio label="submit_modified_data_appy_for">提交修改数据申请</el-radio>
+                <el-radio label="compulsory_delivery">强制交车</el-radio>
               </el-radio-group>
             </div>
             <div style="text-align: right; margin: 0">
@@ -1059,7 +1060,7 @@
 </template>
 
 <script>
-  import { transportPlanCvPageList, entrustedCarPageList, deleteTransportPlan, lockingTransportPlan, unlockingTransportPlan, transportPlanCvDetail, transportPlanChDetail, updateCarList, entrustedEdit, entrustedCvDetail, entrustedAdd, getCarSerieList, getAddressDetail, getAddressAdd, entrustedDel, transportPlanCvUpdate, publicSelectLine, transportPlanCvDeleteBatchNumber, transportPlanCvDeleteBatchWaybillNumber, transportPlanCvDeleteBatchFrameNumber, transportPlanCvLockBatchPlan, transportPlanCvLockBatchEntrustCar, transportPlanCvUnlockBatchPlan, transportPlanCvUnlockBatchEntrustCar, transportPlanCvModifyBatchEntrustCar, transportPlanCvModifyBatchLineInfo, commit, entrustedExport } from '@/service/vehiclelog';
+  import { transportPlanCvPageList, entrustedCarPageList, deleteTransportPlan, lockingTransportPlan, unlockingTransportPlan, transportPlanCvDetail, transportPlanChDetail, updateCarList, entrustedEdit, entrustedCvDetail, entrustedAdd, getCarSerieList, getAddressDetail, getAddressAdd, entrustedDel, transportPlanCvUpdate, publicSelectLine, transportPlanCvDeleteBatchNumber, transportPlanCvDeleteBatchWaybillNumber, transportPlanCvDeleteBatchFrameNumber, transportPlanCvLockBatchPlan, transportPlanCvLockBatchEntrustCar, transportPlanCvUnlockBatchPlan, transportPlanCvUnlockBatchEntrustCar, transportPlanCvModifyBatchEntrustCar, transportPlanCvModifyBatchLineInfo, commit, entrustedExport, forceArrive } from '@/service/vehiclelog';
   import { getParam, customerInfoSelectList } from '@/service/getData';
   import steps from '@/components/steps';
   import { baseUrl } from '@/config/env';
@@ -2782,12 +2783,21 @@
                 });
               }
               break;
+            case 'compulsory_delivery':
+              const idsi = this.checkTableData.map(item => item.id).join(',');
+              const res = await forceArrive({ids: idsi});
+              if (res.status !== 0) {
+                this.$message.error(res.message);
+              } else {
+                this.$message.success(res.message);
+              }
+              break;
           }
         }
       },
       // 修改委托车 —— 重置
       modifyVehicleReset() {
-        console.log(111);
+        // console.log(111);
         this.modifyVehicleForm = {
           terms: '', //运输条款
           month: '', // 运输方式
