@@ -2790,6 +2790,12 @@
                 this.$message.error(res.message);
               } else {
                 this.$message.success(res.message);
+                this.importLoading = true;
+                this.searchBtn();
+                setTimeout(() => {
+                  this.importLoading = false;
+                }, 1000);
+                
               }
               break;
           }
