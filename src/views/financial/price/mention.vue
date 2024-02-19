@@ -9,6 +9,14 @@
           style="width: 150px"
           placeholder="请输入委托商名称" />
       </div>
+      <div class="navContainer" style="width: 230px">
+        <p style="margin-left: -10px">适配车型：</p>
+        <el-input
+          v-model="customerCarName"
+          size="mini"
+          style="width: 150px"
+          placeholder="请输入适配车型" />
+      </div>
       <!-- <div class="navContainer" style="width: 400px">
         <p>有效起始：</p>
         <el-date-picker v-model="timeIpt[0]" size="mini" style="width:150px" value-format="yyyy-MM-dd HH:mm:ss" @change="dateChange1" type="datetime" placeholder="开始日期"/>
@@ -543,6 +551,7 @@
         supplierList: [],
         entrustIpt: '',
         stateIpt: '',
+        customerCarName: '',
         createByName: '',
         timeIpt: ['', ''],
         stateOption: [
@@ -822,6 +831,7 @@
           rows: this.size,
           page: this.page,
           createByName: this.createByName,
+          customerCarName: this.customerCarName
           // startDate:this.timeIpt[0]?this.timeIpt[0]:'',
           // endDate:this.timeIpt[1]?this.timeIpt[1]:'',
         });
@@ -1268,6 +1278,7 @@
         this.entrustIpt = '';
         this.stateIpt = '';
         this.timeIpt = ['', ''];
+        this.customerCarName = ''
       },
       enableClick(data) {
         this.$confirm('确认启用当前提车费设置吗？', '提示', {
@@ -1295,7 +1306,7 @@
       //导出数据
       exportData() {
         let token = getSessionStore('token');
-        window.location.href = `${baseUrl}/platform/price/consignorHandover/export?access_token=${token}&consignorName=${this.entrustIpt}&status=${this.stateIpt}`;
+        window.location.href = `${baseUrl}/platform/price/consignorHandover/export?access_token=${token}&consignorName=${this.entrustIpt}&status=${this.stateIpt}&customerCarName=${this.customerCarName}`;
       },
     },
   };

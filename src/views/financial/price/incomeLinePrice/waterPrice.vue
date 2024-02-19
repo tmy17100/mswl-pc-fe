@@ -17,6 +17,9 @@
         <el-form-item label="交车港:">
           <el-input v-model="form.endPort" size="mini" placeholder="请选输入交车港" />
         </el-form-item>
+        <el-form-item label="车型:">
+          <el-input placeholder="请输入车型" size="mini" v-model="form.customerCarName"></el-input>
+        </el-form-item>
         <el-form-item label="状态:">
           <el-select v-model="form.status" size="mini" filterable placeholder="请选择状态">
             <el-option label="全部" value=""></el-option>
@@ -930,6 +933,7 @@
           startPort: '', // 起始港
           endPort: '', // 交车港
           createByName: '',
+          customerCarName: '',
           status: '',
           type: '',
           page: 1,
@@ -1684,8 +1688,8 @@
       //导出数据
       exportData() {
         let token = getSessionStore('token');
-        const { contractName, contractCode, waterwayName, startPort, endPort, status,type } = this.form;
-        window.location.href = `${baseUrl}/platform/price/waterwayLine/waterWayLinePriceExport?access_token=${token}&waterwayName=${waterwayName}&contractName=${contractName}&contractCode=${contractCode}&startPort=${startPort}&endPort=${endPort}&type=${type}`;
+        const { contractName, contractCode, waterwayName, startPort, endPort, status,type,customerCarName } = this.form;
+        window.location.href = `${baseUrl}/platform/price/waterwayLine/waterWayLinePriceExport?access_token=${token}&waterwayName=${waterwayName}&contractName=${contractName}&contractCode=${contractCode}&customerCarName=${customerCarName}&startPort=${startPort}&endPort=${endPort}&type=${type}`;
       },
     },
   };

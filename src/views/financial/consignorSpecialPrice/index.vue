@@ -20,7 +20,7 @@
         <el-form-item label='品牌：'>
           <el-input v-model='searchForm.brandName' size='mini' placeholder='请输入品牌'></el-input>
         </el-form-item>
-        <el-form-item label='型号：'>
+        <el-form-item label='型号（车型）：'>
           <el-input v-model='searchForm.modelName' size='mini' placeholder='请输入型号'></el-input>
         </el-form-item>
         <el-form-item label='计划日期：'>

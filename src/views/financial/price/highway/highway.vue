@@ -39,9 +39,9 @@
             <el-option label="预估" value="2"></el-option>
           </el-select>
         </el-form-item>
-        <!-- <el-form-item label="适配车型:">
-          <el-input placeholder="请输入适配车型" size="mini" v-model="form.customerCarName"></el-input>
-        </el-form-item> -->
+        <el-form-item label="车型:">
+          <el-input placeholder="请输入车型" size="mini" v-model="form.customerCarName"></el-input>
+        </el-form-item>
         <el-form-item label="状态:">
           <el-select v-model="form.status" filterable size="mini" placeholder="请选择状态">
             <el-option label="全部" value=""></el-option>

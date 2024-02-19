@@ -25,6 +25,14 @@
           style="width: 150px"
           placeholder="请输入交车港" />
       </div>
+      <div class="navContainer" style="width: 230px">
+        <p>适配车型：</p>
+        <el-input
+          v-model="queryParams.customerCarName"
+          size="mini"
+          style="width: 150px"
+          placeholder="请输入适配车型" />
+      </div>
       <div class="navContainer">
         <p>状态：</p>
         <el-select
@@ -702,6 +710,7 @@
           departurePort: '',
           arrivePort: '',
           createByName: '',
+          customerCarName: '',
           rows: 10,
           page: 1,
         },
@@ -1348,8 +1357,8 @@
       //导出数据
       exportData() {
         let token = getSessionStore('token');
-        const { supplierName, status, departurePort, arrivePort } = this.queryParams;
-        window.location.href = `${baseUrl}/platform/price/portIntercept/export?access_token=${token}&supplierName=${supplierName}&status=${status}&departurePort=${departurePort}&arrivePort=${arrivePort}`;
+        const { supplierName, status, departurePort, arrivePort,customerCarName } = this.queryParams;
+        window.location.href = `${baseUrl}/platform/price/portIntercept/export?access_token=${token}&supplierName=${supplierName}&status=${status}&departurePort=${departurePort}&arrivePort=${arrivePort}&customerCarName=${customerCarName}`;
       },
       //模板下载
       download() {

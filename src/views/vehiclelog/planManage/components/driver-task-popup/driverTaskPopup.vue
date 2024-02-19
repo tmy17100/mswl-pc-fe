@@ -156,7 +156,6 @@ export default {
 
   methods: {
     taskPage(row) {
-      debugger;
       this.dialogVisible = true;
       this.deployDriver.basicId = row.basicId;
       this.deployDriver.driverName = row.driverName;

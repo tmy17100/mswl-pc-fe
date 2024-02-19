@@ -25,6 +25,14 @@
         </el-select>
       </div>
       <div class="navContainer" style="width: 230px">
+        <p>适配车型：</p>
+        <el-input
+          v-model="customerCarName"
+          size="mini"
+          style="width: 150px"
+          placeholder="请输入适配车型" />
+      </div>
+      <div class="navContainer" style="width: 230px">
         <p>状态：</p>
         <el-select
           v-model="stateIpt"
@@ -1210,6 +1218,7 @@
         },
         entrustIpt: '',
         typeIpt: '',
+        customerCarName: '',
         stateIpt: '',
         contractTypeIpt: '',
         createByName: '',
@@ -1687,6 +1696,7 @@
           status: this.stateIpt,
           contractType: this.contractTypeIpt,
           createByName:this.createByName,
+          customerCarName: this.customerCarName,
           rows: this.size,
           page: this.page,
         });
@@ -2234,6 +2244,7 @@
         this.entrustIpt = '';
         this.typeIpt = '';
         this.stateIpt = '';
+        this.customerCarName = ''
         this.contractTypeIpt = '';
       },
       //详情-补录合同-删除
@@ -2437,7 +2448,7 @@
       //导出数据
       exportData() {
         let token = getSessionStore('token');
-        window.location.href = `${baseUrl}/platform/price/supplierPort/exportExcel?access_token=${token}&portName=${this.entrustIpt}&workType=${this.typeIpt}&status=${this.stateIpt}&contractType=${this.contractTypeIpt}`;
+        window.location.href = `${baseUrl}/platform/price/supplierPort/exportExcel?access_token=${token}&portName=${this.entrustIpt}&workType=${this.typeIpt}&status=${this.stateIpt}&contractType=${this.contractTypeIpt}&customerCarName=${this.customerCarName}`;
       },
     },
   };

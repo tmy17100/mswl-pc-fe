@@ -20,6 +20,9 @@
         <el-form-item label="目的地:">
           <el-input placeholder="请输入目的地" size="mini" v-model="form.endAddressName"></el-input>
         </el-form-item>
+        <el-form-item label="车型:">
+          <el-input placeholder="请输入车型" size="mini" v-model="form.customerCarName"></el-input>
+        </el-form-item>
         <el-form-item label="状态:">
           <el-select v-model="form.status" filterable size="mini" placeholder="请选择状态">
             <el-option label="全部" value=""></el-option>
@@ -816,6 +819,7 @@
           endAddressName: '',
           status: '',
           createByName: '',
+          customerCarName: '',
           type: '',
           page: 1,
           rows: 10,
@@ -1426,10 +1430,11 @@
           highwayName,
           startAddressName,
           endAddressName,
+          customerCarName,
           status,
           type,
         } = this.form;
-        window.location.href = `${baseUrl}/platform/price/highwayLine/highWayLinePriceExport?access_token=${token}&highwayName=${highwayName}&contractName=${contractName}&contractCode=${contractCode}&startAddressName=${startAddressName}&endAddressName=${endAddressName}&status=${status}&type=${type}`;
+        window.location.href = `${baseUrl}/platform/price/highwayLine/highWayLinePriceExport?access_token=${token}&highwayName=${highwayName}&contractName=${contractName}&contractCode=${contractCode}&startAddressName=${startAddressName}&endAddressName=${endAddressName}&customerCarName=${customerCarName}&status=${status}&type=${type}`;
       },
     },
   };
