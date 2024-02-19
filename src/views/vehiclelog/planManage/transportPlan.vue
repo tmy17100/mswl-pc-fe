@@ -1454,11 +1454,11 @@
             message: '请输入提车场点',
             trigger: 'blur',
           },
-          charge: {
-            required: true,
-            message: '请输入收车单位',
-            trigger: 'blur',
-          },
+          // charge: {
+          //   required: true,
+          //   message: '请输入收车单位',
+          //   trigger: 'blur',
+          // },
           brand: {
             required: true,
             message: '请选择车型',
@@ -1750,7 +1750,7 @@
       },
       // 列样式
       cellStyle(data) {
-        if (data.columnIndex !== 0 && data.column.label != '操作' && data.column.label != '交接附件' && data.column.label != '颜色' && data.column.label != '经销商') {
+        if (data.columnIndex !== 0 && data.column.label != '操作' && data.column.label != '交接附件' && data.column.label != '颜色' && data.column.label != '经销商' && data.column.label != '收车单位') {
           return 'require';
         } else {
           return '';
@@ -2785,7 +2785,7 @@
               break;
             case 'compulsory_delivery':
               const idsi = this.checkTableData.map(item => item.id).join(',');
-              const res = await forceArrive({ids: idsi});
+              const res = await forceArrive({ ids: idsi });
               if (res.status !== 0) {
                 this.$message.error(res.message);
               } else {
