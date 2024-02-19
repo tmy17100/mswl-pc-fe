@@ -186,7 +186,7 @@
                 <el-radio label="lock_vehicle">锁定委托车</el-radio>
                 <el-radio label="Unlock_vehicle">解锁委托车</el-radio>
                 <el-radio label="arrive_place">修改目的地</el-radio>
-<!--                <el-radio label="submit_modified_data_appy_for">提交修改数据申请</el-radio>-->
+                <!--                <el-radio label="submit_modified_data_appy_for">提交修改数据申请</el-radio>-->
                 <el-radio label="compulsory_delivery">强制交车</el-radio>
               </el-radio-group>
             </div>
@@ -2793,9 +2793,10 @@
                 this.importLoading = true;
                 this.searchBtn();
                 setTimeout(() => {
+                  this.visible = false;
+                  this.checkList = '';
                   this.importLoading = false;
                 }, 1000);
-
               }
               break;
           }
