@@ -50,9 +50,9 @@
           </el-col>
           <el-col>
             <el-form-item label="对账时间：" style="margin-top: 10px; margin-bottom: 10px" prop="reconciliationTime">
-              <span>每月</span><el-input v-model="companyData.monthDate" size="small" style="width: 97px"  placeholder="请输入日期"/><span>日后，</span>
-              <span>可对</span><el-input v-model="companyData.dayBefore" size="small" style="width: 97px"  placeholder="请输入月份"/><span>月前，</span>
-              <el-input v-model="companyData.dayAfter" size="small" style="width: 97px"  placeholder="请输入日期"/><span>日之前的账</span>
+              <span>每月</span><el-input v-model="companyData.dayAfter" size="small" style="width: 97px"  placeholder="请输入日期"/><span>日后，</span>
+              <span>可对</span><el-input v-model="companyData.monthDate" size="small" style="width: 97px"  placeholder="请输入月份"/><span>月前，</span>
+              <el-input v-model="companyData.dayBefore" size="small" style="width: 97px"  placeholder="请输入日期"/><span>日之前的账</span>
             </el-form-item>
           </el-col>
 <!--          <el-col :span="12">-->
