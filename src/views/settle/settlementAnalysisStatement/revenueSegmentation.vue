@@ -163,7 +163,7 @@ export default {
         rows: this.searchForm.rows,
       });
       this.tableLoading = false;
-      if (res.status !== 0 && res.status !== -1) return this.$message.error(res.message)
+      if (res.status === -1) return this.$message.warning(res.message)
       this.tableData = res.data;
       this.total = res.total;
     },
