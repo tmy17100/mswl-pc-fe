@@ -1,67 +1,51 @@
 <template>
-  <div class='mainContainer'>
-    <div class='nav'>
-      <el-form :model='searchForm' label-width='110px' :inline='true'
-               class='demo-form-inline flex1'>
-        <el-form-item label='所属供应商：'>
-          <el-input v-model='searchForm.supplierName' size='mini' placeholder='请输入所属供应商' />
+  <div class="mainContainer">
+    <div class="nav">
+      <el-form :model="searchForm" label-width="110px" :inline="true" class="demo-form-inline flex1">
+        <el-form-item label="所属供应商：">
+          <el-input v-model="searchForm.supplierName" size="mini" placeholder="请输入所属供应商" />
         </el-form-item>
-        <el-form-item label='库房名称：'>
-          <el-input v-model='searchForm.warehouseName' size='mini' placeholder='请输入库房名称' />
+        <el-form-item label="库房名称：">
+          <el-input v-model="searchForm.warehouseName" size="mini" placeholder="请输入库房名称" />
         </el-form-item>
         <el-form-item>
-          <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
-          <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
-          <el-button size='small' class='searchBtn' @click='btnClick("add")'>新增</el-button>
+          <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
+          <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>
+          <el-button size="small" class="searchBtn" @click="btnClick('add')">新增</el-button>
         </el-form-item>
       </el-form>
     </div>
-    <div class='content'>
-      <el-table
-        ref='registerTable'
-        row-key='id'
-        v-loading='tableLoading'
-        :data='tableData'
-        style='width: 100%'
-        border
-        :header-cell-style='headerCellStyle'
-      >
-        <el-table-column type='index' label='序号' align='center' min-width='50' />
-        <el-table-column label='所属供应商' prop='supplierName' align='center' />
-        <el-table-column label='库房名称' prop='warehouseName' align='center' />
-        <el-table-column label='所在区域' prop='area' align='center' />
-        <el-table-column label='详细地址' prop='address' align='center' />
-        <el-table-column label='面积(m²)' prop='square' align='center' />
-        <el-table-column label='状态' prop='status' align='center' :formatter='statusFormat' />
-        <el-table-column label='操作' width='240' align='center'>
-          <template slot-scope='scope'>
-            <el-button size='mini' class='searchBtn' @click='btnClick("info",scope.row)'>详情
-            </el-button>
-            <el-button size='mini' class='yellow-bg' @click='btnClick("edit",scope.row)'>修改
-            </el-button>
-            <el-button size='mini' class='resetBtn' @click='btnClick("delete",scope.row)'>删除
-            </el-button>
+    <div class="content">
+      <el-table ref="registerTable" row-key="id" v-loading="tableLoading" :data="tableData" style="width: 100%" border :header-cell-style="headerCellStyle">
+        <el-table-column type="index" label="序号" align="center" min-width="50" />
+        <el-table-column label="所属供应商" prop="supplierName" align="center" />
+        <el-table-column label="供应商类型" prop="supplierType" align="center">
+          <template slot-scope="scope">
+            <span>{{ scope.supplierType == 1 ? '公路' : scope.supplierType == 2 ? '水路' : scope.supplierType == 3 ? '港口及其它' : '-' }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column label="库房名称" prop="warehouseName" align="center" />
+        <el-table-column label="所在区域" prop="area" align="center" />
+        <el-table-column label="详细地址" prop="address" align="center" />
+        <el-table-column label="面积(m²)" prop="square" align="center" />
+        <el-table-column label="状态" prop="status" align="center" :formatter="statusFormat" />
+        <el-table-column label="操作" width="240" align="center">
+          <template slot-scope="scope">
+            <el-button size="mini" class="searchBtn" @click="btnClick('info', scope.row)">详情 </el-button>
+            <el-button size="mini" class="yellow-bg" @click="btnClick('edit', scope.row)">修改 </el-button>
+            <el-button size="mini" class="resetBtn" @click="btnClick('delete', scope.row)">删除 </el-button>
           </template>
         </el-table-column>
       </el-table>
-      <div class='paginationContainer'>
-        <el-pagination
-          background
-          :page-sizes='[10, 20, 30, 40]'
-          layout='total, sizes, prev, pager, next, jumper'
-          :total='total'
-          @size-change='contractSizeChange'
-          @current-change='contractCurrentChange'
-          :current-page.sync='searchForm.page'
-          :page-size='searchForm.rows'
-        />
+      <div class="paginationContainer">
+        <el-pagination background :page-sizes="[10, 20, 30, 40]" layout="total, sizes, prev, pager, next, jumper" :total="total" @size-change="contractSizeChange" @current-change="contractCurrentChange" :current-page.sync="searchForm.page" :page-size="searchForm.rows" />
       </div>
     </div>
 
     <!-- 新增/编辑 -->
-    <warehouse-management-form ref='warehouseManagementFormRef' @searchBtn='searchBtn' />
+    <warehouse-management-form ref="warehouseManagementFormRef" @searchBtn="searchBtn" />
     <!-- 详情 -->
-    <warehouse-management-info ref='warehouseManagementInfoRef' />
+    <warehouse-management-info ref="warehouseManagementInfoRef" />
   </div>
 </template>
 
@@ -88,10 +72,10 @@
         tableLoading: false,
         tableData: [],
         headerCellStyle: {
-          'color': '#3B3B3B',
+          color: '#3B3B3B',
           'font-size': '13px',
-          'height': '48px',
-          'background': '#E8E8E8',
+          height: '48px',
+          background: '#E8E8E8',
         },
         total: 0,
       };
@@ -122,11 +106,7 @@
       // 获取表格数据
       async getTableData() {
         this.tableLoading = true;
-        const {
-          status,
-          message,
-          data,
-        } = await warehouseManagementList(this.searchForm);
+        const { status, message, data } = await warehouseManagementList(this.searchForm);
         this.tableLoading = false;
         if (status !== 0) return this.$message.warning(message);
         this.tableData = data.records;
@@ -157,16 +137,12 @@
               confirmButtonText: '确定',
               cancelButtonText: '取消',
               type: 'warning',
-            })
-              .then(async () => {
-                const {
-                  status,
-                  message,
-                } = await warehouseManagementDel(row.id);
-                if (status !== 0) return this.$message.warning(message);
-                this.$message.success(message);
-                await this.searchBtn();
-              });
+            }).then(async () => {
+              const { status, message } = await warehouseManagementDel(row.id);
+              if (status !== 0) return this.$message.warning(message);
+              this.$message.success(message);
+              await this.searchBtn();
+            });
             break;
         }
       },
@@ -174,8 +150,7 @@
   };
 </script>
 
-
-<style lang='scss' scoped>
+<style lang="scss" scoped>
   .mainContainer {
     width: 100%;
     padding: 20px 15px 0 15px;
