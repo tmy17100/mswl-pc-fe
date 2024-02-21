@@ -716,7 +716,7 @@
     },
     created() {
       // this.tempOption = JSON.parse(sessionStorage.getItem('areaList'));
-      // if (this.tempOption === null || this.tempOption.length === 0) this.getAreaList();
+      if (this.tempOption === null || this.tempOption.length === 0) this.getAreaList();
       // this.getAreaList();
     },
     computed: {
