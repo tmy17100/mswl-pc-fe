@@ -21,7 +21,7 @@
         <el-table-column label="所属供应商" prop="supplierName" align="center" />
         <el-table-column label="供应商类型" prop="supplierType" align="center">
           <template slot-scope="scope">
-            <span>{{ scope.supplierType == 1 ? '公路' : scope.supplierType == 2 ? '水路' : scope.supplierType == 3 ? '港口及其它' : '-' }}</span>
+            <span>{{ scope.row.supplierType == 1 ? '公路' : scope.row.supplierType == 2 ? '水路' : scope.row.supplierType == 3 ? '港口及其它' : '-' }}</span>
           </template>
         </el-table-column>
         <el-table-column label="库房名称" prop="warehouseName" align="center" />
