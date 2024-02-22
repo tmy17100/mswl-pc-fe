@@ -11,9 +11,14 @@
         <el-input v-model="form.address" size="mini" placeholder="请输入详细地址" />
       </el-form-item>
       <el-form-item label="供应商类型：" prop="type">
-        <el-button size="mini" @click="onClickType(1)">公路供应商</el-button>
+        <!-- <el-button size="mini" @click="onClickType(1)">公路供应商</el-button>
         <el-button size="mini" @click="onClickType(2)">水路供应商</el-button>
-        <el-button size="mini" @click="onClickType(3)">港口及其它供应商</el-button>
+        <el-button size="mini" @click="onClickType(3)">港口及其它供应商</el-button> -->
+        <el-select v-model="activeType" placeholder="请选择类型" @change="handelChangeType" size="mini">
+          <el-option label="公路供应商" value="1"></el-option>
+          <el-option label="水路供应商" value="2"></el-option>
+          <el-option label="港口及其它供应商" value="3"></el-option>
+        </el-select>
       </el-form-item>
       <el-form-item label="所属供应商：" prop="supplierIds">
         <el-select v-model="form.supplierIds" size="mini" filterable style="width: 100%" collapse-tags placeholder="请选择所属供应商" value-key="id">
@@ -39,6 +44,7 @@
     name: 'warehouseManagementForm',
     data() {
       return {
+        activeType: '',
         dialogVisible: false,
         dialogTitle: '新增',
         defaultForm: {},
@@ -98,6 +104,10 @@
       // this.getSupplier();
     },
     methods: {
+      handelChangeType(type) {
+        // console.log(type);
+        this.onClickType(type)
+      },
       async onClickType(type) {
         const { data, status, message } = await getSupplier({supplierType: type});
         if (status !== 0) return this.$message.warning(message);
@@ -116,6 +126,7 @@
           this.form.supplierIds = row.supplierId;
         }
         this.supplierOptions = [];
+        this.activeType = '';
         this.dialogVisible = true;
       },
       dialogClose() {
