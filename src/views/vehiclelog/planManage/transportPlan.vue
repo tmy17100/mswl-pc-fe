@@ -176,8 +176,8 @@
             <div>
               <el-radio-group v-model="checkList" class="elradio">
                 <!-- <el-radio label="batch_number">删除批次号</el-radio> -->
-                <el-radio label="waybill_no">删除运单号</el-radio>
-                <el-radio label="frame_number">删除车架号</el-radio>
+                <!-- <el-radio label="waybill_no">删除运单号</el-radio> -->
+                <el-radio label="frame_number">删除计划</el-radio>
                 <!-- <el-radio label="modify_plan">修改计划信息</el-radio> -->
                 <!-- <el-radio label="modify_vehicle">修改委托车信息</el-radio> -->
                 <!-- <el-radio label="modify_line">修改线路信息</el-radio> -->
