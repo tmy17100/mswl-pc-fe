@@ -62,7 +62,6 @@
           :data='TableDatas'
           style='width: 100%'
           border
-          stripe
           :header-cell-style="{color:'#3B3B3B','font-size':'13px','height':'48px',background:'#E8E8E8'}"
           :cell-style="{'color':'#7F7F7F','font-size':'13px','height':'52px',}"
           :row-class-name='tableRowClassName'
@@ -295,8 +294,6 @@ export default {
     tableRowClassName({ row }) {
       if (row.status === 2) {
         return 'ui-warning-row';
-      } else {
-        return '';
       }
     },
     //同步数据
@@ -684,6 +681,9 @@ export default {
 
     .el-table .ui-warning-row {
       background-color: #fef0f0 !important;
+    }
+    .el-table .check-tr {
+      background-color: #409EFF !important;
     }
 
     .el-table--enable-row-hover .el-table__body tr.ui-warning-row:hover > td {

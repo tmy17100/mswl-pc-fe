@@ -456,6 +456,7 @@
       // 初始化数据
       init(data) {
         this.tableData = JSON.parse(JSON.stringify(data));
+        console.log(this.tableData,"1111")
         this.informationData.sumIncluded = this.calculation(this.tableData, 'taxContractPrice');
         this.informationData.sumNotIncluded = this.calculation(this.tableData, 'contractPrice');
         this.informationData.sumBudget = this.calculation(this.tableData, 'taxPreparePrice');
@@ -610,6 +611,11 @@
           // 最后一个不加逗号
           settIds += index === this.tableData.length - 1 ? item.id : `${item.id},`;
         });
+        // let settId = new Set();
+        // this.tableData.forEach(item => {
+        //   settId.add(item.id);
+        // });
+        // let settIds = [...settId].join(',')
         let otherCostIds = '';
         this.otherTableData.forEach((item, index) => {
           // 最后一个不加逗号
@@ -633,6 +639,7 @@
 
           settType: this.settlement,
         };
+        console.log(settIds)
         // console.log('IsoilPrice',IsoilPrice,obj);
         const res = await customerAdd(obj);
         if (res.status !== 0) return this.$message.error(res.message);

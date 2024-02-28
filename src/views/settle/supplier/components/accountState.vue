@@ -12,7 +12,7 @@
                      :rules='rules' ref='ruleForm' class='demo-ruleForm'>
               <el-form-item label='供应商：' prop='supplier'>
                 <el-input size='mini' placeholder='请输入供应商'
-                          v-model='informationData.supplier'></el-input>
+                          v-model='informationData.supplier' disabled></el-input>
               </el-form-item>
               <div style='position: absolute;left: 350px;top: 11px;'>
                 <i v-if='informationData.supplier!=oldSupplier' class='el-icon-warning icon'

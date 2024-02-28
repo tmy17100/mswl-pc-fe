@@ -437,6 +437,11 @@ export default {
         // 最后一个不加逗号
         settIds += index === this.tableData.length - 1 ? item.id : `${item.id},`;
       });
+      // let settId = new Set();
+      // this.tableData.forEach(item => {
+      //   settId.add(item.id);
+      // });
+      // let settIds = [...settId].join(',')
       let otherCostIds = '';
       this.otherTableData.forEach((item, index) => {
         // 最后一个不加逗号
@@ -453,7 +458,7 @@ export default {
         type: 21, // 委托商托运费生成对账单结算
         settIds: this.tableData.length > 0 ? settIds : '',
         otherCostIds: this.otherTableData.length > 0 ? otherCostIds : '',
-        settType: this.informationData.Settlement,
+        settType: 1,
       };
       const res = await customerAdd(obj);
       if (res.status !== 0) return this.$message.error(res.message);
