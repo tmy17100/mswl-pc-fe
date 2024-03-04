@@ -1,203 +1,178 @@
 <template>
-  <div class='mainContainer'>
-    <div class='nav'>
-      <div class='navContainer' style='width: 220px'>
+  <div class="mainContainer">
+    <div class="nav">
+      <div class="navContainer" style="width: 220px">
         <p>委托商：</p>
-        <el-input v-model='unitIpt' size='mini' style='width:150px' placeholder='请输入委托商' />
+        <el-input v-model="unitIpt" size="mini" style="width: 150px" placeholder="请输入委托商" />
       </div>
-      <div class='navContainer' style='width: 220px'>
+      <div class="navContainer" style="width: 220px">
         <p>供应商：</p>
-        <el-input v-model='supplier' size='mini' style='width:150px' placeholder='请输入供应商' />
+        <el-input v-model="supplier" size="mini" style="width: 150px" placeholder="请输入供应商" />
       </div>
-      <div class='navContainer' style='width: 220px'>
+      <div class="navContainer" style="width: 220px">
         <p>批次号：</p>
-        <el-input v-model='batchIpt' size='mini' style='width:150px' placeholder='请输入批次号'
-                  @paste.native.capture.prevent="(value)=>{ return searchCopyFormat(value,'batchIpt')}" />
+        <el-input
+          v-model="batchIpt"
+          size="mini"
+          style="width: 150px"
+          placeholder="请输入批次号"
+          @paste.native.capture.prevent="
+            value => {
+              return searchCopyFormat(value, 'batchIpt');
+            }
+          " />
       </div>
-      <div class='navContainer' style='width: 220px'>
+      <div class="navContainer" style="width: 220px">
         <p>运单号：</p>
-        <el-input v-model='awbIpt' size='mini' style='width:150px' placeholder='请输入运单号'
-                  @paste.native.capture.prevent="(value)=>{ return searchCopyFormat(value,'awbIpt')}" />
+        <el-input
+          v-model="awbIpt"
+          size="mini"
+          style="width: 150px"
+          placeholder="请输入运单号"
+          @paste.native.capture.prevent="
+            value => {
+              return searchCopyFormat(value, 'awbIpt');
+            }
+          " />
       </div>
-      <div class='navContainer' style='width: 220px'>
+      <div class="navContainer" style="width: 220px">
         <p>车架号：</p>
-        <el-input v-model='chassisIpt' size='mini' style='width:150px' placeholder='请输入底盘号'
-                  @paste.native.capture.prevent="(value)=>{ return searchCopyFormat(value,'chassisIpt')}" />
+        <el-input
+          v-model="chassisIpt"
+          size="mini"
+          style="width: 150px"
+          placeholder="请输入底盘号"
+          @paste.native.capture.prevent="
+            value => {
+              return searchCopyFormat(value, 'chassisIpt');
+            }
+          " />
       </div>
-      <div class='navContainer' style='width: 220px'>
+      <div class="navContainer" style="width: 220px">
         <p>船舶名称：</p>
-        <el-input v-model='shipName' size='mini' style='width:150px' placeholder='请输入船舶名称' />
+        <el-input v-model="shipName" size="mini" style="width: 150px" placeholder="请输入船舶名称" />
       </div>
-      <div class='navContainer' style='width: 220px'>
+      <div class="navContainer" style="width: 220px">
         <p>品牌：</p>
-        <el-input v-model='brandIpt' size='mini' style='width:150px' placeholder='请输入品牌' />
+        <el-input v-model="brandIpt" size="mini" style="width: 150px" placeholder="请输入品牌" />
       </div>
-      <div class='navContainer' style='width: 220px'>
+      <div class="navContainer" style="width: 220px">
         <p>航次：</p>
-        <el-input v-model='voyageNumber' size='mini' style='width:150px' placeholder='请输入航次' />
+        <el-input v-model="voyageNumber" size="mini" style="width: 150px" placeholder="请输入航次" />
       </div>
-      <div class='navContainer' style='width: 220px'>
+      <div class="navContainer" style="width: 220px">
         <p>状态：</p>
-        <el-select v-model='stateIpt' filterable size='mini' style='width:150px' placeholder='请选择'>
-          <el-option v-for='item in areaOption' :key='item.label' :label='item.label'
-                     :value='item.value' />
+        <el-select v-model="stateIpt" filterable size="mini" style="width: 150px" placeholder="请选择">
+          <el-option v-for="item in areaOption" :key="item.label" :label="item.label" :value="item.value" />
         </el-select>
       </div>
-      <div class='navContainer' style='width: 420px'>
-        <p style='width: 80px;'>计划时间：</p>
-        <el-date-picker
-          v-model='planDate'
-          type='daterange'
-          size='mini'
-          range-separator='至'
-          start-placeholder='开始日期'
-          end-placeholder='结束日期'
-          value-format='yyyy-MM-dd' />
+      <div class="navContainer" style="width: 420px">
+        <p style="width: 80px">计划时间：</p>
+        <el-date-picker v-model="planDate" type="daterange" size="mini" range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期" value-format="yyyy-MM-dd HH:mm:ss" :default-time="['00:00:00', '23:59:59']" />
       </div>
-      <div class='navContainer' style='width: 420px'>
-        <p style='width: 80px;'>装车时间：</p>
-        <el-date-picker
-          v-model='loadingDate'
-          type='daterange'
-          size='mini'
-          range-separator='至'
-          start-placeholder='开始日期'
-          end-placeholder='结束日期'
-          value-format='yyyy-MM-dd' />
+      <div class="navContainer" style="width: 420px">
+        <p style="width: 80px">装车时间：</p>
+        <el-date-picker v-model="loadingDate" type="daterange" size="mini" range-separator="至" start-placeholder="开始日期" end-placeholder="结束日期" value-format="yyyy-MM-dd HH:mm:ss" :default-time="['00:00:00', '23:59:59']" />
       </div>
-      <div class='navBtn'>
-        <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
-        <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
+      <div class="navBtn">
+        <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
+        <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>
       </div>
     </div>
     <el-row>
-      <el-col :span='24' style='text-align: end;font-size: 14px!important;' class='exportButton'>
-        <span @click='exportData'>导出数据</span>
+      <el-col :span="24" style="text-align: end; font-size: 14px !important" class="exportButton">
+        <span @click="exportData">导出数据</span>
       </el-col>
     </el-row>
-    <div class='content'>
-      <div class='tableContainer'>
-        <el-table
-          v-loading='tableLoad'
-          :data='TableDatas'
-          style='width: 100%'
-          border
-          stripe
-          :header-cell-style="{color:'#3B3B3B','font-size':'13px','height':'48px',background:'#E8E8E8'}"
-          :cell-style="{'color':'#7F7F7F','font-size':'13px','height':'52px',}"
-        >
-          <el-table-column label='序号' align='center' width='50px'>
-            <div slot-scope='scope'>{{ scope.$index + 1 }}</div>
+    <div class="content">
+      <div class="tableContainer">
+        <el-table v-loading="tableLoad" :data="TableDatas" style="width: 100%" border stripe :header-cell-style="{ color: '#3B3B3B', 'font-size': '13px', height: '48px', background: '#E8E8E8' }" :cell-style="{ color: '#7F7F7F', 'font-size': '13px', height: '52px' }">
+          <el-table-column label="序号" align="center" width="50px">
+            <div slot-scope="scope">{{ scope.$index + 1 }}</div>
           </el-table-column>
-          <el-table-column prop='consignorName' label='委托商' min-width='120' align='center' />
-          <el-table-column prop='batchNumber' label='批次号' min-width='160' align='center' />
-          <el-table-column prop='waybillNo' label='运单号' min-width='150' align='center' />
-          <el-table-column prop='frameNumber' label='车架号' width='150' align='center' />
-          <el-table-column prop='brandName' label='品牌' align='center' />
-          <el-table-column prop='modelName' label='型号' align='center' />
-          <el-table-column prop='transportMode' label='运输方式' align='center'
-                           :formatter='transportModeExportFormat' />
-          <el-table-column prop='departurePlace' label='起始地' min-width='150' :formatter='getStart'
-                           align='center' />
-          <el-table-column prop='departurePort' label='起始港' align='center' />
-          <el-table-column prop='arrivePort' label='目的港' align='center' />
-          <el-table-column prop='arrivePlace' label='交车地' min-width='150' :formatter='getEnd'
-                           align='center' />
-          <el-table-column prop='planDate' label='计划时间' align='center' :formatter='dateFormat' />
-          <el-table-column prop='actualPositionName' label='当前位置' min-width='150'
-                           :formatter='getActual' align='center' />
-          <el-table-column label='状态' align='center'>
-            <div slot-scope='scope'>{{ getState(scope.row.state) }}</div>
+          <el-table-column prop="consignorName" label="委托商" min-width="120" align="center" />
+          <el-table-column prop="batchNumber" label="批次号" min-width="160" align="center" />
+          <el-table-column prop="waybillNo" label="运单号" min-width="150" align="center" />
+          <el-table-column prop="frameNumber" label="车架号" width="150" align="center" />
+          <el-table-column prop="brandName" label="品牌" align="center" />
+          <el-table-column prop="modelName" label="型号" align="center" />
+          <el-table-column prop="transportMode" label="运输方式" align="center" :formatter="transportModeExportFormat" />
+          <el-table-column prop="departurePlace" label="起始地" min-width="150" :formatter="getStart" align="center" />
+          <el-table-column prop="departurePort" label="起始港" align="center" />
+          <el-table-column prop="arrivePort" label="目的港" align="center" />
+          <el-table-column prop="arrivePlace" label="交车地" min-width="150" :formatter="getEnd" align="center" />
+          <el-table-column prop="planDate" label="计划时间" align="center" :formatter="dateFormat" />
+          <el-table-column prop="actualPositionName" label="当前位置" min-width="150" :formatter="getActual" align="center" />
+          <el-table-column label="状态" align="center">
+            <div slot-scope="scope">{{ getState(scope.row.state) }}</div>
           </el-table-column>
-          <div v-for='(item, index) in brand' :key='index'>
-            <el-table-column :prop='`transport${index+1}`' :label='`运输工具${index+1}`' width='150'
-                             align='center' :formatter='formatValue' />
-            <el-table-column :prop='`transportType${index+1}`' :label='`运输方式${index+1}`' width='150'
-                             align='center' :formatter='formatValue' />
-            <el-table-column :prop='`loadingDate${index+1}`' :label='`装车时间${index+1}`' width='150'
-                             align='center' :formatter='formatValue' />
-            <el-table-column :prop='`deliveryDate${index+1}`' :label='`交车时间${index+1}`' width='150'
-                             align='center' :formatter='formatValue' />
-            <el-table-column :prop='`supplierName${index+1}`' :label='`供应商${index+1}`' width='150'
-                             align='center' :formatter='formatValue' />
-            <el-table-column :prop='`loadingPlace${index+1}`' :label='`装车地${index+1}`' width='150'
-                             align='center' :formatter='formatValue' />
-            <el-table-column :prop='`deliveryPlace${index+1}`' :label='`交车地${index+1}`' width='150'
-                             align='center' :formatter='formatValue' />
-            <el-table-column :prop='`lighterShipName${index+1}`' :label='`过驳船名${index+1}`'
-                             width='150' align='center' :formatter='formatValue' />
-            <el-table-column :prop='`changeShipName${index+1}`' :label='`转船船名${index+1}`'
-                             width='150' align='center' :formatter='formatValue' />
+          <div v-for="(item, index) in brand" :key="index">
+            <el-table-column :prop="`transport${index + 1}`" :label="`运输工具${index + 1}`" width="150" align="center" :formatter="formatValue" />
+            <el-table-column :prop="`transportType${index + 1}`" :label="`运输方式${index + 1}`" width="150" align="center" :formatter="formatValue" />
+            <el-table-column :prop="`loadingDate${index + 1}`" :label="`装车时间${index + 1}`" width="150" align="center" :formatter="formatValue" />
+            <el-table-column :prop="`deliveryDate${index + 1}`" :label="`交车时间${index + 1}`" width="150" align="center" :formatter="formatValue" />
+            <el-table-column :prop="`supplierName${index + 1}`" :label="`供应商${index + 1}`" width="150" align="center" :formatter="formatValue" />
+            <el-table-column :prop="`loadingPlace${index + 1}`" :label="`装车地${index + 1}`" width="150" align="center" :formatter="formatValue" />
+            <el-table-column :prop="`deliveryPlace${index + 1}`" :label="`交车地${index + 1}`" width="150" align="center" :formatter="formatValue" />
+            <el-table-column :prop="`lighterShipName${index + 1}`" :label="`过驳船名${index + 1}`" width="150" align="center" :formatter="formatValue" />
+            <el-table-column :prop="`changeShipName${index + 1}`" :label="`转船船名${index + 1}`" width="150" align="center" :formatter="formatValue" />
           </div>
-          <el-table-column label='操作' fixed='right' width='170' align='center'>
-            <template slot-scope='scope'>
-              <div style='align-items:center;'>
-                <el-button size='mini' class='searchBtn' type='primary'
-                           @click='detailClick(scope.row.id)'>详情
-                </el-button>
-                <el-button size='mini' type='primary' @click='routeMapClick(scope.row.id)'
-                           class='yellow-bg'>地图跟踪
-                </el-button>
+          <el-table-column label="操作" fixed="right" width="170" align="center">
+            <template slot-scope="scope">
+              <div style="align-items: center">
+                <el-button size="mini" class="searchBtn" type="primary" @click="detailClick(scope.row.id)">详情 </el-button>
+                <el-button size="mini" type="primary" @click="routeMapClick(scope.row.id)" class="yellow-bg">地图跟踪 </el-button>
               </div>
             </template>
           </el-table-column>
         </el-table>
       </div>
-      <div class='paginationContainer'>
+      <div class="paginationContainer">
         <span>共{{ total }}条</span>
-        <el-pagination
-          background
-          :page-sizes='[10, 20, 30, 40]'
-          layout='sizes,prev, pager, next,jumper'
-          :total='total'
-          @size-change='contractSizeChange'
-          @current-change='contractCurrentChange'
-          @prev-click='contractCurrentChange'
-          @next-click='contractCurrentChange'
-        />
+        <el-pagination background :page-sizes="[10, 20, 30, 40]" layout="sizes,prev, pager, next,jumper" :total="total" @size-change="contractSizeChange" @current-change="contractCurrentChange" @prev-click="contractCurrentChange" @next-click="contractCurrentChange" />
       </div>
     </div>
-    <el-dialog title='详情托运车信息' :visible.sync='detailDialogVisible' width='800px' center top='10vh'>
-      <div class='detail'>
-        <div class='baseInfo'>
-          <div class='baseInfoTitle'>
-            <div class='line' />
+    <el-dialog title="详情托运车信息" :visible.sync="detailDialogVisible" width="800px" center top="10vh">
+      <div class="detail">
+        <div class="baseInfo">
+          <div class="baseInfoTitle">
+            <div class="line" />
             <span>基础信息</span>
           </div>
-          <div class='baseInfoContent'>
-            <div class='baseInfoContentItem specialItem'>
-              <div class='specialOne'>
-                <span class='span1'>批次号：</span>
+          <div class="baseInfoContent">
+            <div class="baseInfoContentItem specialItem">
+              <div class="specialOne">
+                <span class="span1">批次号：</span>
                 <span>{{ detailData.batchNumber }}</span>
               </div>
             </div>
-            <div class='baseInfoContentItem specialItem'>
-              <div class='specialOne'>
-                <span class='span1'>运单号：</span>
+            <div class="baseInfoContentItem specialItem">
+              <div class="specialOne">
+                <span class="span1">运单号：</span>
                 <span>{{ detailData.waybillNo }}</span>
               </div>
               <div>
-                <span class='span1'>底盘号：</span>
+                <span class="span1">底盘号：</span>
                 <span>{{ detailData.frameNumber }}</span>
               </div>
             </div>
-            <div class='baseInfoContentItem specialItem'>
-              <div class='specialOne'>
-                <span class='span1'>车型：</span>
+            <div class="baseInfoContentItem specialItem">
+              <div class="specialOne">
+                <span class="span1">车型：</span>
                 <span>{{ detailData.modelName }}</span>
               </div>
               <div>
-                <span class='span1'>品牌：</span>
+                <span class="span1">品牌：</span>
                 <span>{{ detailData.brandName }}</span>
               </div>
             </div>
-            <div class='baseInfoContentItem specialItem'>
-              <div class='specialOne'>
-                <span class='span1'>起运地：</span>
+            <div class="baseInfoContentItem specialItem">
+              <div class="specialOne">
+                <span class="span1">起运地：</span>
                 <span>{{ detailData.departurePlace ? detailData.departurePlace : '-' }}</span>
               </div>
               <div>
-                <span class='span1'>交车地：</span>
+                <span class="span1">交车地：</span>
                 <span>{{ detailData.arrivePlace ? detailData.arrivePlace : '-' }}</span>
               </div>
             </div>
@@ -213,21 +188,18 @@
             </div> -->
           </div>
         </div>
-        <div class='operation'>
-          <div class='operationTitle'>
-            <div class='line' />
+        <div class="operation">
+          <div class="operationTitle">
+            <div class="line" />
             <span>运输路线</span>
           </div>
-          <div class='stepContainer'>
-            <el-steps direction='vertical' space='50px'>
-              <el-step v-for='item in detailData.objectDate' :key='item.id'>
-                <div slot='title'
-                     style='width:80%;display:flex;align-items:center;justify-content:space-between'>
-                  <span
-                    style='color:#282727;'>{{ `${item.loadingPlace} —— ${item.deliveryPlace}`
-                    }}</span>
+          <div class="stepContainer">
+            <el-steps direction="vertical" space="50px">
+              <el-step v-for="item in detailData.objectDate" :key="item.id">
+                <div slot="title" style="width: 80%; display: flex; align-items: center; justify-content: space-between">
+                  <span style="color: #282727">{{ `${item.loadingPlace} —— ${item.deliveryPlace}` }}</span>
                 </div>
-                <div slot='description' style='color:#6a6969'>
+                <div slot="description" style="color: #6a6969">
                   <span>{{ `${item.loadingDate} —— ${item.deliveryDate}` }}</span>
                 </div>
               </el-step>
@@ -236,21 +208,17 @@
         </div>
       </div>
     </el-dialog>
-    <el-dialog :title='dialogTitle' :visible.sync='dialogVisible' width='850px' center
-               :close-on-click-modal='false'>
-      <div class='company' style='height: 700px;'>
+    <el-dialog :title="dialogTitle" :visible.sync="dialogVisible" width="850px" center :close-on-click-modal="false">
+      <div class="company" style="height: 700px">
         <!-- 放地图 -->
-        <route-map :center='center' :line-arr='lineArr' v-if='dialogVisible'></route-map>
+        <route-map :center="center" :line-arr="lineArr" v-if="dialogVisible"></route-map>
       </div>
     </el-dialog>
   </div>
 </template>
 
 <script>
-  import {
-    vehicleDeployInfoCvCarList,
-    vehicleDeployInfoCvCarDetail, EntrustedTrackingGetJWtitud,
-  } from '@/service/vehiclelog';
+  import { vehicleDeployInfoCvCarList, vehicleDeployInfoCvCarDetail, EntrustedTrackingGetJWtitud } from '@/service/vehiclelog';
   import { formatDateTime, getSessionStore } from '@/config/mUtils';
   import popup from '@/components/popup';
   import routeMap from '@/components/routeMap';
@@ -299,8 +267,8 @@
             label: '其他',
           },
         ],
-        center: '',//委托车当前位置
-        lineArr: '',//委托车路线
+        center: '', //委托车当前位置
+        lineArr: '', //委托车路线
         page: 1,
         size: 10,
         total: 0,
@@ -318,12 +286,12 @@
     },
     computed: {
       getTime() {
-        return function(time) {
+        return function (time) {
           return formatDateTime(time, 'yyyy-mm-dd hh:ii:ss');
         };
       },
       getType() {
-        return function(state) {
+        return function (state) {
           switch (state) {
             case 1:
               return '委托商';
@@ -337,7 +305,7 @@
         };
       },
       getState() {
-        return function(state) {
+        return function (state) {
           switch (state) {
             case 0:
               return '待分配运输';
@@ -353,7 +321,7 @@
         };
       },
       getStyle() {
-        return (val) => {
+        return val => {
           switch (val) {
             case 0:
               return 'color:#F56C6C;';
@@ -398,29 +366,23 @@
       // 分页查询
       async _vehicleDeployInfoCvCarList() {
         this.tableLoad = true;
-        const {
-          status,
-          message,
-          data,
-        } = await vehicleDeployInfoCvCarList(
-          {
-            voyageNumber: this.voyageNumber,
-            consignorName: this.unitIpt,
-            supplierName: this.supplier,
-            batchNumber: this.batchIpt,
-            waybillNo: this.awbIpt,
-            frameNumber: this.chassisIpt,
-            brandName: this.brandIpt,
-            state: this.stateIpt,
-            shipName: this.shipName,
-            startPlanDate: this.planDate[0] ? this.planDate[0] : '',
-            endPlanDate: this.planDate[1] ? this.planDate[1] : '',
-            startLoadingDate: this.loadingDate[0] ? this.loadingDate[0] : '',
-            endLoadingDate: this.loadingDate[1] ? this.loadingDate[1] : '',
-            rows: this.size,
-            page: this.page,
-          },
-        );
+        const { status, message, data } = await vehicleDeployInfoCvCarList({
+          voyageNumber: this.voyageNumber,
+          consignorName: this.unitIpt,
+          supplierName: this.supplier,
+          batchNumber: this.batchIpt,
+          waybillNo: this.awbIpt,
+          frameNumber: this.chassisIpt,
+          brandName: this.brandIpt,
+          state: this.stateIpt,
+          shipName: this.shipName,
+          startPlanDate: this.planDate[0] ? this.planDate[0] : '',
+          endPlanDate: this.planDate[1] ? this.planDate[1] : '',
+          startLoadingDate: this.loadingDate[0] ? this.loadingDate[0] : '',
+          endLoadingDate: this.loadingDate[1] ? this.loadingDate[1] : '',
+          rows: this.size,
+          page: this.page,
+        });
         this.tableLoad = false;
         if (status !== 0) return this.$message.warning(message);
         this.TableDatas = data.data;
@@ -452,7 +414,7 @@
         this._vehicleDeployInfoCvCarList();
       },
       resetBtn() {
-        this.voyageNumber = ''
+        this.voyageNumber = '';
         this.awbIpt = '';
         this.batchIpt = '';
         this.chassisIpt = '';
@@ -493,15 +455,13 @@
             return row.departurePlace;
           }
         } else {
-          return (row.departurePlace || '');
+          return row.departurePlace || '';
         }
       },
       searchCopyFormat(value, flag) {
         console.log(value);
         // value.clipboardData.getData('Text').split('\n')
-        let splitArr = value.clipboardData.getData('Text')
-          .replace(/\s/g, ',')
-          .split(',');
+        let splitArr = value.clipboardData.getData('Text').replace(/\s/g, ',').split(',');
         splitArr = splitArr.filter(item => item);
         console.log(splitArr);
         splitArr = splitArr[splitArr.length - 1] === '' ? splitArr.slice(0, splitArr.length - 1) : splitArr;
@@ -525,7 +485,7 @@
             return row.arrivePlace;
           }
         } else {
-          return (row.arrivePlace || '');
+          return row.arrivePlace || '';
         }
       },
       getActual(row) {
@@ -539,8 +499,7 @@
   };
 </script>
 
-
-<style lang='scss' scoped>
+<style lang="scss" scoped>
   .mainContainer {
     width: 100%;
     padding: 20px 15px 0 25px;
@@ -693,11 +652,11 @@
 
           ::v-deep {
             .el-step__description.is-finish {
-              color: #C0C4CC;
+              color: #c0c4cc;
             }
 
             .el-step__description {
-              color: #C0C4CC;
+              color: #c0c4cc;
             }
 
             //.is-process{
@@ -707,7 +666,8 @@
         }
 
         ::v-deep {
-          .el-table td, .el-table th {
+          .el-table td,
+          .el-table th {
             padding: 0;
           }
 
@@ -763,7 +723,7 @@
     .el-dialog__title {
       line-height: 24px;
       font-size: 14px;
-      color: #FFFFFF;
+      color: #ffffff;
     }
 
     .el-dialog__headerbtn {
