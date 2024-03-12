@@ -33,35 +33,27 @@
     },
     methods: {
       async onClickSure() {
-        // console.log(this.multipleSelection);
-        // console.log(this.multipleSelection.map(row => row.id).join(','));
         const { status, message } = await repeal({ id: this.multipleSelection.map(row => row.id).join(',') });
         if (status !== 0) return this.$message.warning(message);
         this.$message.success(message);
         this.$emit('closeCancelDialog')
       },
       handleSelect(val) {
-        // console.log(val);
         this.multipleSelection = val;
       },
       handleSelectAll(val) {
-        // console.log(val);
         this.multipleSelection = val;
       },
       handleSizeChange(val) {
-        // console.log(val);
         this.pageSize = val;
         this.showData();
       },
       async handleCurrentChange(val) {
-        // console.log(val);
         this.currentPage = val;
-
         this.showData();
       },
       async showData() {
         const res = await getPushList({ id: this.summaryId, page: this.currentPage, rows: this.pageSize });
-        // console.log(res);
         this.tableData = res.data.records;
         this.total = res.data.total;
       },
