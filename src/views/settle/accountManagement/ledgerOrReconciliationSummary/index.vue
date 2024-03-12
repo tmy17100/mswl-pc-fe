@@ -31,13 +31,9 @@
         </el-form-item>
         <div class="navContainer" style="width: 400px">
           <p>提交日期：</p>
-          <el-date-picker
-            v-model="dealersIpt[0]"  size="mini" style="width: 150px" value-format="yyyy-MM-dd"
-            @change="dateChange2" type="date" placeholder="开始日期" />
+          <el-date-picker v-model="dealersIpt[0]" size="mini" style="width: 150px" value-format="yyyy-MM-dd" @change="dateChange2" type="date" placeholder="开始日期" />
           <span style="display: inline-block; width: 15px; text-align: center; font-size: 18px">-</span>
-          <el-date-picker
-            v-model="dealersIpt[1]"   size="mini" style="width: 150px"
-            value-format="yyyy-MM-dd" @change="dateChange2" type="date" placeholder="结束日期" />
+          <el-date-picker v-model="dealersIpt[1]" size="mini" style="width: 150px" value-format="yyyy-MM-dd" @change="dateChange2" type="date" placeholder="结束日期" />
         </div>
         <el-form-item>
           <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
@@ -81,6 +77,7 @@
           </el-table-column>
           <el-table-column label="操作" align="center">
             <template slot-scope="scope">
+              <el-button size="mini" class="searchBtn btns" type="primary" @click="btnClick('cancel', scope.row)">作废</el-button>
               <el-button size="mini" class="searchBtn btns" type="primary" @click="btnClick('info', scope.row)">明细 </el-button>
               <el-button size="mini" class="searchBtn btns" type="primary" @click="btnClick('edit', scope.row)">编辑 </el-button>
               <el-button size="mini" class="searchBtn btns" type="primary" @click="btnClick('delete', scope.row)">删除 </el-button>
@@ -109,12 +106,17 @@
         <el-button size="medium" class="searchBtn" :loading="buttonLoading" @click="dialogSubmit">确 定</el-button>
       </div>
     </el-dialog>
+    <!-- 作废选择弹窗 -->
+    <el-dialog :visible.sync="dialogVisibleCancel" title="作废数据" :close-on-click-modal="false" @close="dialogCloseCancel" :destroy-on-close="true" width="50%">
+      <Cancel ref="cancelRef" :summaryId="activeSummaryId" @closeCancelDialog="closeCancelDialog" />
+    </el-dialog>
   </div>
 </template>
 
 <script>
   import { deleteTheLedgerCode, editTheLedgerCode, pageSbmCountList, pushOne, deleteAccount, detele2 } from '@/service/account';
   import Info from './components/info.vue';
+  import Cancel from './components/cancel.vue';
   import ImportStatement from '@/views/settle/entrust/components/import-statement.vue';
   import { getSessionStore } from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
@@ -122,9 +124,10 @@
 
   export default {
     name: 'ledgerOrReconciliationSummary',
-    components: { ImportStatement, Info },
+    components: { ImportStatement, Info, Cancel },
     data() {
       return {
+        activeSummaryId: '',
         activeId: '',
         loadingPush: false,
         searchForm: {
@@ -133,12 +136,12 @@
           ledgerNumber: '',
           title: '',
           submitType: '',
-          createBy : '',
+          createBy: '',
           page: 1,
           rows: 10,
           isSend: '',
-          createStartDate:'',
-          createEndDate:  '',
+          createStartDate: '',
+          createEndDate: '',
         },
         dealersIpt: ['', ''], // 交车日期
         plateOption: [
@@ -207,6 +210,7 @@
         },
         total: 0,
         dialogVisible: false,
+        dialogVisibleCancel: false,
         dialogTitle: '',
         buttonLoading: false,
         from: {
@@ -275,7 +279,7 @@
           case 'push':
             // this.activeId = row.id;
             this.tableLoading = true;
-            const res = await pushOne({ id: row.id ,plate: row.plate});
+            const res = await pushOne({ id: row.id, plate: row.plate });
             console.log(res);
             setTimeout(() => {
               if (res.status == 0) {
@@ -296,13 +300,20 @@
             }, 100);
 
             break;
+          case 'cancel':
+            // console.log('作废');
+            this.activeSummaryId = row.id;
+            this.dialogVisibleCancel = true;
+            this.$nextTick(() => {
+              this.$refs.cancelRef.showData();
+            })
         }
       },
       // 查询
       searchBtn() {
         this.searchForm.page = 1;
-        this.searchForm.createStartDate= this.dealersIpt ? this.dealersIpt[0] || '' : '';
-        this.searchForm.createEndDate=this.dealersIpt ? this.dealersIpt[1] || '' : '';
+        this.searchForm.createStartDate = this.dealersIpt ? this.dealersIpt[0] || '' : '';
+        this.searchForm.createEndDate = this.dealersIpt ? this.dealersIpt[1] || '' : '';
         this.getTableData();
       },
       // 重置
@@ -346,6 +357,13 @@
         this.from = this.$options.data().from;
         this.$refs.form.clearValidate();
       },
+      dialogCloseCancel() {
+        this.$refs.cancelRef.closeSelected();
+        // this.dialogCloseCancel = false;
+      },
+      closeCancelDialog() {
+        this.dialogVisibleCancel = false;
+      },
       dialogSubmit() {
         this.$refs.form.validate(async valid => {
           if (valid) {
@@ -381,7 +399,7 @@
             const res = await detele2({ id: row.id, ledgerNumber: row.ledgerNumber });
             status = res.status;
             message = res.message;
-          }else if (row.plate == '3') {
+          } else if (row.plate == '3') {
             const res = await deleteAccount({ id: row.id });
             status = res.status;
             message = res.message;

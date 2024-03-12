@@ -43,4 +43,7 @@ export const
     deleteAccount = data => fetch('/platform/otherCost/standingBook/deleteAccount', data, 'POST'),
     detele2 = data => fetch('/platform/settlement/portAndWarehouse/accountCollect/detele', data, 'POST'),
     // 台账管理 价格刷新
-    getPriceRefresh = data => fetch('/platform/settlement/account/updateSettlementAccount', data, 'POST');
+    getPriceRefresh = data => fetch('/platform/settlement/account/updateSettlementAccount', data, 'POST'),
+    // 作废
+    getPushList = data => fetch('/platform/settlement/accountCollect/summary/getPush', data, 'GET'),
+    repeal = data => fetch('/platform/settlement/accountCollect/summary/repeal', data, 'POST');
