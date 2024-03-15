@@ -32,7 +32,7 @@
                           value-format='yyyy-MM-dd' @change='dateChange' type='date'
                           placeholder='结束日期' />
         </el-form-item>
-        <el-form-item label='是否导入：'>
+        <el-form-item label='是否导入：' v-if="false">
           <el-select v-model='searchForm.isImport' clearable filterable size='mini'
                      placeholder='请选择状态'>
             <el-option :label='"匹配"' :value='0' />
@@ -155,7 +155,7 @@
           modelName: '',
           startDateExport: '',
           endDateExport: '',
-          isImport: 0,
+          isImport: 1,
           page: 1,
           rows: 10,
         },

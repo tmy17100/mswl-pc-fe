@@ -154,7 +154,7 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
     income2 = r => require.ensure([], () => r(require('./views/financial/financ/income.vue')), 'income2'),
     expend = r => require.ensure([], () => r(require('./views/financial/financ/expend.vue')), 'expend'),
     handling2 = r => require.ensure([], () => r(require('./views/financial/payment/handling.vue')), 'handling2'),
-    consignorSpecialPrice = r => require.ensure([], () => r(require('./views/financial/consignorSpecialPrice/index')), 'consignorSpecialPrice'),
+    consignorSpecialPrice = r => require.ensure([], () => r(require('./views/financial/consignorSpecialPrice/index.vue')), 'consignorSpecialPrice'),
     supplierSpecialPrice = r => require.ensure([], () => r(require('./views/financial/supplierSpecialPrice/index')), 'supplierSpecialPrice'),
     commercialCarPrice = r => require.ensure([], () => r(require('./views/financial/commercialCarPrice/index')), 'commercialCarPrice'),
     reconciliationDetails = r => require.ensure([], () => r(require('./views/financial/reconciliationDetails/index')), 'reconciliationDetails'),
