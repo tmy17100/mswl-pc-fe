@@ -64,6 +64,24 @@ export const addPlan = (data) => fetch('/platform/summarize/all/add', data, 'POS
 export const updatePlan = (data) => fetch('/platform/summarize/all/update', data, 'POST');
 //删除
 export const deletePlan = (ids) => fetch(`/platform/summarize/all/deleteMore/${ids}`, {}, 'POST');
+//详情-新增多个
+export const addColumnMore = (data) => fetch('/platform/summarize/all/addColumnMore', data, 'POST');
+//详情-修改回显
+export const getComment = (data) => fetch('/platform/summarize/all/getComment', data, 'GET');
+//详情-修改
+export const updateColumn = (data) => fetch('/platform/summarize/all/updateColumn', data, 'POST');
+//详情-修改-新增一个
+export const addColumn = (data) => fetch('/platform/summarize/all/addColumn', data, 'POST');
+//详情-修改-删除
+export const delColumn = (data) => fetch('/platform/summarize/all/delColumn', data, 'POST');
+//详情-获取表格数据
+export const getTableDatas = (data) => fetch('/platform/summarize/all/getData', data, 'GET');
+//详情-删除
+export const delData = (data) => fetch('/platform/summarize/all/delData', data, 'POST');
+//详情-保存
+export const saveData = (data) => fetch('/platform/summarize/all/saveData', data, 'POST');
+//详情-修改
+export const updateTableData = (data) => fetch('/platform/summarize/all/updateData', data, 'POST');
 
 
 /**

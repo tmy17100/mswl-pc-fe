@@ -961,7 +961,7 @@ export default {
       this.$parent.shippingfeesettlement();
     },
     download() {
-      window.location.href = '../../public/file/委托商托运费导入模板.xlsx';
+      window.location.href = '/file/委托商托运费导入模板.xlsx';
     },
   },
   watch: {

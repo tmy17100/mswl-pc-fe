@@ -27,6 +27,8 @@
         <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
         <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>
         <el-button size="small" type="primary" @click="addBtn">新增</el-button>
+        <el-button size="mini" type="danger" @click="disableBtn">批量删除</el-button>
+
       </div>
     </div>
 <!--    <el-row>-->
@@ -38,11 +40,11 @@
 <!--    </el-row>-->
     <div class="content">
       <div class="tableContainer">
-        <el-table v-loading="tableLoad" :data="TableDatas" style="width: 100%"
+        <el-table v-loading="tableLoad" :data="TableDatas" style="width: 100%" ref="registerTable"
                   border  :header-cell-style="{ color: '#3B3B3B', 'font-size': '13px', height: '48px', background: '#E8E8E8' }"
                   :cell-style="{ color: '#7F7F7F', 'font-size': '13px', height: '52px' }"
                   @selection-change='selectionDataChange'
-                  :row-style="rowStyle">
+                  :row-style="rowStyle" >
           <el-table-column type='selection' align='center' width='50' />
           <el-table-column label="序号" align="center" type="index" width="50px" />
           <el-table-column prop="title" label="标题" align="center" />
@@ -50,7 +52,7 @@
           <el-table-column label="操作" width="300" align="center">
             <template slot-scope="scope">
               <div style="display: flex; align-items: center; padding-left: 10px">
-                <el-button size="mini" class="searchBtn" type="primary" @click="detailClick(scope.row.id)">详情</el-button>
+                <el-button size="mini" class="searchBtn" type="primary" @click="detailClick(scope.row)">详情</el-button>
 <!--                <el-button size="mini" type="primary" @click="changeClick(scope.row)" class="yellow-bg">修改</el-button>-->
                 <el-button size="mini" type="danger" @click="disableClick(scope.row.id)">删除</el-button>
                 <el-button size="mini" class="yellow-bg" @click="updateClick(scope.row)">修改标题 </el-button>
@@ -156,15 +158,16 @@
     </el-dialog>
   </div>
   <!-- 测试1 YearTotalPlanTable -->
-  <year-total-plan-table-vue @changePage="changePage" v-else />
+  <year-total-plan-table-vue ref="yearRef" :rowData="selectedDatas"  @changePage="changePage" v-else />
   <!-- 测试2 -->
 </template>
 
 <script>
-import {addPlan, updatePlan, getPlanPageList, deletePlan} from '@/service/vehiclelog';
+import {addPlan, updatePlan, getPlanPageList, deletePlan, getComment} from '@/service/vehiclelog';
   import { formatDateTime } from '@/config/mUtils';
   import YearTotalPlanTableVue from '@/components/YearTotalPlanTable.vue';
 import {update} from "@/service/basicfile";
+import {portWarehouseConsignorPriceSettingDelete} from "@/service/warehouse";
 
   export default {
     components: {
@@ -232,6 +235,7 @@ import {update} from "@/service/basicfile";
         detailData: {},
         detailTitle: '',
         operationData: [],
+        selectedDatas:{}
       };
     },
     computed: {
@@ -335,6 +339,34 @@ import {update} from "@/service/basicfile";
         // if (res.status !== 0) return this.$message.error(res.message);
         // this.brandOption = res.data;
       },
+      //批量删除
+      disableBtn(){
+        if (this.selectedData.length > 0) {
+          this.$confirm('确认删除当前选中数据？', '提示', {
+            confirmButtonText: '确定',
+            cancelButtonText: '取消',
+            type: 'warning',
+          }).then(async () => {
+            this.tableLoad = true;
+            const ids = this.selectedData.map(item => item.id).join(',');
+            const { status, message } = await deletePlan(ids);
+            if (status !== 0) {
+              this.$message.warning(message);
+              this.tableLoad = false;
+              return;
+            }
+            this.$message.success(message);
+            this.$refs.registerTable.clearSelection();
+            this.selectedData = [];
+            await this._planPageList();
+          });
+        } else {
+          this.$message({
+            message: '请先选择数据！',
+            type: 'warning',
+          });
+        }
+      },
       //修改标题
       updateClick(row){
         this.planData.createBy = row.createBy
@@ -362,9 +394,9 @@ import {update} from "@/service/basicfile";
           .catch(() => {});
       },
       //详情
-      async detailClick(id) {
+      async detailClick(row) {
         this.pageState = 2;
-
+        this.selectedDatas = row
         // this.detailDialogVisible = true;
         // this.detailTitle = this.planType === 1 ? '年计划详情' : '月计划详情';
         // const res = await planDetail(id);
