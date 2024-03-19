@@ -15,6 +15,16 @@
           <span style='display:inline-block;width:15px;text-align:center;font-size:18px'>-</span>
           <el-input v-model='searchForm.endYears' type='number' size='mini' placeholder='请输入年月' />
         </el-form-item>
+        <el-form-item label='锁定人：'>
+          <el-input v-model='searchForm.lockName' type='number' size='mini' placeholder='请输入锁定人' />
+        </el-form-item>
+        <el-form-item label='锁定状态：'>
+          <el-select v-model="searchForm.lockingType" size="mini" filterable style="width: 150px" placeholder="请选择锁定状态">
+            <el-option label="全部" value="" />
+            <el-option label="未锁定" value="0" />
+            <el-option label="锁定" value="1" />
+          </el-select>
+        </el-form-item>
         <el-form-item>
           <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
           <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
@@ -48,7 +58,7 @@
           <el-table-column prop='years' label='年月' align='center' min-width='180px' />
           <el-table-column prop='total' label='总数量' align='center' min-width='150px' />
           <el-table-column prop='totalAmount' label='总金额' align='center' min-width='180px' />
-          <el-table-column p label='审核状态' align='center' min-width='180px'>
+          <el-table-column label='审核状态' align='center' min-width='180px'>
             <template slot-scope='scope'>
               {{ getType(scope.row.auditStatus) }}
             </template>
@@ -58,6 +68,7 @@
               {{ scope.row.lockingType ? '锁定' : '未锁定' }}
             </template>
           </el-table-column>
+          <el-table-column prop='lockName' label='锁定人' align='center' min-width='180px' />
           <el-table-column label='操作' width='220' align='center' fixed='right'>
             <template slot-scope='scope'>
               <el-button size='mini' type='primary' @click='btnClick("info",scope.row)'>详情
@@ -110,6 +121,8 @@
         searchForm: {
           startYears: '',
           endYears: '',
+          lockName: '',
+          lockingType: '',
           seeType: 0,
           page: 1,
           rows: 10,
@@ -124,7 +137,19 @@
           'background': '#E8E8E8',
         },
         total: 0,
-        lineOption: [],
+        lineOption: [
+          {
+          label: '全部',
+          value: '',
+        },
+          {
+          label: '未锁定',
+          value: '0',
+        },
+          {
+          label: '锁定',
+          value: '1',
+        }],
         pageLoading: false,
         checkTableData: [],
         commercialCarPlanFormKey: 888,
