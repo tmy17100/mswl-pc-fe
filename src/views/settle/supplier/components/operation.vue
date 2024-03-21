@@ -1003,7 +1003,8 @@ export default {
     //   this.ledgerVisible = true;
     // },
     download(flag) {
-      flag ? window.location.href = '/file/港口对账模板.xlsx' : window.location.href = '/file/供应商导入模板（含结算方式）.xlsx';
+      // flag ? window.location.href = '/file/港口对账模板.xlsx' : window.location.href = '/file/供应商导入模板（含结算方式）.xlsx';
+      flag ? window.location.href = '/file/港口对账模板.xlsx' : window.location.href = '/file/供应商港口操作费导入模板.xls';
     },
     changeImportLoading(flag) {
       this.importLoading = flag;
