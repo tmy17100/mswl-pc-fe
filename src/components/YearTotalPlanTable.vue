@@ -41,10 +41,6 @@
     <el-page-header title="" @back="goBack" content="计划表" style="margin: 10px 0">
       <template #content>
         <div>
-          <div class="tabs">
-            <div @click="typeFun(0)" class="left" :class="{ active: planType === 0 }">上水小计</div>
-            <div @click="typeFun(1)" class="right" :class="{ active: planType === 1 }">下水小计</div>
-          </div>
           <div class="Btn">
             <el-button type="primary" size="mini" @click="handleChangeActiveState"  v-if="!tableActiveState">编辑</el-button>
             <el-button type="success" size="mini" @click="handleChangeActiveState" v-if="tableActiveState">取消编辑</el-button>
@@ -57,7 +53,7 @@
         </div>
       </template>
     </el-page-header>
-    <el-table :data="tableData" :span-method="arraySpanMethod" style="width: 100%" size="small" ref="tableData">
+    <el-table :data="tableData" :span-method="arraySpanMethod" v-if="showTable" style="width: 100%" size="small" ref="tableData">
       <el-table-column :label="tableTitle" header-align="center">
         <template #header>
 <!--          <el-input v-model="tableTitle" v-if="tableActiveState" size="mini"></el-input>-->
@@ -67,7 +63,7 @@
           <el-table-column label="序号" type="index" header-align="center" align="center" width="100"></el-table-column>
           <el-table-column label="航线" header-align="center" prop="route" align="center">
             <template slot-scope="scope">
-              <el-input v-model="scope.row.route" v-if="scope.row.inputShow && scope.$index === activeRowIndex && tableActiveState && scope.$index != tableData.length - 1 && scope.$index != tableData.length - 2" size="mini"></el-input>
+              <el-input v-model="scope.row.route" v-if="scope.row.inputShow && scope.$index === activeRowIndex || tableActiveState && scope.$index != tableData.length - 1 && scope.$index != tableData.length - 2" size="mini"></el-input>
               <span v-else>{{ getFormattedRoute(scope.row)}}</span>
             </template>
           </el-table-column>
@@ -77,7 +73,7 @@
           <el-table-column :label="index + 1 + ''" header-align="center" v-for="(item, index) in brandHeaders">
             <el-table-column :label="item.name" header-align="center" :prop="item.prop" align="center">
               <template slot-scope="scope">
-                <el-input v-model="scope.row[item.prop]" @input="handleInputPlan($event, scope, item.prop)" v-if="scope.row.inputShow && scope.$index === activeRowIndex &&tableActiveState && scope.$index != tableData.length - 1 && scope.$index != tableData.length - 2" size="mini"></el-input>
+                <el-input v-model="scope.row[item.prop]" @input="handleInputPlan($event, scope, item.prop)" v-if="scope.row.inputShow && scope.$index === activeRowIndex ||tableActiveState && scope.$index != tableData.length - 1 && scope.$index != tableData.length - 2" size="mini"></el-input>
                 <span v-else>{{ scope.row[item.prop] }}</span>
               </template>
             </el-table-column>
@@ -85,7 +81,7 @@
         </el-table-column>
         <el-table-column label="备注" prop="notes" header-align="center" align="center">
           <template slot-scope="scope">
-            <el-input v-model="scope.row.notes" v-if="scope.row.inputShow && scope.$index === activeRowIndex && tableActiveState && scope.$index != tableData.length - 1 && scope.$index != tableData.length - 2" size="mini"></el-input>
+            <el-input v-model="scope.row.notes" v-if="scope.row.inputShow && scope.$index === activeRowIndex || tableActiveState && scope.$index != tableData.length - 1 && scope.$index != tableData.length - 2" size="mini"></el-input>
             <span v-else>{{ scope.row.notes }}</span>
           </template>
         </el-table-column>
@@ -141,10 +137,10 @@ import {
   export default {
     props: {
       rowData: Object,
+      tableName: String,
+      fieldName: String,
       default: () => {
         return {
-          launchedName: 'launchedName',
-          upstreamName: 'upstreamName',
           title: 'title'
         };
       },
@@ -171,9 +167,10 @@ import {
         localBrandHeaders: [{ name: '', prop: '' }],
         tableData: [
           { route: '', number: '', notes: '' },
-          { route: '上水小计', number: '', caft: '', calk: '', notes: '' },
+          { route: '下水小计', number: '', caft: '', calk: '', notes: '' },
           { route: '品牌占比', number: '', caft: '', calk: '', notes: '' },
         ],
+        showTable: false,
         tableActiveState: false,
         inputShow: false,
         btnState: false,
@@ -191,8 +188,6 @@ import {
         isShow: false,
         brandNames: '',
         brandIds: '',
-        launchedName: this.rowData.launchedName,
-        upstreamName: this.rowData.upstreamName,
         title: this.rowData.title,
         dataSource: ''
       };
@@ -213,7 +208,7 @@ import {
       async getType() {
         this.importLoading = true
         const obj = {
-          tableName: this.planType === 0 ? this.upstreamName : this.launchedName
+          tableName: this.$props.tableName
         }
         const res = await getComment(obj)
         if (res.status == -1) return this.$message.warning(res.message);
@@ -230,7 +225,7 @@ import {
         this.tableLoading = true
         const datas = []
         this.tableData.forEach(item => {
-          if (item.route !== '上水小计' && item.route !== '品牌占比') {
+          if (item.route !== '上水小计' && item.route !== '下水小计' && item.route !== '品牌占比') {
             const data = {
               route: item.route,
               create_bz: item.notes,
@@ -242,7 +237,7 @@ import {
             datas.push(data);
           }
         });
-        const res = await saveData({datas, tableName: this.planType === 0 ? this.upstreamName : this.launchedName})
+        const res = await saveData({datas, tableName: this.$props.tableName})
         if (res.status !== -1) return this.$message.warning(res.message);
         this.$message.success(res.message);
         this.tableLoading = false
@@ -253,20 +248,21 @@ import {
       async getTableData() {
         this.tableLoading = true
         const obj = {
-          tableName: this.planType === 0 ? this.upstreamName : this.launchedName
+          tableName: this.$props.tableName
         }
         const res = await getTableDatas(obj)
         if (res.status == -1) return this.$message.warning(res.message);
-
         if(res.data.length > 0){
-          this.tableData = res.data.concat(this.tableData.slice(-2)).map(item=>{
-            item.notes = item.create_bz
-            return item
-          })
+          const data = res.data.map(item=>({
+            'notes': item.create_bz,
+            ...item
+          }))
+          this.tableData = data.concat(this.tableData.slice(-2))
         }
         setTimeout(()=>{
           this.countTotals()
           this.tableLoading = false
+          this.showTable = true
         },1000)
       },
       getBrandNames(val){
@@ -276,8 +272,8 @@ import {
         this.brandIds = val
       },
       getFormattedRoute(row) {
-        if (row.route === '上水小计' || row.route === '下水小计') {
-          return this.planType === 0 ? '上水小计' : '下水小计';
+        if (row.route === '下水小计' || row.route === '上水小计') {
+          return this.$props.fieldName === 'launchedName'  ? '下水小计' : '上水小计';
         }
         return row.route;
       },
@@ -325,7 +321,7 @@ import {
          this.drawer = true
        })
         const obj = {
-          tableName: this.planType === 0 ? this.upstreamName : this.launchedName
+          tableName: this.$props.tableName
         }
         const res =  await getComment(obj)
        if (res.status == -1) return this.$message.warning(res.message);
@@ -378,7 +374,7 @@ import {
             const { status, message } = await delColumn({
               comment: item.name,
               column: item.prop,
-              tableName:this.planType === 0 ? this.upstreamName : this.launchedName
+              tableName:this.$props.tableName
             });
             if (status !== -1) return this.$message.warning(message);
             this.$message.success(message);
@@ -396,7 +392,7 @@ import {
           this.localBrandHeaders.forEach(item =>{
             const comment = item.name
             const column = item.prop
-            columnDtos.push({comment, column,tableName:this.planType === 0 ? this.upstreamName : this.launchedName})
+            columnDtos.push({comment, column,tableName:this.$props.tableName})
           })
           const {
             status,
@@ -414,7 +410,7 @@ import {
           } = await addColumn({
             comment: this.brandNames,
             column: this.brandIds,
-            tableName:this.planType === 0 ? this.upstreamName : this.launchedName
+            tableName:this.$props.tableName
           });
           if (status !== -1) return this.$message.warning(message);
           this.$message.success(message);
@@ -430,7 +426,7 @@ import {
           this.localBrandHeaders.forEach((item) => {
             const comment = item.name
             const column = item.prop
-            columnDtos.push({comment, column,tableName:this.planType === 0 ? this.upstreamName : this.launchedName})
+            columnDtos.push({comment, column,tableName:this.$props.tableName})
           })
           this.loading = false
           const res = await addColumnMore(columnDtos)
@@ -455,7 +451,7 @@ import {
           id.push(parseInt(scope.row.id))
           this.tableLoading = true
           const {status, message} = await delData({
-            tableName: this.planType === 0 ? this.upstreamName : this.launchedName,
+            tableName: this.$props.tableName,
             id
           });
           if (status !== -1) return this.$message.warning(message);
@@ -507,7 +503,7 @@ import {
         const dataSource = Object.assign({}, ...datas)
         const res = await updateTableData({
           dataSource,
-          tableName: this.planType === 0 ? this.upstreamName : this.launchedName
+          tableName: this.$props.tableName
         })
         if (res.status !== -1) return this.$message.warning(res.message);
         this.$message.success(res.message);

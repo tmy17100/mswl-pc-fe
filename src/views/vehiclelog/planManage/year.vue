@@ -157,8 +157,16 @@
       </div>
     </el-dialog>
   </div>
+  <div v-else>
+    <div class="btn">
+      <el-button @click="typeYearFun('launchedName')">下水小计</el-button>
+      <el-button @click="typeYearFun('upstreamName')">上水小计</el-button>
+    </div>
+    <div >
+      <year-total-plan-table-vue v-if="showYearTable" ref="yearRef" :tableName="tableName" :fieldName="fieldName" :rowData="selectedDatas"  @changePage="changePage"  />
+    </div>
+  </div>
   <!-- 测试1 YearTotalPlanTable -->
-  <year-total-plan-table-vue ref="yearRef" :rowData="selectedDatas"  @changePage="changePage" v-else />
   <!-- 测试2 -->
 </template>
 
@@ -188,10 +196,11 @@ import {portWarehouseConsignorPriceSettingDelete} from "@/service/warehouse";
         callback();
       };
       return {
+        showYearTable: true,
         pageState: 1,
         tableLoading: false,
         title: '',
-        planType: 2,
+        planType: 0,
         yearIpt: '',
         yearIpt2: '',
         stateIpt: '',
@@ -235,7 +244,9 @@ import {portWarehouseConsignorPriceSettingDelete} from "@/service/warehouse";
         detailData: {},
         detailTitle: '',
         operationData: [],
-        selectedDatas:{}
+        selectedDatas:{},
+        tableName: 'launchedName',
+        fieldName: 'launchedName'
       };
     },
     computed: {
@@ -283,6 +294,14 @@ import {portWarehouseConsignorPriceSettingDelete} from "@/service/warehouse";
       update,
       changePage(type) {
         this.pageState = type;
+      },
+      typeYearFun(type){
+        this.tableName = this.selectedDatas[type]
+        this.fieldName = type
+        this.showYearTable = false
+        setTimeout(()=>{
+          this.showYearTable = true
+        })
       },
       btnClick(type) {},
       selectionDataChange(selection) {
@@ -397,6 +416,7 @@ import {portWarehouseConsignorPriceSettingDelete} from "@/service/warehouse";
       async detailClick(row) {
         this.pageState = 2;
         this.selectedDatas = row
+        this.tableName = this.selectedDatas['launchedName']
         // this.detailDialogVisible = true;
         // this.detailTitle = this.planType === 1 ? '年计划详情' : '月计划详情';
         // const res = await planDetail(id);
@@ -691,6 +711,40 @@ import {portWarehouseConsignorPriceSettingDelete} from "@/service/warehouse";
       .el-dialog__body {
         padding: 0;
       }
+    }
+  }
+  .tabs {
+    float: left;
+    margin-left: 20px;
+    margin-top: 2px;
+    display: flex;
+    justify-content: space-between;
+    width: 245px;
+    margin-bottom: 20px;
+    div {
+      //background: #ccc;
+      width: 120px;
+      height: 30px;
+      line-height: 30px;
+      color: #48599e;
+      text-align: center;
+      font-size: 13px;
+      cursor: pointer;
+      border: 1px solid #48599e;
+      font-weight: 700;
+      transition: all 0.3s;
+    }
+    .left {
+      border-top-left-radius: 10px;
+      border-bottom-left-radius: 10px;
+    }
+    .right {
+      border-top-right-radius: 10px;
+      border-bottom-right-radius: 10px;
+    }
+    .active {
+      background: #48599e;
+      color: #fff;
     }
   }
 </style>
