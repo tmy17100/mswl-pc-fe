@@ -821,7 +821,7 @@
       exportData() {
         let token = getSessionStore('token');
         this.loading = true;
-        fetch(`${baseUrl}/platform/settlement/account/exportXls1?access_token=${token}`, {
+        fetch(`${baseUrl}/platform/settlement/account/exportXls?access_token=${token}`, {
           method: 'POST',
           body: JSON.stringify({
             // waybillNo: this.searchForm.waybillNo,
