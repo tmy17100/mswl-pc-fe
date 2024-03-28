@@ -33,6 +33,8 @@ export const addAuditHierarchy = data => fetch(`/platform/sys/auditHierarchy/add
 export const deleteAuditHierarchy = data => fetch(`/platform/sys/auditHierarchy/delete?auditType=${data}`, {}, 'POST');
 // 获取审核人员
 export const getEmployee = data => fetch(`/platform/sys/auditorConfig/selectUser?hierarchyId=${data}`, {}, 'GET');
+export const getEmployee2 = data => fetch(`/platform/sys/auditorConfig/selectUser2?hierarchyId=${data}`, {}, 'GET');
+
 // 新增审核人员
 export const addEmployee = data => fetch(`/platform/sys/auditorConfig/add${data}`, {}, 'POST');
 // 删除审核人员
