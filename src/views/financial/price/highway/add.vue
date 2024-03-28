@@ -1,63 +1,42 @@
 <template>
-  <div class='list-add'>
+  <div class="list-add">
     <!-- 添加弹框 -->
-    <div class='add'>
-      <div class='baseInfo'>
-        <div class='baseInfoContent'>
-          <el-form
-            :model='modifyData'
-            label-width='120px'
-            label-position='right'
-            :rules='rules'
-            ref='ruleForm'
-            class='demo-ruleForm'>
+    <div class="add">
+      <div class="baseInfo">
+        <div class="baseInfoContent">
+          <el-form :model="modifyData" label-width="120px" label-position="right" :rules="rules" ref="ruleForm" class="demo-ruleForm">
             <!-- v-loading="loading" -->
-            <div-border label='基础信息' prop='plan' v-if='editType === 0'>
-              <el-form-item label='运输方式：' prop='clause' style='margin-top: 15px'>
-                <el-radio-group v-model='modifyData.clause' @change='clauseChange'>
-                  <el-radio label='1'>公路</el-radio>
-                  <el-radio label='2'>水路</el-radio>
+            <div-border label="基础信息" prop="plan" v-if="editType === 0">
+              <el-form-item label="运输方式：" prop="clause" style="margin-top: 15px">
+                <el-radio-group v-model="modifyData.clause" @change="clauseChange">
+                  <el-radio label="1">公路</el-radio>
+                  <el-radio label="2">水路</el-radio>
                 </el-radio-group>
               </el-form-item>
               <el-row>
-                <el-col :span='24'>
-                  <el-form-item label='线路选择：' prop='line'>
-                    <el-select v-model='modifyData.line' filterable style='width:100%' size='small'
-                               placeholder='请选择线路' value-key='id'>
-                      <el-option v-for='(item) in lineOption' :key='item.id' :label='item.line_name'
-                                 :value='item'></el-option>
+                <el-col :span="24">
+                  <el-form-item label="线路选择：" prop="line">
+                    <el-select v-model="modifyData.line" filterable style="width: 100%" size="small" placeholder="请选择线路" value-key="id">
+                      <el-option v-for="item in lineOption" :key="item.id" :label="item.line_name" :value="item"></el-option>
                     </el-select>
-                    <div v-if="modifyData.line.line_name && modifyData.line.line_name!=''">
-                      <el-row
-                        style='color: rgb(153, 153, 153);font-size: 12px;line-height: 18px;margin-bottom: 3px;'>
-                        <el-col v-if='!modifyData.line.departure_port_id' :span='24'>
-                          起始地：{{ modifyData.line.start_address_name }}
-                        </el-col>
-                        <el-col v-else :span='24'>
-                          起始地：{{ modifyData.line.start_address_name
-                          }}【{{ modifyData.line.departure_port }}】
-                        </el-col>
+                    <div v-if="modifyData.line.line_name && modifyData.line.line_name != ''">
+                      <el-row style="color: rgb(153, 153, 153); font-size: 12px; line-height: 18px; margin-bottom: 3px">
+                        <el-col v-if="!modifyData.line.departure_port_id" :span="24"> 起始地：{{ modifyData.line.start_address_name }} </el-col>
+                        <el-col v-else :span="24"> 起始地：{{ modifyData.line.start_address_name }}【{{ modifyData.line.departure_port }}】 </el-col>
                       </el-row>
-                      <el-row style='color: rgb(153, 153, 153);font-size: 12px;line-height: 18px;'>
-                        <el-col v-if='!modifyData.line.arrive_port_id' :span='24'>
-                          终止地：{{ modifyData.line.end_address_name }}
-                        </el-col>
-                        <el-col v-else :span='24'>
-                          终止地：{{ modifyData.line.end_address_name }}【{{ modifyData.line.arrive_port
-                          }}】
-                        </el-col>
+                      <el-row style="color: rgb(153, 153, 153); font-size: 12px; line-height: 18px">
+                        <el-col v-if="!modifyData.line.arrive_port_id" :span="24"> 终止地：{{ modifyData.line.end_address_name }} </el-col>
+                        <el-col v-else :span="24"> 终止地：{{ modifyData.line.end_address_name }}【{{ modifyData.line.arrive_port }}】 </el-col>
                       </el-row>
                     </div>
                   </el-form-item>
                 </el-col>
               </el-row>
               <el-row>
-                <el-col :span='24'>
-                  <el-form-item label='委托商：' prop='entrust'>
-                    <el-select v-model='modifyData.entrust' style='width:100%' filterable
-                               size='small' placeholder='请选择委托商' @change="getEntrust">
-                      <el-option v-for='item in consignorOption' :key='item.id'
-                                 :label='item.customer_name' :value='item.id'></el-option>
+                <el-col :span="24">
+                  <el-form-item label="委托商：" prop="entrust">
+                    <el-select v-model="modifyData.entrust" style="width: 100%" filterable size="small" placeholder="请选择委托商" @change="getEntrust">
+                      <el-option v-for="item in consignorOption" :key="item.id" :label="item.customer_name" :value="item.id"></el-option>
                     </el-select>
                   </el-form-item>
                 </el-col>
@@ -71,87 +50,61 @@
                   </div>
                 </el-form-item> -->
             </div-border>
-            <div style='padding: 15px 0' class='basicsStyle'>
-              <div-border label='价格设置' style='padding: 29px 20px'>
+            <div style="padding: 15px 0" class="basicsStyle">
+              <div-border label="价格设置" style="padding: 29px 20px">
                 <el-row>
-                  <el-col :span='24'>
-                    <el-form-item label='适配车型：' prop='model'>
-                      <cascader ref='cascader' :options='modelOption' :props='props'
-                                :filed='"model"'
-                                @getValue='getValue' />
+                  <el-col :span="24">
+                    <el-form-item label="适配车型：" prop="model">
+                      <cascader ref="cascader" :options="modelOption" :props="props" :filed="'model'" @getValue="getValue" />
                     </el-form-item>
                   </el-col>
                 </el-row>
-                <el-row v-if='editType === 0'>
-                  <el-col :span='24'>
-                    <el-form-item label='税率：' prop='taxRate'>
-                      <el-input size='small' v-model='modifyData.taxRate' placeholder='请输入税率' />
+                <el-row v-if="editType === 0">
+                  <el-col :span="24">
+                    <el-form-item label="税率：" prop="taxRate">
+                      <el-input size="small" v-model="modifyData.taxRate" placeholder="请输入税率" />
                     </el-form-item>
                   </el-col>
                 </el-row>
-                <el-row v-if='editType === 0'>
-                  <el-col :span='24'>
-                    <el-form-item label='结算价设置：'>
+                <el-row v-if="editType === 0">
+                  <el-col :span="24">
+                    <el-form-item label="结算价设置：">
                       <el-row>
-                        <el-col :span='12'>
-                          <span
-                            class='item-span'>{{ modifyData.priceType == 1 ? '合同价' : (modifyData.priceType == 2 ? '预结算价' : '未设置')
-                            }}</span>
+                        <el-col :span="12">
+                          <span class="item-span">{{ modifyData.priceType == 1 ? '合同价' : modifyData.priceType == 2 ? '预结算价' : '未设置' }}</span>
                         </el-col>
-                        <el-col :span='12'>
-                          <span
-                            class='item-span'>{{ modifyData.priceType && modifyData.priceType != 0 ? '价格：' + modifyData.price : ''
-                            }}</span>
-                          <span class='set-up' @click='priceSetBtn'>设置</span>
+                        <el-col :span="12">
+                          <span class="item-span">{{ modifyData.priceType && modifyData.priceType != 0 ? '价格：' + modifyData.price : '' }}</span>
+                          <span class="set-up" @click="priceSetBtn">设置</span>
                         </el-col>
                       </el-row>
-                      <el-row v-if='modifyData.companyName||modifyData.codeNumber'>
-                        <el-col :span='12'>
-                          <span class='item-span'>合同名称：{{ modifyData.companyName }}</span>
+                      <el-row v-if="modifyData.companyName || modifyData.codeNumber">
+                        <el-col :span="12">
+                          <span class="item-span">合同名称：{{ modifyData.companyName }}</span>
                         </el-col>
-                        <el-col :span='12'>
-                          <span class='item-span'>合同编号：{{ modifyData.codeNumber }}</span>
+                        <el-col :span="12">
+                          <span class="item-span">合同编号：{{ modifyData.codeNumber }}</span>
                         </el-col>
                       </el-row>
                     </el-form-item>
                   </el-col>
                 </el-row>
-                <el-row v-if='editType === 0'>
-                  <el-col :span='24'>
-                    <el-form-item label='预估价：' prop='estimatePrice'>
-                      <el-input size='small' v-model='modifyData.estimatePrice'
-                                placeholder='请输入预估价' />
+                <el-row v-if="editType === 0">
+                  <el-col :span="24">
+                    <el-form-item label="预估价：" prop="estimatePrice">
+                      <el-input size="small" v-model="modifyData.estimatePrice" placeholder="请输入预估价" />
                     </el-form-item>
                   </el-col>
                 </el-row>
-                <el-row v-if='editType === 0'>
-                  <el-col :span='12'>
-                    <el-form-item label='开始时间：' prop='startTime'>
-                      <el-date-picker
-                        v-model='modifyData.startTime'
-                        style='width: 100%'
-                        size='small'
-                        type='datetime'
-                        placeholder='选择开始时间'
-                        value-format='yyyy-MM-dd HH:mm:ss'
-                        @change='validityTimeChange'
-                      >
-                      </el-date-picker>
+                <el-row v-if="editType === 0">
+                  <el-col :span="12">
+                    <el-form-item label="开始时间：" prop="startTime">
+                      <el-date-picker v-model="modifyData.startTime" style="width: 100%" size="small" type="datetime" placeholder="选择开始时间" value-format="yyyy-MM-dd HH:mm:ss" @change="validityTimeChange"> </el-date-picker>
                     </el-form-item>
                   </el-col>
-                  <el-col :span='12'>
-                    <el-form-item label='结束时间:' prop='endTime'>
-                      <el-date-picker
-                        v-model='modifyData.endTime'
-                        style='width: 100%'
-                        size='small'
-                        type='datetime'
-                        placeholder='选择结束时间'
-                        value-format='yyyy-MM-dd HH:mm:ss'
-                        @change='timeChange'
-                        default-time="23:59:59"
-                      >
-                      </el-date-picker>
+                  <el-col :span="12">
+                    <el-form-item label="结束时间:" prop="endTime">
+                      <el-date-picker v-model="modifyData.endTime" style="width: 100%" size="small" type="datetime" placeholder="选择结束时间" value-format="yyyy-MM-dd HH:mm:ss" @change="timeChange" default-time="23:59:59"> </el-date-picker>
                     </el-form-item>
                   </el-col>
                 </el-row>
@@ -264,15 +217,12 @@
               </div-border>
             </div>
             <div>
-              <div-border label="合同设置" style='padding: 29px 20px'>
+              <div-border label="合同设置" style="padding: 29px 20px">
                 <el-row>
-                  <el-col :span='24'>
-                    <el-form-item label='合同：' prop='contract'>
-                      <el-select v-model="modifyData.contract" filterable style="width: 100%" size="mini"
-                                 placeholder="请选择合同" value-key="id">
-                        <el-option
-                          v-for="item in contractOption" :key="item.id" :label="item.contractName"
-                          :value="item.id"></el-option>
+                  <el-col :span="24">
+                    <el-form-item label="合同：" prop="contract">
+                      <el-select v-model="modifyData.contract" filterable style="width: 100%" size="mini" placeholder="请选择合同" value-key="id">
+                        <el-option v-for="item in contractOption" :key="item.id" :label="item.contractName" :value="item.id"></el-option>
                       </el-select>
                     </el-form-item>
                   </el-col>
@@ -281,11 +231,11 @@
             </div>
           </el-form>
         </div>
-        <div class='btnContainer'>
-          <el-button class='searchBtn' size='medium' :loading='loading' @click='addClick'>
+        <div class="btnContainer">
+          <el-button class="searchBtn" size="medium" :loading="loading" @click="addClick">
             {{ this.dataD.showNumber === 1 ? '添加' : '修改' }}
           </el-button>
-          <el-button class='resetBtn' size='medium' @click='dialogClose'>关闭</el-button>
+          <el-button class="resetBtn" size="medium" @click="dialogClose">关闭</el-button>
         </div>
       </div>
     </div>
@@ -464,90 +414,85 @@
     </div> -->
 
     <!-- 选择合同编号 -->
-<!--    <el-dialog title='选择合同编号' :visible.sync='contractVisible' :close-on-click-modal='false'-->
-<!--               append-to-body width='910px'>-->
-<!--      <div class='nav'>-->
-<!--        <div class='navContainer'>-->
-<!--          <p>合同编号：</p>-->
-<!--          <el-input v-model='condition.codeNumber' size='mini' style='width:150px'-->
-<!--                    placeholder='请输入合同编号' />-->
-<!--        </div>-->
-<!--        <div class='navContainer'>-->
-<!--          <p>合同名称：</p>-->
-<!--          <el-input v-model='condition.contractName' size='mini' style='width:150px'-->
-<!--                    placeholder='请输入合同名称' />-->
-<!--        </div>-->
-<!--        <div class='navContainer'>-->
-<!--          <p>签约单位：</p>-->
-<!--          <el-input v-model='condition.companyName' size='mini' style='width:150px;margin-top: 10px'-->
-<!--                    placeholder='请输入签约单位' />-->
-<!--        </div>-->
-<!--        <div class='navBtn' style="margin-left: 50px;width: 120px">-->
-<!--          <el-button size='small' class='searchBtn' @click='_contractPageList'>查询</el-button>-->
-<!--          <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>-->
-<!--        </div>-->
-<!--      </div>-->
-<!--      <el-table :data='contractData' highlight-current-row border ref='contractTable'-->
-<!--                @current-change='contractChange' v-loading='contractLoad'-->
-<!--                :header-cell-style="{color:'#3B3B3B','font-weight':'700','padding':'0px','font-size':'13px',height:'35px',background:'#E8E8E8',}"-->
-<!--                :cell-style="{ color:'#7F7F7F','font-size':'13px' }">-->
-<!--        <el-table-column type='index' width='50' />-->
-<!--        <el-table-column property='codeNumber' label='合同编号' min-width='150' align='center' />-->
-<!--        <el-table-column property='contractName' label='合同名称' min-width='150' align='center' />-->
-<!--        <el-table-column property='typeName' label='合同类型' min-width='100' align='center' />-->
-<!--        <el-table-column property='companyName' label='签约单位' min-width='150' align='center' />-->
-<!--        <el-table-column property='startDate' label='开始日期' min-width='100' :formatter='getDate'-->
-<!--                         align='center' />-->
-<!--        <el-table-column property='endDate' label='结束日期' min-width='100' :formatter='getDate'-->
-<!--                         align='center' />-->
-<!--      </el-table>-->
-<!--      <div style='margin-top: 20px'>-->
-<!--        <el-pagination-->
-<!--          background-->
-<!--          :page-sizes='[10, 20, 30, 40]'-->
-<!--          layout='total, sizes, prev, pager, next, jumper'-->
-<!--          :total='total'-->
-<!--          @size-change='contractSizeChange'-->
-<!--          @current-change='contractCurrentChange'-->
-<!--          :current-page.sync='page'-->
-<!--          :page-size='rows'-->
-<!--        />-->
-<!--      </div>-->
-<!--      <div slot='footer' class='dialog-footer'>-->
-<!--        <el-button size='small' @click='contractVisible = false'>取消</el-button>-->
-<!--        <el-button size='small' type='primary' @click='contractConfirm'>确定</el-button>-->
-<!--      </div>-->
-<!--    </el-dialog>-->
+    <!--    <el-dialog title='选择合同编号' :visible.sync='contractVisible' :close-on-click-modal='false'-->
+    <!--               append-to-body width='910px'>-->
+    <!--      <div class='nav'>-->
+    <!--        <div class='navContainer'>-->
+    <!--          <p>合同编号：</p>-->
+    <!--          <el-input v-model='condition.codeNumber' size='mini' style='width:150px'-->
+    <!--                    placeholder='请输入合同编号' />-->
+    <!--        </div>-->
+    <!--        <div class='navContainer'>-->
+    <!--          <p>合同名称：</p>-->
+    <!--          <el-input v-model='condition.contractName' size='mini' style='width:150px'-->
+    <!--                    placeholder='请输入合同名称' />-->
+    <!--        </div>-->
+    <!--        <div class='navContainer'>-->
+    <!--          <p>签约单位：</p>-->
+    <!--          <el-input v-model='condition.companyName' size='mini' style='width:150px;margin-top: 10px'-->
+    <!--                    placeholder='请输入签约单位' />-->
+    <!--        </div>-->
+    <!--        <div class='navBtn' style="margin-left: 50px;width: 120px">-->
+    <!--          <el-button size='small' class='searchBtn' @click='_contractPageList'>查询</el-button>-->
+    <!--          <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>-->
+    <!--        </div>-->
+    <!--      </div>-->
+    <!--      <el-table :data='contractData' highlight-current-row border ref='contractTable'-->
+    <!--                @current-change='contractChange' v-loading='contractLoad'-->
+    <!--                :header-cell-style="{color:'#3B3B3B','font-weight':'700','padding':'0px','font-size':'13px',height:'35px',background:'#E8E8E8',}"-->
+    <!--                :cell-style="{ color:'#7F7F7F','font-size':'13px' }">-->
+    <!--        <el-table-column type='index' width='50' />-->
+    <!--        <el-table-column property='codeNumber' label='合同编号' min-width='150' align='center' />-->
+    <!--        <el-table-column property='contractName' label='合同名称' min-width='150' align='center' />-->
+    <!--        <el-table-column property='typeName' label='合同类型' min-width='100' align='center' />-->
+    <!--        <el-table-column property='companyName' label='签约单位' min-width='150' align='center' />-->
+    <!--        <el-table-column property='startDate' label='开始日期' min-width='100' :formatter='getDate'-->
+    <!--                         align='center' />-->
+    <!--        <el-table-column property='endDate' label='结束日期' min-width='100' :formatter='getDate'-->
+    <!--                         align='center' />-->
+    <!--      </el-table>-->
+    <!--      <div style='margin-top: 20px'>-->
+    <!--        <el-pagination-->
+    <!--          background-->
+    <!--          :page-sizes='[10, 20, 30, 40]'-->
+    <!--          layout='total, sizes, prev, pager, next, jumper'-->
+    <!--          :total='total'-->
+    <!--          @size-change='contractSizeChange'-->
+    <!--          @current-change='contractCurrentChange'-->
+    <!--          :current-page.sync='page'-->
+    <!--          :page-size='rows'-->
+    <!--        />-->
+    <!--      </div>-->
+    <!--      <div slot='footer' class='dialog-footer'>-->
+    <!--        <el-button size='small' @click='contractVisible = false'>取消</el-button>-->
+    <!--        <el-button size='small' type='primary' @click='contractConfirm'>确定</el-button>-->
+    <!--      </div>-->
+    <!--    </el-dialog>-->
     <!-- 结算价格设置 -->
-    <el-dialog title='结算价格设置' :visible.sync='priceSetVisible' :close-on-click-modal='false'
-               append-to-body width='910px'>
-      <div-border label='价格设置'>
-        <el-form :model='priceSetForm' label-width='100px'>
-          <el-form-item label='结算方式：' style='margin-top: 15px'>
-            <span style='display:inline-block;width:320px'>
-              <el-radio-group v-model='priceSetForm.type' @change='typeChange'>
-                <el-radio :label='0'>未设置</el-radio>
-                <el-radio :label='1'>合同价格</el-radio>
-                <el-radio :label='2'>预结算价格</el-radio>
+    <el-dialog title="结算价格设置" :visible.sync="priceSetVisible" :close-on-click-modal="false" append-to-body width="910px">
+      <div-border label="价格设置">
+        <el-form :model="priceSetForm" label-width="100px">
+          <el-form-item label="结算方式：" style="margin-top: 15px">
+            <span style="display: inline-block; width: 320px">
+              <el-radio-group v-model="priceSetForm.type" @change="typeChange">
+                <el-radio :label="0">未设置</el-radio>
+                <el-radio :label="1">合同价格</el-radio>
+                <el-radio :label="2">预结算价格</el-radio>
               </el-radio-group>
             </span>
-            <span
-              style='display:inline-block;width:calc(100% - 320px);text-align:right;padding-right:15px;'>
-              <el-input size='small' v-if='priceSetForm.type!==0' v-model='priceSetForm.price'
-                        placeholder='请输入价格' style='width:calc(100% - 150px);margin-right:10px' />
-              <el-button size='small' class='searchBtn' @click='priceSetConfirm'>确定</el-button>
-              <el-button size='small' class='resetBtn'
-                         @click='priceSetVisible = false'>取消</el-button>
+            <span style="display: inline-block; width: calc(100% - 320px); text-align: right; padding-right: 15px">
+              <el-input size="small" v-if="priceSetForm.type !== 0" v-model="priceSetForm.price" placeholder="请输入价格" style="width: calc(100% - 150px); margin-right: 10px" />
+              <el-button size="small" class="searchBtn" @click="priceSetConfirm">确定</el-button>
+              <el-button size="small" class="resetBtn" @click="priceSetVisible = false">取消</el-button>
             </span>
           </el-form-item>
         </el-form>
       </div-border>
     </el-dialog>
 
-
-    <PDFPreview ref='PDFPreviewRef' />
-    <el-dialog :visible.sync='dialogVisible' append-to-body title='图片查看' center>
-      <img width='100%' :src='dialogImageUrl' alt=''>
+    <PDFPreview ref="PDFPreviewRef" />
+    <el-dialog :visible.sync="dialogVisible" append-to-body title="图片查看" center>
+      <img width="100%" :src="dialogImageUrl" alt="" />
     </el-dialog>
   </div>
 </template>
@@ -558,13 +503,7 @@
   import divBorder from '@/components/divBorder';
   import cascader from '@/components/cascader';
   import { publicSelectLine } from '@/service/vehiclelog';
-  import {
-    contractPageList,
-    customerInfoSelectList,
-    getCarSerieList,
-    lineAddConsignorLine,
-    lineUpdateConsignorLine,
-  } from '@/service/financial';
+  import { contractPageList, customerInfoSelectList, getCarSerieList, lineAddConsignorLine, lineUpdateConsignorLine } from '@/service/financial';
   import { formatDateTime, getSessionStore } from '@/config/mUtils';
   import PDFPreview from '@/components/PDFPreview';
 
@@ -580,7 +519,8 @@
       return {
         modifyData: {
           clause: '1', //运输条款
-          line: {  //线路设置
+          line: {
+            //线路设置
             id: '',
             line_name: '',
             start_address_name: '',
@@ -590,18 +530,18 @@
             arrive_port_id: '',
             end_address_name: '',
           },
-          entrust: '',  // 委托商
-          startTime: '',  // 有效期始
-          endTime: '',   // 结束时间
-          model: [],  // 适配车型
-          taxRate: '',    // 税率
-          priceType: '',    // 结算类型
-          price: '',    // 结算价格
-          contract: '',//合同
-          companyId: '',    // 合同id
-          companyName: '',  // 合同名称
-          codeNumber: '',    // 合同编号
-          estimatePrice: '',   // 预估价
+          entrust: '', // 委托商
+          startTime: '', // 有效期始
+          endTime: '', // 结束时间
+          model: [], // 适配车型
+          taxRate: '', // 税率
+          priceType: '', // 结算类型
+          price: '', // 结算价格
+          contract: '', //合同
+          companyId: '', // 合同id
+          companyName: '', // 合同名称
+          codeNumber: '', // 合同编号
+          estimatePrice: '', // 预估价
         },
         // 合同编号弹窗 数据
         condition: {
@@ -633,10 +573,12 @@
         //每页显示多少条数据
         rows: 10,
         limit: 10,
-        lineOption: [{
-          name: 'sdf',
-          id: '9384',
-        }],
+        lineOption: [
+          {
+            name: 'sdf',
+            id: '9384',
+          },
+        ],
         consignorOption: [],
         modelOption: [],
         modelMap: new Map(),
@@ -739,7 +681,6 @@
       this._getCarSerieList();
     },
     methods: {
-
       handlePictureCardPreview(item) {
         console.log(item);
         if (item.attachments && item.attachments[0]) {
@@ -756,15 +697,10 @@
         } else {
           this.$message.warning('此数据暂无预览文件');
         }
-
       },
       // 列样式
       cellStyle(data) {
-        if (data.columnIndex !== 0
-          && data.column.label != '操作'
-          && data.column.label != '结算价格设置'
-          && data.column.label != '预估价格'
-        ) {
+        if (data.columnIndex !== 0 && data.column.label != '操作' && data.column.label != '结算价格设置' && data.column.label != '预估价格') {
           return 'require';
         } else {
           return '';
@@ -801,18 +737,18 @@
             arrive_port: '',
             arrive_port_id: '',
           },
-          entrust: this.dataD.data.customer_id,  // 委托商
-          model: modelList,  // 适配车型
-          contract:  this.dataD.data.contract_id,
-          taxRate: this.dataD.data.tax_rate,    // 税率
-          priceType: this.dataD.data.prepare_price ? '2' : (this.dataD.data.contract_price ? '1' : ''),    // 结算类型
-          price: this.dataD.data.contract_price || this.dataD.data.prepare_price,    // 结算价格
-          companyId: this.dataD.data.contract_id,    // 合同id
+          entrust: this.dataD.data.customer_id, // 委托商
+          model: modelList, // 适配车型
+          contract: this.dataD.data.contract_id,
+          taxRate: this.dataD.data.tax_rate, // 税率
+          priceType: this.dataD.data.prepare_price ? '2' : this.dataD.data.contract_price ? '1' : '', // 结算类型
+          price: this.dataD.data.contract_price || this.dataD.data.prepare_price, // 结算价格
+          companyId: this.dataD.data.contract_id, // 合同id
           // companyName: this.dataD.data.contract_name,  // 合同名称
           // codeNumber: this.dataD.data.contract_code,    // 合同编号
-          estimatePrice: this.dataD.data.estimate_price,   // 预估价
-          contractPrice: this.dataD.data.contract_price,   // 合同价
-          preparePrice: this.dataD.data.prepare_price,   // 预结算价
+          estimatePrice: this.dataD.data.estimate_price, // 预估价
+          contractPrice: this.dataD.data.contract_price, // 合同价
+          preparePrice: this.dataD.data.prepare_price, // 预结算价
           // lineIncome: [{
           //   model: modelList,
           //   taxRate: this.dataD.data.tax_rate,
@@ -822,7 +758,7 @@
           //   estimatePrice: this.dataD.data.estimate_price
           // }]
         };
-        let data = await contractPageList({id: this.dataD.data.customer_id});
+        let data = await contractPageList({ id: this.dataD.data.customer_id });
         if (data.status !== 0) return this.$message.error(data.message);
         this.contractOption = data.data;
         let res = await publicSelectLine({ type: this.dataD.data.transport_type });
@@ -860,10 +796,10 @@
       async _getCarSerieList() {
         let res = await getCarSerieList();
         if (res.status !== 0) return this.$message.error(res.message);
-        this.modelOption = res.data.filter((item) => {
+        this.modelOption = res.data.filter(item => {
           return item.carModel.length != 0;
         });
-        this.modelOption = this.modelOption.map((item) => {
+        this.modelOption = this.modelOption.map(item => {
           item.carModel.forEach((item, index) => {
             this.modelMap.set(item.id, item.model);
             this.brandMap.set(item.brand_id, item.brand_name);
@@ -992,22 +928,9 @@
         // console.log(this.modifyData);
         // console.log(this.dataD);
         // return;
-        this.$refs.ruleForm.validate(async (valid) => {
+        this.$refs.ruleForm.validate(async valid => {
           if (valid) {
-            let {
-              startTime,
-              endTime,
-              clause,
-              line,
-              entrust,
-              contract,
-              priceType,
-              companyId,
-              taxRate,
-              price,
-              estimatePrice,
-              model,
-            } = this.modifyData;
+            let { startTime, endTime, clause, line, entrust, contract, priceType, companyId, taxRate, price, estimatePrice, model } = this.modifyData;
             if ((!price || price == '') && (!estimatePrice || estimatePrice == '')) {
               return this.$message.warning('结算价格与预估价格至少有一个值！');
             }
@@ -1040,20 +963,22 @@
                 contractId: contract,
                 startDate: startTime,
                 endDate: endTime,
-                consignorLineBasics: [{
-                  taxRate: taxRate,
-                  contractPrice: priceType == 1 ? price : '',  // 合同价格
-                  preparePrice: priceType == 2 ? price : '',   // 预结算价格
-                  estimatePrice: estimatePrice,
-                  carModelList: model.map((item) => {
-                    return {
-                      modelId: item[1],
-                      modelName: this.modelMap.get(item[1]),
-                      brandId: item[0],
-                      brandName: this.brandMap.get(item[0]),
-                    };
-                  }),
-                }],
+                consignorLineBasics: [
+                  {
+                    taxRate: taxRate,
+                    contractPrice: priceType == 1 ? price : '', // 合同价格
+                    preparePrice: priceType == 2 ? price : '', // 预结算价格
+                    estimatePrice: estimatePrice,
+                    carModelList: model.map(item => {
+                      return {
+                        modelId: item[1],
+                        modelName: this.modelMap.get(item[1]),
+                        brandId: item[0],
+                        brandName: this.brandMap.get(item[0]),
+                      };
+                    }),
+                  },
+                ],
               };
 
               let res = await lineAddConsignorLine(obj);
@@ -1072,10 +997,10 @@
                 startDate: startTime,
                 endDate: endTime,
                 taxRate: taxRate,
-                contractPrice: priceType == 1 ? price : '',  // 合同价格
-                preparePrice: priceType == 2 ? price : '',   // 预结算价格
+                contractPrice: priceType == 1 ? price : '', // 合同价格
+                preparePrice: priceType == 2 ? price : '', // 预结算价格
                 estimatePrice: estimatePrice,
-                carModelList: model.map((item) => {
+                carModelList: model.map(item => {
                   return {
                     modelId: item[1],
                     modelName: this.modelMap.get(item[1]),
@@ -1099,7 +1024,8 @@
       dialogClose() {
         this.modifyData = {
           clause: '1', //运输条款
-          line: {  //线路设置
+          line: {
+            //线路设置
             line_name: '',
             start_address_name: '',
             departure_port: '',
@@ -1108,17 +1034,17 @@
             arrive_port_id: '',
             end_address_name: '',
           },
-          entrust: '',  // 委托商
-          startTime: '',  // 有效期始
-          endTime: '',   // 结束时间
-          model: '',  // 适配车型
-          taxRate: '',    // 税率
-          priceType: '',    // 结算类型
-          price: '',    // 结算价格
-          companyId: '',    // 合同id
-          companyName: '',  // 合同名称
-          codeNumber: '',    // 合同编号
-          estimatePrice: '',   // 预估价
+          entrust: '', // 委托商
+          startTime: '', // 有效期始
+          endTime: '', // 结束时间
+          model: '', // 适配车型
+          taxRate: '', // 税率
+          priceType: '', // 结算类型
+          price: '', // 结算价格
+          companyId: '', // 合同id
+          companyName: '', // 合同名称
+          codeNumber: '', // 合同编号
+          estimatePrice: '', // 预估价
         };
         this.$refs.ruleForm.resetFields();
         this.$refs.cascader.value = [];
@@ -1148,9 +1074,9 @@
         this.modifyData.line = '';
         this._publicSelectLine(value);
       },
-      getEntrust(value){
-        this.modifyData.contract = ''
-        this._contractPageList(value)
+      getEntrust(value) {
+        this.modifyData.contract = '';
+        this._contractPageList(value);
       },
       // 判断时间大小
       getMax(date1, date2) {
@@ -1196,21 +1122,15 @@
   };
 </script>
 
-<style lang='scss' scoped>
+<style lang="scss" scoped>
   .list-add {
     .el-dialog__wrapper {
       top: -52px;
     }
 
-    ::v-deep
-    .el-table__header
-    .has-gutter
-    tr
-    .el-table-column--selection
-    .cell
-    .el-checkbox::after {
+    ::v-deep .el-table__header .has-gutter tr .el-table-column--selection .cell .el-checkbox::after {
       color: #606266;
-      content: "全选";
+      content: '全选';
       font-size: 12px;
       margin-left: 2px;
     }

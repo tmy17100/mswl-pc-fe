@@ -95,11 +95,13 @@
             <div slot-scope='scope'>{{ getType(scope.row.enterPortType) }}</div>
           </el-table-column>
           <el-table-column label='进港时间' align='center' width='130'>
-            <div slot-scope='scope'>{{ getTime(scope.row.enterPortDate) }}</div>
+            <!-- <div slot-scope='scope'>{{ getTime(scope.row.enterPortDate) }}</div> -->
+            <div slot-scope='scope'>{{ scope.row.enterPortDate }}</div>
           </el-table-column>
           <el-table-column prop='enterPortPeople' label='进港扫码人' align='center' />
           <el-table-column label='出港时间' align='center' width='130'>
-            <div slot-scope='scope'>{{ getTime(scope.row.outPortDate) }}</div>
+            <!-- <div slot-scope='scope'>{{ getTime(scope.row.outPortDate) }}</div> -->
+            <div slot-scope='scope'>{{ scope.row.outPortDate }}</div>
           </el-table-column>
           <el-table-column prop='outPortPeople' label='出港扫码人' align='center' />
           <el-table-column label='状态' align='center'>

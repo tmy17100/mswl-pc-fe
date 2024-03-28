@@ -287,3 +287,5 @@ export const getSrfdPageList = data => fetch('/platform/statistical/report/getSr
 
 //
 export const documentAndInvoice = data => fetch('/platform/settlementStatement/settlementSchedule/documentAndInvoice', data, 'GET');
+
+export const repeal = data => fetch(`/platform/reconciliation/repeal/${data.id}`, data, 'POST');

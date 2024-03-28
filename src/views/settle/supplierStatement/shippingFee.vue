@@ -161,6 +161,9 @@
           <el-table-column prop="status" label="状态" align="center">
             <div slot-scope="scope">{{ getState(scope.row.status) }}</div>
           </el-table-column>
+          <el-table-column prop="isSend" label="推送状态" align="center">
+            <div slot-scope="scope">{{ scope.row.isSend == 1 ? '已推送' : '未推送' }}</div>
+          </el-table-column>
           <el-table-column prop="reconciliator" label="对账人员" width="140" align="center" show-overflow-tooltip />
           <el-table-column prop="consignor" label="委托商" align="center" show-overflow-tooltip width="140" />
           <el-table-column prop="remark" label="备注" width="140" align="center" show-overflow-tooltip />
@@ -191,6 +194,7 @@
                   <el-button v-has="'pc_reckoning_supplier_freight_fillInInvoicet'" v-if="scope.row.status === 2" size="mini" type="primary" @click="fillInInvoice(scope.row.id, scope.row.reconciliator, scope.row)">填写发票 </el-button>
                   <el-button v-if="scope.row.status === 0" size="mini" type="primary" @click="titleChange(scope.row.id, scope.row.reconciliator)">更改标题 </el-button>
                   <el-button v-if="scope.row.status >= 2" size="mini" type="primary" @click="dataPush(scope.row.id, scope.row.reconciliator)">推送</el-button>
+                  <el-button v-if="scope.row.isSend == 1" size="mini" type="primary" @click="onClickVoid(scope.row)">作废</el-button>
                   <el-button v-if="scope.row.isSend === 1" size="mini" type="primary" @click="cancelPush(scope.row.id)">取消推送</el-button>
                   <!--                  <el-button v-if='scope.row.status === 2' size='mini' type='primary'-->
                   <!--                             @click='addContractPrice(scope.row.id)'>添加合同价-->
@@ -1019,7 +1023,7 @@
   import invoiceInformation from '@/components/invoiceInformation';
   import addInvoice from '@/views/settle/client/components/addInvoice';
   import { formatDateTime, formatTime, getSessionStore } from '@/config/mUtils';
-  import { accountDelete, accountDetail, accountList, cancelApplyFor, cancellation, dataPush, changeTitle, deleteInvoice, delOther, getInfoInvoice, getInvoiceList, getPageListSCFI, getPageListSOCI, infoInvoice, receiveInvoice, submitAuditInvoice, updateAndDeleteAmount, pageListRA } from '@/service/getData';
+  import { accountDelete, accountDetail, accountList, cancelApplyFor, cancellation, dataPush, changeTitle, deleteInvoice, delOther, getInfoInvoice, getInvoiceList, getPageListSCFI, getPageListSOCI, infoInvoice, receiveInvoice, submitAuditInvoice, updateAndDeleteAmount, pageListRA, repeal } from '@/service/getData';
   import { baseImgUrl, baseUrl } from '@/config/env';
   import { getImport } from '@/service/getIP';
   import AddContractPrice from '@/components/addContractPrice';
@@ -1509,6 +1513,13 @@
       this.uploadUrl1 = getImport('/platform/customer/account/checkAccountStatement');
     },
     methods: {
+      async onClickVoid(row) {
+        console.log(row.id);
+        const { status, message, data } = await repeal({id: row.id});
+        if (status !== 0) return this.$message.warning(message);
+        this.$message.success(message);
+        this.accountList();
+      },
       reconciliationAdjustmentCurrentChange(page) {
         this.reconciliationAdjustmentSearchForm.page = page;
         this.getPageListRAi();

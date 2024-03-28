@@ -82,6 +82,7 @@
                 <el-table-column prop='consignorName' label='委托商' min-width='100' align='center' show-overflow-tooltip />
                 <el-table-column prop='batchNumber' label='批次号' min-width='100' align='center' show-overflow-tooltip />
                 <el-table-column prop='waybillNo' label='运单号' min-width='120' align='center' show-overflow-tooltip />
+                <el-table-column prop='frameNumber' label='车架号' min-width='120' align='center' show-overflow-tooltip />
                 <el-table-column prop='brandName' label='品牌' align='center' show-overflow-tooltip />
                 <el-table-column prop='modelName' label='型号' align='center' show-overflow-tooltip />
                 <el-table-column prop='departurePlace' label='起始地' min-width='150' align='center' show-overflow-tooltip/>
