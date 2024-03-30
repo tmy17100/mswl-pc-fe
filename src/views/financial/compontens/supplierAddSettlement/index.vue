@@ -77,6 +77,7 @@ import { supplierPublicSelectPort } from '@/service/vehiclelog';
     name: 'index',
     data() {
       return {
+        isImport: null,
         dialogVisible: false,
         defaultForm: {},
         form: {
@@ -286,8 +287,9 @@ import { supplierPublicSelectPort } from '@/service/vehiclelog';
        * @param arrivePlace
        * @param stringDate
        */
-      dialogOpen(selectTable,id,supplierName,batchNumber,waybillNumber,
+      dialogOpen(isImport, selectTable,id,supplierName,batchNumber,waybillNumber,
                  frameNumber,brandId,brandName,departurePlace,arrivePlace,stringDate) {
+        this.isImport = isImport;
         this.form = JSON.parse(JSON.stringify(this.defaultForm));
         this.form.carCvInfoList = selectTable;
         this.form.consignorId = id.toString()
@@ -380,7 +382,8 @@ import { supplierPublicSelectPort } from '@/service/vehiclelog';
               contract
             } = this.form
             const data = await addSpecialGenerateSettlement({
-              carCvInfoList: this.form.carCvInfoList,
+              // carCvInfoList: this.form.carCvInfoList,
+              id: this.isImport == 0 ? this.form.carCvInfoList.map(item => item.id).join(',') : this.isImport == 1? this.form.carCvInfoList.map(item => item.deployId).join(',') : '',
               type: this.form.type,
               settType: this.type,
               taxRate: this.form.taxRate,

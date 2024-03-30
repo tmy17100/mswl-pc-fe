@@ -62,6 +62,7 @@ import {
     data() {
       return {
         dialogVisible: false,
+        isImport: null,
         defaultForm: {},
         form: {
           infoList: [],
@@ -160,8 +161,9 @@ import {
        * 打开弹出框
        * @param selectTable 当前选中数据
        */
-      dialogOpen(selectTable,id,consignorName,batchNumber,waybillNumber,
+      dialogOpen(isImport, selectTable,id,consignorName,batchNumber,waybillNumber,
                  frameNumber,brandId,brandName,departurePlace,arrivePlace,stringDate) {
+        this.isImport = isImport;
         this.form = JSON.parse(JSON.stringify(this.defaultForm));
         this.form.infoList = selectTable;
         this.form.consignorId = id.toString()
@@ -242,7 +244,8 @@ import {
               contract
             } = this.form
             const data = await addSpecialGenerateSettlement({
-              infoList: this.form.infoList,
+              // infoList: this.form.infoList,
+              id: this.isImport == 0 ? this.form.infoList.map(item => item.id).join(',') : this.isImport == 1? this.form.infoList.map(item => item.planCarId).join(',') : '',
               type: this.form.type,
               settType: this.type,
               taxRate: this.form.taxRate,

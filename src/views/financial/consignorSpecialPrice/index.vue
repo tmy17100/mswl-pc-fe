@@ -236,7 +236,7 @@
           })
         }
         if (consignorFlag) return this.$message.warning('只能选择同一家委托商数据！');
-        this.$refs.consignorAddSettlementRef.dialogOpen(this.selectTable,id,consignorName,batchNumber,waybillNumber,
+        this.$refs.consignorAddSettlementRef.dialogOpen(this.searchForm.isImport, this.selectTable,id,consignorName,batchNumber,waybillNumber,
           frameNumber,brandId,brandName,departurePlace,arrivePlace,stringDate);
       },
       // 查询

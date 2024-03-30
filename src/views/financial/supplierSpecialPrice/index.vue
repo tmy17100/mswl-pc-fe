@@ -250,7 +250,7 @@ export default {
         })
       }
       if (supplierFlag) return this.$message.warning('只能选择同一家供应商数据！');
-      this.$refs.supplierAddSettlementRef.dialogOpen(this.selectTable,id,supplierName,batchNumber,waybillNumber,
+      this.$refs.supplierAddSettlementRef.dialogOpen(this.searchForm.isImport, this.selectTable,id,supplierName,batchNumber,waybillNumber,
         frameNumber,brandId,brandName,departurePlace,arrivePlace,stringDate);
     },
 
