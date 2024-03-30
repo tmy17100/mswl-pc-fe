@@ -129,7 +129,7 @@
                     </div>
                     <i class="el-icon-warning" style="color: red; font-size: 18px; margin-right: 5px" />
                   </el-tooltip>
-                  <el-button v-if="scope.row.status === 0 || scope.row.status === -1" size="mini" class="searchBtn" type="primary" @click="changeClick(scope.row.id)">核对对账单 </el-button>
+                  <el-button v-if="scope.row.status === 0 || scope.row.status === -1" :loading="isActiveVerifyStatementAccount(scope.$index)" size="mini" class="searchBtn" type="primary" @click="changeClick(scope)">核对对账单 </el-button>
                   <el-button size="mini" class="searchBtn" type="primary" @click="detailClick(scope.row.id, scope.row.settNo)">详情 </el-button>
                   <el-button v-if="scope.row.status === 0 || scope.row.status === -1" size="mini" type="primary" @click="auditClick(scope.row.id, scope.row.reconciliator)">提交审核 </el-button>
                   <el-button v-if="scope.row.status === 1" size="mini" type="danger" @click="disableClick(scope.row.id, scope.row.reconciliator)">取消审核 </el-button>
@@ -1088,6 +1088,8 @@
     },
     data() {
       return {
+        VerifyStatementAccountLoading: false,
+        activeRow: 0,
         actNo: '',
         reconciliationAdjustmentSearchForm: {
           rows: 10,
@@ -2008,17 +2010,24 @@
           type: 1,
         };
       },
-      async changeClick(id) {
-        this.id = id;
-        const { status, data, message } = await AccountDetail(id);
+      isActiveVerifyStatementAccount(index) {
+        return index == this.activeRow && this.VerifyStatementAccountLoading
+      },
+      async changeClick(scope) {
+        this.activeRow = scope.$index;
+        // console.log(scope.$index);
+        this.VerifyStatementAccountLoading = true;
+        this.id = scope.row.id;
+        const { status, data, message } = await AccountDetail(scope.row.id);
         if (status !== 0) return this.$message.warning(message);
-        this.basicId = id;
+        this.basicId = scope.row.id;
         this.companyId = data.companyId;
         this.dialogTitle = '核对对账单';
         this.dialogVisible = true;
         this.settlement = data.settType;
         this.companyData = data;
         await this.getOtherData();
+        this.VerifyStatementAccountLoading = false;
       },
       searchBtn() {
         this.page = 1;
