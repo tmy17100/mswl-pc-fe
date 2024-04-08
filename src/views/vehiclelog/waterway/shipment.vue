@@ -78,7 +78,7 @@
           <el-table-column prop="actualDate" label="实际作业时间" :formatter="getDate" align="center" />
           <el-table-column prop="loadingNum" label="预作业数量" align="center" width="80px" />
           <el-table-column prop="leftoverNum" label="实际作业数量" align="center" width="80px" />
-          <el-table-column prop="state" label="状态" align="center" width="45">
+          <el-table-column prop="status" label="状态" align="center" width="45">
             <div slot-scope="scope">{{ getState(scope.row.status) }}</div>
           </el-table-column>
           <el-table-column label="操作" width="220" align="center">
@@ -102,6 +102,7 @@
                 <!--                <el-button size='mini' v-if='(scope.row.status==0||scope.row.status==1)'
                            type='primary' @click='allotBtn(scope.row)'>分配委托车
                 </el-button>-->
+                <el-button size="mini" v-if="scope.row.status == 0 && planType === 0" type="danger" @click="deleteClick(scope.row.id)">删除 </el-button>
               </div>
             </template>
           </el-table-column>
@@ -422,7 +423,7 @@
 </template>
 
 <script>
-  import { dockInfoCvWaterPageList, dockInfoCvWaterDetail, batchLoading, loadingFinish, getUnloadList, dockInfoShipScanUnloading, batchTurnDischarge, loadingPageList, loadingChildPageList, shipDeployPublicSelectPort, refutePageList, pagePortTaskList, batchTurnRefuteLoading, refuteFinish, batchTurnLoading, unloadFinish, appointTurnLoading, dockInfoDetailPageList, selectUnloadShip, vehicleErrorFallback, selectUnAssignedVehicle, assignVehicle } from '@/service/vehiclelog';
+  import { dockInfoCvWaterPageList, dockInfoCvWaterDetail, batchLoading, loadingFinish, getUnloadList, dockInfoShipScanUnloading, batchTurnDischarge, loadingPageList, loadingChildPageList, shipDeployPublicSelectPort, refutePageList, pagePortTaskList, batchTurnRefuteLoading, refuteFinish, batchTurnLoading, unloadFinish, appointTurnLoading, dockInfoDetailPageList, selectUnloadShip, vehicleErrorFallback, selectUnAssignedVehicle, assignVehicle, deleteShipPort } from '@/service/vehiclelog';
   import { baseUrl } from '@/config/env';
   import { getSessionStore } from '@/config/mUtils';
   import { formatDateTime } from '@/config/mUtils';
@@ -718,6 +719,21 @@
       this.importUrl = getImport('/platform/vehicleDeployCar/portBatchQueryId');
     },
     methods: {
+      deleteClick(id) {
+        this.$confirm('确定要删除当前任务吗？', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning',
+        })
+          .then(async () => {
+            const res = await deleteShipPort({id});
+            if (res.status !== 0) return this.$message.error(res.message);
+            this.$message.success(res.message);
+            this.page = 1;
+            await this._dockInfoCvWaterPageList();
+          })
+          .catch(() => {});
+      },
       open() {
         this.$confirm('是否回退' + this.selectionCar.length + '条数据！', '提示', {
           confirmButtonText: '确定',

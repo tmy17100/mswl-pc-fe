@@ -129,14 +129,14 @@
                     </div>
                     <i class="el-icon-warning" style="color: red; font-size: 18px; margin-right: 5px" />
                   </el-tooltip>
-                  <el-button v-if="scope.row.status === 0 || scope.row.status === -1" :loading="isActiveVerifyStatementAccount(scope.$index)" size="mini" class="searchBtn" type="primary" @click="changeClick(scope)">核对对账单 </el-button>
+                  <el-button v-if="scope.row.status === 0 || scope.row.status === -1" size="mini" class="searchBtn" type="primary" @click="changeClick(scope)">核对对账单 </el-button>
                   <el-button size="mini" class="searchBtn" type="primary" @click="detailClick(scope.row.id, scope.row.settNo)">详情 </el-button>
                   <el-button v-if="scope.row.status === 0 || scope.row.status === -1" size="mini" type="primary" @click="auditClick(scope.row.id, scope.row.reconciliator)">提交审核 </el-button>
                   <el-button v-if="scope.row.status === 1" size="mini" type="danger" @click="disableClick(scope.row.id, scope.row.reconciliator)">取消审核 </el-button>
                   <el-button v-if="scope.row.status === 3" size="mini" type="primary" @click="invoiceClick(scope.row.id)">寄送发票 </el-button>
                   <el-button v-if="scope.row.status === 0 || scope.row.status === -1" size="mini" type="info" :loading="loadingDeleteBtn" @click="deleteClick(scope.row.id, scope.row.reconciliator)">删除 </el-button>
                   <el-button v-if="scope.row.status === 0" size="mini" type="primary" @click="titleChange(scope.row.id, scope.row.reconciliator)">更改标题 </el-button>
-                  <el-button v-if="scope.row.status >= 2" size="mini" type="primary" @click="dataPush(scope.row.id, scope.row.reconciliator)">推送 </el-button>
+                  <el-button v-if="scope.row.status >= 2" size="mini" type="primary" @click="dataPush(scope.row.id, scope.row.reconciliator, scope)" :loading="isActiveVerifyStatementAccount(scope.$index)">推送 </el-button>
                   <el-button v-if="scope.row.isSend === 1" size="mini" type="primary" @click="cancelPush(scope.row.id)">取消推送 </el-button>
                   <!--                  <el-button v-if='scope.row.status === 2' size='mini' type='primary'
                                                :loading='invoicingLoading' @click='submitBillingClick(scope.row.id)'>
@@ -2015,7 +2015,7 @@
       },
       async changeClick(scope) {
         this.activeRow = scope.$index;
-        // console.log(scope.$index);
+        console.log(scope.$index);
         this.VerifyStatementAccountLoading = true;
         this.id = scope.row.id;
         const { status, data, message } = await AccountDetail(scope.row.id);
@@ -2315,7 +2315,9 @@
           })
           .catch(() => {});
       },
-      dataPush(id, reconciliator) {
+      dataPush(id, reconciliator, scope) {
+        this.activeRow = scope.$index;
+        this.VerifyStatementAccountLoading = true;
         this.$confirm('确定要推送当前数据吗？', '提示', {
           confirmButtonText: '确定',
           cancelButtonText: '取消',
@@ -2326,8 +2328,11 @@
             if (status !== 0) return this.$message.warning(message);
             this.$message.success(message);
             await this.accountList();
+            this.VerifyStatementAccountLoading = false;
           })
-          .catch(() => {});
+          .catch(() => {
+            this.VerifyStatementAccountLoading = false;
+          });
       },
       async titleChange(id, reconciliator) {
         this.$prompt('标题', '更改标题', {

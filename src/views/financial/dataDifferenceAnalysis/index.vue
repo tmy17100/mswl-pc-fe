@@ -28,7 +28,7 @@
           <el-table-column prop="course" label="上下水" align="center" min-width="100px" />
           <el-table-column prop="brand" label="品牌" align="center" min-width="100px" />
           <el-table-column prop="num" label="数量" align="center" min-width="100px" />
-          <el-table-column prop="frameNumber" label="车架号" align="center" min-width="100px" />
+          <el-table-column prop="frameNo" label="车架号" align="center" min-width="100px" />
           <el-table-column prop="totalIncome" label="收入合计" align="center" min-width="100px" />
           <el-table-column prop="totalexpenses" label="支出合计" align="center" min-width="100px" />
           <el-table-column label="收入" align="center">

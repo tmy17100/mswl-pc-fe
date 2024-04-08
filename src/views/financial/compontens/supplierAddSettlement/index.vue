@@ -70,7 +70,7 @@
 </template>
 
 <script>
-import {addSpecialGenerateSettlement, addSpecialSettlement,contractPageList} from '@/service/financial';
+import { addSpecialGenerateSettlement, addSpecialSettlement, contractPageList } from '@/service/financial';
 import { supplierPublicSelectPort } from '@/service/vehiclelog';
 
   export default {

@@ -19,11 +19,14 @@
       </el-form-item>
       <el-form-item label='合同：' prop='contract'>
         <el-select v-model="form.contract" filterable style="width: 100%" size="small"
-                   placeholder="请选择合同" value-key="id">
+                   placeholder="请选择合同" value-key="id" @change="handleChangeContract">
           <el-option
             v-for="item in contractOption" :key="item.id" :label="item.contractName"
             :value="item"></el-option>
         </el-select>
+      </el-form-item>
+      <el-form-item label='合同编号' prop='codeNumber'>
+        <el-input v-model='form.codeNumber' size='mini' :disabled="true"></el-input>
       </el-form-item>
       <el-form-item :label='form.type === "1" ? "装车税率：" : "税率："' prop='taxRate'>
         <el-input v-model='form.taxRate' type='number' size='mini'></el-input>
@@ -70,6 +73,7 @@ import {
           settType: [],
           contract: '',
           taxRate: '',
+          codeNumber: '',  // 合同编号
           taxPreparePrice: '',
           unloadTaxRate: '',
           unloadPrice: '',
@@ -148,6 +152,10 @@ import {
       this.defaultForm = JSON.parse(JSON.stringify(this.form));
     },
     methods: {
+      handleChangeContract(val) {
+        console.log(val);
+        this.form.codeNumber = val.codeNumber;
+      },
       //查询合同
       async _contractPageList() {
         let obj = {

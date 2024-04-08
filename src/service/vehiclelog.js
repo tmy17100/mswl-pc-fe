@@ -636,3 +636,5 @@ export const getPageListByPB = (data) => fetch('/platform/portFocusManage/pageLi
 export const getListPage = (data) => fetch('/platform/sporadicVehicleStatisticsReport/listPage', data, 'POST');
 
 export const forceArrive = (data) => fetch('/platform/transportChild/forceArrive', data, 'POST');
+
+export const deleteShipPort = (data) => fetch('/platform/shipDeployPort/deleteShipPort', data, 'POST');

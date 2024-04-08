@@ -161,7 +161,7 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
     mothFreightVolumeReport = r => require.ensure([], () => r(require('./views/financial/mothFreightVolumeReport/index')), 'mothFreightVolumeReport'),
     riverTransportationReport = r => require.ensure([], () => r(require('./views/financial/riverTransportationReport/index')), 'riverTransportationReport'),
     commercialCarPlan = r => require.ensure([], () => r(require('./views/financial/commercialCarPlan/index')), 'commercialCarPlan'),
-    yearAndMonthReport = r => require.ensure([], () => r(require('./views/financial/yearAndMonthReport/index')), 'yearAndMonthReport'),
+    yearAndMonthReport = r => require.ensure([], () => r(require('./views/financial/yearAndMonthReport/index.vue')), 'yearAndMonthReport'),
     yearAndMonthSummary = r => require.ensure([], () => r(require('./views/financial/yearAndMonthSummary/index.vue')), 'yearAndMonthSummary'),
     dataDifferenceAnalysis = r => require.ensure([], () => r(require('./views/financial/dataDifferenceAnalysis/index.vue')), 'dataDifferenceAnalysis'),
     revenueAndExpenditureAndNetValue = r => require.ensure([], () => r(require('./views/financial/revenueAndExpenditureAndNetValue/index')), 'revenueAndExpenditureAndNetValue'),

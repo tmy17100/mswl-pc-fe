@@ -13,8 +13,8 @@
 </template>
 
 <script>
-  import Month from './components/month';
-  import Year from './components/year';
+  import Month from './components/month.vue';
+  import Year from './components/year.vue';
 
   export default {
     name: 'yearAndMonthReport',

@@ -165,7 +165,7 @@
     mounted() {
       this.defaultSearchForm = JSON.parse(JSON.stringify(this.searchForm));
       this.getSelectedData();
-      this.searchBtn();
+      // this.searchBtn();
     },
     methods: {
       async getSelectedData() {

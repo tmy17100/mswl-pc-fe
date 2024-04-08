@@ -247,7 +247,7 @@
     mounted() {
       this.defaultSearchForm = JSON.parse(JSON.stringify(this.searchForm));
       this.getSelectedData();
-      this.searchBtn();
+      // this.searchBtn();
       this.getResolution();
     },
     methods: {
