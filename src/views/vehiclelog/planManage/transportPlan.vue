@@ -1852,27 +1852,27 @@
           if (valid) {
             if (this.carNumber === '') return this.$message.warning('请输入委托车数量！');
             if (Number(this.carNumber) < this.addTable.length) return this.$message.warning('超出委托车数量！');
-            for (let i = 0; i < this.addTable.length; i++) {
-              for (let j in this.addTable[i]) {
-                if (j == 'color' && !this.addTable[i][j]) this.addTable[i][j] = '无';
-                if (j == 'remark' && !this.addTable[i][j]) this.addTable[i][j] = '无';
-                if (j == 'dealer' && !this.addTable[i][j]) this.addTable[i][j] = '无';
-                if (j == 'arrivePort' && !this.addTable[i][j]) this.addTable[i][j] = '无';
-                if (j == 'arrivePortArea' && !this.addTable[i][j]) this.addTable[i][j] = '无';
-                if (j == 'departurePlace' && !this.addTable[i][j]) this.addTable[i][j] = '无';
-                if (j == 'departurePort' && !this.addTable[i][j]) this.addTable[i][j] = '无';
-                if (j == 'transport' && !this.addTable[i][j]) continue;
-                if (j == 'startAreaType' || j == 'endAreaType' || j == 'startPortType' || j == 'endPortType') continue;
-                if (j == 'startArea' && this.addTable[i][j]) continue;
-                if (j == 'endArea' && this.addTable[i][j]) continue;
-                if (j == 'startPort' && this.addTable[i][j]) continue;
-                if (j == 'endPort' && this.addTable[i][j]) continue;
-                if (this.addTable[i]['num'] == null || this.addTable[i]['num'] == '' || this.addTable[i]['num'] == undefined) continue;
-                if (!this.addTable[i][j]) {
-                  return this.$message.warning('每一项必须填完！');
-                }
-              }
-            }
+            // for (let i = 0; i < this.addTable.length; i++) {
+            //   for (let j in this.addTable[i]) {
+            //     if (j == 'color' && !this.addTable[i][j]) this.addTable[i][j] = '无';
+            //     if (j == 'remark' && !this.addTable[i][j]) this.addTable[i][j] = '无';
+            //     if (j == 'dealer' && !this.addTable[i][j]) this.addTable[i][j] = '无';
+            //     if (j == 'arrivePort' && !this.addTable[i][j]) this.addTable[i][j] = '无';
+            //     if (j == 'arrivePortArea' && !this.addTable[i][j]) this.addTable[i][j] = '无';
+            //     if (j == 'departurePlace' && !this.addTable[i][j]) this.addTable[i][j] = '无';
+            //     if (j == 'departurePort' && !this.addTable[i][j]) this.addTable[i][j] = '无';
+            //     if (j == 'transport' && !this.addTable[i][j]) continue;
+            //     if (j == 'startAreaType' || j == 'endAreaType' || j == 'startPortType' || j == 'endPortType') continue;
+            //     if (j == 'startArea' && this.addTable[i][j]) continue;
+            //     if (j == 'endArea' && this.addTable[i][j]) continue;
+            //     if (j == 'startPort' && this.addTable[i][j]) continue;
+            //     if (j == 'endPort' && this.addTable[i][j]) continue;
+            //     if (this.addTable[i]['num'] == null || this.addTable[i]['num'] == '' || this.addTable[i]['num'] == undefined) continue;
+            //     if (!this.addTable[i][j]) {
+            //       return this.$message.warning('每一项必须填完！');
+            //     }
+            //   }
+            // }
             const arr = this.addTable.map(item => {
               return {
                 waybillNo: item.supplier,
