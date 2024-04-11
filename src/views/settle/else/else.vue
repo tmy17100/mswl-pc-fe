@@ -3,7 +3,8 @@
     <div class="nav">
       <div class="navContainer" style="width: 230px">
         <p>费用编号：</p>
-        <el-input v-model="shipIpt" size="mini" style="width: 150px" placeholder="请输入费用编号" />
+        <el-input v-model="shipIpt" size="mini" style="width: 150px" placeholder="请输入费用编号"
+                  @paste.native.capture.prevent="(value)=>{ return searchCopyFormat(value,'shipIpt')}"/>
       </div>
       <div class="navContainer" style="width: 230px">
         <p>公司类型：</p>
@@ -77,6 +78,12 @@
         <p style="width: 100px">台账生成编号：</p>
         <el-input v-model="code" size="mini" style="width: 180px" placeholder="请输入台账生成编号" />
       </div>
+      <div class="navContainer" style="width: 400px">
+        <p style="width: 110px">录入时间：</p>
+        <el-date-picker v-model="createTime1" size="mini" style="width: 150px" value-format="yyyy-MM-dd HH:mm:ss" @change="dateChange1" type="date" placeholder="开始日期" />
+        <span style="display: inline-block; width: 15px; text-align: center; font-size: 18px">-</span>
+        <el-date-picker v-model="createTime2" size="mini" style="width: 150px" value-format="yyyy-MM-dd HH:mm:ss" @change="dateChange1" type="date" placeholder="结束日期" />
+      </div>
       <div class="navBtn">
         <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
         <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>
@@ -148,6 +155,7 @@
           <el-table-column prop="code" label="台账生成编号" align="center" width="130" />
           <el-table-column prop="settlementPersonnel" label="结算人员" align="center" />
           <el-table-column prop="contractCode" label="合同号" align="center" width="160" />
+          <el-table-column prop="createdTime" label="录入时间" align="center" width="130"/>
           <el-table-column label="操作" width="530" align="center" fixed="right">
             <template slot-scope="scope">
               <el-button size="mini" type="primary" @click="detailClick(scope.row.id)">详情 </el-button>
@@ -540,7 +548,7 @@
   import { assignVehicle, supplierListSelectPort } from '@/service/vehiclelog';
   import { changeTitle, customerInfoSelectList, selectListBySourceId } from '@/service/getData';
   import divBorder from '@/components/divBorder';
-  import { getSessionStore } from '@/config/mUtils';
+  import {formatTime, getSessionStore} from '@/config/mUtils';
   import accountState from '@/views/settle/supplier/components/accountState.vue';
   import { updateStandingBook } from '@/service/basicfile';
   import GenerateStatement from '@/views/settle/client-port-warehouse-settlement/components/generateStatement.vue';
@@ -705,6 +713,8 @@
         auditTypei: '',
         code: '',
         timeIpt: ['', ''],
+        createTime1:'',
+        createTime2: '',
         typeOption: [
           {
             value: '',
@@ -893,8 +903,13 @@
             return '是';
         }
       },
+      formatTime(val) {
+        if (val) {
+          return formatTime(val, 'yyyy-mm-dd');
+        }
+        return '';
+      },
     },
-    computed: {},
     created() {
       this.searchBtn();
       this.feeIds();
@@ -1354,6 +1369,8 @@
           // isReconciliation: this.isReconciliation, // 审核状态
           startTime: this.timeIpt[0] === undefined ? '' : this.timeIpt[0], //开始时间
           endTime: this.timeIpt[1] === undefined ? '' : this.timeIpt[1], //结束时间
+          createTime1: this.createTime1 === undefined ? '' : this.createTime1,
+          createTime2: this.createTime2 === undefined ? '' : this.createTime2,
           isStatement: this.typeIpt, //是否生成对账单
           isStandingBook: this.isStandingBook,
           settlementPersonnel: this.settlementPersonnel,
@@ -1381,6 +1398,27 @@
           return this.$message.warning('结束日期必须大于开始日期！');
         }
       },
+      dateChange1(val) {
+        if (this.createTime2 && this.createTime1 && this.compareDate(this.createTime1, this.createTime2)) {
+          if (val == this.createTime2) this.createTime2 = '';
+          if (val == this.createTime1) this.createTime1 = '';
+          this.$forceUpdate();
+          return this.$message.warning('结束日期必须大于开始日期！');
+        }
+      },
+      //复制Excel中多个费用编号，用逗号隔开
+      searchCopyFormat(value, flag) {
+        let splitArr = value.clipboardData.getData('Text')
+          .replace(/\s/g, ',')
+          .split(',');
+        splitArr = splitArr.filter(item => item);
+        splitArr = splitArr[splitArr.length - 1] === '' ? splitArr.slice(0, splitArr.length - 1) : splitArr;
+        switch (flag) {
+          case 'shipIpt':
+            this.shipIpt = splitArr.length > 1 ? splitArr.join(',') : splitArr[0];
+            break;
+        }
+      },
       // 重置
       resetBtn() {
         this.shipIpt = '';
@@ -1390,6 +1428,8 @@
         this.numberIpt = '';
         this.chassisIpt = '';
         this.timeIpt = ['', ''];
+        this.createTime1 = ''
+        this.createTime2 = ''
         this.typeIpt = '';
         this.isStandingBook = '';
         this.settlementPersonnel = '';
@@ -1439,7 +1479,7 @@
       exportClick() {
         let token = getSessionStore('token');
         const id = this.checkTableData.map(item => item.id).join(',')
-        window.location.href = `${baseUrl}/platform/othercost/exportResourcesCarXls?access_token=${token}&id=${id}&costNum=${this.shipIpt}&companyType=${this.voyageIpt}&companyName=${this.numberIpt}&costTypeId=${this.batchIpt}&startTime=${this.timeIpt[0] === undefined ? '' : this.timeIpt[0]}&endTime=${this.timeIpt[1] === undefined ? '' : this.timeIpt[1]}&isStatement=${this.typeIpt}&isStandingBook=${this.isStandingBook}&settlementPersonnel=${this.settlementPersonnel}&createBy=${this.createBy}&standingBookMonth=${this.standingBookMonthi}&auditType=${this.auditTypei}&code=${this.code}`;
+        window.location.href = `${baseUrl}/platform/othercost/exportResourcesCarXls?access_token=${token}&id=${id}&costNum=${this.shipIpt}&companyType=${this.voyageIpt}&companyName=${this.numberIpt}&costTypeId=${this.batchIpt}&startTime=${this.timeIpt[0] === undefined ? '' : this.timeIpt[0]}&endTime=${this.timeIpt[1] === undefined ? '' : this.timeIpt[1]}&isStatement=${this.typeIpt}&isStandingBook=${this.isStandingBook}&settlementPersonnel=${this.settlementPersonnel}&createBy=${this.createBy}&standingBookMonth=${this.standingBookMonthi}&auditType=${this.auditTypei}&code=${this.code}&createTime1=${this.createTime1 === undefined ? '' : this.createTime1}&createTime2=${this.createTime2 === undefined ? '' : this.createTime2}`;
       },
       //生成对账单
       createBtn() {

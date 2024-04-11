@@ -182,7 +182,7 @@ export default {
   },
   mounted() {
     this.defaultSearchForm = JSON.parse(JSON.stringify(this.searchForm));
-    this.searchBtn();
+    // this.searchBtn();
   },
   methods: {
     // 结束时间
