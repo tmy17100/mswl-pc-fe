@@ -217,12 +217,12 @@
                   >详情
                 </el-button>
                 <el-button
-                  v-if="scope.row.status == 0"
+                  v-if="scope.row.status === 0 || scope.row.status === 1"
                   size="mini"
                   class="yellow-bg"
                   type="primary"
-                  @click="changeClick(scope.row.id)"
-                  >修改
+                  @click="changeClick(scope.row.id,scope.row.status)"
+                  >{{scope.row.status === 0  ? '修改' : '修改车型'}}
                 </el-button>
                 <el-button
                   v-if="scope.row.status == 0"
@@ -397,9 +397,9 @@
       :close-on-click-modal="false">
       <div class="depart">
         <el-form :model="companyData" label-width="85px" :rules="rules" ref="ruleForm">
-          <div-border label="基础信息" divStyle="margin-top: 10px">
+          <div-border label="基础信息" divStyle="margin: 10px 0 10px">
             <el-row>
-              <el-col>
+              <el-col v-if='editType === 0'>
                 <el-form-item
                   label="供应商："
                   style="margin-top: 10px; margin-bottom: 10px"
@@ -420,7 +420,7 @@
                   </el-select>
                 </el-form-item>
               </el-col>
-              <el-col>
+              <el-col v-if='editType === 0'>
                 <el-form-item label="线路选择：" style="margin-bottom: 10px" prop="line">
                   <el-select
                     v-model="companyData.line"
@@ -462,7 +462,7 @@
                   </div>
                 </el-form-item>
               </el-col>
-              <el-col :span="12">
+              <el-col :span="12" v-if='editType === 0'>
                 <el-form-item label="有效期始：" prop="start" style="margin-bottom: 20px">
                   <el-date-picker
                     v-model="companyData.start"
@@ -473,7 +473,7 @@
                     placeholder="请选择有效开始时间" />
                 </el-form-item>
               </el-col>
-              <el-col :span="12">
+              <el-col :span="12" v-if='editType === 0'>
                 <el-form-item label="结束日期：" prop="end">
                   <el-date-picker
                     v-model="companyData.end"
@@ -494,7 +494,7 @@
               </el-col>
             </el-row>
           </div-border>
-          <div-border label="合同设置" divStyle="margin-top: 10px">
+          <div-border label="合同设置" divStyle="margin-top: 10px" v-if='editType === 0'>
             <el-row>
               <el-col :span='24'>
                 <el-form-item label='合同：' prop='contract' style="margin-top: 15px">
@@ -527,7 +527,7 @@
 <!--              </el-col>-->
 <!--            </el-row>-->
           </div-border>
-          <div-border label="费用设置" divStyle="padding:10px 10px 10px">
+          <div-border label="费用设置" divStyle="padding:10px 10px 10px" v-if='editType === 0'>
             <el-row>
               <el-col>
                 <el-form-item
@@ -858,6 +858,7 @@
           startDate: '',
           endDate: '',
         },
+        editType:0
       };
     },
     filters: {
@@ -1119,6 +1120,7 @@
               model,
             } = this.companyData;
             const obj = {
+              status: this.companyData.status,
               contractId: this.companyData.contract.id,
               supplierId: this.companyData.name.id,
               startDate: this.companyData.start,
@@ -1293,10 +1295,16 @@
         this.detailDialogVisible = true;
       },
       // 修改
-      async changeClick(id) {
+      async changeClick(id,type) {
+        this.editType = type
         await this._allList();
         await this._getCarSerieList()
-        this.dialogTitle = '修改港口作业费拦截';
+        if(this.editType === 0){
+          this.dialogTitle = '修改车型'
+        }else {
+          this.dialogTitle = '修改港口作业费拦截'
+        }
+        this.dialogVisible = true;
         const res = await portWorkDetail(id);
         if (res.status !== 0) return this.$message.error(res.message);
         let modelList = [];
@@ -1329,7 +1337,6 @@
           model: modelList,  // 适配车型
         };
         await this._contractPageList()
-        this.dialogVisible = true;
       },
       // 查询
       searchBtn() {
@@ -1338,6 +1345,7 @@
       },
       // 新增
       addBtn() {
+        this.editType = 0;
         this.dialogTitle = '添加港口作业费拦截';
         this.companyData = {
           isLoad: 0,
