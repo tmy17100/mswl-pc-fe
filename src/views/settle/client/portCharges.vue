@@ -43,6 +43,7 @@
     </div>
     <el-row>
       <el-col :span="24" style="text-align: end; font-size: 14px !important" class="exportButton">
+        <span style="color: red;">{{ msg }}</span>
         <span @click="exportData">导出数据</span>
       </el-col>
     </el-row>
@@ -127,6 +128,7 @@
           </el-table-column>
           <el-table-column prop="reconciliator" label="对账人员" width="140" align="center" show-overflow-tooltip />
           <el-table-column prop="remark" label="备注" width="140" align="center" show-overflow-tooltip />
+          <el-table-column prop="settINum" label="结算数量" width="140" align="center" show-overflow-tooltip />
           <!--          <el-table-column prop='operateRecord.operationName' label='操作人' width='140' align='center' show-overflow-tooltip />-->
           <el-table-column label="操作" width="460" align="center" fixed="right">
             <template slot-scope="scope">
@@ -150,7 +152,7 @@
       </div>
       <div class="paginationContainer">
         <span>共{{ total }}条</span>
-        <el-pagination background :page-sizes="[50, 100, 200]" layout="sizes,prev, pager, next,jumper" :total="total" @size-change="contractSizeChange" @current-change="contractCurrentChange" @prev-click="contractCurrentChange" @next-click="contractCurrentChange" />
+        <el-pagination background :page-sizes="[10, 20, 30]" layout="sizes,prev, pager, next,jumper" :total="total" @size-change="contractSizeChange" @current-change="contractCurrentChange" @prev-click="contractCurrentChange" @next-click="contractCurrentChange" />
       </div>
     </div>
     <el-dialog title="详情" :visible.sync="detailDialogVisible" :width="detailDialogWidth" @close="detailClose" center top="10vh">
@@ -668,6 +670,7 @@
     },
     data() {
       return {
+        msg: '',
         activeName: 'first',
         activeName1: 'first',
         entrustIpt: '',
@@ -853,7 +856,7 @@
           endTime: '',
           status: '',
           page: 1,
-          rows: 50,
+          rows: 10,
         },
         checkTableData: [], // 列表选中数据
         invoicingLoading: false,
@@ -1007,6 +1010,7 @@
         if (res.status !== 0) return this.$message.error(res.message);
         this.total = res.data.total;
         this.TableDatas = res.data.records;
+        this.msg = res.msg;
       },
       async _accountDetail(id) {
         this.$refs.portChargesDetail.loading = true;

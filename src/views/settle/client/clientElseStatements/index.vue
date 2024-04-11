@@ -35,6 +35,7 @@
     </div>
     <el-row>
       <el-col :span="24" style="text-align: end; font-size: 14px !important" class="exportButton">
+        <span style="color: red;">{{ msg }}</span>
         <span @click="exportData">导出数据</span>
       </el-col>
     </el-row>
@@ -96,6 +97,7 @@
         <el-table-column label="状态" prop="status" align="center" :formatter="statusFormat" />
         <el-table-column prop="reconciliator" label="对账人员" width="140" align="center" show-overflow-tooltip />
         <el-table-column prop="remark" label="备注" width="140" align="center" show-overflow-tooltip />
+        <el-table-column prop="settINum" label="结算数量" width="140" align="center" show-overflow-tooltip />
         <!--        <el-table-column prop='operateRecord.operationName' label='操作人' width='140' align='center' show-overflow-tooltip />-->
         <el-table-column label="操作" width="490" align="center" fixed="right">
           <template slot-scope="scope">
@@ -142,6 +144,7 @@
     components: { SendInvoice, invoiceInformation, SubmitReview, clientElseStatementInfo },
     data() {
       return {
+        msg: '',
         pickerOptions: {
           shortcuts: [
             {
@@ -427,7 +430,7 @@
       // 获取表格数据
       async getTableData() {
         this.tableLoading = true;
-        const { status, message, data } = await accountList({
+        const { status, message, data, msg } = await accountList({
           ...this.searchForm,
           startTime: this.settDate[0] ? this.settDate[0] : '',
           endTime: this.settDate[1] ? this.settDate[1] : '',
@@ -435,6 +438,7 @@
         this.tableLoading = false;
         if (status !== 0) return this.$message.warning(message);
         this.tableData = data.records;
+        this.msg = msg;
         this.total = data.total;
       },
       btnClick(str, row) {

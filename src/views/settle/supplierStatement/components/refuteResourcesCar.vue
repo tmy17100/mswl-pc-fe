@@ -52,6 +52,7 @@
     </div>
     <el-row>
       <el-col :span="24" style="text-align: end; font-size: 14px !important" class="exportButton">
+        <span style="color: red;">{{ msg }}</span>
         <span @click="exportData">导出数据</span>
       </el-col>
     </el-row>
@@ -131,6 +132,7 @@
           <el-table-column prop="reconciliator" label="对账人员" width="140" align="center" show-overflow-tooltip />
           <el-table-column prop="consignor" label="委托商" align="center" show-overflow-tooltip width="140" />
           <el-table-column prop="remark" label="备注" width="140" align="center" show-overflow-tooltip />
+          <el-table-column prop="settINum" label="结算数量" width="140" align="center" show-overflow-tooltip />
           <!--          <el-table-column prop='operateRecord.operationName' label='操作人' width='140' align='center' show-overflow-tooltip />-->
           <el-table-column label="操作" :width="operationWidth ? operationWidth : 425" align="center" fixed="right">
             <!-- childrenType 100：子数据 0：父数据-->
@@ -933,6 +935,7 @@
         size: 50,
         total: 0,
         tableLoad: false,
+        msg: '',
         TableDatas: [],
         detailDialogVisible: false,
         detailDialogWidth: '1050px',
@@ -1311,6 +1314,7 @@
         }
         this.total = res.data.total;
         this.TableDatas = res.data.records;
+        this.msg = res.msg;
         this.TableDatas.forEach(item => {
           item.child = [];
         });

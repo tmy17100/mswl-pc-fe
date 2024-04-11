@@ -26,7 +26,7 @@
   import operation from '@/views/settle/supplierStatement/components/operation.vue';
   import electrify from '@/views/settle/supplierStatement/components/electrify.vue';
   import stockpile from '@/views/settle/supplierStatement/components/stockpile.vue';
-  import RefuteResourcesCar from '@/views/settle/supplierStatement/components/refuteResourcesCar';
+  import RefuteResourcesCar from '@/views/settle/supplierStatement/components/refuteResourcesCar.vue';
   import { getSessionStore } from '@/config/mUtils';
   import OperationReimbursementStatement
     from "@/views/settle/supplierStatement/components/operationReimbursementStatement.vue";

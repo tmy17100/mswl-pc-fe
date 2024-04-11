@@ -44,6 +44,7 @@
     </div>
     <el-row>
       <el-col :span='24' style='text-align: end;font-size: 14px!important;' class='exportButton'>
+        <span style="color: red;">{{ msg }}</span>
         <span @click='exportData'>导出数据</span>
       </el-col>
     </el-row>
@@ -61,6 +62,7 @@
           <el-table-column prop='taxPrice' label='差价' align='center' width="90px"/>
           <el-table-column prop='settlementPrice' label='合同价' align='center' width="90px"/>
           <el-table-column prop='taxSettPrice' label='预结算价' align='center' width="90px"/>
+          <el-table-column prop='otherPrice' label='其他费用' align='center' width="90px"/>
           <el-table-column label='发票号' align='center' width='150' show-overflow-tooltip >
             <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
               <span>
@@ -99,6 +101,7 @@
           </el-table-column>
           <el-table-column prop='reconciliator' label='对账人员' width='140' align='center' show-overflow-tooltip />
           <el-table-column prop='remark' label='备注' width='140' align='center' show-overflow-tooltip />
+          <el-table-column prop="settINum" label="结算数量" width="140" align="center" show-overflow-tooltip />
           <!--          <el-table-column prop='operateRecord.operationName' label='操作人' width='140' align='center' show-overflow-tooltip />-->
           <el-table-column label='操作' width='460' align='center' fixed='right'>
             <!-- childrenType 100：子数据 0：父数据-->
@@ -209,7 +212,7 @@
       </div>
       <div class='paginationContainer'>
         <span>共{{ total }}条</span>
-        <el-pagination background :page-sizes=' [50, 100, 200] ' layout='sizes,prev, pager, next,jumper' :total=' total '
+        <el-pagination background :page-sizes=' [10, 20, 30] ' layout='sizes,prev, pager, next,jumper' :total=' total '
                        @size-change=' contractSizeChange ' @current-change=' contractCurrentChange '
                        @prev-click=' contractCurrentChange ' @next-click=' contractCurrentChange ' />
       </div>
@@ -1130,6 +1133,7 @@ export default {
   },
   data() {
     return {
+      msg: '',
       pickerOptions: {
         shortcuts: [{
           text: '最近一周',
@@ -1167,7 +1171,7 @@ export default {
         planDates: ['', ''],
         deliveryDates: ['', ''],
         page: 1,
-        rows: 100,
+        rows: 10,
       },
       defaultSearchForm: {},
       searchForm: {
@@ -1181,7 +1185,7 @@ export default {
         settType: '',
         status: '',
         page: 1,
-        rows: 50,
+        rows: 10,
       },
       tableData: [],
       tableLoading: false,
@@ -1566,6 +1570,7 @@ export default {
       if (res.status !== 0) return this.$message.warning(res.methods);
       this.total = res.data.total;
       this.TableDatas = res.data.records;
+      this.msg = res.msg;
     },
     compareDate(d1, d2) {
       return ((new Date(d1.replace(/-/g, '\/'))) > (new Date(d2.replace(/-/g, '\/'))));
