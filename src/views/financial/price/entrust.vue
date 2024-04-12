@@ -644,7 +644,7 @@
                   <el-select v-model="companyData.contract" filterable style="width: 100%" size="small"
                     placeholder="请选择合同" value-key="id" @change="getContract">
                     <el-option
-                      v-for="item in contractOption" :key="item.id" :label="item.contractName"
+                      v-for="item in contractOption" :key="item.id" :label="item.name"
                       :value="item"></el-option>
                   </el-select>
                 </el-form-item>
@@ -1476,15 +1476,15 @@
         this.editType = type;
         await this._oherList();
         await this._getCarSerieList();
-        await this._contractPageList()
         this.dialogTitle = '修改港口作业单价';
         const res = await getCarSerDetail(id);
         if (res.status !== 0) return this.$message.error(res.message);
-        let json  = {
-          id: res.data.contractId,
-          contractName :res.data.contractName
+        let name = '';
+        if (res.data.contractCode != null && res.data.contractCode !== '') {
+          name = res.data.contractCode + '-' + res.data.contractName
+        } else {
+          name = null;
         }
-        this.contractOption.push(json)
         this.companyData = {
           ...res.data,
           name: res.data.customerId,
@@ -1493,7 +1493,10 @@
             id: res.data.lineId,
             line_name: res.data.lineName,
           },
-          contract:  json,
+          contract:  {
+            id: res.data.contractId,
+            name:name
+          },
           model:
             res.data.carModelList.length > 0
               ? res.data.carModelList.map(r => {
@@ -1522,6 +1525,12 @@
           arrive_port: res.data.endPort,
           end_address_name: res.data.endAddressName,
         };
+        let obj = {
+          id: this.companyData.name,
+        };
+        let data = await contractSelectPageList(obj);
+        if (data.status !== 0) return this.$message.error(data.message);
+        this.contractOption = data.data;
         this.dialogVisible = true;
         this.$nextTick(() => {
           this.$refs.cascader.value = this.companyData.model;

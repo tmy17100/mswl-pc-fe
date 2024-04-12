@@ -222,7 +222,7 @@
                   <el-col :span="24">
                     <el-form-item label="合同：" prop="contract">
                       <el-select v-model="modifyData.contract" filterable style="width: 100%" size="mini" placeholder="请选择合同" value-key="id">
-                        <el-option v-for="item in contractOption" :key="item.id" :label="item.contractName" :value="item.id"></el-option>
+                        <el-option v-for="item in contractOption" :key="item.id" :label="item.name" :value="item"></el-option>
                       </el-select>
                     </el-form-item>
                   </el-col>
@@ -682,7 +682,6 @@
     },
     methods: {
       handlePictureCardPreview(item) {
-        console.log(item);
         if (item.attachments && item.attachments[0]) {
           let token = getSessionStore('token');
           this.dialogImageUrl = `${baseImgUrl}/web/attachmentFtp/download?attachmentId=${item.attachments[0].id}&access_token=${token}`;
@@ -723,6 +722,12 @@
           });
         }
         this.$refs.cascader.value = modelList;
+        let name = '';
+        if (this.dataD.data.contract_Code != null && this.dataD.data.contract_name !== '') {
+          name = this.dataD.data.contract_Code + '-' + this.dataD.data.contract_name;
+        } else {
+          name = null;
+        }
         this.modifyData = {
           id: this.dataD.data.id,
           clause: this.dataD.data.transport_type + '',
@@ -739,7 +744,10 @@
           },
           entrust: this.dataD.data.customer_id, // 委托商
           model: modelList, // 适配车型
-          contract: this.dataD.data.contract_id,
+          contract: {
+            id: this.dataD.data.contract_id,
+            name:name
+          },
           taxRate: this.dataD.data.tax_rate, // 税率
           priceType: this.dataD.data.prepare_price ? '2' : this.dataD.data.contract_price ? '1' : '', // 结算类型
           price: this.dataD.data.contract_price || this.dataD.data.prepare_price, // 结算价格
@@ -960,7 +968,7 @@
                 transportType: clause,
                 lineId: line.id,
                 customerId: entrust,
-                contractId: contract,
+                contractId: contract.id,
                 startDate: startTime,
                 endDate: endTime,
                 consignorLineBasics: [
@@ -993,7 +1001,7 @@
                 transportType: clause,
                 lineId: line.id,
                 customerId: entrust,
-                contractId: contract,
+                contractId: contract.id,
                 startDate: startTime,
                 endDate: endTime,
                 taxRate: taxRate,
@@ -1039,6 +1047,7 @@
           endTime: '', // 结束时间
           model: '', // 适配车型
           taxRate: '', // 税率
+          contract: '',
           priceType: '', // 结算类型
           price: '', // 结算价格
           companyId: '', // 合同id

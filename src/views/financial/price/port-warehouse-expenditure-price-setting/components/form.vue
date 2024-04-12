@@ -36,7 +36,7 @@
           <el-col :span="12">
             <el-form-item label="合同：" prop="contract">
               <el-select v-model="form.contract" filterable style="width: 100%" size="mini" placeholder="请选择合同" value-key="id">
-                <el-option v-for="item in contractOption" :key="item.id" :label="item.contractName" :value="item.id"></el-option>
+                <el-option v-for="item in contractOption" :key="item.id" :label="item.name" :value="item"></el-option>
               </el-select>
             </el-form-item>
           </el-col>
@@ -138,10 +138,7 @@
           date: '',
           taxRate: '',
           estimatePrice: '',
-          supplierId: {
-            id: '',
-            name: '',
-          },
+          supplierId: '',
           contract: '', //合同
         },
         contractOption: [],
@@ -164,6 +161,13 @@
             {
               required: true,
               message: '请选择结算类型',
+              trigger: 'blur',
+            },
+          ],
+          supplierType: [
+            {
+              required: true,
+              message: '请选择供应商类型',
               trigger: 'blur',
             },
           ],
@@ -322,9 +326,24 @@
       },
       async rowFormat(row) {
         this.form = row;
-        this.form.contract = row.contractId;
-        this.form.supplierId = row.supplierName;
-        this.form.nameId = row.name;
+        this.form.supplierId = {
+          id: row.supplierId,
+          name: row.supplierName
+        };
+        this.form.nameId = {
+          id: row.nameId,
+          name:  row.name
+        };
+        let name = '';
+        if (row.contractCode != null && row.contractCode !== '') {
+          name = row.contractCode + '-' + row.contractName;
+        } else {
+          name = null;
+        }
+        this.form.contract = {
+          id: row.contractId,
+          name: name
+        }
         this.form.date = [row.startDate, row.endDate];
         this.dialogForm = {
           type: row.estimatePrice ? 0 : row.contractPrice ? 1 : 2,
@@ -334,7 +353,13 @@
           //   codeNumber: row.codeNumber,
           // },
         };
-        let obj = { companyName: this.form.supplierId };
+        const names = await getName();
+        if (names.status !== 0) return this.$message.warning(names.message);
+        this.nameOptions = names.data;
+        const { status, message, data } = await getSupplier({supplierType: row.supplierType});
+        if (status !== 0) return this.$message.warning(message);
+        this.supplierOptions = data;
+        let obj = { companyName: this.form.supplierId.name };
         let res = await contractPageList(obj);
         if (res.status !== 0) return this.$message.error(res.message);
         this.contractOption = res.data;
@@ -370,9 +395,10 @@
                 estimatePrice: this.form.estimatePrice,
                 supplierId: this.form.supplierId.id,
                 supplierName: this.form.supplierId.name,
+                supplierType: this.form.supplierType,
                 contractPrice: this.form.contractPrice,
                 preparePrice: this.form.preparePrice,
-                contractId: this.form.contract,
+                contractId: this.form.contract.id,
                 brandIds: this.form.brandIdList.join(','),
                 startDate: this.form.date[0],
                 endDate: this.form.date[1],
@@ -389,9 +415,11 @@
                 taxRate: this.form.taxRate,
                 estimatePrice: this.form.estimatePrice,
                 contractPrice: this.form.contractPrice,
+                supplierType: this.form.supplierType,
                 preparePrice: this.form.preparePrice,
-                contractId: this.form.contract,
+                contractId: this.form.contract.id,
                 supplierId: this.form.supplierId.id,
+                supplierName: this.form.supplierId.name,
                 brandIds: this.form.brandIdList.join(','),
                 startDate: this.form.date[0],
                 endDate: this.form.date[1],

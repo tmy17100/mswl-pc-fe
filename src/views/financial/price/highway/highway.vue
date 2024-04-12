@@ -837,14 +837,13 @@
         this.dataD.showNumber = 2;
         this.dataD.user_id = id;
         this.$nextTick(() => {
-          // this.$refs.LinePriceAdd._getCarSerieList();
+          this.$refs.LinePriceAdd._getCarSerieList();
           this.$refs.LinePriceAdd._customerInfoSelectList();
           this.$refs.LinePriceAdd.getDetail();
         });
         this.addType = false;
         row.editBtnLoading = false;
         this.addflag = true;
-        this.$refs.LinePriceAdd._getCarSerieList();
 
       },
       // 启用

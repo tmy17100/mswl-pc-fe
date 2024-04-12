@@ -375,7 +375,7 @@
                   <el-select v-model="companyData.contract" filterable style="width: 100%" size="small"
                              placeholder="请选择合同" value-key="id">
                     <el-option
-                      v-for="item in contractOption" :key="item.id" :label="item.contractName"
+                      v-for="item in contractOption" :key="item.id" :label="item.name"
                       :value="item"></el-option>
                   </el-select>
                 </el-form-item>
@@ -1224,8 +1224,13 @@
         const { data, message, status } = await consignorDetail(id);
         row.changeLoad = false;
         if (status !== 0) return this.$message.error(message);
-        console.log(status, data);
         await this.supplier(data.supplierType);
+        let name = '';
+        if (data.contractCode != null && data.contractCode !== '') {
+          name = data.contractCode + '-' + data.contractName;
+        } else {
+          name = null;
+        }
         this.companyData = {
           ...data,
           supperType: data.supplierType,
@@ -1233,7 +1238,7 @@
           name: data.consignorId,
           contract:{
             id: data.contractId,
-            contractName: data.contractName
+            name:name
           },
           model:
             data.carModelList.length > 0
@@ -1248,10 +1253,12 @@
           start: data.startDate,
           end: data.endDate,
         };
-        await this._contractPageList()
         await this._getSelectPort(data.regionId.split(',')[data.regionId.split(',').length - 1], 1);
         // 默认为港口及其他
         await this.positionChange(2);
+        let res = await contractPageList({ id: this.companyData.supplier});
+        if (res.status !== 0) return this.$message.error(res.message);
+        this.contractOption = res.data;
         this.dialogVisible = true;
         this.$nextTick(() => {
           this.$refs.cascader.value = this.companyData.model;

@@ -501,7 +501,7 @@
                   <el-select v-model="companyData.contract" filterable style="width: 100%" size="small"
                              placeholder="请选择合同" value-key="id" @change="getContracts">
                     <el-option
-                      v-for="item in contractOption" :key="item.id" :label="item.contractName"
+                      v-for="item in contractOption" :key="item.id" :label="item.name"
                       :value="item"></el-option>
                   </el-select>
                 </el-form-item>
@@ -1314,6 +1314,12 @@
           });
         }
         this.$refs.cascader.value = modelList;
+        let name = '';
+        if (res.data.contractCode != null && res.data.contractCode !== '') {
+          name = res.data.contractCode + '-' + res.data.contractName;
+        } else {
+          name = null;
+        }
         this.companyData = {
           ...res.data,
           name: {
@@ -1326,7 +1332,7 @@
           },
           contract:{
             id: res.data.contractId,
-            contractName: res.data.contractName,
+            name:name
           },
           start: res.data.startDate,
           end: res.data.endDate,
@@ -1336,7 +1342,6 @@
           isExchangeShip: res.data.isExchangeShip,
           model: modelList,  // 适配车型
         };
-        await this._contractPageList()
       },
       // 查询
       searchBtn() {

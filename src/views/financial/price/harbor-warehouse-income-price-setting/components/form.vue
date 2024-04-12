@@ -19,7 +19,7 @@
                   <el-select v-model="form.contract" filterable style="width: 100%" size="mini"
                            placeholder="请选择合同" value-key="id"  @change="getContractId">
                   <el-option
-                    v-for="item in contractOption" :key="item.id" :label="item.contractName"
+                    v-for="item in contractOption" :key="item.id" :label="item.name"
                     :value="item.id"></el-option>
                 </el-select>
               </el-form-item>
@@ -369,8 +369,14 @@ import {contractPageList, customerInfoSelectList} from '@/service/financial';
       async rowFormat(row) {
         this.form = row
         this.form.contract = row.contractId
-        this.form.customerId = row.customerName
-        this.form.nameId = row.name
+        this.form.customerId = {
+          id: row.customerId,
+          customer_name: row.customerName
+        }
+        this.form.nameId = {
+          id: row.nameId,
+          name: row.name
+        }
         this.form.date = [row.startDate, row.endDate];
         this.dialogForm = {
           type: row.estimatePrice ? 0 : row.contractPrice ? 1 : 2,

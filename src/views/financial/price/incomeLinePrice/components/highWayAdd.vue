@@ -284,7 +284,7 @@
                       <el-select v-model="modifyData.contract" filterable style="width: 100%" size="small"
                                  placeholder="请选择合同" value-key="id">
                         <el-option
-                          v-for="item in contractOption" :key="item.id" :label="item.contractName"
+                          v-for="item in contractOption" :key="item.id" :label="item.name"
                           :value="item"></el-option>
                       </el-select>
                     </el-form-item>
@@ -601,11 +601,12 @@
           });
         }
         this.$refs.cascader.value = modelList;
-        let json  = {
-          id: this.dataD.data.contractId,
-          contractName :this.dataD.data.contractName
+        let name = '';
+        if (this.dataD.data.contractCode != null && this.dataD.data.contractCode !== '') {
+          name = this.dataD.data.contractCode + '-' + this.dataD.data.contractName;
+        } else {
+          name = null;
         }
-        this.contractOption.push(json)
         this.modifyData = {
           id: this.dataD.data.id,
           startTime: formatDateTime(this.dataD.data.startDate, 'yyyy-mm-dd hh:ii:ss'),
@@ -623,7 +624,10 @@
             id: this.dataD.data.highwayId,
             name: this.dataD.data.highwayName,
           },  // 供应商
-          contract:  json,//合同
+          contract:  {
+            id: this.dataD.data.contractId,
+            name :name
+          },//合同
           model: modelList,  // 适配车型
           taxRate: this.dataD.data.taxRate,    // 税率
           priceType: this.dataD.data.preparePrice ? '2' : (this.dataD.data.contractPrice ? '1' : ''),    // 结算类型
@@ -654,6 +658,10 @@
             }
           });
         }
+        let data = await contractPageList(this.modifyData.entrust.id);
+        this.contractLoad = false;
+        if (data.status !== 0) return this.$message.error(data.message);
+        this.contractOption = data.data;
         // let res = await publicSelectLine({ type:1 })
         // if (res.status !==0) return  this.$message.error(res.message)
         // this.lineOption = res.data;

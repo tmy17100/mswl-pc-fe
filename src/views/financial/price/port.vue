@@ -506,7 +506,7 @@
                   <el-select v-model="companyData.contractId" filterable style="width: 100%" size="small"
                              placeholder="请选择合同" value-key="id"  :disabled="dialogTitle == '修改港口价格'">
                     <el-option
-                      v-for="item in contractOption" :key="item.id" :label="item.contractName"
+                      v-for="item in contractOption" :key="item.id" :label="item.name"
                       :value="item"></el-option>
                   </el-select>
                 </el-form-item>
@@ -2177,18 +2177,22 @@
         let res = await portConfigureDetail(row.id);
         row.changeLoad = false;
         if (res.status !== 0) return this.$message.error(res.message);
-        let json  = {
-          id: res.data.contractId,
-          contractName :res.data.contractName
+        let name = '';
+        if (res.data.contractCode != null && res.data.contractCode !== '') {
+          name = res.data.contractCode + '-' + res.data.contractName;
+        } else {
+          name = null;
         }
-        this.contractOption.push(json)
         this.companyData = {
           ...res.data,
           name: {
             supplier_name: res.data.portName,
             id: res.data.portId,
           },
-          contractId:json,
+          contractId:{
+            id: res.data.contractId,
+            name:name
+          },
           type: res.data.workType || '',
           model:
             res.data.carModelList.length > 0
@@ -2211,6 +2215,9 @@
               ? res.data.ladderList
               : [{ startNum: 0 }],
         };
+        let data = await contractPageList(this.companyData.name.supplier_id);
+        if (data.status !== 0) return this.$message.error(data.message);
+        this.contractOption = data.data;
         if (this.detailData.table && this.detailData.table.length > 0) {
           this.companyData.table.sort(this.compare('sort'));
         }
