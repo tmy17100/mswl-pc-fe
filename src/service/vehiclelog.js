@@ -57,13 +57,21 @@ export const planDetail = (id) => fetch(`/platform/ym-plan-cv/detail/${id}`, {},
 //查询
 export const getPlanPageList = (data) => fetch('/platform//summarize/all/list', data, 'POST');
 //详情
-export const detailPlan = (id) => fetch(`/platform/summarize/all/get/${id}`, {}, 'GET');
+export const detailPlan = (id) => fetch(`/platform/summarize/all/detail/${id}`, {}, 'GET');
 //新增
 export const addPlan = (data) => fetch('/platform/summarize/all/add', data, 'POST');
 //修改
 export const updatePlan = (data) => fetch('/platform/summarize/all/update', data, 'POST');
 //删除
 export const deletePlan = (ids) => fetch(`/platform/summarize/all/deleteMore/${ids}`, {}, 'POST');
+//撤回
+export const withdraw = (data) => fetch('/platform/summarize/all/withdraw', data, 'POST');
+//送审
+export const resubmit = (data) => fetch('/platform/summarize/all/resubmit', data, 'POST');
+//同意/拒绝
+export const examinePassFail = (data) => fetch('/platform/summarize/all/examinePassFail', data, 'POST');
+//解锁
+export const lockUnlock = (data) => fetch('/platform/summarize/all/lockUnlock', data, 'POST');
 //详情-新增多个
 export const addColumnMore = (data) => fetch('/platform/summarize/all/addColumnMore', data, 'POST');
 //详情-修改回显

@@ -5,9 +5,17 @@
       <div v-has="'pc_year_plan_manage'" @click="typeFun(1)" class="right" :class="{ active: planType === 1 }">年计划</div>
     </div>
     <div class="nav">
-      <div class="navContainer" style="width: 220px">
+      <div class="navContainer" style="width: 700px">
         <p>标题：</p>
         <el-input v-model="title" size="mini" placeholder="请输入标题" style="width: 160px" />
+        <p style="margin-left: 10px">审核状态：</p>
+        <el-select v-model="auditStatus" filterable size="mini" style="width:150px" placeholder="请选择审核状态">
+          <el-option v-for="item in stateOption" :key="item.label" :label="item.label" :value="item.value"/>
+        </el-select>
+        <p style="margin-left: 10px">锁定状态：</p>
+        <el-select v-model="lockingType" filterable size="mini" style="width:150px" placeholder="请选择锁定状态">
+          <el-option v-for="item in typeOption" :key="item.label" :label="item.label" :value="item.value"/>
+        </el-select>
       </div>
 <!--      <div class="navContainer" style="width: 260px" v-if="false">-->
 <!--        <p>起始计划时间：</p>-->
@@ -48,15 +56,24 @@
           <el-table-column type='selection' align='center' width='50' />
           <el-table-column label="序号" align="center" type="index" width="50px" />
           <el-table-column prop="title" label="标题" align="center" />
+          <el-table-column prop="auditStatus" label="审核状态" align="center" :formatter="getAuditStatus"/>
+          <el-table-column prop="lockingType" label="锁定状态" align="center" :formatter="getLockingType"/>
           <el-table-column prop="createTime" label="创建时间" align="center" />
-          <el-table-column label="操作" width="300" align="center">
+          <el-table-column label="操作" width="350" align="center">
             <template slot-scope="scope">
-              <div style="display: flex; align-items: center; padding-left: 10px">
-                <el-button size="mini" class="searchBtn" type="primary" @click="detailClick(scope.row)">详情</el-button>
-<!--                <el-button size="mini" type="primary" @click="changeClick(scope.row)" class="yellow-bg">修改</el-button>-->
-                <el-button size="mini" type="danger" @click="disableClick(scope.row.id)">删除</el-button>
+              <el-button size="mini" class="searchBtn" type="primary" @click="detailClick(scope.row)">详情</el-button>
+              <el-button size="mini" type="danger" @click="disableClick(scope.row.id)">删除</el-button>
+              <el-button size="mini" type="primary" v-if="scope.row.auditStatus === 0 ||scope.row.auditStatus === 3" @click="sendClick(scope.row)">送审</el-button>
+              <el-button size="mini" type="primary" v-if="scope.row.auditStatus === 1 ||scope.row.auditStatus === 2" @click="cancelClick(scope.row)">撤回</el-button>
+              <div v-show="tableToggle" class="table-toggle">
+                <!--                <el-button size="mini" type="primary" @click="changeClick(scope.row)" class="yellow-bg">修改</el-button>-->
                 <el-button size="mini" class="yellow-bg" @click="updateClick(scope.row)">修改标题 </el-button>
+                <el-button size="mini" type="primary" @click="historyClick(scope.row)">历史审核记录</el-button>
+                <el-button size="mini" type="primary" @click="unlockClick(scope.row)">解锁</el-button>
               </div>
+              <el-button size="mini" type="text" @click="tableToggle = !tableToggle">...
+                <i :class="tableToggle ? 'el-icon-caret-left' : 'el-icon-caret-right'"></i>
+              </el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -105,62 +122,20 @@
     </el-dialog>
     <el-dialog :title="detailTitle" :visible.sync="detailDialogVisible" width="600px" center>
       <div class="detail">
-        <div class="baseInfo">
-          <div class="baseInfoTitle">
-            <div class="line" />
-            <span>基础信息</span>
-            <p :style="getStyle(detailData.status)">{{ getState(detailData.status) }}</p>
+        <div class='baseInfo'>
+          <div class='baseInfoTitle'>
+            <div class='line' />
+            <span>审核信息</span>
           </div>
-          <div class="baseInfoContent">
-            <div class="baseInfoContentItem">
-              <span class="span1">计划类型：</span>
-              <span>{{ getType(detailData.type) }}</span>
-            </div>
-            <div class="baseInfoContentItem specialItem">
-              <div class="specialOne">
-                <span class="span1">计划时间：</span>
-                <span>{{ detailData.planTime }}</span>
-              </div>
-              <div>
-                <span class="span1">计划品牌：</span>
-                <span>{{ detailData.brandName }}</span>
-              </div>
-            </div>
-            <div class="baseInfoContentItem specialItem">
-              <div class="specialOne">
-                <span class="span1">计划托运数量：</span>
-                <span>{{ detailData.consignCount }}</span>
-              </div>
-              <div>
-                <span class="span1">计划收入：</span>
-                <span>{{ detailData.planIncome }}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="operation">
-          <div class="operationTitle">
-            <div class="line" />
-            <span>操作信息</span>
-          </div>
-          <div class="operationTable">
-            <el-table :data="operationData" border>
-              <el-table-column label="操作时间" align="center" width="160px">
-                <div slot-scope="scope">{{ getTime(scope.row.createTime) }}</div>
-              </el-table-column>
-              <el-table-column prop="operateType" label="操作类型" align="center" />
-              <el-table-column prop="operationName" label="操作人" align="center" />
-              <el-table-column prop="remark" label="备注" align="center" />
-            </el-table>
-          </div>
+          <steps :step-data='stepData' :step-state='stepState' />
         </div>
       </div>
     </el-dialog>
   </div>
   <div v-else>
     <div class="btn">
-      <el-button @click="typeYearFun('launchedName')">下水小计</el-button>
-      <el-button @click="typeYearFun('upstreamName')">上水小计</el-button>
+      <el-button @click="typeYearFun('launchedName')" :class="launchedClass">下水小计</el-button>
+      <el-button @click="typeYearFun('upstreamName')" :class="upstreamClass">上水小计</el-button>
     </div>
     <div >
       <year-total-plan-table-vue v-if="showYearTable" ref="yearRef" :tableName="tableName" :fieldName="fieldName" :rowData="selectedDatas"  @changePage="changePage"  />
@@ -171,15 +146,22 @@
 </template>
 
 <script>
-import {addPlan, updatePlan, getPlanPageList, deletePlan, getComment} from '@/service/vehiclelog';
+import {
+  addPlan,
+  updatePlan,
+  getPlanPageList,
+  deletePlan,
+  lockUnlock,
+  detailPlan, resubmit, withdraw
+} from '@/service/vehiclelog';
   import { formatDateTime } from '@/config/mUtils';
   import YearTotalPlanTableVue from '@/components/YearTotalPlanTable.vue';
 import {update} from "@/service/basicfile";
-import {portWarehouseConsignorPriceSettingDelete} from "@/service/warehouse";
+import steps from '@/components/steps';
 
   export default {
     components: {
-      YearTotalPlanTableVue,
+      YearTotalPlanTableVue,steps
     },
 
     data() {
@@ -196,19 +178,28 @@ import {portWarehouseConsignorPriceSettingDelete} from "@/service/warehouse";
         callback();
       };
       return {
+        tableToggle: false,
         showYearTable: true,
         pageState: 1,
         tableLoading: false,
         title: '',
+        auditStatus: '',
+        lockingType: '',
         planType: 0,
         yearIpt: '',
         yearIpt2: '',
         stateIpt: '',
         stateOption: [
           { value: '', label: '全部' },
-          { value: '0', label: '待审核' },
-          { value: '1', label: '已审核' },
-          { value: '-1', label: '未通过' },
+          { value: '0', label: '已保存' },
+          { value: '1', label: '提交审核' },
+          { value: '2', label: '审核通过' },
+          { value: '3', label: '未通过审核' },
+        ],
+        typeOption: [
+          { value: '', label: '全部' },
+          { value: '0', label: '未锁定' },
+          { value: '1', label: '锁定' },
         ],
         tableLoad: false,
         TableDatas: [],
@@ -243,13 +234,30 @@ import {portWarehouseConsignorPriceSettingDelete} from "@/service/warehouse";
         detailDialogVisible: false,
         detailData: {},
         detailTitle: '',
+        stepData: [],
         operationData: [],
         selectedDatas:{},
         tableName: 'launchedName',
-        fieldName: 'launchedName'
+        fieldName: 'launchedName',
+        launchedClass: 'btn-launched',
+        upstreamClass: 'btn-upstream',
+        launchedActiveClass: 'btn-launched-active',
+        upstreamActiveClass: 'btn-upstream-active',
       };
     },
     computed: {
+      stepState() {
+        return function(state) {
+          switch (state) {
+            case '':
+              return 'wait';
+            case 'success':
+              return 'success';
+            case 'failure':
+              return 'error';
+          }
+        };
+      },
       getStyle() {
         return val => {
           switch (val) {
@@ -290,6 +298,10 @@ import {portWarehouseConsignorPriceSettingDelete} from "@/service/warehouse";
         };
       },
     },
+    mounted() {
+      this._planPageList()
+      this.launchedClass = this.launchedActiveClass;
+    },
     methods: {
       update,
       changePage(type) {
@@ -299,9 +311,38 @@ import {portWarehouseConsignorPriceSettingDelete} from "@/service/warehouse";
         this.tableName = this.selectedDatas[type]
         this.fieldName = type
         this.showYearTable = false
+        this.launchedClass = this.launchedActiveClass;
+        this.upstreamClass = this.upstreamActiveClass;
         setTimeout(()=>{
           this.showYearTable = true
         })
+        if (type === 'launchedName') {
+          this.launchedClass = this.launchedActiveClass;
+          this.upstreamClass = 'btn-upstream'
+        } else if (type === 'upstreamName') {
+          this.upstreamClass = this.upstreamActiveClass;
+          this.launchedClass = 'btn-launched'
+        }
+      },
+      getAuditStatus(r,c,cellValue){
+        switch (cellValue){
+          case 0:
+            return '已保存'
+          case 1:
+            return '提交审核'
+          case 2:
+            return '审核通过'
+          case 3:
+            return '未通过审核'
+        }
+      },
+      getLockingType(r,c,cellValue){
+        switch (cellValue){
+          case 0:
+            return '未锁定'
+          case 1:
+            return '锁定'
+        }
       },
       btnClick(type) {},
       selectionDataChange(selection) {
@@ -319,6 +360,8 @@ import {portWarehouseConsignorPriceSettingDelete} from "@/service/warehouse";
         this.tableLoad = true;
         const obj = {
           title: this.title,
+          auditStatus: this.auditStatus,
+          lockingType: this.lockingType,
           // startTime: this.yearIpt,
           // endTime: this.yearIpt2,
           // state: this.stateIpt,
@@ -339,6 +382,8 @@ import {portWarehouseConsignorPriceSettingDelete} from "@/service/warehouse";
       },
       resetBtn() {
         this.title = '';
+        this.auditStatus = ''
+        this.lockingType = ''
       },
       contractSizeChange(sizes) {
         this.size = sizes;
@@ -396,6 +441,113 @@ import {portWarehouseConsignorPriceSettingDelete} from "@/service/warehouse";
         this.planData.upstreamName = row.upstreamName
         this.dialogTitle = '修改标题'
         this.dialogVisible = true;
+      },
+      //历史记录
+     async historyClick(row){
+       this.detailDialogVisible = true
+       this.detailTitle = '历史审核记录'
+       let res = await detailPlan(row.id)
+       if (res.status !== 0) return this.$message.error(res.message);
+       // 审核信息
+       this.stepData = [];
+       if (res.data && res.data.length > 0) {
+         res.data.forEach((item) => {
+           let status = '',
+             temp = {
+               title: '',
+               time: '',
+               state: '',
+               remark: '',
+             },
+             text = '取消审核';
+           if (item.status == 1) {
+             text = '发起';
+           }
+           if (item.status == 0) {
+             text = '解锁';
+           }
+           if (item.status == 4) {
+             text = '撤回';
+           }
+           if (item.status == 3) {
+             status = 'failure', text = '拒绝';
+             temp = {
+               'title': (item.deptName || '') + ' ' + (item.auditorName || '') + ' ' + text,
+               'time': (item.createTime || ''),
+               'state': status,
+               'remark': (item.opinion || ''),
+             };
+           } else if (item.status == 2) {
+             status = 'success', text = '同意';
+             temp = {
+               'title': (item.deptName || '') + ' ' + (item.auditorName || '') + ' ' + text,
+               'time': (item.createTime || ''),
+               'state': status,
+               'remark': (item.opinion || ''),
+             };
+           } else {
+             temp = {
+               'title': (item.auditorName || '') + ' ' + text,
+               'time': (item.createTime || ''),
+               'state': status,
+               'remark': (item.opinion || ''),
+             };
+           }
+           this.stepData.push(temp);
+         });
+       }
+      },
+      //解锁
+      unlockClick(row){
+        this.$confirm('确定要解锁当前计划吗？', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning',
+        })
+          .then(async () => {
+            const ids = []
+            ids.push(row.id)
+            const res = await lockUnlock({ids});
+            if (res.status !== 0) return this.$message.error(res.message);
+            this.$message.success(res.message);
+            await this._planPageList();
+          })
+          .catch(() => {});
+      },
+      //送审
+      sendClick(row){
+        this.$confirm('确定要送审当前计划吗？', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning',
+        })
+          .then(async () => {
+            const res = await resubmit({
+              id:row.id,
+              auditStatus: 1
+            });
+            if (res.status !== 0) return this.$message.error(res.message);
+            this.$message.success(res.message);
+            await this._planPageList();
+          })
+          .catch(() => {});
+      },
+      //撤回
+      cancelClick(row){
+        this.$confirm('确定要撤回当前计划吗','提示',{
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type:'warning'
+        })
+          .then(async () => {
+            const res = await withdraw({
+              id:row.id
+            });
+            if (res.status !== 0) return this.$message.error(res.message);
+            this.$message.success(res.message);
+            await this._planPageList();
+          })
+          .catch(() => {});
       },
       //删除
       disableClick(id) {
@@ -746,5 +898,21 @@ import {portWarehouseConsignorPriceSettingDelete} from "@/service/warehouse";
       background: #48599e;
       color: #fff;
     }
+  }
+  .btn-launched {
+    //background-color: #f0f0f0; /* 初始颜色 */
+    color: black; /* 初始文字颜色 */
+  }
+  .btn-launched-active {
+    background-color: skyblue; /* 活动状态颜色 */
+    color: black; /* 活动状态文字颜色 */
+  }
+  .btn-upstream {
+    //background-color: #f0f0f0; /* 初始颜色 */
+    color: black; /* 初始文字颜色 */
+  }
+  .btn-upstream-active {
+    background-color: skyblue; /* 活动状态颜色 */
+    color: black; /* 活动状态文字颜色 */
   }
 </style>

@@ -27,8 +27,8 @@
             <template slot-scope="scope">
               <div style="display: flex; align-items: center; padding-left: 10px">
                 <el-button size="mini" class="searchBtn" type="primary" @click="detailClick(scope.row)">详情</el-button>
-                <el-button size="mini" type="primary" @click="agreeClick(scope.row)">同意</el-button>
-                <el-button size="mini" type="danger" @click="refuseClick(scope.row)">拒绝</el-button>
+                <el-button size="mini" type="primary" v-if="scope.row.auditStatus === 1" @click="auditClick(scope.row,2)">同意</el-button>
+                <el-button size="mini" type="danger" v-if="scope.row.auditStatus === 1" @click="auditClick(scope.row,3)">拒绝</el-button>
                 <el-button size="mini" type="primary" @click="historyClick(scope.row)">历史审核记录</el-button>
               </div>
             </template>
@@ -51,11 +51,34 @@
         </div>
       </div>
     </el-dialog>
+    <!-- 审核原因 -->
+    <el-dialog :title='opinionTitle' :visible.sync='opinionVisible' width='550px' center
+               :close-on-click-modal='false' top='30vh'>
+      <div class='reasonContainer'>
+        <div style='display: flex;padding-bottom: 20px;'>
+          <span class='span1' style='width: 70px;'><span style='color:red'>*</span>原因：</span>
+          <el-input
+            type='textarea'
+            style='width:100%;'
+            v-model='opinion'
+            placeholder='请填写同意/拒绝原因'
+            autocomplete='off'
+            size='small'
+          />
+        </div>
+        <div class='reasonBtn'>
+          <el-button size='medium' class='searchBtn' type='primary' @click='opinionClick'>确认
+          </el-button>
+          <el-button size='medium' class='resetBtn' type='danger' @click='opinionVisible=false'>取消
+          </el-button>
+        </div>
+      </div>
+    </el-dialog>
   </div>
   <div v-else>
     <div class="btn">
-      <el-button @click="typeYearFun('launchedName')">下水小计</el-button>
-      <el-button @click="typeYearFun('upstreamName')">上水小计</el-button>
+      <el-button @click="typeYearFun('launchedName')" :class="launchedClass">下水小计</el-button>
+      <el-button @click="typeYearFun('upstreamName')" :class="upstreamClass">上水小计</el-button>
     </div>
     <div >
       <detailYearInfo v-if="showYearTable" ref="yearRef" :tableName="tableName" :fieldName="fieldName" :rowData="selectedDatas"  @changePage="changePage"  />
@@ -64,11 +87,12 @@
 </template>
 
 <script>
-import {detailPlan, getPlanPageList} from '@/service/vehiclelog';
+import {detailPlan, examinePassFail, getPlanPageList} from '@/service/vehiclelog';
 import { formatDateTime } from '@/config/mUtils';
 import {update} from "@/service/basicfile";
 import detailYearInfo from "./components/detailYearInfo.vue"
 import steps from '@/components/steps';
+import {postStatementAudit} from "@/service/getData";
 
 export default {
   components: {
@@ -132,7 +156,14 @@ export default {
       stepData: [],
       selectedDatas:{},
       tableName: 'launchedName',
-      fieldName: 'launchedName'
+      fieldName: 'launchedName',
+      launchedClass: 'btn-launched',
+      upstreamClass: 'btn-upstream',
+      launchedActiveClass: 'btn-launched-active',
+      upstreamActiveClass: 'btn-upstream-active',
+      opinionTitle: '',
+      opinion: '',
+      opinionVisible: false
     };
   },
   computed: {
@@ -154,6 +185,9 @@ export default {
       };
     },
   },
+  mounted() {
+    this.launchedClass = this.launchedActiveClass;
+  },
   methods: {
     changePage(type) {
       this.pageState = type;
@@ -162,9 +196,18 @@ export default {
       this.tableName = this.selectedDatas[type]
       this.fieldName = type
       this.showYearTable = false
+      this.launchedClass = this.launchedActiveClass;
+      this.upstreamClass = this.upstreamActiveClass;
       setTimeout(()=>{
         this.showYearTable = true
       })
+      if (type === 'launchedName') {
+        this.launchedClass = this.launchedActiveClass;
+        this.upstreamClass = 'btn-upstream'
+      } else if (type === 'upstreamName') {
+        this.upstreamClass = this.upstreamActiveClass;
+        this.launchedClass = 'btn-launched'
+      }
     },
     getAuditStatus(r,c,cellValue){
       switch (cellValue){
@@ -173,7 +216,7 @@ export default {
         case 1:
           return '提交审核'
         case 2:
-          return '审核通过，'
+          return '审核通过'
         case 3:
           return '未通过审核'
       }
@@ -234,12 +277,38 @@ export default {
       this.tableName = this.selectedDatas['launchedName']
     },
     //同意
-    agreeClick(){
-
+    auditClick(row,type){
+      this.$confirm(`确认${type ? '同意' : '拒绝'}当前审核吗`, '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning',
+      })
+        .then(() => {
+          this.id = row.id;
+          this.opinion = ''
+          this.auditStatus = type
+          type ? this.opinionTitle = '同意原因' : this.opinionTitle = '拒绝原因';
+          this.opinionVisible = true;
+        })
+        .catch(() => {
+        });
     },
-    //拒绝
-    refuseClick(){
-
+    async opinionClick() {
+      this.opinion = this.opinion.trim();
+      if (!this.opinion) return this.$message.warning(this.opinionTitle === '同意原因' ? '请填写同意原因！' : '请填写拒绝原因!');
+      const {
+        status,
+        message,
+      } = await examinePassFail({
+        id: this.id,
+        opinion: this.opinion,
+        auditStatus: this.auditStatus,
+        // reviewResult: this.opinionTitle === '同意原因' ? 'AGREE' : 'REFUSE',
+      });
+      if (status !== 0) return this.$message.error(message);
+      this.$message.success(message);
+      this.opinionVisible = false;
+      this._planPageList()
     },
     //历史记录
     async historyClick(row) {
@@ -263,7 +332,7 @@ export default {
             text = '发起';
           }
           if (item.status == 0) {
-            text = '重新发起';
+            text = '解锁';
           }
           if (item.status == 3) {
             status = 'failure', text = '拒绝';
@@ -568,5 +637,21 @@ export default {
     background: #48599e;
     color: #fff;
   }
+}
+.btn-launched {
+  //background-color: #f0f0f0; /* 初始颜色 */
+  color: black; /* 初始文字颜色 */
+}
+.btn-launched-active {
+  background-color: skyblue; /* 活动状态颜色 */
+  color: black; /* 活动状态文字颜色 */
+}
+.btn-upstream {
+  //background-color: #f0f0f0; /* 初始颜色 */
+  color: black; /* 初始文字颜色 */
+}
+.btn-upstream-active {
+  background-color: skyblue; /* 活动状态颜色 */
+  color: black; /* 活动状态文字颜色 */
 }
 </style>

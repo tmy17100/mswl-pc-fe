@@ -101,7 +101,7 @@
           taxRate: '', // 税率
           remark: '', // 备注
           reconciliator: '',
-          taxRate: '',
+          // taxRate: '',
         },
         rules: {
           invoiceNo: [

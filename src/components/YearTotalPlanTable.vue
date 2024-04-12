@@ -42,10 +42,10 @@
       <template #content>
         <div>
           <div class="Btn">
-            <el-button type="primary" size="mini" @click="handleChangeActiveState"  v-if="!tableActiveState">编辑</el-button>
-            <el-button type="success" size="mini" @click="handleChangeActiveState" v-if="tableActiveState">取消编辑</el-button>
-            <el-button @click="handleClickAddBrand" type="primary" size="mini" v-if="!brandHeaders.length">新增品牌</el-button>
-            <el-button @click="handleClickUpdateBrand" type="primary" size="mini" v-else>修改品牌</el-button>
+            <el-button type="primary" size="mini" @click="handleChangeActiveState"  v-if="!tableActiveState && !isShowBtn">编辑</el-button>
+            <el-button type="success" size="mini" @click="handleChangeActiveState" v-if="tableActiveState && !isShowBtn">取消编辑</el-button>
+            <el-button @click="handleClickAddBrand" type="primary" size="mini" v-if="!brandHeaders.length && !isShowBtn">新增品牌</el-button>
+            <el-button @click="handleClickUpdateBrand" type="primary" size="mini" v-if="brandHeaders.length && !isShowBtn">修改品牌</el-button>
           </div>
           <div>
             <el-button @click="handleClickSave" size="small" type="primary" :loading="loading" style="margin-top: 10px"  v-if="tableActiveState">保存</el-button>
@@ -53,7 +53,14 @@
         </div>
       </template>
     </el-page-header>
-    <el-table :data="tableData" :span-method="arraySpanMethod" v-if="showTable" style="width: 100%" size="small" ref="tableData">
+    <el-row>
+      <el-col :span="24" style="text-align: end; font-size: 14px !important" class="exportButton">
+        <div style="display: flex; justify-content: flex-end">
+          <span style="font-size: 16px" @click="exportData">导出</span>
+        </div>
+      </el-col>
+    </el-row>
+    <el-table :data="tableData" :span-method="arraySpanMethod" v-if="showTable" :id="tableId" style="width: 100%" size="small" ref="tableData">
       <el-table-column :label="tableTitle" header-align="center">
         <template #header>
 <!--          <el-input v-model="tableTitle" v-if="tableActiveState" size="mini"></el-input>-->
@@ -61,13 +68,20 @@
         </template>
         <el-table-column label="按航线分-计划运里" header-align="center">
           <el-table-column label="序号" type="index" header-align="center" align="center" width="100"></el-table-column>
-          <el-table-column label="航线" header-align="center" prop="route" align="center">
+          <el-table-column label="航线" header-align="center" prop="route" align="center" width="100">
             <template slot-scope="scope">
               <el-input v-model="scope.row.route" v-if="scope.row.inputShow && scope.$index === activeRowIndex || tableActiveState && scope.$index != tableData.length - 1 && scope.$index != tableData.length - 2" size="mini"></el-input>
               <span v-else>{{ getFormattedRoute(scope.row)}}</span>
             </template>
           </el-table-column>
+<!--          <el-table-column label="单价" header-align="center" prop="price" align="center" width="100">-->
+<!--            <template slot-scope="scope">-->
+<!--              <el-input v-model="scope.row.price" @input="handleInputPlan($event, scope)" v-if="scope.row.inputShow && scope.$index === activeRowIndex || tableActiveState && scope.$index != tableData.length - 1 && scope.$index != tableData.length - 2" size="mini"></el-input>-->
+<!--              <span v-else>{{ scope.row.price}}</span>-->
+<!--            </template>-->
+<!--          </el-table-column>-->
           <el-table-column label="数量" header-align="center" prop="number" align="center"></el-table-column>
+<!--          <el-table-column label="总金额" header-align="center" prop="totalAmount" align="center"></el-table-column>-->
         </el-table-column>
         <el-table-column label="按品牌分-计划运里" header-align="center">
           <el-table-column :label="index + 1 + ''" header-align="center" v-for="(item, index) in brandHeaders">
@@ -85,7 +99,7 @@
             <span v-else>{{ scope.row.notes }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="操作" header-align="center" align="center" width="180">
+        <el-table-column label="操作" header-align="center" align="center" width="180" v-if="!isShowBtn">
           <template slot-scope="scope">
             <el-button v-if="!scope.row.isShow && tableActiveState && scope.$index != tableData.length - 1 && scope.$index != tableData.length - 2" @click="handleClickInsertPlan(scope)" type="primary" size="mini">添加</el-button>
             <el-button v-if="!tableActiveState&&scope.$index != tableData.length - 1 && scope.$index != tableData.length - 2" @click="handleClickUpdatePlan(scope.$index)" type="primary" size="mini">修改</el-button>
@@ -133,6 +147,8 @@ import {
   saveData,
   updateColumn, updateTableData
 } from "@/service/vehiclelog";
+import FileSaver from 'file-saver'
+import * as XLSX from "xlsx";
 
   export default {
     props: {
@@ -141,7 +157,8 @@ import {
       fieldName: String,
       default: () => {
         return {
-          title: 'title'
+          title: 'title',
+          auditStatus: 'auditStatus'
         };
       },
     },
@@ -166,12 +183,14 @@ import {
         brandHeaders: [{ name: '', prop: '' }],
         localBrandHeaders: [{ name: '', prop: '' }],
         tableData: [
-          { route: '', number: '', notes: '' },
-          { route: '下水小计', number: '', caft: '', calk: '', notes: '' },
-          { route: '品牌占比', number: '', caft: '', calk: '', notes: '' },
+          { route: '',price: '', number: '',totalAmount: '', notes: '' },
+          { route: '下水小计', number: '',totalAmount: '', caft: '', calk: '', notes: '' },
+          { route: '品牌占比', number: '',totalAmount: '', caft: '', calk: '', notes: '' },
         ],
         showTable: false,
+        tableId: 'tableId',
         tableActiveState: false,
+        isShowBtn: false,
         inputShow: false,
         btnState: false,
         drawer: false,
@@ -189,12 +208,14 @@ import {
         brandNames: '',
         brandIds: '',
         title: this.rowData.title,
+        auditStatus: this.rowData.auditStatus,
         dataSource: ''
       };
     },
     mounted() {
       this.getType()
       this.getTableData()
+      this.showBtn()
       this.tableTitle = this.title
     },
     methods: {
@@ -203,7 +224,11 @@ import {
         this.getType()
         this.getTableData()
       },
-
+      showBtn(){
+        if(this.auditStatus == 1|| this.auditStatus == 2){
+          this.isShowBtn = true
+        }
+      },
       //获取品牌名称及标识
       async getType() {
         this.importLoading = true
@@ -229,6 +254,7 @@ import {
             const data = {
               route: item.route,
               create_bz: item.notes,
+              price: item.price
             };
             this.brandHeaders.forEach(header => {
               const columnName = header.prop.trim();
@@ -237,6 +263,21 @@ import {
             datas.push(data);
           }
         });
+        const  yearMonthAlls = [];
+        this.tableData.forEach(item => {
+          if (item.route !== '上水小计' && item.route !== '下水小计' && item.route !== '品牌占比') {
+            const route = item.route
+            const price = item.price
+            this.brandHeaders.forEach(header => {
+              const brandProp = header.prop.trim();
+              const numberCount = Number(item[brandProp])
+              const brand = header.name
+              yearMonthAlls.push({route,price, brand, numberCount});
+            });
+          }
+        });
+        let data2 = {title: this.title,typeName:this.$props.fieldName === 'launchedName'  ? '下水' : '上水', yearMonthAlls}
+        console.log('@',data2)
         const res = await saveData({datas, tableName: this.$props.tableName})
         if (res.status !== -1) return this.$message.warning(res.message);
         this.$message.success(res.message);
@@ -280,7 +321,65 @@ import {
       searchBtn() {},
       resetBtn() {},
       addBtn() {},
-      exportData() {},
+      exportData() {
+        const filename = this.title;
+        let tableDom = document.querySelector("#tableId").cloneNode(true);
+        let tableHeader = tableDom.querySelector('.el-table__header-wrapper');
+        let tableBody = tableDom.querySelector('.el-table__body');
+        tableHeader.childNodes[0].append(tableBody.childNodes[1]);
+        // 清理表头中的操作列
+        let headerDom = tableHeader.childNodes[0].querySelectorAll('th');
+        for (let key in headerDom) {
+          if (headerDom[key].innerText === '操作') {
+            headerDom[key].remove();
+          }
+        }
+        // 清理表格中的操作按钮
+        let tableList = tableHeader.childNodes[0].childNodes[2].querySelectorAll('td,.cell');
+        for (let key = 0; key < tableList.length; key++) {
+          if (tableList[key].querySelectorAll('.el-button').length > 0) {
+            tableList[key].remove();
+          }
+        }
+        let webBook = XLSX.utils.table_to_book(tableDom);
+        let sheetName = webBook.SheetNames[0];
+        let sheet = webBook.Sheets[sheetName];
+        if (sheet) {
+          let range = XLSX.utils.decode_range(sheet['!ref']);
+          let wscols = [];
+          // 设置列宽
+          for (let col = range.s.c; col <= range.e.c; col++) {
+            wscols.push({ wch: 12 }); // 设置列宽
+          }
+          sheet['!cols'] = wscols;
+          // 文字居中
+          for (let col = range.s.c; col <= range.e.c; col++) {
+            let colIndex = XLSX.utils.encode_col(col);
+            for (let row = range.s.r + 1; row <= range.e.r; row++) {
+              let cellAddress = colIndex + row;
+              let cell = sheet[cellAddress];
+              if (!cell) {
+                continue;
+              }
+              if (!cell.s) {
+                cell.s = {};
+              }
+              if (!cell.s.alignment) {
+                cell.s.alignment = {};
+              }
+              cell.s.alignment.horizontal = 'center';
+              cell.s.alignment.vertical = 'center';
+            }
+          }
+        }
+        let webOut = XLSX.write(webBook, {bookType: 'xlsx', bookSST: true, type: 'array'});
+        try {
+          FileSaver.saveAs(new Blob([webOut], { type: 'application/octet-stream' }), `${filename}.xlsx`);
+        } catch (e) {
+          if (typeof console !== 'undefined') console.log(e, webOut);
+        }
+        return webOut;
+      },
       btnClick(type) {},
       goBack() {
         // console.log('go back');
@@ -350,6 +449,7 @@ import {
         for (let i = 0; i < this.localBrandHeaders.length; i++) {
           if (i !== index) {
             this.localBrandHeaders[i].isDisabled = true;
+            this.isAddDisabled = false
           } else {
             // 对应行的保存按钮显示，取消禁用状态
             this.localBrandHeaders[i].isDisabled = false;
@@ -416,6 +516,7 @@ import {
           this.$message.success(message);
           await this.handleClickUpdateBrand()
           this.importLoading = false
+          this.isAddDisabled = false
           this.brandHeaders = [...this.localBrandHeaders];
         }
       },
@@ -491,7 +592,8 @@ import {
             const data = {
               route: item.route,
               create_bz: item.notes,
-              id: item.id
+              id: item.id,
+              price: item.price
             };
             this.brandHeaders.forEach(header => {
               const columnName = header.prop.trim();
@@ -531,7 +633,7 @@ import {
             let num = 0;
             Object.keys(row).forEach(colKey => {
               if (colKey != 'route' && colKey != 'number'  && colKey!= 'id' && colKey!= 'notes' && colKey !='create_time'
-                && colKey !='create_by' && colKey !='create_bz' && colKey !='isShow' && colKey !='inputShow') {
+                && colKey !='create_by' && colKey !='create_bz' && colKey !='isShow' && colKey !='inputShow' && colKey !='price' && colKey !='totalAmount') {
                 if (Boolean(Number(row[colKey]))) num += Number(row[colKey]);
               }
             });
@@ -541,9 +643,30 @@ import {
 
         let numberAddTo = 0;
         this.tableData.forEach((row, i) => {
-          if (i != this.tableData.length - 1 && i != this.tableData.length - 2) numberAddTo += Number(row['number']);
+          if (i != this.tableData.length - 1 && i != this.tableData.length - 2) {
+            numberAddTo += Number(row['number']);
+          }
         });
         this.tableData[this.tableData.length - 2]['number'] = numberAddTo;
+
+        let allAmount = 0;
+        this.tableData.forEach((row, i) => {
+          if (i !== this.tableData.length - 1) {
+            if(Number(row.price) && Number(row.number)) {
+              allAmount = row.price * row.number;
+            }
+            this.tableData[i]['totalAmount'] = allAmount;
+          }
+        });
+
+        let allTotalAmount = 0;
+        this.tableData.forEach((row, i) => {
+          if (i !== this.tableData.length - 1 && i !== this.tableData.length - 2) {
+            allTotalAmount += Number(row['totalAmount']);
+          }
+        });
+        this.tableData[this.tableData.length - 2]['totalAmount'] = allTotalAmount;
+
 
         this.brandHeaders.forEach(rowCol => {
           let colAddTo = 0;
