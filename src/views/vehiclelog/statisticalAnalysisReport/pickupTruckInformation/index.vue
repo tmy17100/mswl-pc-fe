@@ -39,11 +39,11 @@
         </el-form-item>
       </el-form>
     </div>
-<!--    <el-row>-->
-<!--      <el-col :span='24' style='text-align: end;font-size: 14px!important;' class='exportButton'>-->
-<!--        <span @click='exportData'>导出数据</span>-->
-<!--      </el-col>-->
-<!--    </el-row>-->
+   <el-row>
+     <el-col :span='24' style='text-align: end;font-size: 14px!important;' class='exportButton'>
+       <span @click='exportData'>导出数据</span>
+     </el-col>
+   </el-row>
     <div class="content">
         <el-table
           v-loading = "tableLoading"
@@ -171,7 +171,7 @@ export default {
         deliverStartTime: this.searchForm.deliverStartTime ? this.searchForm.deliverStartTime : '', //交车日期开始时间
         deliverEndTime:this.searchForm.deliverEndTime ? this.searchForm.deliverEndTime : '', //交车日期结束时间
       };
-      window.exportExcel(`${baseUrl}/platform/EntrustedTracking/export?access_token=${token}`, exportParams, '零星车统计报表');
+      window.exportExcel(`${baseUrl}/platform/sporadicVehicleStatisticsReport/export?access_token=${token}`, exportParams, '零星车统计报表');
     },
     selectionDataChange(selection) {
       this.selectedData = selection;
