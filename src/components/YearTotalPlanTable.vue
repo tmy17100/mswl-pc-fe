@@ -53,13 +53,13 @@
         </div>
       </template>
     </el-page-header>
-    <el-row>
-      <el-col :span="24" style="text-align: end; font-size: 14px !important" class="exportButton">
-        <div style="display: flex; justify-content: flex-end">
-          <span style="font-size: 16px" @click="exportData">导出</span>
-        </div>
-      </el-col>
-    </el-row>
+<!--    <el-row>-->
+<!--      <el-col :span="24" style="text-align: end; font-size: 14px !important" class="exportButton">-->
+<!--        <div style="display: flex; justify-content: flex-end">-->
+<!--          <span style="font-size: 16px" @click="exportData">导出</span>-->
+<!--        </div>-->
+<!--      </el-col>-->
+<!--    </el-row>-->
     <el-table :data="tableData" :span-method="arraySpanMethod" v-if="showTable" :id="tableId" style="width: 100%" size="small" ref="tableData">
       <el-table-column :label="tableTitle" header-align="center">
         <template #header>
@@ -147,8 +147,7 @@ import {
   saveData,
   updateColumn, updateTableData
 } from "@/service/vehiclelog";
-import FileSaver from 'file-saver'
-import * as XLSX from "xlsx";
+
 
   export default {
     props: {
@@ -321,65 +320,7 @@ import * as XLSX from "xlsx";
       searchBtn() {},
       resetBtn() {},
       addBtn() {},
-      exportData() {
-        const filename = this.title;
-        let tableDom = document.querySelector("#tableId").cloneNode(true);
-        let tableHeader = tableDom.querySelector('.el-table__header-wrapper');
-        let tableBody = tableDom.querySelector('.el-table__body');
-        tableHeader.childNodes[0].append(tableBody.childNodes[1]);
-        // 清理表头中的操作列
-        let headerDom = tableHeader.childNodes[0].querySelectorAll('th');
-        for (let key in headerDom) {
-          if (headerDom[key].innerText === '操作') {
-            headerDom[key].remove();
-          }
-        }
-        // 清理表格中的操作按钮
-        let tableList = tableHeader.childNodes[0].childNodes[2].querySelectorAll('td,.cell');
-        for (let key = 0; key < tableList.length; key++) {
-          if (tableList[key].querySelectorAll('.el-button').length > 0) {
-            tableList[key].remove();
-          }
-        }
-        let webBook = XLSX.utils.table_to_book(tableDom);
-        let sheetName = webBook.SheetNames[0];
-        let sheet = webBook.Sheets[sheetName];
-        if (sheet) {
-          let range = XLSX.utils.decode_range(sheet['!ref']);
-          let wscols = [];
-          // 设置列宽
-          for (let col = range.s.c; col <= range.e.c; col++) {
-            wscols.push({ wch: 12 }); // 设置列宽
-          }
-          sheet['!cols'] = wscols;
-          // 文字居中
-          for (let col = range.s.c; col <= range.e.c; col++) {
-            let colIndex = XLSX.utils.encode_col(col);
-            for (let row = range.s.r + 1; row <= range.e.r; row++) {
-              let cellAddress = colIndex + row;
-              let cell = sheet[cellAddress];
-              if (!cell) {
-                continue;
-              }
-              if (!cell.s) {
-                cell.s = {};
-              }
-              if (!cell.s.alignment) {
-                cell.s.alignment = {};
-              }
-              cell.s.alignment.horizontal = 'center';
-              cell.s.alignment.vertical = 'center';
-            }
-          }
-        }
-        let webOut = XLSX.write(webBook, {bookType: 'xlsx', bookSST: true, type: 'array'});
-        try {
-          FileSaver.saveAs(new Blob([webOut], { type: 'application/octet-stream' }), `${filename}.xlsx`);
-        } catch (e) {
-          if (typeof console !== 'undefined') console.log(e, webOut);
-        }
-        return webOut;
-      },
+      exportData() {},
       btnClick(type) {},
       goBack() {
         // console.log('go back');
