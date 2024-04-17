@@ -39,7 +39,7 @@
                 placeholder="请选择合同" value-key="id" @change="selectContract">
                 <el-option
                   v-for="item in contractList" :key="item.id"
-                  :label="item.contractName" :value="item" />
+                  :label="item.name" :value="item" />
               </el-select>
             </el-form-item>
           </el-col>
@@ -206,6 +206,7 @@ export default {
           },
           contractName: {
             id: row.contractId,
+            name: row.codeNumber + '-' + row.contractName,
             contractName: row.contractName
           }
         }
@@ -216,7 +217,9 @@ export default {
     },
     dialogClose() {
       this.dialogVisible = false;
-      this.$refs.ruleForm.resetFields()
+      this.companyData.type = ''
+      this.companyData.supplierName = ''
+      this.companyData.contractName = ''
       this.companyData.monthDate = ''
       this.companyData.dayBefore = ''
       this.companyData.dayAfter = ''
@@ -253,7 +256,8 @@ export default {
         return {
           id: item.id,
           contractName: item.contractName,
-          codeNumber: item.codeNumber
+          codeNumber: item.codeNumber,
+          name: item.name
         }
       })
     },
