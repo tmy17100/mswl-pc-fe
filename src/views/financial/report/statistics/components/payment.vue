@@ -297,14 +297,15 @@
       },
       // 导出数据
       exportData() {
-        let token = getSessionStore('token');
+        // let token = getSessionStore('token');
         const {
           supplierName,
           title,
           invoiceNo,
           isCheck,
         } = this.searchForm;
-        window.location.href = `${baseUrl}/platform/settlementReport/supplierExportExcel?access_token=${token}&supplierName=${supplierName}&title=${title}&invoiceNo=${invoiceNo}&isCheck=${isCheck}&invoiceStartDate=${this.invoiceDate[0] ? this.invoiceDate[0] : ''}&invoiceEndDate=${this.invoiceDate[1] ? this.invoiceDate[1] : ''}&shouldStartDate=${this.shouldDate[0] ? this.shouldDate[0] : ''}&shouldEndDate=${this.shouldDate[1] ? this.shouldDate[1] : ''}`;
+        // window.location.href = `${baseUrl}/platform/settlementReport/supplierExportExcel?access_token=${token}&supplierName=${supplierName}&title=${title}&invoiceNo=${invoiceNo}&isCheck=${isCheck}&invoiceStartDate=${this.invoiceDate[0] ? this.invoiceDate[0] : ''}&invoiceEndDate=${this.invoiceDate[1] ? this.invoiceDate[1] : ''}&shouldStartDate=${this.shouldDate[0] ? this.shouldDate[0] : ''}&shouldEndDate=${this.shouldDate[1] ? this.shouldDate[1] : ''}`;
+        window.exportExcelGet('/platform/settlementReport/supplierExportExcel', `supplierName=${supplierName}&title=${title}&invoiceNo=${invoiceNo}&isCheck=${isCheck}&invoiceStartDate=${this.invoiceDate[0] ? this.invoiceDate[0] : ''}&invoiceEndDate=${this.invoiceDate[1] ? this.invoiceDate[1] : ''}&shouldStartDate=${this.shouldDate[0] ? this.shouldDate[0] : ''}&shouldEndDate=${this.shouldDate[1] ? this.shouldDate[1] : ''}`)
       },
     },
   };

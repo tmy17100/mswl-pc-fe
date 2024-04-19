@@ -198,9 +198,10 @@ export default {
         end: this.form.end || '',
         type: this.planType
       };
-      let token = getSessionStore('token');
-      let url = `${baseUrl}/platform/vehicleDeployCar/export?access_token=${token}&startDate=${obj.start}&endDate=${obj.end}&statisticsType=${obj.type}`;
-      window.location.href = url;
+      // let token = getSessionStore('token');
+      // let url = `${baseUrl}/platform/vehicleDeployCar/export?access_token=${token}&startDate=${obj.start}&endDate=${obj.end}&statisticsType=${obj.type}`;
+      // window.location.href = url;
+      window.exportExcelGet('/platform/vehicleDeployCar/export', `startDate=${obj.start}&endDate=${obj.end}&statisticsType=${obj.type}`);
     }
   }
 }

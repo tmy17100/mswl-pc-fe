@@ -181,6 +181,7 @@
         this.dialogVisible = false;
       },
       submit() {
+        this.submitLoading = true;
         this.$refs.ruleForm.validate(async (valid) => {
           if (valid) {
             const {
@@ -192,6 +193,7 @@
             });
             if (status !== 0) return this.$message.warning(message);
             this.$message.success(message);
+            this.submitLoading = false;
             this.dialogClose();
             this.$emit('searchBtn');
           }

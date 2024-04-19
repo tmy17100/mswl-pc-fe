@@ -1423,7 +1423,7 @@
       },
       //导出数据
       exportData() {
-        let token = getSessionStore('token');
+        // let token = getSessionStore('token');
         const {
           contractName,
           contractCode,
@@ -1434,7 +1434,8 @@
           status,
           type,
         } = this.form;
-        window.location.href = `${baseUrl}/platform/price/highwayLine/highWayLinePriceExport?access_token=${token}&highwayName=${highwayName}&contractName=${contractName}&contractCode=${contractCode}&startAddressName=${startAddressName}&endAddressName=${endAddressName}&customerCarName=${customerCarName}&status=${status}&type=${type}`;
+        // window.location.href = `${baseUrl}/platform/price/highwayLine/highWayLinePriceExport?access_token=${token}&highwayName=${highwayName}&contractName=${contractName}&contractCode=${contractCode}&startAddressName=${startAddressName}&endAddressName=${endAddressName}&customerCarName=${customerCarName}&status=${status}&type=${type}`;
+        window.exportExcelGet('/platform/price/highwayLine/highWayLinePriceExport', `highwayName=${highwayName}&contractName=${contractName}&contractCode=${contractCode}&startAddressName=${startAddressName}&endAddressName=${endAddressName}&customerCarName=${customerCarName}&status=${status}&type=${type}`)
       },
     },
   };

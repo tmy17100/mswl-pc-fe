@@ -475,11 +475,12 @@
       },
       // 导出数据
       exportData() {
-        let token = getSessionStore('token');
+        // let token = getSessionStore('token');
         if (this.date[0] && this.dateStr === '') return this.$message.warning('如选择日期，请选择对应什么日期');
         if (this.dateStr !== '' && this.date[0] === '') return this.$message.warning('选择对应日期后，必须选择日期区间！');
         // if (this.dateStr) url += `&${this.dateStr}=${this.date.join(',')}`;
-        window.location.href = `${baseUrl}/platform/vehicleMassLossInfo/export?access_token=${token}&frameNumber=${this.searchForm.frameNumber}&typeName=${this.searchForm.typeName}&partName=${this.searchForm.partName}&responsibleUnit=${this.searchForm.responsibleUnit}&queryState=${this.dateStr}&startDate=${this.date[0]}&endDate=${this.date[1]}`;
+        // window.location.href = `${baseUrl}/platform/vehicleMassLossInfo/export?access_token=${token}&frameNumber=${this.searchForm.frameNumber}&typeName=${this.searchForm.typeName}&partName=${this.searchForm.partName}&responsibleUnit=${this.searchForm.responsibleUnit}&queryState=${this.dateStr}&startDate=${this.date[0]}&endDate=${this.date[1]}`;
+        window.exportExcelGet('/platform/vehicleMassLossInfo/export', `frameNumber=${this.searchForm.frameNumber}&typeName=${this.searchForm.typeName}&partName=${this.searchForm.partName}&responsibleUnit=${this.searchForm.responsibleUnit}&queryState=${this.dateStr}&startDate=${this.date[0]}&endDate=${this.date[1]}`);
       },
       download() {
         window.location.href = '/file/质损信息导入模板.xlsx';

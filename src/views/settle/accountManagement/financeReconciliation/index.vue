@@ -260,8 +260,9 @@
       },
       // 导出数据
       exportData() {
-        let token = getSessionStore('token');
-        window.location.href = `${baseUrl}/platform/settlement/accountCollect/exportXls?access_token=${token}&submitType=1&standingBookMonth=${this.searchForm.standingBookMonth}&consignorName=${this.searchForm.consignorName}&supplierName=${this.searchForm.supplierName}`;
+        // let token = getSessionStore('token');
+        // window.location.href = `${baseUrl}/platform/settlement/accountCollect/exportXls?access_token=${token}&submitType=1&standingBookMonth=${this.searchForm.standingBookMonth}&consignorName=${this.searchForm.consignorName}&supplierName=${this.searchForm.supplierName}`;
+        window.exportExcelGet('/platform/settlement/accountCollect/exportXls', `submitType=1&standingBookMonth=${this.searchForm.standingBookMonth}&consignorName=${this.searchForm.consignorName}&supplierName=${this.searchForm.supplierName}`)
       },
     },
   };

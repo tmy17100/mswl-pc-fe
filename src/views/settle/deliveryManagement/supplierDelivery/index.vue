@@ -340,13 +340,14 @@
       },
       // 导出数据
       exportData() {
-        let token = getSessionStore('token');
+        // let token = getSessionStore('token');
         const {
           fleetName,
           frameNumber,
           status,
         } = this.searchForm;
-        window.location.href = `${baseUrl}/platform/receiptManage/exportExcel?access_token=${token}&fleetName=${fleetName}&frameNumber=${frameNumber}&status=${status}&startTime=${this.date[0] ? this.date[0] : ''}&endTime=${this.date[1] ? this.date[1] : ''}&type=1`;
+        // window.location.href = `${baseUrl}/platform/receiptManage/exportExcel?access_token=${token}&fleetName=${fleetName}&frameNumber=${frameNumber}&status=${status}&startTime=${this.date[0] ? this.date[0] : ''}&endTime=${this.date[1] ? this.date[1] : ''}&type=1`;
+        window.exportExcelGet('/platform/receiptManage/exportExcel', `fleetName=${fleetName}&frameNumber=${frameNumber}&status=${status}&startTime=${this.date[0] ? this.date[0] : ''}&endTime=${this.date[1] ? this.date[1] : ''}&type=1`)
       },
     },
   };

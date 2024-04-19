@@ -1369,9 +1369,10 @@
       },
       //导出数据
       exportData() {
-        let token = getSessionStore('token');
+        // let token = getSessionStore('token');
         const { supplierName, status, departurePort, arrivePort,customerCarName } = this.queryParams;
-        window.location.href = `${baseUrl}/platform/price/portIntercept/export?access_token=${token}&supplierName=${supplierName}&status=${status}&departurePort=${departurePort}&arrivePort=${arrivePort}&customerCarName=${customerCarName}`;
+        // window.location.href = `${baseUrl}/platform/price/portIntercept/export?access_token=${token}&supplierName=${supplierName}&status=${status}&departurePort=${departurePort}&arrivePort=${arrivePort}&customerCarName=${customerCarName}`;
+        window.exportExcelGet('/platform/price/portIntercept/export', `supplierName=${supplierName}&status=${status}&departurePort=${departurePort}&arrivePort=${arrivePort}&customerCarName=${customerCarName}`)
       },
       //模板下载
       download() {

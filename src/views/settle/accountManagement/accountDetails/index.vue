@@ -821,46 +821,67 @@
       exportData() {
         let token = getSessionStore('token');
         this.loading = true;
-        fetch(`${baseUrl}/platform/settlement/account/exportXls1?access_token=${token}`, {
-          method: 'POST',
-          body: JSON.stringify({
-            // waybillNo: this.searchForm.waybillNo,
-            // carList: this.searchForm.frameNumber.length > 0 ? this.searchForm.frameNumber.split(',') : [],
-            // consignorName: this.searchForm.consignorName,
-            // supplierName: this.searchForm.supplierName,
-            // standingBookMonthStr: this.searchForm.standingBookMonthStr,
-            // isAccount: this.searchForm.isAccount,
-            // isAdjust: this.searchForm.isAdjust,
-            // settType: this.searchForm.settType,
-            // brandName: this.searchForm.brandName,
-            // typeStrs: this.searchForm.typeStrs,
-            // isContactPrice: this.searchForm.isContactPrice,
-            // frameNumber: this.searchForm.frameNumber,
-            ...this.searchForm,
-            carList: this.searchForm.frameNumber.length > 0 ? this.searchForm.frameNumber.split(',') : [],
-            startDate: this.searchForm.dealer[0],
-            endDate: this.searchForm.dealer[1],
-            deliveryDateStart: this.searchForm.delivery[0],
-            deliveryDateEnd: this.searchForm.delivery[1],
-          }), // 这里放请求数据
+        window.exportExcel(`${baseUrl}/platform/settlement/account/exportXls1?access_token=${token}`, {
+          // waybillNo: this.searchForm.waybillNo,
+          // carList: this.searchForm.frameNumber.length > 0 ? this.searchForm.frameNumber.split(',') : [],
+          // consignorName: this.searchForm.consignorName,
+          // supplierName: this.searchForm.supplierName,
+          // standingBookMonthStr: this.searchForm.standingBookMonthStr,
+          // isAccount: this.searchForm.isAccount,
+          // isAdjust: this.searchForm.isAdjust,
+          // settType: this.searchForm.settType,
+          // brandName: this.searchForm.brandName,
+          // typeStrs: this.searchForm.typeStrs,
+          // isContactPrice: this.searchForm.isContactPrice,
+          // frameNumber: this.searchForm.frameNumber,
+          ...this.searchForm,
+          carList: this.searchForm.frameNumber.length > 0 ? this.searchForm.frameNumber.split(',') : [],
+          startDate: this.searchForm.dealer[0],
+          endDate: this.searchForm.dealer[1],
+          deliveryDateStart: this.searchForm.delivery[0],
+          deliveryDateEnd: this.searchForm.delivery[1],
+        }, '台账明细', ()=> { this.loading = false; })
+        
+        // fetch(`${baseUrl}/platform/settlement/account/exportXls1?access_token=${token}`, {
+        //   method: 'POST',
+        //   body: JSON.stringify({
+        //     // waybillNo: this.searchForm.waybillNo,
+        //     // carList: this.searchForm.frameNumber.length > 0 ? this.searchForm.frameNumber.split(',') : [],
+        //     // consignorName: this.searchForm.consignorName,
+        //     // supplierName: this.searchForm.supplierName,
+        //     // standingBookMonthStr: this.searchForm.standingBookMonthStr,
+        //     // isAccount: this.searchForm.isAccount,
+        //     // isAdjust: this.searchForm.isAdjust,
+        //     // settType: this.searchForm.settType,
+        //     // brandName: this.searchForm.brandName,
+        //     // typeStrs: this.searchForm.typeStrs,
+        //     // isContactPrice: this.searchForm.isContactPrice,
+        //     // frameNumber: this.searchForm.frameNumber,
+        //     ...this.searchForm,
+        //     carList: this.searchForm.frameNumber.length > 0 ? this.searchForm.frameNumber.split(',') : [],
+        //     startDate: this.searchForm.dealer[0],
+        //     endDate: this.searchForm.dealer[1],
+        //     deliveryDateStart: this.searchForm.delivery[0],
+        //     deliveryDateEnd: this.searchForm.delivery[1],
+        //   }), // 这里放请求数据
 
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: token,
-          },
-          timeout: 5 * 60 * 1000,
-        })
-          .then(res => {
-            this.loading = false;
-            return res.blob();
-          })
-          .then(response => {
-            const blob = new Blob([response], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }); // 导出.xlsx结尾的文件
-            const a = document.createElement('a');
-            a.href = window.URL.createObjectURL(blob);
-            a.download = '台账明细' + '.xls';
-            a.click();
-          });
+        //   headers: {
+        //     'Content-Type': 'application/json',
+        //     Authorization: token,
+        //   },
+        //   timeout: 5 * 60 * 1000,
+        // })
+        //   .then(res => {
+        //     this.loading = false;
+        //     return res.blob();
+        //   })
+        //   .then(response => {
+        //     const blob = new Blob([response], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }); // 导出.xlsx结尾的文件
+        //     const a = document.createElement('a');
+        //     a.href = window.URL.createObjectURL(blob);
+        //     a.download = '台账明细' + '.xls';
+        //     a.click();
+        //   });
       },
       // 计划开始-结束日期验证
       dateChange1(val) {

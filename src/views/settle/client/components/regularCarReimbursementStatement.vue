@@ -60,6 +60,7 @@
           <el-table-column prop="companyNameNew" label='委托商' width='150' align='center' :show-overflow-tooltip='true'/>
           <el-table-column prop='taxRate' label='税率（%）' align='center' width="90px"/>
           <el-table-column prop='taxPrice' label='差价' align='center' width="90px"/>
+          <el-table-column prop="settINum" label="结算数量" width="140" align="center" show-overflow-tooltip />
           <el-table-column prop='settlementPrice' label='合同价' align='center' width="90px"/>
           <el-table-column prop='taxSettPrice' label='预结算价' align='center' width="90px"/>
           <el-table-column prop='otherPrice' label='其他费用' align='center' width="90px"/>
@@ -101,7 +102,7 @@
           </el-table-column>
           <el-table-column prop='reconciliator' label='对账人员' width='140' align='center' show-overflow-tooltip />
           <el-table-column prop='remark' label='备注' width='140' align='center' show-overflow-tooltip />
-          <el-table-column prop="settINum" label="结算数量" width="140" align="center" show-overflow-tooltip />
+          
           <!--          <el-table-column prop='operateRecord.operationName' label='操作人' width='140' align='center' show-overflow-tooltip />-->
           <el-table-column label='操作' width='460' align='center' fixed='right'>
             <!-- childrenType 100：子数据 0：父数据-->

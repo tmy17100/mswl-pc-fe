@@ -272,7 +272,8 @@
         let token = getSessionStore('token');
         const { supplierName } = this.searchForm;
         const [startExamineTime, endExamineTime] = this.examineTime;
-        window.location.href = `${baseUrl}/platform/supplierMonthExamineManage/exportMonthExamineList?access_token=${token}&supplierName=${supplierName}&startExamineTime=${startExamineTime || ''}&endExamineTime=${endExamineTime || ''}&type=${this.type}`;
+        // window.location.href = `${baseUrl}/platform/supplierMonthExamineManage/exportMonthExamineList?access_token=${token}&supplierName=${supplierName}&startExamineTime=${startExamineTime || ''}&endExamineTime=${endExamineTime || ''}&type=${this.type}`;
+        window.exportExcelGet('/platform/supplierMonthExamineManage/exportMonthExamineList', `supplierName=${supplierName}&startExamineTime=${startExamineTime || ''}&endExamineTime=${endExamineTime || ''}&type=${this.type}`);
       },
     },
   };

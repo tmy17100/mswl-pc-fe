@@ -81,6 +81,7 @@
           </el-table-column>
           <el-table-column prop="taxRate" label="税率（%）" align="center" width="90px" />
           <el-table-column prop="taxPrice" label="差价" align="center" width="90px" />
+          <el-table-column prop="settINum" label="结算数量" width="140" align="center" show-overflow-tooltip />
           <el-table-column prop="settlementPrice" label="合同价" align="center" width="90px" />
           <el-table-column prop="taxSettPrice" label="预结算价" align="center" width="90px" />
           <el-table-column prop="otherPrice" label="其他费用" align="center" width="90px" />
@@ -106,7 +107,7 @@
           <el-table-column prop="reconciliator" label="对账人员" width="140" align="center" show-overflow-tooltip />
           <el-table-column prop="consignor" label="委托商" align="center" show-overflow-tooltip width="140" />
           <el-table-column prop="remark" label="备注" width="140" align="center" show-overflow-tooltip />
-          <el-table-column prop="settINum" label="结算数量" width="140" align="center" show-overflow-tooltip />
+          
           <el-table-column label="操作" width="425" align="center" fixed="right">
             <template slot-scope="scope">
               <div>

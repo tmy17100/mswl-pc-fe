@@ -182,8 +182,9 @@
     methods: {
       // 导出数据
       exportData() {
-        let token = getSessionStore('token');
-        window.location.href = `${baseUrl}/platform/special/settlement/childCvExport?access_token=${token}&consignorName=${this.searchForm.consignorName}&batchNumber=${this.searchForm.batchNumber}&waybillNo=${this.searchForm.waybillNo}&frameNumber=${this.searchForm.frameNumber}&brandName=${this.searchForm.brandName}&modelName=${this.searchForm.modelName}&startDateExport=${this.searchForm.startDateExport}&endDateExport=${this.searchForm.endDateExport}&isImport=${this.searchForm.isImport}`;
+        // let token = getSessionStore('token');
+        // window.location.href = `${baseUrl}/platform/special/settlement/childCvExport?access_token=${token}&consignorName=${this.searchForm.consignorName}&batchNumber=${this.searchForm.batchNumber}&waybillNo=${this.searchForm.waybillNo}&frameNumber=${this.searchForm.frameNumber}&brandName=${this.searchForm.brandName}&modelName=${this.searchForm.modelName}&startDateExport=${this.searchForm.startDateExport}&endDateExport=${this.searchForm.endDateExport}&isImport=${this.searchForm.isImport}`;
+        window.exportExcelGet('/platform/special/settlement/childCvExport', `consignorName=${this.searchForm.consignorName}&batchNumber=${this.searchForm.batchNumber}&waybillNo=${this.searchForm.waybillNo}&frameNumber=${this.searchForm.frameNumber}&brandName=${this.searchForm.brandName}&modelName=${this.searchForm.modelName}&startDateExport=${this.searchForm.startDateExport}&endDateExport=${this.searchForm.endDateExport}&isImport=${this.searchForm.isImport}`)
       },
       dateChange(val) {
         if (this.searchForm.startDateExport && this.searchForm.endDateExport && (this.searchForm.endDateExport <= this.searchForm.startDateExport)) {

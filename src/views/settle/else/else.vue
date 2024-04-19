@@ -24,9 +24,19 @@
       </div>
       <div class="navContainer" style="width: 400px">
         <p>费用时间：</p>
-        <el-date-picker v-model="timeIpt[0]" size="mini" style="width: 150px" value-format="yyyy-MM-dd HH:mm:ss" @change="dateChange" type="date" placeholder="开始日期" />
-        <span style="display: inline-block; width: 15px; text-align: center; font-size: 18px">-</span>
-        <el-date-picker v-model="timeIpt[1]" size="mini" style="width: 150px" value-format="yyyy-MM-dd HH:mm:ss" @change="dateChange" type="date" placeholder="结束日期" />
+        <el-date-picker
+          v-model='timeIpt'
+          type='daterange'
+          range-separator='-'
+          value-format='yyyy-MM-dd HH:mm:ss'
+          :default-time="['00:00:00', '23:59:59']"
+          style='width: 220px;'
+          start-placeholder='开始日期'
+          end-placeholder='结束日期' size='mini'>
+        </el-date-picker>
+        <el-date-picker v-if="false" v-model="timeIpt[0]" size="mini" style="width: 150px" value-format="yyyy-MM-dd HH:mm:ss" @change="dateChange" type="date" placeholder="开始日期" />
+        <span v-if="false" style="display: inline-block; width: 15px; text-align: center; font-size: 18px">-</span>
+        <el-date-picker v-if="false" v-model="timeIpt[1]" size="mini" style="width: 150px" value-format="yyyy-MM-dd HH:mm:ss" @change="dateChange" type="date" placeholder="结束日期" />
       </div>
       <!--      <div class="navContainer" style="width: 270px">-->
       <!--        <p>是否生成对账单：</p>-->
@@ -80,9 +90,19 @@
       </div>
       <div class="navContainer" style="width: 400px">
         <p style="width: 110px">录入时间：</p>
-        <el-date-picker v-model="createTime1" size="mini" style="width: 150px" value-format="yyyy-MM-dd HH:mm:ss" @change="dateChange1" type="date" placeholder="开始日期" />
-        <span style="display: inline-block; width: 15px; text-align: center; font-size: 18px">-</span>
-        <el-date-picker v-model="createTime2" size="mini" style="width: 150px" value-format="yyyy-MM-dd HH:mm:ss" @change="dateChange1" type="date" placeholder="结束日期" />
+        <el-date-picker
+          v-model='createTime'
+          type='daterange'
+          range-separator='-'
+          value-format='yyyy-MM-dd HH:mm:ss'
+          :default-time="['00:00:00', '23:59:59']"
+          style='width: 220px;'
+          start-placeholder='开始日期'
+          end-placeholder='结束日期' size='mini'>
+        </el-date-picker>
+        <el-date-picker v-if="false" v-model="createTime1" size="mini" style="width: 150px" value-format="yyyy-MM-dd HH:mm:ss" @change="dateChange1" type="date" placeholder="开始日期" />
+        <span v-if="false" style="display: inline-block; width: 15px; text-align: center; font-size: 18px">-</span>
+        <el-date-picker v-if="false" v-model="createTime2" size="mini" style="width: 150px" value-format="yyyy-MM-dd HH:mm:ss" @change="dateChange1" type="date" placeholder="结束日期" />
       </div>
       <div class="navBtn">
         <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
@@ -164,7 +184,7 @@
               <!--                         @click='cancelClick(scope.row)'>取消审核-->
               <!--              </el-button>-->
               <el-button v-if="scope.row.auditType == 4" size="mini" type="primary" @click="againClick(scope.row)">重新提交 </el-button>
-              <el-button v-if="scope.row.isStatement == 0 && scope.row.code == null" size="mini" type="danger" @click="disableClick(scope.row.id)">删除 </el-button>
+              <el-button v-if="scope.row.isStatement == 0" size="mini" type="danger" @click="disableClick(scope.row.id)">删除 </el-button>
               <el-button v-if="scope.row.auditType == 2 && scope.row.isStatement !== 1" size="mini" type="primary" @click="referClick(scope.row)">提交对账 </el-button>
               <el-button v-if="scope.row.isStatement === 1" size="mini" type="primary" @click="cancelReferClick(scope.row.id)">取消对账 </el-button>
               <el-button size="mini" type="primary" @click="confirmBtn(scope.row.id, scope.row.standingBookMonth)">
@@ -569,6 +589,7 @@
     },
     data() {
       return {
+        createTime: ['', ''],
         rulesEditSP: {
           settlementPersonnel: [{ required: true, message: '请输入结算人员', trigger: 'blur' }],
         },
@@ -1359,6 +1380,12 @@
       },
       // 分页查询
       async expensepaging() {
+        if(!this.timeIpt) {
+          this.timeIpt = ['', '']
+        }
+        if(!this.createTime) {
+          this.createTime = ['', '']
+        }
         const params = {
           page: this.page,
           rows: this.size,
@@ -1369,8 +1396,8 @@
           // isReconciliation: this.isReconciliation, // 审核状态
           startTime: this.timeIpt[0] === undefined ? '' : this.timeIpt[0], //开始时间
           endTime: this.timeIpt[1] === undefined ? '' : this.timeIpt[1], //结束时间
-          createTime1: this.createTime1 === undefined ? '' : this.createTime1,
-          createTime2: this.createTime2 === undefined ? '' : this.createTime2,
+          createTime1: this.createTime[0] === undefined ? '' : this.createTime[0],
+          createTime2: this.createTime[1] === undefined ? '' : this.createTime[1],
           isStatement: this.typeIpt, //是否生成对账单
           isStandingBook: this.isStandingBook,
           settlementPersonnel: this.settlementPersonnel,
@@ -1477,9 +1504,10 @@
       },
       //导出
       exportClick() {
-        let token = getSessionStore('token');
+        // let token = getSessionStore('token');
         const id = this.checkTableData.map(item => item.id).join(',')
-        window.location.href = `${baseUrl}/platform/othercost/exportResourcesCarXls?access_token=${token}&id=${id}&costNum=${this.shipIpt}&companyType=${this.voyageIpt}&companyName=${this.numberIpt}&costTypeId=${this.batchIpt}&startTime=${this.timeIpt[0] === undefined ? '' : this.timeIpt[0]}&endTime=${this.timeIpt[1] === undefined ? '' : this.timeIpt[1]}&isStatement=${this.typeIpt}&isStandingBook=${this.isStandingBook}&settlementPersonnel=${this.settlementPersonnel}&createBy=${this.createBy}&standingBookMonth=${this.standingBookMonthi}&auditType=${this.auditTypei}&code=${this.code}&createTime1=${this.createTime1 === undefined ? '' : this.createTime1}&createTime2=${this.createTime2 === undefined ? '' : this.createTime2}`;
+        // window.location.href = `${baseUrl}/platform/othercost/exportResourcesCarXls?access_token=${token}&id=${id}&costNum=${this.shipIpt}&companyType=${this.voyageIpt}&companyName=${this.numberIpt}&costTypeId=${this.batchIpt}&startTime=${this.timeIpt[0] === undefined ? '' : this.timeIpt[0]}&endTime=${this.timeIpt[1] === undefined ? '' : this.timeIpt[1]}&isStatement=${this.typeIpt}&isStandingBook=${this.isStandingBook}&settlementPersonnel=${this.settlementPersonnel}&createBy=${this.createBy}&standingBookMonth=${this.standingBookMonthi}&auditType=${this.auditTypei}&code=${this.code}&createTime1=${this.createTime1 === undefined ? '' : this.createTime1}&createTime2=${this.createTime2 === undefined ? '' : this.createTime2}`;
+        window.exportExcelGet('/platform/othercost/exportResourcesCarXls', `id=${id}&costNum=${this.shipIpt}&companyType=${this.voyageIpt}&companyName=${this.numberIpt}&costTypeId=${this.batchIpt}&startTime=${this.timeIpt[0] === undefined ? '' : this.timeIpt[0]}&endTime=${this.timeIpt[1] === undefined ? '' : this.timeIpt[1]}&isStatement=${this.typeIpt}&isStandingBook=${this.isStandingBook}&settlementPersonnel=${this.settlementPersonnel}&createBy=${this.createBy}&standingBookMonth=${this.standingBookMonthi}&auditType=${this.auditTypei}&code=${this.code}&createTime1=${this.createTime1 === undefined ? '' : this.createTime1}&createTime2=${this.createTime2 === undefined ? '' : this.createTime2}`)
       },
       //生成对账单
       createBtn() {
@@ -1821,6 +1849,8 @@
           cancelButtonText: '取消',
           type: 'warning',
         }).then(async () => {
+          console.log(otherId);
+          console.log(settId);
           const { status, message } = await settlementId(otherId, settId);
           if (status !== 0) return this.$message.warning(message);
           this.$message.success(message);

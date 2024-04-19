@@ -339,8 +339,9 @@
       },
       // 导出数据
       exportData() {
-        let token = getSessionStore('token');
-        window.location.href = `${baseUrl}/platform/monthly/summary/month/export?access_token=${token}&businessNo=${this.searchForm.businessNo}&years=${this.searchForm.years}&businessUnit=${this.searchForm.businessUnit}&businessType=${this.searchForm.businessType}&businesSegment=${this.searchForm.businesSegment}&transportType=${this.searchForm.transportType}&goods=${this.searchForm.goods}&settlementStartYears=${this.searchForm.settlementStartYears}&settlementEndYears=${this.searchForm.settlementEndYears}&fixedBusiness=${this.searchForm.fixedBusiness}&type=${this.searchForm.type}`;
+        // let token = getSessionStore('token');
+        // window.location.href = `${baseUrl}/platform/monthly/summary/month/export?access_token=${token}&businessNo=${this.searchForm.businessNo}&years=${this.searchForm.years}&businessUnit=${this.searchForm.businessUnit}&businessType=${this.searchForm.businessType}&businesSegment=${this.searchForm.businesSegment}&transportType=${this.searchForm.transportType}&goods=${this.searchForm.goods}&settlementStartYears=${this.searchForm.settlementStartYears}&settlementEndYears=${this.searchForm.settlementEndYears}&fixedBusiness=${this.searchForm.fixedBusiness}&type=${this.searchForm.type}`;
+        window.exportExcelGet('/platform/monthly/summary/month/export', `businessNo=${this.searchForm.businessNo}&years=${this.searchForm.years}&businessUnit=${this.searchForm.businessUnit}&businessType=${this.searchForm.businessType}&businesSegment=${this.searchForm.businesSegment}&transportType=${this.searchForm.transportType}&goods=${this.searchForm.goods}&settlementStartYears=${this.searchForm.settlementStartYears}&settlementEndYears=${this.searchForm.settlementEndYears}&fixedBusiness=${this.searchForm.fixedBusiness}&type=${this.searchForm.type}`)
       },
       // 查询
       searchBtn() {

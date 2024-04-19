@@ -125,7 +125,7 @@
 </template>
 
 <script>
-  import SettlementDeliveryForm from './components/form';
+  import SettlementDeliveryForm from './components/form.vue';
   import SettlementDeliveryInfo from './components/info';
   import SettlementDeliveryTrackingProgress from './components/trackingProgressForm';
   import { getSessionStore } from '@/config/mUtils';
@@ -352,13 +352,14 @@
       },
       // 导出数据
       exportData() {
-        let token = getSessionStore('token');
+        // let token = getSessionStore('token');
         const {
           consignorName,
           brandName,
           status,
         } = this.searchForm;
-        window.location.href = `${baseUrl}/platform/receiptManage/exportExcel?access_token=${token}&consignorName=${consignorName}&brandName=${brandName}&status=${status}&startTime=${this.date[0] ? this.date[0] : ''}&endTime=${this.date[1] ? this.date[1] : ''}&type=2`;
+        // window.location.href = `${baseUrl}/platform/receiptManage/exportExcel?access_token=${token}&consignorName=${consignorName}&brandName=${brandName}&status=${status}&startTime=${this.date[0] ? this.date[0] : ''}&endTime=${this.date[1] ? this.date[1] : ''}&type=2`;
+        window.exportExcelGet('/platform/receiptManage/exportExcel', `consignorName=${consignorName}&brandName=${brandName}&status=${status}&startTime=${this.date[0] ? this.date[0] : ''}&endTime=${this.date[1] ? this.date[1] : ''}&type=2`);
       },
     },
   };

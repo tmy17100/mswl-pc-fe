@@ -43,20 +43,40 @@
       <div class="navContainer" style="width: 400px">
         <p>计划日期：</p>
         <el-date-picker
+          v-model="timeIpt"
+          type="daterange"
+          value-format="yyyy-MM-dd HH:mm:ss"
+          :default-time="['00:00:00', '23:59:59']"
+          range-separator="-"
+          start-placeholder="开始日期"
+          end-placeholder="结束日期"
+          size="mini">
+        </el-date-picker>
+        <el-date-picker v-if="false"
           v-model="timeIpt[0]" size="mini" style="width: 150px"
-          value-format="yyyy-MM-dd" @change="dateChange1" type="date" placeholder="开始日期" />
-        <span style="display: inline-block; width: 15px; text-align: center; font-size: 18px">-</span>
-        <el-date-picker
-          v-model="timeIpt[1]" size="mini" style="width: 150px" value-format="yyyy-MM-dd"
+          value-format="yyyy-MM-dd HH:mm:ss" @change="dateChange1" type="date" placeholder="开始日期" />
+        <span v-if="false" style="display: inline-block; width: 15px; text-align: center; font-size: 18px">-</span>
+        <el-date-picker v-if="false"
+          v-model="timeIpt[1]" size="mini" style="width: 150px" value-format="yyyy-MM-dd HH:mm:ss"
           @change="dateChange1" type="date" placeholder="结束日期" />
       </div>
       <div class="navContainer" style="width: 400px">
         <p>交车日期：</p>
         <el-date-picker
+          v-model="dealersIpt"
+          type="daterange"
+          value-format="yyyy-MM-dd HH:mm:ss"
+          :default-time="['00:00:00', '23:59:59']"
+          range-separator="-"
+          start-placeholder="开始日期"
+          end-placeholder="结束日期"
+          size="mini">
+        </el-date-picker>
+        <el-date-picker v-if="false"
           v-model="dealersIpt[0]" size="mini" style="width: 150px" value-format="yyyy-MM-dd"
           @change="dateChange2" type="date" placeholder="开始日期" />
-        <span style="display: inline-block; width: 15px; text-align: center; font-size: 18px">-</span>
-        <el-date-picker
+        <span v-if="false" style="display: inline-block; width: 15px; text-align: center; font-size: 18px">-</span>
+        <el-date-picker v-if="false"
           v-model="dealersIpt[1]" size="mini" style="width: 150px"
           value-format="yyyy-MM-dd" @change="dateChange2" type="date" placeholder="结束日期" />
       </div>
@@ -1036,13 +1056,21 @@
           isAdd: this.isAdd,
         };
         if (this.carType === 1) {
-          window.location.href = `${url}?access_token=${token}&consignorName=${this.entrustIpt}&batchNumber=${this.batchIpt}&waybillNo=${this.waybillIpt}&frameNumber=${this.chassisIpt}&brandName=${this.brandIpt}&standingBookMonth=${this.monthIpt}&transportationTerms=${this.termsIpt}&planStartDate=${this.timeIpt[0]}&planEndDate=${this.timeIpt[1]}&deliveryStartDate=${this.dealersIpt[0]}&deliveryEndDate=${this.dealersIpt[1]}&isReconciliation=${this.stateIpt}`;
+          // window.location.href = `${url}?access_token=${token}&consignorName=${this.entrustIpt}&batchNumber=${this.batchIpt}&waybillNo=${this.waybillIpt}&frameNumber=${this.chassisIpt}&brandName=${this.brandIpt}&standingBookMonth=${this.monthIpt}&transportationTerms=${this.termsIpt}&planStartDate=${this.timeIpt[0]}&planEndDate=${this.timeIpt[1]}&deliveryStartDate=${this.dealersIpt[0]}&deliveryEndDate=${this.dealersIpt[1]}&isReconciliation=${this.stateIpt}`;
+          window.exportExcelGet('/platform/settlement/consignorLine/exportResourcesCarXls', `consignorName=${this.entrustIpt}&batchNumber=${this.batchIpt}&waybillNo=${this.waybillIpt}&frameNumber=${this.chassisIpt}&brandName=${this.brandIpt}&standingBookMonth=${this.monthIpt}&transportationTerms=${this.termsIpt}&planStartDate=${this.timeIpt[0]}&planEndDate=${this.timeIpt[1]}&deliveryStartDate=${this.dealersIpt[0]}&deliveryEndDate=${this.dealersIpt[1]}&isReconciliation=${this.stateIpt}`);
         } else {
           window.exportExcel(url, exportParams, '委托商常规车托运费用结算');
         }
       },
       // 分页查询 -- 查询条件
       _shippingFeeSettlement() {
+        // console.log(this.timeIpt);
+        if (!this.timeIpt) {
+          this.timeIpt = ['', '']
+        }
+        if (!this.dealersIpt) {
+          this.dealersIpt = ['', '']
+        }
         const data = {
           consignorName: this.entrustIpt, // 委托商
           batchNumber: this.batchIpt, // 批次号
@@ -1062,10 +1090,12 @@
           page: this.page,
           rows: this.size,
         };
+        // console.log(data);
         this.carType === 1 ? this.consignmentPage(data) : this.shippingFees(data);
       },
       // 资源车
       async consignmentPage(params) {
+        console.log(params);
         this.dataOne = [];
         this.tableLoading = this.importLoading = true;
         const data = await consignmentList(params);

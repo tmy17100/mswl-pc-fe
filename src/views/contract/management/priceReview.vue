@@ -297,6 +297,8 @@
     data() {
       return {
         form:{
+          time: ['', ''],
+          status: '',
           businessName:"",
           reviewType:"",
           startDate:"",
@@ -394,8 +396,10 @@
           businessName,
           reviewType
         } = this.form
-        let token = getSessionStore('token')
-        window.location.href = `${baseUrl}/platform/busi/priceReview/export?access_token=${token}&state=${status}&startDate=${time[0]===undefined?'':time[0]}&endDate=${time[1]===undefined?'':time[1]}&businessName=${businessName}&reviewType=${reviewType}`
+        console.log(this.form);
+        // let token = getSessionStore('token')
+        // window.location.href = `${baseUrl}/platform/busi/priceReview/export?access_token=${token}&state=${status}&startDate=${time[0]===undefined?'':time[0]}&endDate=${time[1]===undefined?'':time[1]}&businessName=${businessName}&reviewType=${reviewType}`
+        window.exportExcelGet('/platform/busi/priceReview/export', `state=${status}&startDate=${time[0]===undefined?'':time[0]}&endDate=${time[1]===undefined?'':time[1]}&businessName=${businessName}&reviewType=${reviewType}`)
       },
       init(){
         this.uploadUrl = baseUrl + "/web/attachmentFtp/upload";

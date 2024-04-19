@@ -239,8 +239,9 @@
       },
       // 导出数据
       exportData() {
-        let token = getSessionStore('token');
-        window.location.href = `${baseUrl}/platform/settlement/accountCollect/countExportXls?access_token=${token}&submitType=${this.searchForm.submitType}&standingBookMonth=${this.searchForm.standingBookMonth}&consignorName=${this.searchForm.consignorName}&supplierName=${this.searchForm.supplierName}`;
+        // let token = getSessionStore('token');
+        // window.location.href = `${baseUrl}/platform/settlement/accountCollect/countExportXls?access_token=${token}&submitType=${this.searchForm.submitType}&standingBookMonth=${this.searchForm.standingBookMonth}&consignorName=${this.searchForm.consignorName}&supplierName=${this.searchForm.supplierName}`;
+        window.exportExcelGet('/platform/settlement/accountCollect/countExportXls', `submitType=${this.searchForm.submitType}&standingBookMonth=${this.searchForm.standingBookMonth}&consignorName=${this.searchForm.consignorName}&supplierName=${this.searchForm.supplierName}`)
       },
     },
   };

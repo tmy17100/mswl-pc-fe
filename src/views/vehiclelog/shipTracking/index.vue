@@ -128,8 +128,9 @@
       },
       // 导出数据
       exportData() {
-        let token = getSessionStore('token');
-        window.location.href = `${baseUrl}/platform/voyage/tracking/shipTrackingExport?access_token=${token}&cnShipName=${this.searchForm.cnShipName}`;
+        // let token = getSessionStore('token');
+        // window.location.href = `${baseUrl}/platform/voyage/tracking/shipTrackingExport?access_token=${token}&cnShipName=${this.searchForm.cnShipName}`;
+        window.exportExcelGet('/platform/voyage/tracking/shipTrackingExport', `cnShipName=${this.searchForm.cnShipName}`);
       },
       getType(type) {
         switch (type) {

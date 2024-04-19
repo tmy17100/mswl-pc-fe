@@ -1179,9 +1179,10 @@
       },
       //导出数据
       exportData() {
-        let token = getSessionStore('token');
+        // let token = getSessionStore('token');
         const { customerName, contractName, contractCode, startAddressName, endAddressName, customerCarName, transportType, status, type } = this.form;
-        window.location.href = `${baseUrl}/platform/price/consignorLine/linePriceExport?access_token=${token}&customerName=${customerName}&contractName=${contractName}&contractCode=${contractCode}&startAddressName=${startAddressName}&endAddressName=${endAddressName}&customerCarName=${customerCarName}&transportType=${transportType}&status=${status}&type=${type}`;
+        // window.location.href = `${baseUrl}/platform/price/consignorLine/linePriceExport?access_token=${token}&customerName=${customerName}&contractName=${contractName}&contractCode=${contractCode}&startAddressName=${startAddressName}&endAddressName=${endAddressName}&customerCarName=${customerCarName}&transportType=${transportType}&status=${status}&type=${type}`;
+        window.exportExcelGet('/platform/price/consignorLine/linePriceExport', `customerName=${customerName}&contractName=${contractName}&contractCode=${contractCode}&startAddressName=${startAddressName}&endAddressName=${endAddressName}&customerCarName=${customerCarName}&transportType=${transportType}&status=${status}&type=${type}`);
       },
     },
   };

@@ -152,8 +152,9 @@
       },
       // 导出数据
       exportData() {
-        let token = getSessionStore('token');
-        window.location.href = `${baseUrl}/platform/operating/revenue/net/asset/value/exportData?access_token=${token}&startYears=${this.searchForm.startYears}&endYears=${this.searchForm.endYears}`;
+        // let token = getSessionStore('token');
+        // window.location.href = `${baseUrl}/platform/operating/revenue/net/asset/value/exportData?access_token=${token}&startYears=${this.searchForm.startYears}&endYears=${this.searchForm.endYears}`;
+        window.exportExcelGet('/platform/operating/revenue/net/asset/value/exportData', `startYears=${this.searchForm.startYears}&endYears=${this.searchForm.endYears}`)
       },
       btnClick(str, row) {
         switch (str) {

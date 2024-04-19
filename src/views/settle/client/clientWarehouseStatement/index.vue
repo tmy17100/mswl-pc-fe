@@ -59,6 +59,7 @@
           </template>
         </el-table-column>
         <el-table-column prop="counts" label="数量" align="center" width="90px" />
+        <el-table-column prop="settINum" label="结算数量" width="140" align="center" show-overflow-tooltip />
         <el-table-column prop="settlementPrice" label="结算金额（含税）" align="center" width="140px" />
         <el-table-column prop="otherPrice" label="其他费用金额（含税）" align="center" width="160px" />
         <el-table-column prop="taxPrice" label="合计金额（含税）" align="center" width="130px">
@@ -106,7 +107,7 @@
         </el-table-column>
         <el-table-column prop="reconciliator" label="对账人员" width="140" align="center" show-overflow-tooltip />
         <el-table-column prop="remark" label="备注" width="140" align="center" show-overflow-tooltip />
-        <el-table-column prop="settINum" label="结算数量" width="140" align="center" show-overflow-tooltip />
+        
         <!--        <el-table-column prop='operateRecord.operationName' label='操作人' width='140' align='center' show-overflow-tooltip />-->
         <el-table-column label="操作" width="490" align="center" fixed="right">
           <template slot-scope="scope">

@@ -231,8 +231,9 @@
       },
       // 导出数据
       exportData() {
-        let token = getSessionStore('token');
-        window.location.href = `${baseUrl}/platform/settlement/portAndWarehouse/accountCollect/exportAccountCollectAll?access_token=${token}&submitType=${this.searchForm.submitType}&standingBookMonth=${this.searchForm.standingBookMonth}&consignorName=${this.searchForm.consignorName}&supplierName=${this.searchForm.supplierName}`;
+        // let token = getSessionStore('token');
+        // window.location.href = `${baseUrl}/platform/settlement/portAndWarehouse/accountCollect/exportAccountCollectAll?access_token=${token}&submitType=${this.searchForm.submitType}&standingBookMonth=${this.searchForm.standingBookMonth}&consignorName=${this.searchForm.consignorName}&supplierName=${this.searchForm.supplierName}`;
+        window.exportExcelGet('/platform/settlement/portAndWarehouse/accountCollect/exportAccountCollectAll', `submitType=${this.searchForm.submitType}&standingBookMonth=${this.searchForm.standingBookMonth}&consignorName=${this.searchForm.consignorName}&supplierName=${this.searchForm.supplierName}`)
       },
     },
   };

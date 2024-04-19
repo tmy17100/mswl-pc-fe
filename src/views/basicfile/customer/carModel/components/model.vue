@@ -529,9 +529,10 @@
       },
       // 导出数据
       exportClick() {
-        const obj = `&brandName=${this.form.brand}&model=${this.form.model}&status=${this.form.status}&consignor=${this.consignor}&isNewEnergy=${this.form.isNewEnergy}`;
-        let token = getSessionStore('token');
-        window.location.href = `${baseUrl}/platform/car/model/modelExport?access_token=${token}${obj}`;
+        // const obj = `&brandName=${this.form.brand}&model=${this.form.model}&status=${this.form.status}&consignor=${this.consignor}&isNewEnergy=${this.form.isNewEnergy}`;
+        // let token = getSessionStore('token');
+        // window.location.href = `${baseUrl}/platform/car/model/modelExport?access_token=${token}${obj}`;
+        window.exportExcelGet('/platform/car/model/modelExport', `brandName=${this.form.brand}&model=${this.form.model}&status=${this.form.status}&consignor=${this.consignor}&isNewEnergy=${this.form.isNewEnergy}`)
       },
       deleteClick(row) {
         this.$confirm('确认要删除当前委托车型号吗！', '提示', {

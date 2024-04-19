@@ -2040,17 +2040,27 @@
           // url += '&startDateExport=' + this.transformTime(this.entrust.startTimeIpt) + '&endDateExport=' + this.transformTime(this.entrust.endTimeIpt);
           // url += '&switchState=' + this.entrust.locking + '&state=' + this.entrust.stateIpt;
         } else {
-          url = baseUrl + '/platform/transport-plan-cv/planCvExport';
-          url += '?batchNumber=' + this.transport.batchNumber;
-          url += '&consignorName=' + this.transport.consignorName;
-          url += '&planTypeName=' + this.transport.planType;
-          url += '&transportMode=' + this.transport.transportMode;
-          url += '&receiptType=' + this.transport.receiptType;
-          url += '&switchState=' + this.transport.switchState;
-          url += '&startTime2=' + this.transformTime(this.entrust.startTimeIpt);
-          url += '&endTime2=' + this.transformTime(this.entrust.endTimeIpt);
-          url += '&access_token=' + token;
-          window.location.href = url;
+          // url = baseUrl + '/platform/transport-plan-cv/planCvExport';
+          // url += '?batchNumber=' + this.transport.batchNumber;
+          // url += '&consignorName=' + this.transport.consignorName;
+          // url += '&planTypeName=' + this.transport.planType;
+          // url += '&transportMode=' + this.transport.transportMode;
+          // url += '&receiptType=' + this.transport.receiptType;
+          // url += '&switchState=' + this.transport.switchState;
+          // url += '&startTime2=' + this.transformTime(this.entrust.startTimeIpt);
+          // url += '&endTime2=' + this.transformTime(this.entrust.endTimeIpt);
+          // url += '&access_token=' + token;
+          // window.location.href = url;
+          window.exportExcelGetNew('/platform/transport-plan-cv/planCvExport', {
+            batchNumber: this.transport.batchNumber,
+            consignorName: this.transport.consignorName,
+            planTypeName: this.transport.planType,
+            transportMode: this.transport.transportMode,
+            receiptType: this.transport.receiptType,
+            switchState: this.transport.switchState,
+            startTime2: this.transformTime(this.entrust.startTimeIpt),
+            endTime2: this.transformTime(this.entrust.endTimeIpt)
+          });
         }
       },
       // 运输计划 —— 详情

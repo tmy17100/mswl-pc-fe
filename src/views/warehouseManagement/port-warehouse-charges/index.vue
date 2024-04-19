@@ -331,10 +331,11 @@
       },
       // 导出数据
       exportData() {
-        let token = getSessionStore('token');
+        // let token = getSessionStore('token');
         const { customer, supplier, settlementType, name, taskTypeId, isSrReconciliation, isZcReconciliation } = this.searchForm;
         const [creatTimeStart, creatTimeEnd] = this.creatTime;
-        window.location.href = `${baseUrl}/platform/portWarehouseCost/export?access_token=${token}&customer=${customer}&supplier=${supplier}&settlementType=${settlementType}&name=${name}&taskTypeId=${taskTypeId}&creatTimeStart=${creatTimeStart || ''}&creatTimeEnd=${creatTimeEnd || ''}&isSrReconciliation=${isSrReconciliation}&isZcReconciliation=${isZcReconciliation}`;
+        // window.location.href = `${baseUrl}/platform/portWarehouseCost/export?access_token=${token}&customer=${customer}&supplier=${supplier}&settlementType=${settlementType}&name=${name}&taskTypeId=${taskTypeId}&creatTimeStart=${creatTimeStart || ''}&creatTimeEnd=${creatTimeEnd || ''}&isSrReconciliation=${isSrReconciliation}&isZcReconciliation=${isZcReconciliation}`;
+        window.exportExcelGet('/platform/portWarehouseCost/export', `customer=${customer}&supplier=${supplier}&settlementType=${settlementType}&name=${name}&taskTypeId=${taskTypeId}&creatTimeStart=${creatTimeStart || ''}&creatTimeEnd=${creatTimeEnd || ''}&isSrReconciliation=${isSrReconciliation}&isZcReconciliation=${isZcReconciliation}`);
       },
     },
   };

@@ -294,8 +294,9 @@
       },
       // 导出数据
       exportData() {
-        let token = getSessionStore('token');
-        window.location.href = `${baseUrl}/platform/reconciliationDetails/export?access_token=${token}&settlementStartTime=${this.settlementTime ? this.settlementTime[0] : ''}&settlementEndTime=${this.settlementTime ? this.settlementTime[1] : ''}&shipName=${this.searchForm.shipName}&businessVoyage=${this.searchForm.businessVoyage}&isLock=${this.searchForm.isLock}&voyageStartTime=${this.voyageTime ? this.voyageTime[0] : ''}&voyageEndTime=${this.voyageTime ? this.voyageTime[1] : ''}`;
+        // let token = getSessionStore('token');
+        // window.location.href = `${baseUrl}/platform/reconciliationDetails/export?access_token=${token}&settlementStartTime=${this.settlementTime ? this.settlementTime[0] : ''}&settlementEndTime=${this.settlementTime ? this.settlementTime[1] : ''}&shipName=${this.searchForm.shipName}&businessVoyage=${this.searchForm.businessVoyage}&isLock=${this.searchForm.isLock}&voyageStartTime=${this.voyageTime ? this.voyageTime[0] : ''}&voyageEndTime=${this.voyageTime ? this.voyageTime[1] : ''}`;
+        window.exportExcelGet('/platform/reconciliationDetails/export', `settlementStartTime=${this.settlementTime ? this.settlementTime[0] : ''}&settlementEndTime=${this.settlementTime ? this.settlementTime[1] : ''}&shipName=${this.searchForm.shipName}&businessVoyage=${this.searchForm.businessVoyage}&isLock=${this.searchForm.isLock}&voyageStartTime=${this.voyageTime ? this.voyageTime[0] : ''}&voyageEndTime=${this.voyageTime ? this.voyageTime[1] : ''}`)
       },
       // 查询
       searchBtn() {

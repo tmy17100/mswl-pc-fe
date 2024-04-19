@@ -1186,8 +1186,9 @@
       },
       //导出数据
       exportData() {
-        let token = getSessionStore('token');
-        window.location.href = `${baseUrl}/platform/price/port/stockpile/export?access_token=${token}&portName=${this.condition.portName}&state=${this.condition.state}&contractType=${this.condition.contractType}`;
+        // let token = getSessionStore('token');
+        // window.location.href = `${baseUrl}/platform/price/port/stockpile/export?access_token=${token}&portName=${this.condition.portName}&state=${this.condition.state}&contractType=${this.condition.contractType}`;
+        window.exportExcelGet('/platform/price/port/stockpile/export', `portName=${this.condition.portName}&state=${this.condition.state}&contractType=${this.condition.contractType}`)
       },
     },
   };

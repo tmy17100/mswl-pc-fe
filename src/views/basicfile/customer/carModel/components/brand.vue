@@ -378,10 +378,11 @@
       },
       // 导出数据
       exportClick() {
-        const obj = `&brand=${this.form.brand}&status=${this.form.status}`;
-        let token = getSessionStore('token');
-        let url = `${baseUrl}/platform/car/brand/brandExport?access_token=${token}${obj}`;
-        window.location.href = url;
+        // const obj = `&brand=${this.form.brand}&status=${this.form.status}`;
+        // let token = getSessionStore('token');
+        // let url = `${baseUrl}/platform/car/brand/brandExport?access_token=${token}${obj}`;
+        // window.location.href = url;
+        window.exportExcelGet('/platform/car/brand/brandExport', `brand=${this.form.brand}&status=${this.form.status}`)
       },
       deleteClick(row) {
         this.$confirm('确认要删除当前委托车品牌吗！', '提示', {

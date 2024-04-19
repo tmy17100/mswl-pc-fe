@@ -544,11 +544,12 @@
       },
       // 导出数据
       exportClick() {
-        const obj = `&orgId=${this.companyIpt}&account=${this.tellIpt}&depNm=${this.departIpt}` +
-          `&empNm=${this.nameIpt}&roleNm=${this.roleIpt}&source=${this.source}&isEnable=${this.state}`;
-        let token = getSessionStore('token');
-        let url = `${baseUrl}/platform/essEmployee/userExport?access_token=${token}${obj}`;
-        window.location.href = url;
+        // const obj = `&orgId=${this.companyIpt}&account=${this.tellIpt}&depNm=${this.departIpt}` +
+        //   `&empNm=${this.nameIpt}&roleNm=${this.roleIpt}&source=${this.source}&isEnable=${this.state}`;
+        // let token = getSessionStore('token');
+        window.exportExcelGet('/platform/essEmployee/userExport', `orgId=${this.companyIpt}&account=${this.tellIpt}&depNm=${this.departIpt}&empNm=${this.nameIpt}&roleNm=${this.roleIpt}&source=${this.source}&isEnable=${this.state}`)
+        // let url = `${baseUrl}/platform/essEmployee/userExport?access_token=${token}${obj}`;
+        // window.location.href = url;
       },
       contractSizeChange(sizes) {
         this.searchForm.rows = sizes;

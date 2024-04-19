@@ -288,8 +288,9 @@ export default {
         rows: this.size,
         page: this.page,
       };
-      let token = getSessionStore('token');
-      window.location.href = `${baseUrl}/platform/sys/customerInfo/exportXls?access_token=${token}&customerName=${obj.customerName}&typeId=${obj.typeId}&customerNatureId=${obj.customerNatureId}&status=${obj.status}`;
+      // let token = getSessionStore('token');
+      // window.location.href = `${baseUrl}/platform/sys/customerInfo/exportXls?access_token=${token}&customerName=${obj.customerName}&typeId=${obj.typeId}&customerNatureId=${obj.customerNatureId}&status=${obj.status}`;
+      window.exportExcelGet('/platform/sys/customerInfo/exportXls', `customerName=${obj.customerName}&typeId=${obj.typeId}&customerNatureId=${obj.customerNatureId}&status=${obj.status}`)
     },
     tableRowClassName({ row }) {
       if (row.status === 2) {

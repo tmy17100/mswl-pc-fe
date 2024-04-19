@@ -232,8 +232,9 @@
       },
       // 导出数据
       exportData() {
-        let token = getSessionStore('token');
-        window.location.href = `${baseUrl}/platform/monthly/summary/year/exportData?access_token=${token}&businessUnit=${this.searchForm.businessUnit}&businessType=${this.searchForm.businessType}&businesSegment=${this.searchForm.businesSegment}&transportType=${this.searchForm.transportType}&goods=${this.searchForm.goods}&fixedBusiness=${this.searchForm.fixedBusiness}`;
+        // let token = getSessionStore('token');
+        // window.location.href = `${baseUrl}/platform/monthly/summary/year/exportData?access_token=${token}&businessUnit=${this.searchForm.businessUnit}&businessType=${this.searchForm.businessType}&businesSegment=${this.searchForm.businesSegment}&transportType=${this.searchForm.transportType}&goods=${this.searchForm.goods}&fixedBusiness=${this.searchForm.fixedBusiness}`;
+        window.exportExcelGet('/platform/monthly/summary/year/exportData', `businessUnit=${this.searchForm.businessUnit}&businessType=${this.searchForm.businessType}&businesSegment=${this.searchForm.businesSegment}&transportType=${this.searchForm.transportType}&goods=${this.searchForm.goods}&fixedBusiness=${this.searchForm.fixedBusiness}`)
       },
       // 查询
       searchBtn() {

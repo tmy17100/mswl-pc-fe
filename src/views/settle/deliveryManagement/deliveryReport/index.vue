@@ -269,8 +269,9 @@ export default {
     },
     // 导出数据
     exportData() {
-      let token = getSessionStore('token');
-      window.location.href = `${baseUrl}/platform/receiptManage/exportReceiptReport?access_token=${token}&consignorName=${this.searchForm.consignorName}&brandName=${this.searchForm.brandName}&startTime=${this.searchForm.startTime ? this.searchForm.startTime : ''}&endTime=${this.searchForm.endTime ? this.searchForm.endTime : ''}&startPlanTime=${this.searchForm.startPlanTime ? this.searchForm.startPlanTime : ''}&endPlanTime=${this.searchForm.endPlanTime ? this.searchForm.endPlanTime : ''}`;
+      // let token = getSessionStore('token');
+      // window.location.href = `${baseUrl}/platform/receiptManage/exportReceiptReport?access_token=${token}&consignorName=${this.searchForm.consignorName}&brandName=${this.searchForm.brandName}&startTime=${this.searchForm.startTime ? this.searchForm.startTime : ''}&endTime=${this.searchForm.endTime ? this.searchForm.endTime : ''}&startPlanTime=${this.searchForm.startPlanTime ? this.searchForm.startPlanTime : ''}&endPlanTime=${this.searchForm.endPlanTime ? this.searchForm.endPlanTime : ''}`;
+      window.exportExcelGet('/platform/receiptManage/exportReceiptReport', `consignorName=${this.searchForm.consignorName}&brandName=${this.searchForm.brandName}&startTime=${this.searchForm.startTime ? this.searchForm.startTime : ''}&endTime=${this.searchForm.endTime ? this.searchForm.endTime : ''}&startPlanTime=${this.searchForm.startPlanTime ? this.searchForm.startPlanTime : ''}&endPlanTime=${this.searchForm.endPlanTime ? this.searchForm.endPlanTime : ''}`);
     },
   },
 };

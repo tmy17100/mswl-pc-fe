@@ -410,7 +410,7 @@
       },
       // 导出数据
       exportData() {
-        let token = getSessionStore('token');
+        // let token = getSessionStore('token');
         const {
           customerName,
           name,
@@ -419,7 +419,8 @@
           brand,
           isReconciliation,
         } = this.searchForm;
-        window.location.href = `${baseUrl}/platform/settlement/consignorPortAndWarehouse/exportExcel?access_token=${token}&customerName=${customerName}&name=${name}&settlementType=${settlementType}&standingBookMonth=${standingBookMonth}&brand=${brand}&isReconciliation=${isReconciliation}`;
+        // window.location.href = `${baseUrl}/platform/settlement/consignorPortAndWarehouse/exportExcel?access_token=${token}&customerName=${customerName}&name=${name}&settlementType=${settlementType}&standingBookMonth=${standingBookMonth}&brand=${brand}&isReconciliation=${isReconciliation}`;
+        window.exportExcelGet('/platform/settlement/consignorPortAndWarehouse/exportExcel', `customerName=${customerName}&name=${name}&settlementType=${settlementType}&standingBookMonth=${standingBookMonth}&brand=${brand}&isReconciliation=${isReconciliation}`);
       },
     },
   };

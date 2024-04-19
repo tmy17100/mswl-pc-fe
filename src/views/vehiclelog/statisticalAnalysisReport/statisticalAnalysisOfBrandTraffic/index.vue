@@ -133,8 +133,9 @@
     methods: {
       // 导出数据
       exportData() {
-        let token = getSessionStore('token');
-        window.location.href = `${baseUrl}/platform/vehicleDeployCar/deployCarCvCountByLineAndBrandExport?access_token=${token}&shipmentStartTime=${this.shippingDate ? this.shippingDate[0] : ''}&shipmentEndTime=${this.shippingDate ? this.shippingDate[1] : ''}&route=${this.searchForm.route}&brand=${this.searchForm.brand}`;
+        // let token = getSessionStore('token');
+        // window.location.href = `${baseUrl}/platform/vehicleDeployCar/deployCarCvCountByLineAndBrandExport?access_token=${token}&shipmentStartTime=${this.shippingDate ? this.shippingDate[0] : ''}&shipmentEndTime=${this.shippingDate ? this.shippingDate[1] : ''}&route=${this.searchForm.route}&brand=${this.searchForm.brand}`;
+        window.exportExcelGet('/platform/vehicleDeployCar/deployCarCvCountByLineAndBrandExport', `shipmentStartTime=${this.shippingDate ? this.shippingDate[0] : ''}&shipmentEndTime=${this.shippingDate ? this.shippingDate[1] : ''}&route=${this.searchForm.route}&brand=${this.searchForm.brand}`);
       },
       // 查询
       searchBtn() {

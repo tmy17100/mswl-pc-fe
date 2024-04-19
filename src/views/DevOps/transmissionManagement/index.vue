@@ -245,7 +245,7 @@
       },
       // 导出数据
       exportData() {
-        let token = getSessionStore('token');
+        // let token = getSessionStore('token');
         const {
           czName,
           orderNumber,
@@ -255,7 +255,8 @@
           status,
         } = this.searchForm;
         const [startDate, endDate] = this.transmissionDate;
-        window.location.href = `${baseUrl}/platform/inter/transportChild/logExportXls?access_token=${token}&czName=${czName}&orderNumber=${orderNumber}&vinCode=${vinCode}&deportName=${deportName}&brand=${brand}&status=${status}&status=${status}&startDate=${startDate || ''}&endDate=${endDate || ''}`;
+        // window.location.href = `${baseUrl}/platform/inter/transportChild/logExportXls?access_token=${token}&czName=${czName}&orderNumber=${orderNumber}&vinCode=${vinCode}&deportName=${deportName}&brand=${brand}&status=${status}&status=${status}&startDate=${startDate || ''}&endDate=${endDate || ''}`;
+        window.exportExcelGet('/platform/inter/transportChild/logExportXls', `czName=${czName}&orderNumber=${orderNumber}&vinCode=${vinCode}&deportName=${deportName}&brand=${brand}&status=${status}&status=${status}&startDate=${startDate || ''}&endDate=${endDate || ''}`);
       },
     },
   };

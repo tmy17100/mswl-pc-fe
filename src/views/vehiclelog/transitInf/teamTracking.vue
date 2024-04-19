@@ -401,8 +401,9 @@
         this.planDate = ['', ''];
       },
       exportData() {
-        let token = getSessionStore('token');
-        window.location.href = `${baseUrl}/platform/HighwayTrackMes/export?access_token=${token}&supplierName=${this.supplierIpt}&truckName=${this.carIpt}&driverName=${this.driverIpt}&states=${this.stateIpt}&status=${this.stateIpt}&startPlanDate=${this.planDate[0] ? this.planDate[0] : ''}&endPlanDate=${this.planDate[1] ? this.planDate[1] : ''}`;
+        // let token = getSessionStore('token');
+        // window.location.href = `${baseUrl}/platform/HighwayTrackMes/export?access_token=${token}&supplierName=${this.supplierIpt}&truckName=${this.carIpt}&driverName=${this.driverIpt}&states=${this.stateIpt}&status=${this.stateIpt}&startPlanDate=${this.planDate[0] ? this.planDate[0] : ''}&endPlanDate=${this.planDate[1] ? this.planDate[1] : ''}`;
+        window.exportExcelGet('/platform/HighwayTrackMes/export', `supplierName=${this.supplierIpt}&truckName=${this.carIpt}&driverName=${this.driverIpt}&states=${this.stateIpt}&status=${this.stateIpt}&startPlanDate=${this.planDate[0] ? this.planDate[0] : ''}&endPlanDate=${this.planDate[1] ? this.planDate[1] : ''}`);
       },
     },
   };

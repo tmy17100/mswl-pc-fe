@@ -166,8 +166,9 @@
       },
       // 导出数据
       exportData() {
-        let token = getSessionStore('token');
-        window.location.href = `${baseUrl}/platform/monthly/summary/exportData?access_token=${token}&years=${this.searchForm.years}&businessUnit=${this.searchForm.businessUnit}`;
+        // let token = getSessionStore('token');
+        // window.location.href = `${baseUrl}/platform/monthly/summary/exportData?access_token=${token}&years=${this.searchForm.years}&businessUnit=${this.searchForm.businessUnit}`;
+        window.exportExcelGet('/platform/monthly/summary/exportData', `years=${this.searchForm.years}&businessUnit=${this.searchForm.businessUnit}`)
       },
       // 查询
       searchBtn() {

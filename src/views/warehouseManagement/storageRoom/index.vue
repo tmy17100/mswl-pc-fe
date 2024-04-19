@@ -210,8 +210,9 @@
     methods: {
       // 导出数据
       exportData() {
-        let token = getSessionStore('token');
-        window.location.href = `${baseUrl}/platform/warehouse/warehouseExport?access_token=${token}&batchNumber=${this.form.batchNumber}&waybillNo=${this.form.waybillNo}&frameNumber=${this.form.frameNumber}&brandName=${this.form.brandName}&depot=${this.form.depot}&warehouseStartTime=${this.form.warehouseStartTime}&warehouseStopTime=${this.form.warehouseStopTime}&outWarehouseStartTime=${this.form.outWarehouseStartTime}&outWarehouseStopTime=${this.form.outWarehouseStopTime}&state=${this.form.state}`;
+        // let token = getSessionStore('token');
+        // window.location.href = `${baseUrl}/platform/warehouse/warehouseExport?access_token=${token}&batchNumber=${this.form.batchNumber}&waybillNo=${this.form.waybillNo}&frameNumber=${this.form.frameNumber}&brandName=${this.form.brandName}&depot=${this.form.depot}&warehouseStartTime=${this.form.warehouseStartTime}&warehouseStopTime=${this.form.warehouseStopTime}&outWarehouseStartTime=${this.form.outWarehouseStartTime}&outWarehouseStopTime=${this.form.outWarehouseStopTime}&state=${this.form.state}`;
+        window.exportExcelGet('/platform/warehouse/warehouseExport', `batchNumber=${this.form.batchNumber}&waybillNo=${this.form.waybillNo}&frameNumber=${this.form.frameNumber}&brandName=${this.form.brandName}&depot=${this.form.depot}&warehouseStartTime=${this.form.warehouseStartTime}&warehouseStopTime=${this.form.warehouseStopTime}&outWarehouseStartTime=${this.form.outWarehouseStartTime}&outWarehouseStopTime=${this.form.outWarehouseStopTime}&state=${this.form.state}`)
       },
       async getWarehouseList() {
         this.form.warehouseStartTime = this.warehouseTime[0] || '';

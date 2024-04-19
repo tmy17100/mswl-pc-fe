@@ -41,19 +41,49 @@
           <el-input v-model="form.titleAdd" size="mini" placeholder="请输入补结算对账标题" />
         </el-form-item>
         <el-form-item label="计划日期:">
-          <el-date-picker v-model="form.planTime[0]" size="mini" style="width: 150px" value-format="yyyy-MM-dd" @change="dateChange1" type="date" placeholder="开始日期" />
-          <span style="display: inline-block; width: 15px; text-align: center; font-size: 18px">-</span>
-          <el-date-picker v-model="form.planTime[1]" size="mini" style="width: 150px" value-format="yyyy-MM-dd" @change="dateChange1" type="date" placeholder="结束日期" />
+          <el-date-picker
+            v-model="form.planTime"
+            type="daterange"
+            value-format="yyyy-MM-dd HH:mm:ss"
+            :default-time="['00:00:00', '23:59:59']"
+            range-separator="-"
+            start-placeholder="开始日期"
+            end-placeholder="结束日期"
+            size="mini">
+          </el-date-picker>
+          <el-date-picker v-if="false" v-model="form.planTime[0]" size="mini" style="width: 150px" value-format="yyyy-MM-dd" @change="dateChange1" type="date" placeholder="开始日期" />
+          <span v-if="false" style="display: inline-block; width: 15px; text-align: center; font-size: 18px">-</span>
+          <el-date-picker v-if="false" v-model="form.planTime[1]" size="mini" style="width: 150px" value-format="yyyy-MM-dd" @change="dateChange1" type="date" placeholder="结束日期" />
         </el-form-item>
         <el-form-item label="交车日期：">
-          <el-date-picker v-model="form.dealer[0]" size="mini" style="width: 150px" value-format="yyyy-MM-dd" @change="dateChange2" type="date" placeholder="开始日期" />
-          <span style="display: inline-block; width: 15px; text-align: center; font-size: 18px">-</span>
-          <el-date-picker v-model="form.dealer[1]" size="mini" style="width: 150px" value-format="yyyy-MM-dd" @change="dateChange2" type="date" placeholder="结束日期" />
+          <el-date-picker
+            v-model="form.dealer"
+            type="daterange"
+            value-format="yyyy-MM-dd HH:mm:ss"
+            :default-time="['00:00:00', '23:59:59']"
+            range-separator="-"
+            start-placeholder="开始日期"
+            end-placeholder="结束日期"
+            size="mini">
+          </el-date-picker>
+          <el-date-picker v-if="false" v-model="form.dealer[0]" size="mini" style="width: 150px" value-format="yyyy-MM-dd" @change="dateChange2" type="date" placeholder="开始日期" />
+          <span v-if="false" style="display: inline-block; width: 15px; text-align: center; font-size: 18px">-</span>
+          <el-date-picker v-if="false" v-model="form.dealer[1]" size="mini" style="width: 150px" value-format="yyyy-MM-dd" @change="dateChange2" type="date" placeholder="结束日期" />
         </el-form-item>
         <el-form-item label="航次结束时间：" label-width="110px">
-          <el-date-picker v-model="form.endTime[0]" size="mini" style="width: 150px" value-format="yyyy-MM-dd" @change="dateChange3" type="date" placeholder="开始日期" />
-          <span style="display: inline-block; width: 15px; text-align: center; font-size: 18px">-</span>
-          <el-date-picker v-model="form.endTime[1]" size="mini" style="width: 150px" value-format="yyyy-MM-dd" @change="dateChange3" type="date" placeholder="结束日期" />
+          <el-date-picker
+            v-model="form.endTime"
+            type="daterange"
+            value-format="yyyy-MM-dd HH:mm:ss"
+            :default-time="['00:00:00', '23:59:59']"
+            range-separator="-"
+            start-placeholder="开始日期"
+            end-placeholder="结束日期"
+            size="mini">
+          </el-date-picker>
+          <el-date-picker v-if="false" v-model="form.endTime[0]" size="mini" style="width: 150px" value-format="yyyy-MM-dd" @change="dateChange3" type="date" placeholder="开始日期" />
+          <span v-if="false" style="display: inline-block; width: 15px; text-align: center; font-size: 18px">-</span>
+          <el-date-picker v-if="false" v-model="form.endTime[1]" size="mini" style="width: 150px" value-format="yyyy-MM-dd" @change="dateChange3" type="date" placeholder="结束日期" />
         </el-form-item>
         <el-form-item label="是否生成对账单:" label-width="130px">
           <el-select v-model="form.isRecon" filterable size="mini" placeholder="请选择是否生成对账单">

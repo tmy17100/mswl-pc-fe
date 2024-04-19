@@ -1687,9 +1687,10 @@
       },
       //导出数据
       exportData() {
-        let token = getSessionStore('token');
+        // let token = getSessionStore('token');
         const { contractName, contractCode, waterwayName, startPort, endPort, status,type,customerCarName } = this.form;
-        window.location.href = `${baseUrl}/platform/price/waterwayLine/waterWayLinePriceExport?access_token=${token}&waterwayName=${waterwayName}&contractName=${contractName}&contractCode=${contractCode}&customerCarName=${customerCarName}&startPort=${startPort}&endPort=${endPort}&type=${type}`;
+        // window.location.href = `${baseUrl}/platform/price/waterwayLine/waterWayLinePriceExport?access_token=${token}&waterwayName=${waterwayName}&contractName=${contractName}&contractCode=${contractCode}&customerCarName=${customerCarName}&startPort=${startPort}&endPort=${endPort}&type=${type}`;
+        window.exportExcelGet('/platform/price/waterwayLine/waterWayLinePriceExport', `waterwayName=${waterwayName}&contractName=${contractName}&contractCode=${contractCode}&customerCarName=${customerCarName}&startPort=${startPort}&endPort=${endPort}&type=${type}`)
       },
     },
   };

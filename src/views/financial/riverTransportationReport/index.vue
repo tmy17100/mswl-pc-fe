@@ -183,8 +183,9 @@
       },
       // 导出数据
       exportData() {
-        let token = getSessionStore('token');
-        window.location.href = `${baseUrl}/platform/riverTransportationReport/export?access_token=${token}&time=${this.searchForm.time}`;
+        // let token = getSessionStore('token');
+        // window.location.href = `${baseUrl}/platform/riverTransportationReport/export?access_token=${token}&time=${this.searchForm.time}`;
+        window.exportExcelGet('/platform/riverTransportationReport/export', `time=${this.searchForm.time}`)
       },
       async dataSave() {
         this.saveLoading = true;

@@ -469,16 +469,27 @@
         if (!this.timeIpt[0] || !this.timeIpt[1] || this.timeIpt[0] == '' || this.timeIpt[1] == '') {
           return this.$message.warning('请选择开始日期和结束日期！');
         }
-        let token = getSessionStore('token');
-        let url = baseUrl + '/platform/transportScanOperation/export';
-        url += '?batchNumber=' + this.batchIpt + '&waybillNo=' + this.waybillIpt;
-        url += '&frameNumber=' + this.chassisIpt + '&taskType=2';
-        url += '&taskToolName=' + this.nameIpt + '&taskToolNum=' + this.licenseIpt;
-        url += '&supplierName=' + this.teamIpt;
-        url += '&startDate=' + (this.timeIpt[0] ? this.timeIpt[0] : '');
-        url += '&endDate=' + (this.timeIpt[1] ? this.timeIpt[1] : '');
-        url += '&access_token=' + token;
-        window.location.href = url;
+        // let token = getSessionStore('token');
+        // let url = baseUrl + '/platform/transportScanOperation/export';
+        // url += '?batchNumber=' + this.batchIpt + '&waybillNo=' + this.waybillIpt;
+        // url += '&frameNumber=' + this.chassisIpt + '&taskType=2';
+        // url += '&taskToolName=' + this.nameIpt + '&taskToolNum=' + this.licenseIpt;
+        // url += '&supplierName=' + this.teamIpt;
+        // url += '&startDate=' + (this.timeIpt[0] ? this.timeIpt[0] : '');
+        // url += '&endDate=' + (this.timeIpt[1] ? this.timeIpt[1] : '');
+        // url += '&access_token=' + token;
+        // window.location.href = url;
+        window.exportExcelGetNew('/platform/transportScanOperation/export', {
+          batchNumber: this.batchIpt,
+          waybillNo: this.waybillIpt,
+          frameNumber: this.chassisIpt,
+          taskType: 2,
+          taskToolName: this.nameIpt,
+          taskToolNum: this.licenseIpt,
+          supplierName: this.teamIpt,
+          startDate: (this.timeIpt[0] ? this.timeIpt[0] : ''),
+          endDate: (this.timeIpt[1] ? this.timeIpt[1] : '')
+        })
       },
       // 结束时间
       dateChange(val) {

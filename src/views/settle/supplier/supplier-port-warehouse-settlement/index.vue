@@ -398,7 +398,7 @@
       },
       // 导出数据
       exportData() {
-        let token = getSessionStore('token');
+        // let token = getSessionStore('token');
         const {
           supplierName,
           name,
@@ -410,7 +410,8 @@
           actNoAdd,
           titleAdd,
         } = this.searchForm;
-        window.location.href = `${baseUrl}/platform/settlement/supplierPortAndWarehouse/exportExcel?access_token=${token}&supplierName=${supplierName}&name=${name}&settlementType=${settlementType}&standingBookMonth=${standingBookMonth}&brand=${brand}&isReconciliation=${isReconciliation}&isAdd=${isAdd}&actNoAdd=${actNoAdd}&titleAdd=${titleAdd}`;
+        // window.location.href = `${baseUrl}/platform/settlement/supplierPortAndWarehouse/exportExcel?access_token=${token}&supplierName=${supplierName}&name=${name}&settlementType=${settlementType}&standingBookMonth=${standingBookMonth}&brand=${brand}&isReconciliation=${isReconciliation}&isAdd=${isAdd}&actNoAdd=${actNoAdd}&titleAdd=${titleAdd}`;
+        window.exportExcelGet('/platform/settlement/supplierPortAndWarehouse/exportExcel', `supplierName=${supplierName}&name=${name}&settlementType=${settlementType}&standingBookMonth=${standingBookMonth}&brand=${brand}&isReconciliation=${isReconciliation}&isAdd=${isAdd}&actNoAdd=${actNoAdd}&titleAdd=${titleAdd}`)
       },
     },
   };

@@ -1111,17 +1111,18 @@
         this.$forceUpdate();
       },
       planExport() {
-        let token = getSessionStore('token');
-        let url = `${baseUrl}/platform/inter/transportChild/interChildExport?access_token=${token}`;
-        url += `&consignorName=${this.condition.consignorName}`;
-        url += `&waybillNo=${this.condition.waybillNo}`;
-        url += `&frameNumber=${this.condition.frameNumber}`;
-        url += `&pickCar=${this.condition.pickCar}`;
-        url += `&transportMode=${this.condition.transportMode}`;
-        url += `&cTime=${this.condition.cTime}`;
-        // url += `&sourceType=${this.condition.sourceType}`;
-        url += `&isSend=${this.condition.isSend}`;
-        window.location.href = url;
+        // let token = getSessionStore('token');
+        // let url = `${baseUrl}/platform/inter/transportChild/interChildExport?access_token=${token}`;
+        // url += `&consignorName=${this.condition.consignorName}`;
+        // url += `&waybillNo=${this.condition.waybillNo}`;
+        // url += `&frameNumber=${this.condition.frameNumber}`;
+        // url += `&pickCar=${this.condition.pickCar}`;
+        // url += `&transportMode=${this.condition.transportMode}`;
+        // url += `&cTime=${this.condition.cTime}`;
+        // // url += `&sourceType=${this.condition.sourceType}`;
+        // url += `&isSend=${this.condition.isSend}`;
+        // window.location.href = url;
+        window.exportExcelGet('/platform/inter/transportChild/interChildExport', `consignorName=${this.condition.consignorName}&waybillNo=${this.condition.waybillNo}&frameNumber=${this.condition.frameNumber}&pickCar=${this.condition.pickCar}&transportMode=${this.condition.transportMode}&cTime=${this.condition.cTime}&isSend=${this.condition.isSend}`);
       },
 
     },

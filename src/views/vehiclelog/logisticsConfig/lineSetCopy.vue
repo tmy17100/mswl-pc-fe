@@ -836,14 +836,19 @@
         // this.addflag = false
       },
       exportClick() {
-        let token = getSessionStore('token');
-        let url = baseUrl + '/platform/sys/lineConfig/lineExoprt';
-        // url += '?supplierName='+this.teamIpt;
-        url += '?lineName=' + this.form.lineName + '&startAddressName=' + this.form.startAddressName;
-        url += '&endAddressName=' + this.form.endAddressName + '&departurePort=' + this.form.departurePort;
-        url += '&arrivePort=' + this.form.arrivePort + '&status=' + this.form.status;
-        url += '&access_token=' + token;
-        window.location.href = url;
+        // let token = getSessionStore('token');
+        // let url = baseUrl + '/platform/sys/lineConfig/lineExoprt';
+        // // url += '?supplierName='+this.teamIpt;
+        // url += '?lineName=' + this.form.lineName + '&startAddressName=' + this.form.startAddressName;
+        // url += '&endAddressName=' + this.form.endAddressName + '&departurePort=' + this.form.departurePort;
+        // url += '&arrivePort=' + this.form.arrivePort + '&status=' + this.form.status;
+        // url += '&access_token=' + token;
+        // window.location.href = url;
+        window.exportExcelGet('/platform/sys/lineConfig/lineExoprt',
+          'lineName=' + this.form.lineName + '&startAddressName=' + this.form.startAddressName +
+          '&endAddressName=' + this.form.endAddressName + '&departurePort=' + this.form.departurePort +
+          '&arrivePort=' + this.form.arrivePort + '&status=' + this.form.status
+        )
       },
       dialogClose() {
         this.addflag = false;

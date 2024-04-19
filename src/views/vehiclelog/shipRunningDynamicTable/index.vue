@@ -122,9 +122,10 @@
       },
       // 导出数据
       exportData() {
-        let token = getSessionStore('token');
+        // let token = getSessionStore('token');
         const { shipName } = this.searchForm;
-        window.location.href = `${baseUrl}/platform/shipOperationInfo/exportExcel?access_token=${token}&shipName=${shipName}`;
+        // window.location.href = `${baseUrl}/platform/shipOperationInfo/exportExcel?access_token=${token}&shipName=${shipName}`;
+        window.exportExcelGet('/platform/shipOperationInfo/exportExcel', `shipName=${shipName}`);
       },
     },
   };

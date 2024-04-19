@@ -37,21 +37,41 @@
       </div>
       <div class='navContainer' style='width: 400px'>
         <p>计划日期：</p>
-        <el-date-picker v-model='timeIpt[0]' size='mini' style='width:150px'
+        <el-date-picker
+          v-model="timeIpt"
+          type="daterange"
+          value-format="yyyy-MM-dd HH:mm:ss"
+          :default-time="['00:00:00', '23:59:59']"
+          range-separator="-"
+          start-placeholder="开始日期"
+          end-placeholder="结束日期"
+          size="mini">
+        </el-date-picker>
+        <el-date-picker v-model='timeIpt[0]' size='mini' style='width:150px' v-if="false"
                         value-format='yyyy-MM-dd'
                         @change='dateChange1' type='date' placeholder='开始日期'/>
-        <span style='display:inline-block;width:15px;text-align:center;font-size:18px'>-</span>
-        <el-date-picker v-model='timeIpt[1]' size='mini' style='width:150px'
+        <span v-if="false" style='display:inline-block;width:15px;text-align:center;font-size:18px'>-</span>
+        <el-date-picker v-if="false" v-model='timeIpt[1]' size='mini' style='width:150px'
                         value-format='yyyy-MM-dd'
                         @change='dateChange1' type='date' placeholder='结束日期'/>
       </div>
       <div class='navContainer' style='width: 400px'>
         <p>交车日期：</p>
-        <el-date-picker v-model='dealersIpt[0]' size='mini' style='width:150px'
+        <el-date-picker
+          v-model="dealersIpt"
+          type="daterange"
+          value-format="yyyy-MM-dd HH:mm:ss"
+          :default-time="['00:00:00', '23:59:59']"
+          range-separator="-"
+          start-placeholder="开始日期"
+          end-placeholder="结束日期"
+          size="mini">
+        </el-date-picker>
+        <el-date-picker v-model='dealersIpt[0]' size='mini' style='width:150px' v-if="false"
                         value-format='yyyy-MM-dd'
                         @change='dateChange2' type='date' placeholder='开始日期'/>
-        <span style='display:inline-block;width:15px;text-align:center;font-size:18px'>-</span>
-        <el-date-picker v-model='dealersIpt[1]' size='mini' style='width:150px'
+        <span v-if="false" style='display:inline-block;width:15px;text-align:center;font-size:18px'>-</span>
+        <el-date-picker v-model='dealersIpt[1]' size='mini' style='width:150px' v-if="false"
                         value-format='yyyy-MM-dd'
                         @change='dateChange2' type='date' placeholder='结束日期'/>
       </div>

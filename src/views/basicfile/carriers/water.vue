@@ -593,10 +593,11 @@
         this.areaIpt = '';
       },
       exportClick() {
-        let token = getSessionStore('token');
-        window.location.href = baseUrl + '/platform/waterSupplier/export?access_token=' +
-          token + '&name=' + this.nameIpt + '&isEnable=' + this.areaIpt
-          + '&rows=' + this.size + '&page=' + this.page;
+        // let token = getSessionStore('token');
+        // window.location.href = baseUrl + '/platform/waterSupplier/export?access_token=' +
+        //   token + '&name=' + this.nameIpt + '&isEnable=' + this.areaIpt
+        //   + '&rows=' + this.size + '&page=' + this.page;
+        window.exportExcelGet('/platform/waterSupplier/export', 'name=' + this.nameIpt + '&isEnable=' + this.areaIpt + '&rows=' + this.size + '&page=' + this.page);
       },
       addBtn() {
         this.dialogTitle = '添加水路供应商';

@@ -912,8 +912,9 @@
       },
       // 导出数据
       exportData() {
-        let token = getSessionStore('token');
-        window.location.href = `${baseUrl}/platform/vehicleMassLossInfo/export?access_token=${token}&taskMode=${this.form.taskMode}&supplierName=${this.form.supplierName}&batchNumber=${this.form.batchNumber}&frameNumber=${this.form.frameNumber}&number=${this.form.number}&taskNumber=${this.form.taskNumber}`;
+        // let token = getSessionStore('token');
+        // window.location.href = `${baseUrl}/platform/vehicleMassLossInfo/export?access_token=${token}&taskMode=${this.form.taskMode}&supplierName=${this.form.supplierName}&batchNumber=${this.form.batchNumber}&frameNumber=${this.form.frameNumber}&number=${this.form.number}&taskNumber=${this.form.taskNumber}`;
+        window.exportExcelGet('/platform/vehicleMassLossInfo/export', `taskMode=${this.form.taskMode}&supplierName=${this.form.supplierName}&batchNumber=${this.form.batchNumber}&frameNumber=${this.form.frameNumber}&number=${this.form.number}&taskNumber=${this.form.taskNumber}`);
       },
     },
   };

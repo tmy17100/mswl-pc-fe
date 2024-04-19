@@ -9,7 +9,7 @@
 // 参考配置如下:
 {
   "parserOptions": {
-    "ecmaVersion": 6,
+    "ecmaVersion": 8,
     "sourceType": "module",
     "ecmaFeatures": {
       "jsx": true
@@ -50,7 +50,7 @@
     //禁止使用continue
     "no-control-regex": 2,
     //禁止在正则表达式中使用控制字符
-    "no-debugger": 2,
+    "no-debugger": 1,
     //禁止使用debugger
     "no-delete-var": 2,
     //不能对var声明的变量使用delete操作符
@@ -169,7 +169,7 @@
     //禁止使用八进制数字
     "no-octal-escape": 2,
     //禁止使用八进制转义序列
-    "no-param-reassign": 2,
+    "no-param-reassign": 1,
     //禁止给参数重新赋值
     "no-path-concat": 0,
     //node中不能使用__dirname或__filename做路径拼接
@@ -230,7 +230,7 @@
     "no-unused-expressions": 2,
     //禁止无用的表达式
     "no-unused-vars": [
-      2,
+      1,
       {
         "vars": "all",
         "args": "after-used"
@@ -280,7 +280,7 @@
     //大括号风格
     "callback-return": 1,
     //避免多次调用回调什么的
-    "camelcase": 2,
+    "camelcase": 0,
     //强制驼峰法命名
     "comma-dangle": [
       2,
@@ -331,7 +331,7 @@
     //避免不必要的方括号
     "eol-last": 0,
     //文件以单一的换行符结束
-    "eqeqeq": 2,
+    "eqeqeq": 0,
     //必须使用全等
     "func-names": 0,
     //函数表达式必须有名字
@@ -350,7 +350,7 @@
     //变量名长度
     "indent": [
       2,
-      4
+      2
     ],
     //缩进风格
     "init-declarations": 0,

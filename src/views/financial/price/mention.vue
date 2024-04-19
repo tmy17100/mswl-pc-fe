@@ -1312,8 +1312,9 @@
       },
       //导出数据
       exportData() {
-        let token = getSessionStore('token');
-        window.location.href = `${baseUrl}/platform/price/consignorHandover/export?access_token=${token}&consignorName=${this.entrustIpt}&status=${this.stateIpt}&customerCarName=${this.customerCarName}`;
+        // let token = getSessionStore('token');
+        // window.location.href = `${baseUrl}/platform/price/consignorHandover/export?access_token=${token}&consignorName=${this.entrustIpt}&status=${this.stateIpt}&customerCarName=${this.customerCarName}`;
+        window.exportExcelGet('/platform/price/consignorHandover/export', `consignorName=${this.entrustIpt}&status=${this.stateIpt}&customerCarName=${this.customerCarName}`)
       },
     },
   };

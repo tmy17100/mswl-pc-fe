@@ -1662,8 +1662,9 @@
       },
       //导出数据
       exportData() {
-        let token = getSessionStore('token');
-        window.location.href = `${baseUrl}/platform/price/loadUnload/export?access_token=${token}&customerName=${this.entrustIpt}&startPort=${this.portIpt}&endPort=${this.endport}&customerCarName=${this.modelIpt}&status=${this.stateIpt}`;
+        // let token = getSessionStore('token');
+        // window.location.href = `${baseUrl}/platform/price/loadUnload/export?access_token=${token}&customerName=${this.entrustIpt}&startPort=${this.portIpt}&endPort=${this.endport}&customerCarName=${this.modelIpt}&status=${this.stateIpt}`;
+        window.exportExcelGet('/platform/price/loadUnload/export', `customerName=${this.entrustIpt}&startPort=${this.portIpt}&endPort=${this.endport}&customerCarName=${this.modelIpt}&status=${this.stateIpt}`);
       },
       //模板下载
       download() {

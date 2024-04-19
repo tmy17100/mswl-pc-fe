@@ -978,16 +978,24 @@
         if (!this.condition.startTime || !this.condition.endTime || this.condition.startTime == '' || this.condition.endTime == '') {
           return this.$message.warning('请选择开始日期和结束日期！');
         }
-        let token = getSessionStore('token');
-        let url = baseUrl + '/platform/transportScanOperation/export';
-        url += '?batchNumber=' + this.condition.batchNumber + '&waybillNo=' + this.condition.waybillNo;
-        url += '&frameNumber=' + this.condition.frameNumber + '&taskType=1';
-        url += '&brandName=' + this.condition.brandName + '&modelName=' + this.condition.modelName;
-        url += '&taskToolName=' + this.condition.taskToolName + '&taskToolNum=' + this.condition.taskToolNum;
-        url += '&taskPeople=' + this.condition.taskPeople + '&startDate=' + (this.condition.startTime ? this.condition.startTime : '');
-        url += '&endDate=' + (this.condition.endTime ? this.condition.endTime : '');
-        url += '&access_token=' + token;
-        window.location.href = url;
+        // let token = getSessionStore('token');
+        // let url = baseUrl + '/platform/transportScanOperation/export';
+        // url += '?batchNumber=' + this.condition.batchNumber + '&waybillNo=' + this.condition.waybillNo;
+        // url += '&frameNumber=' + this.condition.frameNumber + '&taskType=1';
+        // url += '&brandName=' + this.condition.brandName + '&modelName=' + this.condition.modelName;
+        // url += '&taskToolName=' + this.condition.taskToolName + '&taskToolNum=' + this.condition.taskToolNum;
+        // url += '&taskPeople=' + this.condition.taskPeople + '&startDate=' + (this.condition.startTime ? this.condition.startTime : '');
+        // url += '&endDate=' + (this.condition.endTime ? this.condition.endTime : '');
+        // url += '&access_token=' + token;
+        // window.location.href = url;
+        window.exportExcelGet('/platform/transportScanOperation/export',
+          'batchNumber=' + this.condition.batchNumber + '&waybillNo=' + this.condition.waybillNo + 
+          '&frameNumber=' + this.condition.frameNumber + '&taskType=1' +
+          '&brandName=' + this.condition.brandName + '&modelName=' + this.condition.modelName + 
+          '&taskToolName=' + this.condition.taskToolName + '&taskToolNum=' + this.condition.taskToolNum + 
+          '&taskPeople=' + this.condition.taskPeople + '&startDate=' + (this.condition.startTime ? this.condition.startTime : '') + 
+          '&endDate=' + (this.condition.endTime ? this.condition.endTime : '')
+        );
       },
       failureClick(id) {
         this.$confirm('确定装车失败吗？确认后，该委托车将回到上级中！', '提示', {

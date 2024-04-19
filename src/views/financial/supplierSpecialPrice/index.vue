@@ -204,8 +204,9 @@ export default {
   methods: {
     // 导出数据
     exportData() {
-      let token = getSessionStore('token');
-      window.location.href = `${baseUrl}/platform/special/settlement/carCvExport?access_token=${token}&supplierName=${this.searchForm.supplierName}&batchNumber=${this.searchForm.batchNumber}&waybillNo=${this.searchForm.waybillNo}&frameNumber=${this.searchForm.frameNumber}&brand=${this.searchForm.brand}&model=${this.searchForm.model}&isImport=${this.searchForm.isImport}`;
+      // let token = getSessionStore('token');
+      // window.location.href = `${baseUrl}/platform/special/settlement/carCvExport?access_token=${token}&supplierName=${this.searchForm.supplierName}&batchNumber=${this.searchForm.batchNumber}&waybillNo=${this.searchForm.waybillNo}&frameNumber=${this.searchForm.frameNumber}&brand=${this.searchForm.brand}&model=${this.searchForm.model}&isImport=${this.searchForm.isImport}`;
+      window.exportExcelGet('/platform/special/settlement/carCvExport', `supplierName=${this.searchForm.supplierName}&batchNumber=${this.searchForm.batchNumber}&waybillNo=${this.searchForm.waybillNo}&frameNumber=${this.searchForm.frameNumber}&brand=${this.searchForm.brand}&model=${this.searchForm.model}&isImport=${this.searchForm.isImport}`)
     },
     getType(type) {
       switch (type) {

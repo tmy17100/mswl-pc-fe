@@ -566,8 +566,9 @@
       },
       // 导出数据
       exportData() {
-        let token = getSessionStore('token');
-        window.location.href = `${baseUrl}/platform/price/supplier/portAndWarehouse/priceExport?access_token=${token}&supplierName=${this.searchForm.supplierName || ''}&settlementType=${this.searchForm.settlementType || ''}&name=${this.searchForm.name || ''}&contractType=${this.searchForm.contractType || ''}`;
+        // let token = getSessionStore('token');
+        // window.location.href = `${baseUrl}/platform/price/supplier/portAndWarehouse/priceExport?access_token=${token}&supplierName=${this.searchForm.supplierName || ''}&settlementType=${this.searchForm.settlementType || ''}&name=${this.searchForm.name || ''}&contractType=${this.searchForm.contractType || ''}`;
+        window.exportExcelGet('/platform/price/supplier/portAndWarehouse/priceExport', `supplierName=${this.searchForm.supplierName || ''}&settlementType=${this.searchForm.settlementType || ''}&name=${this.searchForm.name || ''}&contractType=${this.searchForm.contractType || ''}`)
       },
       selectionChange(selectionRow) {
         this.selectedData = selectionRow;

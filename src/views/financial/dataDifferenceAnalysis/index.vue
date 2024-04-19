@@ -125,8 +125,9 @@
       },
       // 导出数据
       exportData() {
-        let token = getSessionStore('token');
-        window.location.href = `${baseUrl}/platform/difference/analysis/export?access_token=${token}&year=${this.searchForm.year}`;
+        // let token = getSessionStore('token');
+        // window.location.href = `${baseUrl}/platform/difference/analysis/export?access_token=${token}&year=${this.searchForm.year}`;
+        window.exportExcelGet('/platform/difference/analysis/export', `year=${this.searchForm.year}`)
       },
       // 查询
       searchBtn() {

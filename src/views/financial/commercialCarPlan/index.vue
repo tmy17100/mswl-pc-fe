@@ -253,8 +253,9 @@
       },
       // 导出数据
       exportData() {
-        let token = getSessionStore('token');
-        window.location.href = `${baseUrl}/platform/commercial/car/plan/exportData?access_token=${token}&startYears=${this.searchForm.startYears}&endYears=${this.searchForm.endYears}`;
+        // let token = getSessionStore('token');
+        // window.location.href = `${baseUrl}/platform/commercial/car/plan/exportData?access_token=${token}&startYears=${this.searchForm.startYears}&endYears=${this.searchForm.endYears}`;
+        window.exportExcelGet('/platform/commercial/car/plan/exportData', `startYears=${this.searchForm.startYears}&endYears=${this.searchForm.endYears}`);
       },
       getType(type) {
         switch (type) {

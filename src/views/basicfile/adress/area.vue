@@ -353,10 +353,11 @@ export default {
         level:this.condition.level||'',
         // identification:this.condition.identification||''
       };
-        let token = getSessionStore('token');
-        // &identification=${obj.identification}
-        let url = `${baseUrl}/platform/sys/tArea/exportXls?access_token=${token}&name=${obj.name}&level=${obj.level}`
-        window.location.href = url;
+        // let token = getSessionStore('token');
+        // // &identification=${obj.identification}
+        // let url = `${baseUrl}/platform/sys/tArea/exportXls?access_token=${token}&name=${obj.name}&level=${obj.level}`
+        // window.location.href = url;
+        window.exportExcelGet('/platform/sys/tArea/exportXls', `name=${obj.name}&level=${obj.level}`);
     },
   },
 };

@@ -23,9 +23,19 @@
       </div>
       <div class="navContainer" style="width: 400px">
         <p>费用时间：</p>
-        <el-date-picker v-model="startTime" size="mini" style="width: 150px" value-format="yyyy-MM-dd HH:mm:ss" @change="dateChange" type="date" placeholder="开始日期" />
-        <span style="display: inline-block; width: 15px; text-align: center; font-size: 18px">-</span>
-        <el-date-picker v-model="endTime" size="mini" style="width: 150px" value-format="yyyy-MM-dd HH:mm:ss" @change="dateChange" type="date" placeholder="结束日期" />
+        <el-date-picker
+          v-model='costDate'
+          type='daterange'
+          range-separator='-'
+          value-format='yyyy-MM-dd HH:mm:ss'
+          :default-time="['00:00:00', '23:59:59']"
+          style='width: 220px;'
+          start-placeholder='开始日期'
+          end-placeholder='结束日期' size='mini'>
+        </el-date-picker>
+        <el-date-picker v-if="false" v-model="startTime" size="mini" style="width: 150px" value-format="yyyy-MM-dd HH:mm:ss" @change="dateChange" type="date" placeholder="开始日期" />
+        <span v-if="false" style="display: inline-block; width: 15px; text-align: center; font-size: 18px">-</span>
+        <el-date-picker v-if="false" v-model="endTime" size="mini" style="width: 150px" value-format="yyyy-MM-dd HH:mm:ss" @change="dateChange" type="date" placeholder="结束日期" />
       </div>
       <div class="navContainer" style="width: 280px">
         <p>是否生成对账单：</p>
@@ -310,6 +320,7 @@
     },
     data() {
       return {
+        costDate: ['', ''],
         ids: '',
         type: '',
         nameIpt: '',
@@ -465,9 +476,10 @@
         });
       },
       onClickExportData() {
-        let token = getSessionStore('token');
+        // let token = getSessionStore('token');
         let id = this.checkTableData.map(item => item.id).join(',');
-        window.location.href = `${baseUrl}/platform/deductionInvoicingCost/export?access_token=${token}&id=${id}&typeIpt=${this.typeIpt}&nameIpt=${this.nameIpt}&stateIpt=${this.stateIpt}&deductionNum=${this.deductionNum}&startTime=${this.startTime}&endTime=${this.endTime}&isStatement=${this.isStatement}&createBy=${this.createBy}&settlementPersonnel=${this.settlementPersonnel}&standingBookMonth=${this.standingBookMonth}&settNo=${this.settNo}`;
+        // window.location.href = `${baseUrl}/platform/deductionInvoicingCost/export?access_token=${token}&id=${id}&typeIpt=${this.typeIpt}&nameIpt=${this.nameIpt}&stateIpt=${this.stateIpt}&deductionNum=${this.deductionNum}&startTime=${this.startTime}&endTime=${this.endTime}&isStatement=${this.isStatement}&createBy=${this.createBy}&settlementPersonnel=${this.settlementPersonnel}&standingBookMonth=${this.standingBookMonth}&settNo=${this.settNo}`;
+        window.exportExcelGet('/platform/deductionInvoicingCost/export', `id=${id}&typeIpt=${this.typeIpt}&nameIpt=${this.nameIpt}&stateIpt=${this.stateIpt}&deductionNum=${this.deductionNum}&startTime=${this.startTime}&endTime=${this.endTime}&isStatement=${this.isStatement}&createBy=${this.createBy}&settlementPersonnel=${this.settlementPersonnel}&standingBookMonth=${this.standingBookMonth}&settNo=${this.settNo}`)
       },
       downloadTemplate() {
         window.location.href = '/file/抵扣费用模板.xlsx';
@@ -665,6 +677,9 @@
       // 查询
       searchBtn() {
         this.tableLoad = true;
+        if(!this.costDate) {
+          this.costDate = ['', '']
+        }
         // this.page = 1;
         const data = {
           page: this.page,
@@ -673,8 +688,8 @@
           companyName: this.nameIpt, //公司名称
           auditType: this.stateIpt, //状态
           deductionNum: this.deductionNum, // 抵扣编号
-          startTime: this.startTime, // 费用时间 开始
-          endTime: this.endTime, // 费用时间 结束
+          startTime: this.costDate[0], // 费用时间 开始
+          endTime: this.costDate[1], // 费用时间 结束
           isStatement: this.isStatement, // 是否生成对账单
           createBy: this.createBy, // 录入人员
           settlementPersonnel: this.settlementPersonnel, // 结算人员

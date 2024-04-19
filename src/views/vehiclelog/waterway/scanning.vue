@@ -1159,17 +1159,25 @@
         if (!this.startTime || !this.endTime || this.startTime == '' || this.endTime == '') {
           return this.$message.warning('请选择开始日期和结束日期！');
         }
-        let token = getSessionStore('token');
-        let url = baseUrl + '/platform/transportScanOperation/shipExport';
-        // url += '?supplierName='+this.teamIpt;
-        url += '?voyageNumber=' + this.voyageIpt + '&taskToolNum=' + this.licenseIpt;
-        url += '&startDate=' + (this.startTime ? this.startTime : '');
-        url += '&endDate=' + (this.endTime ? this.endTime : '');
-        url += '&taskPortName=' + this.portName + '&batchNumber=' + this.batchIpt;
-        url += '&waybillNo=' + this.waybill + '&frameNumber=' + this.chassisIpt;
-        url += '&shipTaskType=' + this.shipTaskType + '&taskType=' + this.planType;
-        url += '&access_token=' + token;
-        window.location.href = url;
+        // let token = getSessionStore('token');
+        // let url = baseUrl + '/platform/transportScanOperation/shipExport';
+        // // url += '?supplierName='+this.teamIpt;
+        // url += '?voyageNumber=' + this.voyageIpt + '&taskToolNum=' + this.licenseIpt;
+        // url += '&startDate=' + (this.startTime ? this.startTime : '');
+        // url += '&endDate=' + (this.endTime ? this.endTime : '');
+        // url += '&taskPortName=' + this.portName + '&batchNumber=' + this.batchIpt;
+        // url += '&waybillNo=' + this.waybill + '&frameNumber=' + this.chassisIpt;
+        // url += '&shipTaskType=' + this.shipTaskType + '&taskType=' + this.planType;
+        // url += '&access_token=' + token;
+        // window.location.href = url;
+        window.exportExcelGet('/platform/transportScanOperation/shipExport',
+          'voyageNumber=' + this.voyageIpt + '&taskToolNum=' + this.licenseIpt + 
+          '&startDate=' + (this.startTime ? this.startTime : '') + 
+          '&endDate=' + (this.endTime ? this.endTime : '') + 
+          '&taskPortName=' + this.portName + '&batchNumber=' + this.batchIpt +
+          '&waybillNo=' + this.waybill + '&frameNumber=' + this.chassisIpt +
+          '&shipTaskType=' + this.shipTaskType + '&taskType=' + this.planType
+        )
       },
       searchCopyFormat(value, flag) {
         let splitArr = value.clipboardData.getData('Text')

@@ -2454,8 +2454,9 @@
       },
       //导出数据
       exportData() {
-        let token = getSessionStore('token');
-        window.location.href = `${baseUrl}/platform/price/supplierPort/exportExcel?access_token=${token}&portName=${this.entrustIpt}&workType=${this.typeIpt}&status=${this.stateIpt}&contractType=${this.contractTypeIpt}&customerCarName=${this.customerCarName}`;
+        // let token = getSessionStore('token');
+        // window.location.href = `${baseUrl}/platform/price/supplierPort/exportExcel?access_token=${token}&portName=${this.entrustIpt}&workType=${this.typeIpt}&status=${this.stateIpt}&contractType=${this.contractTypeIpt}&customerCarName=${this.customerCarName}`;
+        window.exportExcelGet('/platform/price/supplierPort/exportExcel', `portName=${this.entrustIpt}&workType=${this.typeIpt}&status=${this.stateIpt}&contractType=${this.contractTypeIpt}&customerCarName=${this.customerCarName}`)
       },
     },
   };
