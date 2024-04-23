@@ -372,7 +372,7 @@
             endTime: this.settDate[1] ? this.settDate[1] : '',
             ids,
           },
-          '委托商其他费用对账单',
+          this.$route.path != '/settle/clientDeductionExpenses' ? (this.$route.path != '/settle/reconciliationAdjustmentStatement' ? '委托商其他费用对账单' : '委托商对账调整对账单') : '委托商抵扣费用对账单',
         );
         this.clearCheckTableData();
       },

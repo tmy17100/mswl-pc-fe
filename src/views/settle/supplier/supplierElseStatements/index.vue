@@ -95,7 +95,7 @@
         <el-table-column label="状态" prop="status" align="center" :formatter="statusFormat" />
         <el-table-column prop="reconciliator" label="对账人员" width="140" align="center" show-overflow-tooltip />
         <el-table-column prop="consignor" label="委托商" align="center" show-overflow-tooltip width="140" />
-        
+
         <el-table-column label="操作" width="360" align="center" fixed="right">
           <template slot-scope="scope">
             <!--            <el-tooltip placement='bottom' effect='light'>
@@ -423,7 +423,7 @@
             endTime: this.settDate[1] ? this.settDate[1] : '',
             ids,
           },
-          '供应商其他费用对账单',
+          this.$route.path != '/settle/supplierDeductionExpenses' ? (this.$route.path != '/settle/supplierReconciliationAdjustmentStatement' ? '供应商其他费用对账单' : '供应商对账调整对账单') : '供应商抵扣费用对账单',
         );
         this.clearCheckTableData();
       },
