@@ -98,13 +98,15 @@
           <el-table-column prop='taxRate' label='税率(%)' align='center'/>
           <el-table-column label='免堆数量' align='center'>
             <template slot-scope='scope'>
-              {{ scope.row.freeNum + scope.row.freeType }}
+              {{ scope.row.freeNum }}
             </template>
+            <!-- {{ scope.row.freeNum + scope.row.freeType }} -->
           </el-table-column>
           <el-table-column label='计费数量' align='center'>
             <template slot-scope='scope'>
-              {{ scope.row.chargeNum + scope.row.chargeType }}
+              {{ scope.row.chargeNum }}
             </template>
+            <!-- {{ scope.row.chargeNum + scope.row.chargeType }} -->
           </el-table-column>
           <el-table-column prop='chargePrice' label='含税计费单价' align='center'/>
           <el-table-column prop='taxChargePrice' label='不含税计费单价' align='center'/>

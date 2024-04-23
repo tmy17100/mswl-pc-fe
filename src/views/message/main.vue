@@ -61,6 +61,9 @@
       </div>
     </div>
     <el-dialog title="通知内容" :visible.sync="dialogVisible" :fullscreen="isFullScreen">
+      <div>
+        <span style="font-weight: bold;">【超期未对账】</span>
+      </div>
       <el-table :data="tableData1" style="margin-bottom: 20px;">
         <el-table-column label="超过3个月" header-align="center">
           <el-table-column prop="conventionalVehicle" label="委托商常规车" cell-style="white-space: pre-line;">
