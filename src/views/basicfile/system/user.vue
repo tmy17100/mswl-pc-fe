@@ -547,7 +547,7 @@
         // const obj = `&orgId=${this.companyIpt}&account=${this.tellIpt}&depNm=${this.departIpt}` +
         //   `&empNm=${this.nameIpt}&roleNm=${this.roleIpt}&source=${this.source}&isEnable=${this.state}`;
         // let token = getSessionStore('token');
-        window.exportExcelGet('/platform/essEmployee/userExport', `orgId=${this.companyIpt}&account=${this.tellIpt}&depNm=${this.departIpt}&empNm=${this.nameIpt}&roleNm=${this.roleIpt}&source=${this.source}&isEnable=${this.state}`)
+        window.exportExcelGet('/platform/essEmployee/userExport', `account=${this.searchForm.account}&depNm=${this.searchForm.depNm}&empNm=${this.searchForm.empNm}&roleNm=${this.searchForm.roleNm}&source=${this.searchForm.source}&isEnable=${this.searchForm.isEnable}`)
         // let url = `${baseUrl}/platform/essEmployee/userExport?access_token=${token}${obj}`;
         // window.location.href = url;
       },

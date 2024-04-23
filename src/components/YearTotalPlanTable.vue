@@ -53,13 +53,13 @@
         </div>
       </template>
     </el-page-header>
-<!--    <el-row>-->
-<!--      <el-col :span="24" style="text-align: end; font-size: 14px !important" class="exportButton">-->
-<!--        <div style="display: flex; justify-content: flex-end">-->
-<!--          <span style="font-size: 16px" @click="exportData">导出</span>-->
-<!--        </div>-->
-<!--      </el-col>-->
-<!--    </el-row>-->
+    <el-row>
+      <el-col :span="24" style="text-align: end; font-size: 14px !important" class="exportButton">
+        <div style="display: flex; justify-content: flex-end">
+          <span style="font-size: 16px" @click="exportData">导出</span>
+        </div>
+      </el-col>
+    </el-row>
     <el-table :data="tableData" :span-method="arraySpanMethod" v-if="showTable" :id="tableId" style="width: 100%" size="small" ref="tableData">
       <el-table-column :label="tableTitle" header-align="center">
         <template #header>
@@ -147,6 +147,9 @@ import {
   saveData,
   updateColumn, updateTableData
 } from "@/service/vehiclelog";
+import * as XLSX from "xlsx";
+import FileSaver from 'file-saver'
+
 
 
   export default {
@@ -182,9 +185,9 @@ import {
         brandHeaders: [{ name: '', prop: '' }],
         localBrandHeaders: [{ name: '', prop: '' }],
         tableData: [
-          { route: '',price: '', number: '',totalAmount: '', notes: '' },
-          { route: '下水小计', number: '',totalAmount: '', caft: '', calk: '', notes: '' },
-          { route: '品牌占比', number: '',totalAmount: '', caft: '', calk: '', notes: '' },
+          { route: '', number: '', notes: '' },
+          { route: '下水小计', number: '', caft: '', calk: '', notes: '' },
+          { route: '品牌占比', number: '', caft: '', calk: '', notes: '' },
         ],
         showTable: false,
         tableId: 'tableId',
@@ -246,14 +249,13 @@ import {
       },
       //详情-保存
       async handleClickSave() {
-        this.tableLoading = true
+        this.loading = true
         const datas = []
         this.tableData.forEach(item => {
           if (item.route !== '上水小计' && item.route !== '下水小计' && item.route !== '品牌占比') {
             const data = {
               route: item.route,
               create_bz: item.notes,
-              price: item.price
             };
             this.brandHeaders.forEach(header => {
               const columnName = header.prop.trim();
@@ -262,25 +264,24 @@ import {
             datas.push(data);
           }
         });
-        const  yearMonthAlls = [];
-        this.tableData.forEach(item => {
-          if (item.route !== '上水小计' && item.route !== '下水小计' && item.route !== '品牌占比') {
-            const route = item.route
-            const price = item.price
-            this.brandHeaders.forEach(header => {
-              const brandProp = header.prop.trim();
-              const numberCount = Number(item[brandProp])
-              const brand = header.name
-              yearMonthAlls.push({route,price, brand, numberCount});
-            });
-          }
-        });
-        let data2 = {title: this.title,typeName:this.$props.fieldName === 'launchedName'  ? '下水' : '上水', yearMonthAlls}
-        console.log('@',data2)
+        // const  yearMonthAlls = [];
+        // this.tableData.forEach(item => {
+        //   if (item.route !== '上水小计' && item.route !== '下水小计' && item.route !== '品牌占比') {
+        //     const route = item.route
+        //     const price = item.price
+        //     this.brandHeaders.forEach(header => {
+        //       const brandProp = header.prop.trim();
+        //       const numberCount = Number(item[brandProp])
+        //       const brand = header.name
+        //       yearMonthAlls.push({route,price, brand, numberCount});
+        //     });
+        //   }
+        // });
+        // let data2 = {title: this.title,typeName:this.$props.fieldName === 'launchedName'  ? '下水' : '上水', yearMonthAlls}
         const res = await saveData({datas, tableName: this.$props.tableName})
         if (res.status !== -1) return this.$message.warning(res.message);
         this.$message.success(res.message);
-        this.tableLoading = false
+        this.loading = false
         this.countTotals()
         await this.getTableData()
       },
@@ -320,7 +321,65 @@ import {
       searchBtn() {},
       resetBtn() {},
       addBtn() {},
-      exportData() {},
+      exportData() {
+        const filename = this.title;
+        let tableDom = document.querySelector("#tableId").cloneNode(true);
+        let tableHeader = tableDom.querySelector('.el-table__header-wrapper');
+        let tableBody = tableDom.querySelector('.el-table__body');
+        tableHeader.childNodes[0].append(tableBody.childNodes[1]);
+        // 清理表头中的操作列
+        let headerDom = tableHeader.childNodes[0].querySelectorAll('th');
+        for (let key in headerDom) {
+          if (headerDom[key].innerText === '操作') {
+            headerDom[key].remove();
+          }
+        }
+        // 清理表格中的操作按钮
+        let tableList = tableHeader.childNodes[0].childNodes[2].querySelectorAll('td,.cell');
+        for (let key = 0; key < tableList.length; key++) {
+          if (tableList[key].querySelectorAll('.el-button').length > 0) {
+            tableList[key].remove();
+          }
+        }
+        let webBook = XLSX.utils.table_to_book(tableDom);
+        let sheetName = webBook.SheetNames[0];
+        let sheet = webBook.Sheets[sheetName];
+        if (sheet) {
+          let range = XLSX.utils.decode_range(sheet['!ref']);
+          let wscols = [];
+          // 设置列宽
+          for (let col = range.s.c; col <= range.e.c; col++) {
+            wscols.push({ wch: 12 }); // 设置列宽
+          }
+          sheet['!cols'] = wscols;
+          // 文字居中
+          for (let col = range.s.c; col <= range.e.c; col++) {
+            let colIndex = XLSX.utils.encode_col(col);
+            for (let row = range.s.r + 1; row <= range.e.r; row++) {
+              let cellAddress = colIndex + row;
+              let cell = sheet[cellAddress];
+              if (!cell) {
+                continue;
+              }
+              if (!cell.s) {
+                cell.s = {};
+              }
+              if (!cell.s.alignment) {
+                cell.s.alignment = {};
+              }
+              cell.s.alignment.horizontal = 'center';
+              cell.s.alignment.vertical = 'center';
+            }
+          }
+        }
+        let webOut = XLSX.write(webBook, {bookType: 'xlsx', bookSST: true, type: 'array'});
+        try {
+          FileSaver.saveAs(new Blob([webOut], { type: 'application/octet-stream' }), `${filename}.xlsx`);
+        } catch (e) {
+          if (typeof console !== 'undefined') console.log(e, webOut);
+        }
+        return webOut;
+      },
       btnClick(type) {},
       goBack() {
         // console.log('go back');
@@ -534,7 +593,6 @@ import {
               route: item.route,
               create_bz: item.notes,
               id: item.id,
-              price: item.price
             };
             this.brandHeaders.forEach(header => {
               const columnName = header.prop.trim();
@@ -574,7 +632,7 @@ import {
             let num = 0;
             Object.keys(row).forEach(colKey => {
               if (colKey != 'route' && colKey != 'number'  && colKey!= 'id' && colKey!= 'notes' && colKey !='create_time'
-                && colKey !='create_by' && colKey !='create_bz' && colKey !='isShow' && colKey !='inputShow' && colKey !='price' && colKey !='totalAmount') {
+                && colKey !='create_by' && colKey !='create_bz' && colKey !='isShow' && colKey !='inputShow') {
                 if (Boolean(Number(row[colKey]))) num += Number(row[colKey]);
               }
             });
@@ -590,23 +648,23 @@ import {
         });
         this.tableData[this.tableData.length - 2]['number'] = numberAddTo;
 
-        let allAmount = 0;
-        this.tableData.forEach((row, i) => {
-          if (i !== this.tableData.length - 1) {
-            if(Number(row.price) && Number(row.number)) {
-              allAmount = row.price * row.number;
-            }
-            this.tableData[i]['totalAmount'] = allAmount;
-          }
-        });
-
-        let allTotalAmount = 0;
-        this.tableData.forEach((row, i) => {
-          if (i !== this.tableData.length - 1 && i !== this.tableData.length - 2) {
-            allTotalAmount += Number(row['totalAmount']);
-          }
-        });
-        this.tableData[this.tableData.length - 2]['totalAmount'] = allTotalAmount;
+        // let allAmount = 0;
+        // this.tableData.forEach((row, i) => {
+        //   if (i !== this.tableData.length - 1) {
+        //     if(Number(row.price) && Number(row.number)) {
+        //       allAmount = row.price * row.number;
+        //     }
+        //     this.tableData[i]['totalAmount'] = allAmount;
+        //   }
+        // });
+        //
+        // let allTotalAmount = 0;
+        // this.tableData.forEach((row, i) => {
+        //   if (i !== this.tableData.length - 1 && i !== this.tableData.length - 2) {
+        //     allTotalAmount += Number(row['totalAmount']);
+        //   }
+        // });
+        // this.tableData[this.tableData.length - 2]['totalAmount'] = allTotalAmount;
 
 
         this.brandHeaders.forEach(rowCol => {
