@@ -35,15 +35,15 @@
     </div>
     <div class="tableContainer">
       <div>
-        <el-table :data="tableData" border stripe size="mini" v-loading="loading">
+        <el-table :data="tableData" @row-click="onclickRow" border stripe size="mini" v-loading="loading">
           <el-table-column label="序号" width="50" align="center">
             <div slot-scope="scope">{{scope.$index+1}}</div>
           </el-table-column>
-          <el-table-column prop="type" label="类型"/>
-          <el-table-column prop="degree" label="紧急程度"/>
-          <el-table-column prop="time" label="时间"/>
-          <el-table-column prop="title" label="标题"/>
-          <el-table-column prop="content" label="标题"/>
+          <el-table-column prop="signByName" label="签收人姓名"/>
+          <el-table-column prop="typeName" label="类型"/>
+          <!-- <el-table-column prop="msgContent" label="内容"/> -->
+          <el-table-column prop="createTime" label="创建时间"/>
+          <el-table-column prop="bz" label="备注"/>
         </el-table>
       </div>
       <div class="paginationContainer">
@@ -60,16 +60,127 @@
         />
       </div>
     </div>
+    <el-dialog title="通知内容" :visible.sync="dialogVisible" :fullscreen="isFullScreen">
+      <el-table :data="tableData1" style="margin-bottom: 20px;">
+        <el-table-column label="超过3个月" header-align="center">
+          <el-table-column prop="conventionalVehicle" label="委托商常规车" cell-style="white-space: pre-line;">
+            <template slot-scope="scope">
+              <div v-html="scope.row.conventionalVehicle"></div>
+            </template>
+          </el-table-column>
+          <el-table-column prop="resourceVehicle" label="委托商资源车" cell-style="white-space: pre-line;">
+            <template slot-scope="scope">
+              <div v-html="scope.row.resourceVehicle"></div>
+            </template>
+          </el-table-column>
+          <el-table-column prop="warehouseYard" label="委托商库场及其他" cell-style="white-space: pre-line;">
+            <template slot-scope="scope">
+              <div v-html="scope.row.warehouseYard"></div>
+            </template>
+          </el-table-column>
+          <el-table-column prop="waterway" label="供应商水路" cell-style="white-space: pre-line;">
+            <template slot-scope="scope">
+              <div v-html="scope.row.waterway"></div>
+            </template>
+          </el-table-column>
+          <el-table-column prop="highway" label="供应商公路" cell-style="white-space: pre-line;">
+            <template slot-scope="scope">
+              <div v-html="scope.row.highway"></div>
+            </template>
+          </el-table-column>
+          <el-table-column prop="supperPort" label="供应商港口" cell-style="white-space: pre-line;">
+            <template slot-scope="scope">
+              <div v-html="scope.row.supperPort"></div>
+            </template>
+          </el-table-column>
+          <el-table-column prop="supperWarehouseYard" label="供应商库场及其他" cell-style="white-space: pre-line;">
+            <template slot-scope="scope">
+              <div v-html="scope.row.supperWarehouseYard"></div>
+            </template>
+          </el-table-column>
+        </el-table-column>
+      </el-table>
+      <el-table :data="tableData2" style="margin-bottom: 20px;">
+        <el-table-column label="超过6个月" header-align="center">
+          <el-table-column prop="conventionalVehicle" label="委托商常规车" cell-style="white-space: pre-line;">
+            <template slot-scope="scope">
+              <div v-html="scope.row.conventionalVehicle"></div>
+            </template>
+          </el-table-column>
+          <el-table-column prop="resourceVehicle" label="委托商资源车" cell-style="white-space: pre-line;">
+            <template slot-scope="scope">
+              <div v-html="scope.row.resourceVehicle"></div>
+            </template>
+          </el-table-column>
+          <el-table-column prop="warehouseYard" label="委托商库场及其他" cell-style="white-space: pre-line;">
+            <template slot-scope="scope">
+              <div v-html="scope.row.warehouseYard"></div>
+            </template>
+          </el-table-column>
+          <el-table-column prop="waterway" label="供应商水路" cell-style="white-space: pre-line;">
+            <template slot-scope="scope">
+              <div v-html="scope.row.waterway"></div>
+            </template>
+          </el-table-column>
+          <el-table-column prop="highway" label="供应商公路" cell-style="white-space: pre-line;">
+            <template slot-scope="scope">
+              <div v-html="scope.row.highway"></div>
+            </template>
+          </el-table-column>
+          <el-table-column prop="supperPort" label="供应商港口" cell-style="white-space: pre-line;">
+            <template slot-scope="scope">
+              <div v-html="scope.row.supperPort"></div>
+            </template>
+          </el-table-column>
+          <el-table-column prop="supperWarehouseYard" label="供应商库场及其他" cell-style="white-space: pre-line;">
+            <template slot-scope="scope">
+              <div v-html="scope.row.supperWarehouseYard"></div>
+            </template>
+          </el-table-column>
+        </el-table-column>
+      </el-table>
+      <div>
+        <span style="font-weight: bold;">【新增单位】</span>
+      </div>
+      <el-table :data="tableData3">
+        <el-table-column prop="customerInfo" label="委托商">
+          <template slot-scope="scope">
+            <div v-html="scope.row.customerInfo"></div>
+          </template>
+        </el-table-column>
+        <el-table-column prop="highwaySupplierInfo" label="水路供应商">
+          <template slot-scope="scope">
+            <div v-html="scope.row.highwaySupplierInfo"></div>
+          </template>
+        </el-table-column>
+        <el-table-column prop="waterSupplierInfo" label="公路供应商">
+          <template slot-scope="scope">
+            <div v-html="scope.row.waterSupplierInfo"></div>
+          </template>
+        </el-table-column>
+        <el-table-column prop="supplierPortOtherInfo" label="港口及其他供应商">
+          <template slot-scope="scope">
+            <div v-html="scope.row.supplierPortOtherInfo"></div>
+          </template>
+        </el-table-column>
+      </el-table>
+    </el-dialog>
   </div>
 </template>
 
 <script>
+import { messageList } from '@/service/message';
 export default {
   components: {
   },
 
   data() {
     return {
+      isFullScreen: true,
+      tableData1: [],
+      tableData2: [],
+      tableData3: [],
+      dialogVisible: false,
       typeIpt:'',
       degreeIpt:'',
       timeIpt:'',
@@ -84,11 +195,7 @@ export default {
         {value: 2,label: '二级'},
         {value: 3,label: '三级'},
       ],
-      tableData:[
-        {type:'计划消息',degree:'一级',time:'2021-9-14 18:07:06',title:'标题111',content:'内容111111111111'},
-        {type:'系统消息',degree:'二级',time:'2021-9-14 18:07:06',title:'标题222',content:'内容222222222222'},
-        {type:'签收消息',degree:'三级',time:'2021-9-14 18:07:06',title:'标题333',content:'内容333333333333'},
-      ],
+      tableData:[],
       loading: false,
       page:1,
       size:10,
@@ -96,14 +203,31 @@ export default {
     };
   },
   methods: {
+    onclickRow(row) {
+      const dataObj = JSON.parse(row.msgContent);
+      // console.log(dataObj);
+      this.tableData1 = Object.keys(dataObj['超期三个月']).length>0 ? [dataObj['超期三个月']] : [];
+      this.tableData2 = Object.keys(dataObj['超期六个月']).length>0 ? [dataObj['超期六个月']] : [];
+      this.tableData3 = Object.keys(dataObj['新增单位']).length>0 ? [dataObj['新增单位']] : [];
+      this.dialogVisible = true;
+    },
     resetBtn(){
       this.typeIpt='';
       this.degreeIpt='';
       this.timeIpt='';
       this.titleIpt='';
     },
+    async getListData() {
+      const res = await messageList({page: this.page, rows: this.size});
+      console.log(res);
+      if (res.status !== 0) return this.$message.error(res.message);
+      
+      this.tableData = res.data.records;
+      this.total = res.data.total;
+    },
     searchBtn(){
       this.page = 1;
+      this.getListData();
     },
     contractSizeChange(sizes){
       this.size=sizes;
@@ -119,8 +243,12 @@ export default {
 
 <style lang="scss" scoped>
 .main{
+  white-space: pre-wrap;
+  height: calc(100vh - 60px);
+  overflow-y: auto;
   width:100%;
   padding:22px 31px ;
+  flex: 1;
   .nav{
     width:100%;
     display: flex;

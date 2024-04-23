@@ -1,10 +1,10 @@
 import Vue from 'vue';
-import './style/common.scss';
 import ElementUI from 'element-ui';
 import 'element-ui/lib/theme-chalk/index.css';
 import router from './router';
 import store from './store';
 import App from './App.vue';
+import './style/common.scss';
 import { has } from './config/auth';
 import './utils/directives';
 import { baseExportUrl, baseUrl, switchUnite } from '@/config/env';
