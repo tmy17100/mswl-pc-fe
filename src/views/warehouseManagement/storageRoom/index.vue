@@ -18,6 +18,9 @@
         <el-form-item label='库场：'>
           <el-input v-model='form.depot' size='mini' placeholder='请输入库场'></el-input>
         </el-form-item>
+        <el-form-item label='港口名称：'>
+          <el-input v-model='form.portName' size='mini' placeholder='请输入港口名称'></el-input>
+        </el-form-item>
         <el-form-item label='入库时间：'>
           <el-date-picker
             v-model='warehouseTime'
@@ -167,6 +170,7 @@
           frameNumber: '',
           brandName: '',
           depot: '',
+          portName: '',
           warehouseStartTime: '',
           warehouseStopTime: '',
           outWarehouseStartTime: '',
@@ -212,7 +216,7 @@
       exportData() {
         // let token = getSessionStore('token');
         // window.location.href = `${baseUrl}/platform/warehouse/warehouseExport?access_token=${token}&batchNumber=${this.form.batchNumber}&waybillNo=${this.form.waybillNo}&frameNumber=${this.form.frameNumber}&brandName=${this.form.brandName}&depot=${this.form.depot}&warehouseStartTime=${this.form.warehouseStartTime}&warehouseStopTime=${this.form.warehouseStopTime}&outWarehouseStartTime=${this.form.outWarehouseStartTime}&outWarehouseStopTime=${this.form.outWarehouseStopTime}&state=${this.form.state}`;
-        window.exportExcelGet('/platform/warehouse/warehouseExport', `batchNumber=${this.form.batchNumber}&waybillNo=${this.form.waybillNo}&frameNumber=${this.form.frameNumber}&brandName=${this.form.brandName}&depot=${this.form.depot}&warehouseStartTime=${this.form.warehouseStartTime}&warehouseStopTime=${this.form.warehouseStopTime}&outWarehouseStartTime=${this.form.outWarehouseStartTime}&outWarehouseStopTime=${this.form.outWarehouseStopTime}&state=${this.form.state}`)
+        window.exportExcelGet('/platform/warehouse/warehouseExport', `batchNumber=${this.form.batchNumber}&waybillNo=${this.form.waybillNo}&frameNumber=${this.form.frameNumber}&brandName=${this.form.brandName}&depot=${this.form.depot}&portName=${this.form.portName}&warehouseStartTime=${this.form.warehouseStartTime}&warehouseStopTime=${this.form.warehouseStopTime}&outWarehouseStartTime=${this.form.outWarehouseStartTime}&outWarehouseStopTime=${this.form.outWarehouseStopTime}&state=${this.form.state}`)
       },
       async getWarehouseList() {
         this.form.warehouseStartTime = this.warehouseTime[0] || '';
