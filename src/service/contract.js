@@ -1,4 +1,5 @@
 import fetch from '@/config/fetch';
+import fetchNew from '@/config/fetchNew';
 
 
 export const updatePersonnel = (data) => fetch('/platform/othercost/updatePersonnel', data, 'POST');
@@ -42,9 +43,9 @@ export const dailyReviewUpdate = (data) => fetch('/platform/busi/dailyReview/upd
 // 新增
 export const dailyReviewAdd = (data) => fetch('/platform/busi/dailyReview/add', data, 'POST');
 //详情查询
-export const dailyReviewDetail = (id) => fetch(`/platform/busi/dailyReview/detail`, id, 'GET');
+export const dailyReviewDetail = (id) => fetch('/platform/busi/dailyReview/detail', id, 'GET');
 //取消申请
-export const dailyReviewCancelApplyFor = (id) => fetch(`/platform/busi/dailyReview/cancelApplyFor`, id, 'GET');
+export const dailyReviewCancelApplyFor = (id) => fetch('/platform/busi/dailyReview/cancelApplyFor', id, 'GET');
 // /platform/sys/supplierPortOther/selectList
 //港口及其他下拉框数据
 
@@ -58,9 +59,9 @@ export const trainRecordUpdate = (data) => fetch('/platform/busi/trainRecord/upd
 // 新增
 export const trainRecordAdd = (data) => fetch('/platform/busi/trainRecord/add', data, 'POST');
 //详情查询
-export const trainRecordDetail = (id) => fetch(`/platform/busi/trainRecord/detail`, id, 'GET');
+export const trainRecordDetail = (id) => fetch('/platform/busi/trainRecord/detail', id, 'GET');
 //取消申请
-export const trainRecordCancelApplyFor = (id) => fetch(`/platform/busi/trainRecord/cancelApplyFor`, id, 'GET');
+export const trainRecordCancelApplyFor = (id) => fetch('/platform/busi/trainRecord/cancelApplyFor', id, 'GET');
 //培训参与者
 export const trainParticipatorSelectList = (data) => fetch('/platform/busi/trainParticipator/selectList', data, 'POST');
 //培训参与者  新增按钮
@@ -86,7 +87,7 @@ export const contractChange = (data) => fetch('/platform/contractAffairs/change'
 // 终止
 export const contractStop = (id) => fetch(`/platform/contractAffairs/stop/${id}`, {}, 'POST');
 //详情查询
-export const contractDetail = (id) => fetch(`/platform/contractAffairs/detail`, { "id": id }, 'GET');
+export const contractDetail = (id) => fetch('/platform/contractAffairs/detail', { 'id': id }, 'GET');
 //状态修改
 export const contractUpdateStatus = (id, data) => fetch(`/platform/contractAffairs/updateStatus/${id}`, data, 'POST');
 //签约单位
@@ -120,9 +121,9 @@ export const othernewInvoice = (data) => fetch('/platform/othercost/insert', dat
 // 修改
 export const otherinvoicingModification = (data) => fetch('/platform/othercost/update', data, 'POST');
 // 审核
-export const toExamine = (data) => fetch(`/platform/othercost/auditPageList`, data, 'GET');
+export const toExamine = (data) => fetch('/platform/othercost/auditPageList', data, 'GET');
 //添加合同-查询
-export const getContract = (data) => fetch(`/platform/othercost/getContract`, data, 'GET');
+export const getContract = (data) => fetch('/platform/othercost/getContract', data, 'GET');
 // 取消审核
 export const cancelAudit = (id) => fetch(`/platform/othercost/cancelApplyFor/${id}`, {}, 'POST');
 // 删除
@@ -134,16 +135,16 @@ export const detailList = (id) => fetch(`/platform/othercost/detail/${id}`, {}, 
 // 重新提交
 export const againOtherNew = (id) => fetch(`/platform/othercost/resubmit/${id}`, {}, 'POST');
 // 通过编码查询下拉字典表数据
-export const feeId = (data) => fetch(`/platform/paramCategoryAttr/selectCategoryAttr`, data, 'GET');
+export const feeId = (data) => fetch('/platform/paramCategoryAttr/selectCategoryAttr', data, 'GET');
 //提交对账-查询
-export const getReconciliation = (data) => fetch(`/platform/othercost/getReconciliation`,  data, 'GET');
+export const getReconciliation = (data) => fetch('/platform/othercost/getReconciliation', data, 'GET');
 //提交对账-确认
 export let settlementId = (otherId, settId) => fetch(`/platform/othercost/mergeReconciliation/${otherId}/${settId}`, {},'POST');
 //生成对账单
 export const elseAdd = data => fetch('/platform/customer/account/add', data, 'POST');
 //添加台账月
-export const addStandingBookMonth = (data) => fetch(`/platform/othercost/addStandingBookMonth`, data, 'GET');
-export const updateStandingBookMonth = (data) => fetch(`/platform/deductionInvoicingCost/updateStandingBookMonth`, data, 'GET');
+export const addStandingBookMonth = (data) => fetch('/platform/othercost/addStandingBookMonth', data, 'GET');
+export const updateStandingBookMonth = (data) => fetch('/platform/deductionInvoicingCost/updateStandingBookMonth', data, 'GET');
 //添加附件
 export const addAttachment = (data) => fetch('/platform/othercost/addAttachment', data, 'POST');
 
@@ -158,7 +159,7 @@ export const newInvoice = (data) => fetch('/platform/deductionInvoicingCost/add'
 // 折扣开票 -- 删除
 export const invoicingDelete = (id) => fetch(`/platform/deductionInvoicingCost//delete/${id}`, {}, 'POST');
 // 折扣开票 -- 修改
-export const invoicingModification = (data) => fetch(`/platform/deductionInvoicingCost/update`, data, 'POST');
+export const invoicingModification = (data) => fetch('/platform/deductionInvoicingCost/update', data, 'POST');
 // 折扣开票 -- 查看详情
 export const viewDetails = (id) => fetch(`/platform/deductionInvoicingCost/detail/${id}`, {}, 'GET');
 // 取消审核
@@ -189,6 +190,4 @@ export const getReconciliationList = (data) => fetch('/platform/oilPriceCost/get
 // eslint-disable-next-line no-shadow
 export let mergeReconciliation = (oilId, settlementId) => fetch(`/platform/oilPriceCost/mergeReconciliation/${oilId}/${settlementId}`, {},'POST');
 
-
-
-
+export let cancelDiscounExpenses = (data) => fetchNew('/deductionInvoicingCost/cancelDiscount', data,'POST');

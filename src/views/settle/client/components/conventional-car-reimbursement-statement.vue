@@ -85,6 +85,7 @@
               </span>
             </template>
           </el-table-column>
+          <el-table-column label="发票税率" prop="invoiceTaxRate" align="center" width="150" show-overflow-tooltip></el-table-column>
           <el-table-column prop='createTime' label='生成时间' width='140' align='center' show-overflow-tooltip />
           <el-table-column prop='endDate' label='已开票' align='center'>
             <template slot-scope='scope' style='display:flex;align-items:center;justify-content:center'>
@@ -108,7 +109,7 @@
             <!-- childrenType 100：子数据 0：父数据-->
             <template slot-scope='scope'>
               <div>
-                <div style='display:flex;align-items:center;padding-left: 10px;justify-content: center;'>
+       
                   <el-tooltip placement='bottom' v-if='scope.row.show' effect='light'>
                     <div slot='content'>
                       <span style='color: rgb(16, 16, 16);font-weight: 700;'>提示</span><br />
@@ -121,7 +122,7 @@
                   <el-button v-if=' scope.row.status === 0 || scope.row.status === -1 ' size='mini' class='searchBtn'
                              type='primary' @click=' changeClick(scope.row.id) '>核对对账单
                   </el-button>
-                  <el-button size='mini' class='searchBtn' type='primary' @click=' detailClick(scope.row.id) '>详情
+                  <el-button size='mini' class='searchBtn' type='primary' @click=' detailClick(scope.row.id) ' style="margin-bottom: 10px;">详情
                   </el-button>
                   <el-button v-if=' scope.row.status === 0 || scope.row.status === -1 ' size='mini' type='primary'
                              @click=' auditClick(scope.row.id,scope.row.reconciliator) '>提交审核
@@ -144,6 +145,8 @@
                   <el-button v-if=' scope.row.isSend === 1 ' size='mini' type='primary'
                              @click='cancelPush(scope.row.id) '>取消推送
                   </el-button>
+                  <el-button size="mini" type="primary" @click="editRemark(scope.row)">修改备注</el-button>
+
                   <!--                  <el-button v-if='scope.row.status === 2' size='mini' type='primary'
                                                :loading='invoicingLoading' @click='submitBillingClick(scope.row.id)'>
                                       提交开票
@@ -154,7 +157,7 @@
                   <!--                  <el-button v-if='scope.row.status === 2' size='mini' type='primary'-->
                   <!--                             @click='addContractPrice(scope.row.id)'>添加合同价-->
                   <!--                  </el-button>-->
-                </div>
+               
               </div>
               <!--              <div>-->
               <!--                <div style='display:flex;align-items:center;padding-left: 10px;justify-content: center'-->
@@ -1099,7 +1102,7 @@ import {
   getInfoInvoice,
   oilPriceLinkageQuery,
   changeTitle,
-  oilPriceLinkQueryByRsi, cancellation, dataPush,
+  oilPriceLinkQueryByRsi, cancellation, dataPush, remarkSubmit
 } from '@/service/getData';
 import AddShippingInvoice from '../components/addShippingInvoice.vue';
 import { getImport } from '@/service/getIP';
@@ -1502,6 +1505,23 @@ export default {
     },
   },
   methods: {
+    editRemark(row) {
+      this.$prompt('备注', '更改备注', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        closeOnClickModal: false,
+        inputValue: row.remark
+      })
+        .then(async ({ value }) => {
+          const { status, message } = await remarkSubmit({
+            id: row.id,
+            remark: value
+          });
+          if (status !== 0) return this.$message.warning(message);
+          this.$message.success(message);
+          this.searchBtn();
+        })
+    },
     //获取发票号
     getInvoiceNo(row){
       if(row.invoiceManageList !== null){

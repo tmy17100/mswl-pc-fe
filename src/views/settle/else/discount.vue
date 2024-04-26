@@ -106,7 +106,9 @@
           <el-table-column prop="remainingDiscountAmount" label="剩余抵扣金额" align="center" />
           <el-table-column prop="instruction" label="说明" align="center" max-width="150" show-overflow-tooltip />
           <el-table-column prop="createdTime" label="添加时间" align="center" show-overflow-tooltip />
-          <el-table-column prop="auditType" label="状态" align="center" />
+          <el-table-column prop="auditType" label="状态" align="center">
+            <template slot-scope="scope">{{ scope.row.auditType == 1 ? '待审核' : scope.row.auditType == 2 ? '已通过' : scope.row.auditType == 3 ? '已拒绝' : scope.row.auditType == 4 ? '已取消' : '-'}}</template>
+          </el-table-column>
           <el-table-column prop="costTime" label="费用时间" align="center" />
           <el-table-column prop="createBy" label="录入人员" align="center" />
           <el-table-column prop="settlementPersonnel" label="结算人员" align="center" />
@@ -115,10 +117,10 @@
             <template slot-scope="scope">{{ scope.row.isStatement == 1 ? '是' : '否' }}</template>
           </el-table-column>
           <el-table-column prop="settNo" label="对账单编号" align="center" />
-          <el-table-column label="操作" width="310" align="center">
+          <el-table-column label="操作" width="330" align="center">
             <template slot-scope="scope">
-              <div>
-                <el-button size="mini" class="searchBtn" type="primary" @click="detailClick(scope.row.id)">详情</el-button>
+              <div style="margin: 10px 0;">
+                <el-button size="mini" class="searchBtn" type="primary" @click="detailClick(scope.row.id)" style="margin-bottom: 10px;">详情</el-button>
                 <el-button v-if="scope.row.auditType == '待审核' || scope.row.auditType == '已拒绝'" size="mini" type="primary" @click="changeClick(scope.row)" class="yellow-bg">修改</el-button>
                 <el-button v-if="scope.row.auditType == '待审核'" size="mini" type="info" @click="cancelClick(scope.row)">取消审核</el-button>
                 <el-button v-if="scope.row.auditType == '已取消'" size="mini" type="primary" @click="againClick(scope.row)">重新提交</el-button>
@@ -127,6 +129,7 @@
                 </el-button>
                 <el-button size="mini" type="primary" @click="editSPClick(scope.row)">修改结算人员</el-button>
                 <el-button v-if="scope.row.auditType == '已取消' || scope.row.auditType == '已拒绝'" size="mini" type="danger" @click="disableClick(scope.row.id)">删除</el-button>
+                <el-button size="mini" type="primary" @click="revokeDeductionOfExpenses(scope.row)" style="margin-bottom: 10px;">撤销抵扣费用</el-button>
               </div>
             </template>
           </el-table-column>
@@ -305,7 +308,7 @@
   import divBorder from '@/components/divBorder';
   import elseAddAccount from '@/views/settle/else/components/elseAddAccount.vue';
   import accountState from '@/views/settle/supplier/components/accountState.vue';
-  import { discountPagination, newInvoice, invoicingDelete, invoicingModification, viewDetails, cancelDiscount, againDiscount, updateStandingBookMonth, updatePersonneli } from '@/service/contract';
+  import { discountPagination, newInvoice, invoicingDelete, invoicingModification, viewDetails, cancelDiscount, againDiscount, updateStandingBookMonth, updatePersonneli, cancelDiscounExpenses } from '@/service/contract';
   import { highwayLineSelectList, highwayLineSelectWaterSupplier } from '@/service/financial';
   import { supplierListSelectPort } from '@/service/vehiclelog';
   import { customerInfoSelectList } from '@/service/getData';
@@ -451,6 +454,12 @@
       this.importUrl = baseUrl + `/platform/deductionInvoicingCost/import?access_token=${token}`;
     },
     methods: {
+      async revokeDeductionOfExpenses(row) {
+        const { status, message } = await cancelDiscounExpenses(row);
+        if (status !== 0) return this.$message.warning(message);
+        this.$message.success(message);
+        this.searchBtn();
+      },
       beforeUpload(file) {
         // console.log(file);
         if (file.name.split('.')[1] == 'xls' || file.name.split('.')[1] == 'xlsx') {
@@ -703,20 +712,20 @@
         const res = await discountPagination(data);
         if (res.status === 0) {
           this.TableDatas = res.data.records;
-          this.TableDatas.forEach(item => {
-            if (item.auditType == 1) {
-              item.auditType = '待审核';
-            }
-            if (item.auditType == 2) {
-              item.auditType = '已通过';
-            }
-            if (item.auditType == 3) {
-              item.auditType = '已拒绝';
-            }
-            if (item.auditType == 4) {
-              item.auditType = '已取消';
-            }
-          });
+          // this.TableDatas.forEach(item => {
+          //   if (item.auditType == 1) {
+          //     item.auditType = '待审核';
+          //   }
+          //   if (item.auditType == 2) {
+          //     item.auditType = '已通过';
+          //   }
+          //   if (item.auditType == 3) {
+          //     item.auditType = '已拒绝';
+          //   }
+          //   if (item.auditType == 4) {
+          //     item.auditType = '已取消';
+          //   }
+          // });
           this.total = res.data.total;
         } else {
           this.$message.error(res.message);

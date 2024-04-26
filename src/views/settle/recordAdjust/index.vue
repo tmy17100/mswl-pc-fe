@@ -18,6 +18,7 @@
           <el-button size="small" type="primary" @click="newBtn">新增</el-button>
           <el-button size="small" type="primary" @click="onClickBtnDeletes">批量删除</el-button>
           <el-button size="small" type="primary" @click="onClickGenerateStatementAccount">生成对账单</el-button>
+          <el-button size="small" type="primary" @click="generateDeductionFees">生成抵扣费用</el-button>
         </el-form-item>
       </el-form>
     </div>
@@ -72,11 +73,12 @@
           <el-table-column prop="taxRate" label="税率" align="center" min-width="180px" />
           <el-table-column prop="taxPrice" label="含税单价" align="center" min-width="180px" />
           <el-table-column prop="taxAdjustPrice" label="对账调整含税价格" align="center" min-width="180px" />
-          <el-table-column prop="isReconciliation" label="是否生成对账单" align="center" min-width="180px">
+          <el-table-column prop="isReconciliation" label="是否生成对账单/是否生成抵扣费用" align="center" min-width="180px">
             <template slot-scope="scope">{{ scope.row.isReconciliation == 1 ? '是' : '否' }}</template>
           </el-table-column>
           <el-table-column prop="actTitle" label="对账单标题" align="center" min-width="180px" />
           <el-table-column prop="actNo" label="对账单编号" align="center" min-width="180px" />
+          <el-table-column prop="discountNo" label="抵扣费用编号" align="center" min-width="180px" />
           <el-table-column prop="createBy" label="录入人员" align="center" min-width="180px" />
           <el-table-column prop="createdTime" label="创建时间" align="center" min-width="180px" />
           <el-table-column label="操作" width="310" align="center">
@@ -247,7 +249,7 @@
 <script>
   import RecordAdjustForm from './components/recordAdjustForm';
   import newDialog from './components/newDialog.vue';
-  import { getAdjustPageList, updateReconciliationAdjustment, deleteReconciliationAdjustment, addGenerateStatementAccount, getReconciliation, sureSubmitReconciliation, cancelSubmitReconciliation } from '@/service/financial';
+  import { getAdjustPageList, updateReconciliationAdjustment, deleteReconciliationAdjustment, addGenerateStatementAccount, getReconciliation, sureSubmitReconciliation, cancelSubmitReconciliation, generate } from '@/service/financial';
 
   export default {
     name: 'supplierSpecialPrice',
@@ -333,6 +335,18 @@
       };
     },
     methods: {
+      async generateDeductionFees() {
+        // this.selectTable.map(item => item.id).join(',')
+        if (this.selectTable.length > 0) {
+          const res = await generate({ids: this.selectTable.map(item => item.id).join(',') })
+          if (res.status !== 0) return this.$message.error(res.message);
+          this.$message.success(res.message);
+          this.searchBtn();
+        } else {
+          this.$message.warning('请选择至少一个对账！');
+        }
+        
+      },
       cancelReferClick(id) {
         this.$confirm('确定要取消对账吗？', '提示', {
           confirmButtonText: '确定',

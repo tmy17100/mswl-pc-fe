@@ -100,6 +100,7 @@
               <span>{{ getInvoicePrice(scope.row) }} </span>
             </template>
           </el-table-column>
+          <el-table-column label="发票税率" prop="invoiceTaxRate" align="center" width="150" show-overflow-tooltip></el-table-column>
           <el-table-column prop="createTime" label="生成时间" width="140" align="center" />
           <el-table-column prop="status" label="状态" align="center">
             <div slot-scope="scope">{{ getState(scope.row.status) }}</div>
@@ -111,7 +112,7 @@
           <el-table-column label="操作" width="425" align="center" fixed="right">
             <template slot-scope="scope">
               <div>
-                <div style="display: flex; align-items: center; padding-left: 10px; justify-content: center">
+                
                   <el-tooltip placement="bottom" v-if="scope.row.show" effect="light">
                     <div slot="content">
                       <span style="color: rgb(16, 16, 16); font-weight: 700">提示</span><br />
@@ -120,7 +121,7 @@
                     <i class="el-icon-warning" style="color: red; font-size: 18px; margin-right: 5px" />
                   </el-tooltip>
                   <el-button v-has="'pc_reckoning_supplier_freight_check'" v-if="scope.row.status === 0 || scope.row.status === -1" size="mini" class="searchBtn" type="primary" @click="changeClick(scope.row.id)">核对对账单 </el-button>
-                  <el-button size="mini" class="searchBtn" type="primary" @click="detailClick(scope.row.id)">详情 </el-button>
+                  <el-button size="mini" class="searchBtn" type="primary" @click="detailClick(scope.row.id)" style="margin-bottom: 10px;">详情 </el-button>
                   <el-button v-has="'pc_reckoning_supplier_freight_submit'" v-if="scope.row.status === 0 || scope.row.status === -1" size="mini" type="primary" @click="auditClick(scope.row.id, scope.row.reconciliator)">提交审核 </el-button>
                   <el-button v-has="'pc_reckoning_supplier_freight_unapprove'" v-if="scope.row.status === 1" size="mini" type="danger" @click="disableClick(scope.row.id, scope.row.reconciliator)">取消审核 </el-button>
                   <el-button v-has="'pc_reckoning_supplier_freight_sendInvoice'" v-if="scope.row.status === 3" size="mini" type="primary" @click="invoiceClick(scope.row.id, scope.row.reconciliator)">寄送发票 </el-button>
@@ -131,10 +132,11 @@
                   <el-button v-if="scope.row.status === 0" size="mini" type="primary" @click="titleChange(scope.row.id, scope.row.reconciliator)">更改标题 </el-button>
                   <el-button v-if="scope.row.status >= 2" size="mini" type="primary" @click="dataPush(scope.row.id, scope.row.reconciliator)">推送 </el-button>
                   <el-button v-if="scope.row.isSend === 1" size="mini" type="primary" @click="cancelPush(scope.row.id)">取消推送 </el-button>
+                  <el-button size="mini" type="primary" @click="editRemark(scope.row)">修改备注</el-button>
                   <!--                  <el-button v-if='scope.row.status === 2' size='mini' type='primary'-->
                   <!--                             @click='addContractPrice(scope.row.id)'>添加合同价-->
                   <!--                  </el-button>-->
-                </div>
+                
               </div>
             </template>
           </el-table-column>
@@ -863,7 +865,7 @@
   import invoiceInformation from '@/components/invoiceInformation';
   import addInvoice from '@/views/settle/client/components/addInvoice';
   import { formatDateTime, formatTime, getSessionStore } from '@/config/mUtils';
-  import { accountDelete, accountDetail, accountList, cancelApplyFor, cancellation, dataPush, changeTitle, deleteInvoice, delOther, getInfoInvoice, getInvoiceList, getPageListSCFI, getPageListSOCI, infoInvoice, receiveInvoice, submitAuditInvoice, updateAndDeleteAmount } from '@/service/getData';
+  import { accountDelete, accountDetail, accountList, cancelApplyFor, cancellation, dataPush, changeTitle, deleteInvoice, delOther, getInfoInvoice, getInvoiceList, getPageListSCFI, getPageListSOCI, infoInvoice, receiveInvoice, submitAuditInvoice, updateAndDeleteAmount, remarkSubmit } from '@/service/getData';
   import { baseImgUrl, baseUrl } from '@/config/env';
   import { getImport } from '@/service/getIP';
   import AddContractPrice from '@/components/addContractPrice';
@@ -1336,6 +1338,23 @@
       this.uploadUrl1 = getImport('/platform/customer/account/checkAccountStatement');
     },
     methods: {
+      editRemark(row) {
+        this.$prompt('备注', '更改备注', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          closeOnClickModal: false,
+          inputValue: row.remark
+        })
+          .then(async ({ value }) => {
+            const { status, message } = await remarkSubmit({
+              id: row.id,
+              remark: value
+            });
+            if (status !== 0) return this.$message.warning(message);
+            this.$message.success(message);
+            this.searchBtn();
+          })
+      },
       //获取发票号
       getInvoiceNo(row) {
         if (row.invoiceManageList !== null) {

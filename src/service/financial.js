@@ -1,4 +1,5 @@
 import fetch from '@/config/fetch';
+import fetchNew from '@/config/fetchNew';
 
 /**
  * 委托商费用管理
@@ -383,3 +384,5 @@ export const addGenerateStatementAccount = data => fetch('/platform/customer/acc
 export const getReconciliation = data => fetch('/platform/customer/adjust/getReconciliation', data, 'GET');
 export const sureSubmitReconciliation = data => fetch(`/platform/customer/adjust/mergeReconciliation/${data.adjustId}/${data.settlementId}`, {}, 'POST');
 export const cancelSubmitReconciliation = data => fetch(`/platform/customer/adjust/cancel/${data.id}`, {}, 'POST');
+
+export const generate = data => fetchNew(`/customer/adjust/generate/${data.ids}`, data, 'POST');

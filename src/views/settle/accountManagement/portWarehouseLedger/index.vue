@@ -51,12 +51,47 @@
             <el-option label="否" value="0"></el-option>
           </el-select>
         </el-form-item>
+        <el-form-item label="对账单编号：">
+          <el-input v-model="searchForm.settNo" size="mini" placeholder="请输入对账单编号" />
+        </el-form-item>
+        <el-form-item label="是否结算出费用：">
+          <el-select v-model="searchForm.isSupplierSettlementPrice" filterable size="mini" placeholder="请选择是否结算出费用">
+            <el-option label="全部" value=""></el-option>
+            <el-option label="已刷新" value="1"></el-option>
+            <el-option label="未刷新" value="0"></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item label="结算方式：">
+          <el-select v-model="searchForm.settleType" filterable size="mini" placeholder="请选择结算方式">
+            <el-option label="全部" value=""></el-option>
+            <el-option label="预估" value="1"></el-option>
+            <el-option label="合同" value="0"></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item label="提交台账批次：">
+          <el-input v-model="searchForm.submitLedgerNumber" size="mini" placeholder="请输入提交台账批次" />
+        </el-form-item>
+        <el-form-item label="调整台账批次：">
+          <el-input v-model="searchForm.updateLedgerNumber" size="mini" placeholder="请输入调整台账批次" />
+        </el-form-item>
+        <el-form-item label="作业时间：">
+          <el-date-picker
+            v-model="searchForm.agtTime"
+            value-format="yyyy-MM-dd"
+            type="daterange"
+            size="mini"
+            range-separator="-"
+            start-placeholder="开始日期"
+            end-placeholder="结束日期">
+          </el-date-picker>
+        </el-form-item>
         <el-form-item>
           <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
           <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>
-          <el-button size="small" type="primary" @click="refreshAccount">刷新台账</el-button>
+          <el-button size="small" type="primary" @click="refreshAccount">价格刷新</el-button>
           <el-button size="small" type="primary" @click="generateAccount">生成台账</el-button>
           <el-button size="small" type="primary" @click="submitReconciliation">提交调账</el-button>
+          <el-button size="small" type="primary" @click="actualSettlementAmountRefresh">实际结算金额刷新</el-button>
         </el-form-item>
       </el-form>
     </div>
@@ -70,7 +105,11 @@
         <el-table ref="registerTable" v-loading="tableLoading" :data="tableData" style="width: 100%" border :header-cell-style="headerCellStyle" @selection-change="selectionDataChange" :row-style="rowStyle">
           <el-table-column type="selection" align="center" min-width="80px" />
           <el-table-column prop="consignorName" label="委托商" align="center" min-width="240px" />
-          <el-table-column prop="standingBookMonth" label="台账月" align="center" min-width="100px" />
+          <el-table-column prop="standingBookMonth" label="台账月" align="center" min-width="100px"
+            @paste.native.capture.prevent="value => {
+              return searchCopyFormat(value, 'standingBookMonth')
+            }"
+          />
           <el-table-column prop="settlementType" label="结算类型" align="center" min-width="120px" :formatter="settlementTypeFormat" />
           <el-table-column prop="name" label="港口/库房名称" align="center" min-width="200px" />
           <el-table-column prop="brand" label="品牌" align="center" min-width="100px" />
@@ -144,7 +183,7 @@
 
 <script>
   import AccountAndReconciliation from '@/views/settle/accountManagement/accountDetails/components/accountAndReconciliation';
-  import { getAccountDetail, getAccountList, refreshAccountList } from '@/service/account';
+  import { getAccountDetail, getAccountList, refreshAccountList, flashStandingBookPrice } from '@/service/account';
   import { getSessionStore } from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
   import { getTaskType, portWarehouseLedgerGenerate, portWarehouseLedgerList, portWarehouseLedgerRefresh, generateAccountByDifferenceBatch } from '@/service/warehouse';
@@ -156,6 +195,12 @@
       return {
         loading: false,
         searchForm: {
+          settNo: '', // 对账单编号
+          isSupplierSettlementPrice: '', // 是否结算出费用
+          settleType: '',// 结算方式
+          submitLedgerNumber: '',// 提交台账批次
+          updateLedgerNumber: '',// 调整台账批次
+          agtTime: ['', ''],// 作业时间 - 开始时间 and 结束时间 - startDate endDate
           waybillNo: '',
           frameNumber: '',
           consignorName: '',
@@ -193,6 +238,25 @@
       this.getTaskType();
     },
     methods: {
+      async actualSettlementAmountRefresh() {
+        const {status, message, data} = await flashStandingBookPrice();
+        if (status !== 0) return this.$message.warning(message);
+        this.$message.success(message);
+      },
+      searchCopyFormat(value, flag) {
+        let splitArr = value.clipboardData.getData('Text').replace(/\s/g, ',').split(',');
+        splitArr = splitArr.filter(item => item);
+        splitArr = splitArr[splitArr.length - 1] === '' ? splitArr.slice(0, splitArr.length - 1) : splitArr;
+        this.searchForm[flag] = splitArr.length > 1 ? splitArr.join(',') : splitArr[0];
+        // switch (flag) {
+        //   case 'frameNumber':
+        //     this.searchForm.frameNumber = splitArr.length > 1 ? splitArr.join(',') : splitArr[0];
+        //     break;
+        //   case 'standingBookMonthStr':
+        //     this.searchForm.standingBookMonthStr = splitArr.length > 1 ? splitArr.join(',') : splitArr[0];
+        //     break;
+        // }
+      },
       async getTaskType() {
         const { status, message, data } = await getTaskType();
         if (status !== 0) return this.$message.warning(message);
@@ -329,7 +393,7 @@
       // 获取表格数据
       async getTableData() {
         this.tableLoading = true;
-        const { data, status, message } = await portWarehouseLedgerList(this.searchForm);
+        const { data, status, message } = await portWarehouseLedgerList({...this.searchForm, startDate: this.searchForm.agtTime[0], endDate: this.searchForm.agtTime[1]});
         this.tableLoading = false;
         if (status !== 0) return this.$message.warning(message);
         this.tableData = data.records;
@@ -353,7 +417,7 @@
       // 导出数据
       exportData() {
         let token = getSessionStore('token');
-        window.exportExcel(`${baseUrl}/platform/settlement/portAndWarehouse/export?access_token=${token}`, this.searchForm, '港口库房台账');
+        window.exportExcel(`${baseUrl}/platform/settlement/portAndWarehouse/export?access_token=${token}`, {...this.searchForm, startDate: this.searchForm.agtTime[0], endDate: this.searchForm.agtTime[1]}, '港口库房台账');
       },
     },
   };

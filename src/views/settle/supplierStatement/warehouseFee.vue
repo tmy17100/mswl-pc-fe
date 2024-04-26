@@ -112,6 +112,7 @@
               </span>
             </template>
           </el-table-column>
+          <el-table-column label="发票税率" prop="invoiceTaxRate" align="center" width="150" show-overflow-tooltip></el-table-column>
           <el-table-column prop="createTime" label="对账单生成时间" align="center" />
           <!--          <el-table-column prop='noTaxPrice' label='合计不含税费用' align='center' />-->
           <!--          <el-table-column prop="endDate" label="已开票" align="center"/>-->
@@ -127,7 +128,7 @@
             <template slot-scope="scope">
               <div>
                 <el-button v-if="scope.row.status === 0 || scope.row.status === -1" size="mini" class="searchBtn" type="primary" @click="changeClick(scope.row.id)">核对对账单 </el-button>
-                <el-button size="mini" class="searchBtn" type="primary" @click="detailClick(scope.row.id, scope.row.settNo)">详情 </el-button>
+                <el-button size="mini" class="searchBtn" type="primary" @click="detailClick(scope.row.id, scope.row.settNo)" style="margin-bottom: 10px">详情 </el-button>
                 <el-button v-if="scope.row.status === 0 || scope.row.status === -1" size="mini" type="primary" @click="auditClick(scope.row.id, scope.row.reconciliator)">提交审核 </el-button>
                 <el-button v-if="scope.row.status === 1" size="mini" type="danger" @click="disableClick(scope.row.id, scope.row.reconciliator)">取消审核 </el-button>
                 <!--                <el-button v-if='scope.row.status===1' size='mini' class='yellow-bg' type='primary'>
@@ -140,6 +141,7 @@
                 <el-button v-if="scope.row.status === 0 || scope.row.status === -1" size="mini" type="info" @click="deleteClick(scope.row.id, scope.row.reconciliator)">删除 </el-button>
                 <el-button v-if="scope.row.status === 2" v-has="'pc_reckoning_supplier_depository_fillin'" size="mini" type="primary" @click="fillInInvoice(scope.row.id, scope.row.reconciliator, scope.row)">填写发票 </el-button>
                 <el-button v-if="scope.row.status === 0" size="mini" type="primary" @click="titleChange(scope.row.id, scope.row.reconciliator)">更改标题 </el-button>
+                <el-button size="mini" type="primary" @click="editRemark(scope.row)">修改备注</el-button>
               </div>
             </template>
           </el-table-column>
@@ -704,7 +706,7 @@
   import invoiceInformation from '@/components/invoiceInformation';
   import { formatDateTime, getSessionStore } from '@/config/mUtils';
   import { baseImgUrl, baseUrl } from '@/config/env';
-  import { accountDelete, accountDetail, accountList, cancelApplyFor, changeTitle, delOther, getInfoInvoice, receiveInvoice, getPageListSCFI, getPageListSOCI, submitAuditInvoice, updateAndDeleteAmount, pageListRA } from '@/service/getData';
+  import { accountDelete, accountDetail, accountList, cancelApplyFor, changeTitle, delOther, getInfoInvoice, receiveInvoice, getPageListSCFI, getPageListSOCI, submitAuditInvoice, updateAndDeleteAmount, pageListRA, remarkSubmit } from '@/service/getData';
   import { getImport } from '@/service/getIP';
   import SendInvoice from '@/components/sendInvoice';
   import StatementReturned from '@/components/statementReturned';
@@ -1159,6 +1161,23 @@
       this.uploadUrl = getImport('/platform/customer/account/checkAccountStatement');
     },
     methods: {
+      editRemark(row) {
+        this.$prompt('备注', '更改备注', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          closeOnClickModal: false,
+          inputValue: row.remark
+        })
+          .then(async ({ value }) => {
+            const { status, message } = await remarkSubmit({
+              id: row.id,
+              remark: value
+            });
+            if (status !== 0) return this.$message.warning(message);
+            this.$message.success(message);
+            this.searchBtn();
+          })
+      },
       reconciliationAdjustmentCurrentChange(page) {
         this.reconciliationAdjustmentSearchForm.page = page;
         this.getPageListRAi();
