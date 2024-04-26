@@ -428,7 +428,7 @@
   import { getSessionStore } from '@/config/mUtils';
   import { formatDateTime } from '@/config/mUtils';
   import divBorder from '@/components/divBorder';
-  import { getImport } from '@/service/getIP';
+  import { getImport, getImportUrl } from '@/service/getIP';
   import { updatePrice } from '@/service/financial';
   import axios from 'axios';
   import { aria as res } from 'echarts/lib/lang';
@@ -715,8 +715,8 @@
     },
     mounted() {
       //this._dockInfoCvWaterPageList();
-      this.uploadUrl = getImport('/platform/transportScanOperation/importExcelxlAddShipIn');
-      this.importUrl = getImport('/platform/vehicleDeployCar/portBatchQueryId');
+      this.uploadUrl = getImportUrl('/transportScanOperation/importExcelxlAddShipIn');
+      this.importUrl = getImportUrl('/vehicleDeployCar/portBatchQueryId');
     },
     methods: {
       deleteClick(id) {
@@ -841,7 +841,7 @@
         this.resetBtn();
         this.planType = val;
         if (val == 0) {
-          this.uploadUrl = getImport('/platform/transportScanOperation/importExcelxlAddShipIn');
+          this.uploadUrl = getImportUrl('/transportScanOperation/importExcelxlAddShipIn');
         } else {
           this.uploadUrl = getImport('/platform/transportScanOperation/importExcelxlAddShipOut');
         }

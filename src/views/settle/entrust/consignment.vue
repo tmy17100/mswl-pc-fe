@@ -129,7 +129,7 @@
         <el-button size="small" type="primary" @click="priceRefresh(carType)">价格刷新</el-button>
         <oil-import
           class="ml10"
-          :uploadUrl="'/platform/customer/account/importConsignorOilPriceLink'"
+          :uploadUrl="'/customer/account/importConsignorOilPriceLink'"
           :uploadText="'油价联动导入'"
           :is-button="true"
           :button-size="'small'"

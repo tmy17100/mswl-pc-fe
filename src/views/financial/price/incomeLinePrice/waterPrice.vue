@@ -912,7 +912,7 @@
     deleteContractInfo,
   } from '@/service/financial';
   import divBorder from '@/components/divBorder';
-  import { getImport } from '@/service/getIP';
+  import { getImport, getImportUrl } from '@/service/getIP';
   import { formatDateTime, getSessionStore } from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
   import changePrice from '@/components/changePrice';
@@ -1100,7 +1100,7 @@
       },
     },
     created() {
-      this.uploadUrl = getImport('/platform/price/waterwayLine/batchWaterLinePrice');
+      this.uploadUrl = getImportUrl('/price/waterwayLine/batchWaterLinePrice');
     },
     mounted() {},
     methods: {

@@ -32,7 +32,7 @@
 </template>
 
 <script>
-import {getImport} from '@/service/getIP';
+import {getImport, getImportUrl} from '@/service/getIP';
 
 export default {
   name: 'batchImport',
@@ -66,7 +66,7 @@ export default {
       },
       dialogVisible: false,
       message: '',
-      uploadUrlNew: getImport(this.uploadUrl),
+      uploadUrlNew: getImportUrl(this.uploadUrl),
       loading: false,
       result: {}
     };

@@ -87,8 +87,8 @@
         selectedData: [],
         tipOne: true,
         settlement: '',
-        batchImportTarget: '/platform/supplierMonthExamineManage/batchImportTarget',
-        batchImportCriteria: '/platform/supplierMonthExamineManage/batchImportCriteria',
+        batchImportTarget: '/supplierMonthExamineManage/batchImportTarget',
+        batchImportCriteria: '/supplierMonthExamineManage/batchImportCriteria',
       };
     },
     mounted() {

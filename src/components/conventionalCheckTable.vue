@@ -140,7 +140,7 @@
 import $ from 'jquery';
 import { formatDateTime } from '@/config/mUtils';
 import { shippingBookMonth } from '@/service/basicfile';
-import { getImport } from '@/service/getIP';
+import { getImport, getImportUrl } from '@/service/getIP';
 import OverflowTooltip from './OverflowTooltip.vue';
 
 export default {
@@ -247,7 +247,7 @@ export default {
   },
   mounted() {
     this.uploadUrl = getImport('/platform/settlement/consignorLine/importAccountStatement');
-    this.importUrl = getImport('/platform/customer/account/importRSIExcel');
+    this.importUrl = getImportUrl('/customer/account/importRSIExcel');
     this.allTrSelect(this.data);
   },
   methods: {

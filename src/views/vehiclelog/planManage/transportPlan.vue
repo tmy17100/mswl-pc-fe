@@ -1068,7 +1068,7 @@
   import { formatDateTime } from '@/config/mUtils';
   import divBorder from '@/components/divBorder';
   import Team from '@/views/basicfile/carriers/team';
-  import { getImport } from '@/service/getIP';
+  import { getImport, getImportUrl } from '@/service/getIP';
   import { getSessionStore } from '@/config/mUtils';
   import { supplierPublicSelectPort } from '@/service/vehiclelog';
   import ArrivePlace from '@/views/vehiclelog/planManage/components/transportPlan/ArrivePlace';
@@ -1608,7 +1608,7 @@
       };
       // let url = getUrl()
       // this.uploadUrl  = baseUrl +`/platform/transport-plan-cv/importExcelxls?access_token=${token}`
-      this.uploadUrl = getImport('/platform/transport-plan-cv/importExcelxls');
+      this.uploadUrl = getImportUrl('/transport-plan-cv/importExcelxls');
     },
     methods: {
       async init() {

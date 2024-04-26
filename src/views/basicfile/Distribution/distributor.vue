@@ -304,7 +304,7 @@
   import selectMap from '@/components/map';
   import divBorder from '@/components/divBorder';
   import { getSessionStore } from '@/config/mUtils';
-  import { getImport } from '@/service/getIP';
+  import { getImport, getImportUrl } from '@/service/getIP';
 
   export default {
     components: {
@@ -445,7 +445,7 @@
       this.$nextTick(() => {
         this._distributorPageList();
         this.regionList = JSON.parse(getSessionStore('areaList'));
-        this.uploadUrl = getImport('/platform/distributor/batchAddDistributor');
+        this.uploadUrl = getImportUrl('/distributor/batchAddDistributor');
       });
     },
     methods: {

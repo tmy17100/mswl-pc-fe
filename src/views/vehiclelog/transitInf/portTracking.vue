@@ -132,7 +132,7 @@
     vehicleDeployInfoCvportFocusPageList,
   } from '@/service/vehiclelog';
   import { formatDateTime, getSessionStore } from '@/config/mUtils';
-  import { getImport } from '@/service/getIP';
+  import { getImport, getImportUrl } from '@/service/getIP';
   import { baseUrl } from '@/config/env';
 
   export default {
@@ -201,7 +201,7 @@
      // this._vehicleDeployInfoCvPortList();
       // let token = getSessionStore('token');
       // this.uploadUrl  = baseUrl +`/platform/entryPort/entryPortExcel?access_token=${token}`
-      this.uploadUrl = getImport('/platform/portFocusManage/importAddFocus');
+      this.uploadUrl = getImportUrl('/portFocusManage/importAddFocus');
     },
     methods: {
       // 结束时间

@@ -20,7 +20,7 @@
 </template>
 
 <script>
-  import { getImport } from '@/service/getIP';
+  import { getImport, getImportUrl } from '@/service/getIP';
   import SuccessTips from '@/views/settle/supplier/components/operation-components/successTips';
 
   export default {
@@ -50,7 +50,7 @@
         uploadData: {
           mFile: '',//文件名
         },
-        uploadUrlNew: getImport(this.uploadUrl),
+        uploadUrlNew: getImportUrl(this.uploadUrl),
       };
     },
     methods: {

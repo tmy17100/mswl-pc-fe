@@ -197,7 +197,7 @@
         ],
         selectedData: [],
         settlement: '',
-        uploadUrl: '/platform/settlement/consignorPortAndWarehouse/importExcel',
+        uploadUrl: '/settlement/consignorPortAndWarehouse/importExcel',
       };
     },
     mounted() {

@@ -576,6 +576,7 @@
   import consignorAccount from '@/views/settle/entrust/components/consignorAccount.vue';
   import elseAddAccount from '@/views/settle/else/components/elseAddAccount.vue';
   import refuteResourcesCarAccount from '@/views/settle/supplier/components/refuteResourcesCarAccount.vue';
+  import { getImport, getImportUrl } from '@/service/getIP';
   import { generateAccountByDifference } from '@/service/account';
 
   export default {
@@ -935,7 +936,8 @@
       this.searchBtn();
       this.feeIds();
       let token = getSessionStore('token');
-      this.importUrl = baseUrl + `/platform/othercost/import?access_token=${token}`;
+      // this.importUrl = baseUrl + `/platform/othercost/import?access_token=${token}`;
+      this.importUrl = getImportUrl('/othercost/import');
     },
     mounted() {
       this.companyTypeList.forEach(item => {

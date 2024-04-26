@@ -629,7 +629,7 @@
         },
         baseImgUrl: baseImgUrl + '/',
         uploadUrl: '',
-        importUploadUrl: '/platform/vehicleMassLossInfo/batchImport',
+        importUploadUrl: '/vehicleMassLossInfo/batchImport',
         dialogVisible: false,
         addflag: false,
         addLoad: false,

@@ -31,7 +31,7 @@
 </template>
 
 <script>
-  import { getImport } from '@/service/getIP';
+  import { getImport, getImportUrl } from '@/service/getIP';
 
   export default {
     name: 'import-statement',
@@ -51,7 +51,7 @@
       };
     },
     mounted() {
-      this.importUrl = getImport('/platform/customer/account/importRSIExcel');
+      this.importUrl = getImportUrl('/customer/account/importRSIExcel');
     },
     methods: {
       // 批量导入

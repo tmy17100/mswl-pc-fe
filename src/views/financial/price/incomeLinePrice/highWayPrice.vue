@@ -794,7 +794,7 @@
     deleteContractInfo,
   } from '@/service/financial';
   import { publicSelectLine } from '@/service/vehiclelog';
-  import { getImport } from '@/service/getIP';
+  import { getImport, getImportUrl } from '@/service/getIP';
   import divBorder from '@/components/divBorder';
   import { formatDateTime, getSessionStore } from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
@@ -929,7 +929,7 @@
       });
     },
     created() {
-      this.uploadUrl = getImport('/platform/price/highwayLine/batchHigWayLinePrice');
+      this.uploadUrl = getImportUrl('/price/highwayLine/batchHigWayLinePrice');
     },
     methods: {
       async batchEnable() {

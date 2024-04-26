@@ -230,7 +230,7 @@
   } from '@/service/basicfile';
   import { shipDeployPublicSelectPort } from '@/service/vehiclelog';
   import batchImport from '@/components/batchImport';
-  import { getImport } from '@/service/getIP';
+  import { getImport, getImportUrl } from '@/service/getIP';
   import { baseUrl } from '@/config/env';
   import UserInfo from '@/views/basicfile/system/user-components/user-info';
   import UserNew from '@/views/basicfile/system/user-components/user-new';
@@ -449,7 +449,7 @@
       },
     },
     created() {
-      this.importUrl = getImport('/platform/essEmployee/batchAdd');
+      this.importUrl = getImportUrl('/essEmployee/batchAdd');
     },
     mounted() {
       this.defaultSearchForm = JSON.parse(JSON.stringify(this.searchForm));

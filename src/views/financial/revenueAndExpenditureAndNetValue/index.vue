@@ -126,7 +126,7 @@
         },
         total: 0,
         checkTableData: [],
-        uploadUrl: '/platform/operating/revenue/net/asset/value/batchExport',
+        uploadUrl: '/operating/revenue/net/asset/value/batchExport',
         windowHeight: 0,
         tableMaxHeight: 650,
       };

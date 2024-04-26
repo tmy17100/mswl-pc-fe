@@ -461,7 +461,7 @@
   import { baseImgUrl, baseUrl } from '@/config/env';
   import { formatDateTime } from '@/config/mUtils';
   import { getSessionStore } from '@/config/mUtils';
-  import { getImport } from '@/service/getIP';
+  import { getImport, getImportUrl } from '@/service/getIP';
 
   export default {
     components: {
@@ -656,7 +656,7 @@
       // let token = getSessionStore('token')
       // this.uploadUrl = baseUrl + '/web/attachment/upload'
       // this.uploadUrl  = baseUrl +`/platform/transportScanOperation/batchLoading?access_token=${token}`
-      this.uploadUrl = getImport('/platform/transportScanOperation/importExcelxlAddShipIn');
+      this.uploadUrl = getImportUrl('/transportScanOperation/importExcelxlAddShipIn');
     },
     methods: {
       async init() {
@@ -667,7 +667,7 @@
         this.resetBtn();
         this.planType = val;
         if (val == 1) {
-          this.uploadUrl = getImport('/platform/transportScanOperation/importExcelxlAddShipIn');
+          this.uploadUrl = getImportUrl('/transportScanOperation/importExcelxlAddShipIn');
         } else {
           this.uploadUrl = getImport('/platform/transportScanOperation/importExcelxlAddShipOut');
         }

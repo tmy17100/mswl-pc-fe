@@ -821,7 +821,7 @@
   import { customerInfoSelectList } from '@/service/basicfile';
   import { publicSelectLine } from '@/service/vehiclelog';
   import { baseUrl } from '@/config/env';
-  import { getImport } from '@/service/getIP';
+  import { getImport, getImportUrl } from '@/service/getIP';
   import {contractPageList, contractSelectPageList} from "@/service/contract";
   export default {
     components: {
@@ -1065,7 +1065,7 @@
     },
     async mounted() {
       //  await this._consignorOtherList();
-      this.uploadUrl = getImport('/platform/price/loadUnload/batchImport');
+      this.uploadUrl = getImportUrl('/price/loadUnload/batchImport');
     },
     methods: {
       async batchEnable() {

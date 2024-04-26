@@ -593,7 +593,7 @@
   import { selectListBySourceId } from '@/service/getData';
   import $ from 'jquery';
   import batchImport from '@/components/batchImport';
-  import { getImport } from '@/service/getIP';
+  import { getImport, getImportUrl } from '@/service/getIP';
 
   export default {
     components: {
@@ -977,9 +977,10 @@
     },
     created() {
       let token = getSessionStore('token');
-      this.importUrl = baseUrl + `/platform/sys/customerInfo/batchAddCustomerInfo?access_token=${token}`;
+      // this.importUrl = baseUrl + `/platform/sys/customerInfo/batchAddCustomerInfo?access_token=${token}`;
+      this.importUrl = getImportUrl('/sys/customerInfo/batchAddCustomerInfo');
       console.log(this.importUrl);
-      this.uploadUrl = getImport('/platform/transport-plan-cv/importExcelxls');
+      this.uploadUrl = getImportUrl('/transport-plan-cv/importExcelxls');
     },
     mounted() {
       this.init();

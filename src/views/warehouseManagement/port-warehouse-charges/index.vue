@@ -179,7 +179,7 @@
         ],
         selectedData: [],
         taskTypeOptions: [],
-        uploadUrl: '/platform/portWarehouseCost/importExcel',
+        uploadUrl: '/portWarehouseCost/importExcel',
       };
     },
     mounted() {

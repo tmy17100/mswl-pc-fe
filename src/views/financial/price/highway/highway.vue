@@ -497,7 +497,7 @@
   import { lineConfigSelectOpt, lineConsignorLineList, lineConfigDetail, lineConfigStop, contractPageList, completePrice, lineConDelete, getCarModelList, getContractInfo, deleteContractInfo, getContractPageList, addContract } from '@/service/financial';
   import { publicSelectLine } from '@/service/vehiclelog';
   import { formatDateTime, formatTime, getSessionStore } from '@/config/mUtils';
-  import { getImport } from '@/service/getIP';
+  import { getImport, getImportUrl } from '@/service/getIP';
   import divBorder from '@/components/divBorder';
   import { baseUrl } from '@/config/env';
   import changePrice from '@/components/changePrice';
@@ -669,7 +669,7 @@
       });
     },
     created() {
-      this.uploadUrl = getImport('/platform/price/consignorLine/batchLinePrice');
+      this.uploadUrl = getImportUrl('/price/consignorLine/batchLinePrice');
     },
     methods: {
       // 运输线路价格设置/港口作业单价设置 切换

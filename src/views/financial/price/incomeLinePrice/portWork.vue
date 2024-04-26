@@ -694,7 +694,7 @@
   } from '@/service/financial';
   import { baseUrl } from '@/config/env';
   import cascader from '@/components/cascader';
-  import { getImport } from '@/service/getIP';
+  import { getImport, getImportUrl } from '@/service/getIP';
   export default {
     components: {
       steps,
@@ -914,7 +914,7 @@
     async mounted() {
       //await this._portWorkList();
       this.defaultQueryParams = JSON.parse(JSON.stringify(this.queryParams));
-      this.uploadUrl = getImport('/platform/price/portIntercept/batchImport');
+      this.uploadUrl = getImportUrl('/price/portIntercept/batchImport');
     },
     methods: {
       getContract(){

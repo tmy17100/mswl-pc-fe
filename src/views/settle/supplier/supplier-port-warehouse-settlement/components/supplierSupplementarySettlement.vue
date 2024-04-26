@@ -184,7 +184,7 @@ export default {
       selectedData: [],
       tipOne: true,
       settlement: '',
-      uploadUrl: '/platform/settlement/supplierPortAndWarehouse/add/importExcel',
+      uploadUrl: '/settlement/supplierPortAndWarehouse/add/importExcel',
     };
   },
   mounted() {

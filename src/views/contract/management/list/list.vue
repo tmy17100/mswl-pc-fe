@@ -800,7 +800,7 @@
   import divBorder from '@/components/divBorder';
   import { formatTime } from '@/config/mUtils';
   import { getParam } from '@/service/getData';
-  import { getImport } from '@/service/getIP';
+  import { getImport, getImportUrl } from '@/service/getIP';
   import {
     deleteContract,
     contractPageList,
@@ -1144,8 +1144,8 @@
       },
     },
     created() {
-      this.uploadUrl1 = getImport('/platform/contractAffairs/batchImportContract');
-      this.uploadUrlCR = getImport('/platform/contractual/relationship/importRSIExcel');
+      this.uploadUrl1 = getImportUrl('/contractAffairs/batchImportContract');
+      this.uploadUrlCR = getImportUrl('/contractual/relationship/importRSIExcel');
       this.$nextTick(() => {
         this._contractPageList();
         this.init();

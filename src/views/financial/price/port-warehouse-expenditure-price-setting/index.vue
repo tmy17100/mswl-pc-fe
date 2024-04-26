@@ -286,7 +286,7 @@
           },
         ],
         selectedData: [],
-        uploadUrl: '/platform/price/supplier/portAndWarehouse/batchLinePrice',
+        uploadUrl: '/price/supplier/portAndWarehouse/batchLinePrice',
       };
     },
     mounted() {

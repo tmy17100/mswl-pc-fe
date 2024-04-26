@@ -233,7 +233,7 @@
         dateType: 0,
         brand: [],
         checkTableData: [],
-        uploadUrl: '/platform/monthly/summary/month/portBatchQueryId',
+        uploadUrl: '/monthly/summary/month/portBatchQueryId',
         windowHeight: 0,
         tableMaxHeight: 550,
         selectedData: {},

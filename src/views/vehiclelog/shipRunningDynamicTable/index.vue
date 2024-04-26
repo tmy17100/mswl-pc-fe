@@ -87,7 +87,7 @@
           'background': '#E8E8E8',
         },
         total: 0,
-        batchImport: '/platform/shipOperationInfo/batchImport',
+        batchImport: '/shipOperationInfo/batchImport',
       };
     },
     mounted() {

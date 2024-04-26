@@ -182,7 +182,7 @@ export default {
       ],
       selectedData: [],
       settlement: '',
-      uploadUrl: '/platform/settlement/consignorPortAndWarehouse/add/importExcel',
+      uploadUrl: '/settlement/consignorPortAndWarehouse/add/importExcel',
     };
   },
   mounted() {

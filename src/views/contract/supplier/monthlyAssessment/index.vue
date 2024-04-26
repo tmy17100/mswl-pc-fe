@@ -152,7 +152,7 @@
         selectedData: [],
         tipOne: true,
         settlement: '',
-        uploadUrl: '/platform/settlement/supplierPortAndWarehouse/importExcel',
+        uploadUrl: '/settlement/supplierPortAndWarehouse/importExcel',
       };
     },
     mounted() {

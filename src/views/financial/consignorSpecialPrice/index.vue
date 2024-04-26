@@ -171,7 +171,7 @@
         },
         total: 0,
         selectTable: [],
-        uploadUrl: '/platform/sys/customerSpecialPrice/importExcel',
+        uploadUrl: '/sys/customerSpecialPrice/importExcel',
         importLoading: false,
       };
     },

@@ -274,7 +274,7 @@
             field: '11',
           },
         ],
-        uploadUrl: '/platform/vehicleMassLossInfo/batchImport',
+        uploadUrl: '/vehicleMassLossInfo/batchImport',
         selectedOptions: {},
       };
     },

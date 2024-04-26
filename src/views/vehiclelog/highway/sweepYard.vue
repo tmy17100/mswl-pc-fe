@@ -339,7 +339,7 @@
   } from '@/service/vehiclelog';
   import { baseUrl } from '@/config/env';
   import { getSessionStore } from '@/config/mUtils';
-  import { getImport } from '@/service/getIP';
+  import { getImport, getImportUrl } from '@/service/getIP';
 
   export default {
     components: {
@@ -470,7 +470,7 @@
     mounted() {
       this.init();
       this.positionOption = JSON.parse(sessionStorage.getItem('areaList'));
-      this.uploadUrl = getImport('/platform/transportScanOperation/importExcelxlAddDriverIn');
+      this.uploadUrl = getImportUrl('/transportScanOperation/importExcelxlAddDriverIn');
     },
     methods: {
       async init() {

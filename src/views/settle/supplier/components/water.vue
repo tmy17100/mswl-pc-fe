@@ -115,7 +115,7 @@
           <el-button size="small" type="primary" @click="download(true)">对账模板</el-button>
           <water-batch-import class="ml10" :uploadUrl="'/platform/settlement/supplierLine/exportWithImport'" :uploadText="'转换模板'" :is-button="true" :button-size="'small'" @triggerLoading="importLoading = !importLoading" />
           <el-button size="small" type="primary" @click="priceRefresh">价格刷新</el-button>
-          <oil-import class="ml10" :uploadUrl="'/platform/settlement/supplierLine/importSupplierOilPriceLink'" :uploadText="'油价联动导入'" :is-button="true" :button-size="'small'" @triggerLoading="importLoading = !importLoading" />
+          <oil-import class="ml10" :uploadUrl="'/settlement/supplierLine/importSupplierOilPriceLink'" :uploadText="'油价联动导入'" :is-button="true" :button-size="'small'" @triggerLoading="importLoading = !importLoading" />
         </el-form-item>
       </el-form>
     </div>

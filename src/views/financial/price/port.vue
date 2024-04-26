@@ -1184,7 +1184,7 @@
   import { formatDateTime, getSessionStore } from '@/config/mUtils';
   import divBorder from '@/components/divBorder';
   import cascader from '@/components/cascader';
-  import { getImport } from '@/service/getIP';
+  import { getImport, getImportUrl } from '@/service/getIP';
   import {
     getCarSerieList,
     portConfigureDetail,
@@ -1554,7 +1554,7 @@
       //  await this._portConfigureInforList();
       await this._getCarSerieList();
       await this._supplierPublicSelectPort();
-      this.uploadUrl = getImport('/platform/price/supplierPort/batchAddPricePort');
+      this.uploadUrl = getImportUrl('/price/supplierPort/batchAddPricePort');
       // const res = await getCarSerieList();
       // if(res.status !== 0) this.$message.error(res.message);
       // else {

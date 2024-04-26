@@ -333,7 +333,7 @@
   import { getParam, customerInfoSelectList } from '@/service/getData';
   import { formatDateTime } from '@/config/mUtils';
   import { getSessionStore } from '@/config/mUtils';
-  import { getImport } from '@/service/getIP';
+  import { getImport, getImportUrl } from '@/service/getIP';
   import { baseUrl } from '@/config/env';
 
   export default {
@@ -588,7 +588,7 @@
       this._planType();
       this._brandData();
       this._getPortList();
-      this.uploadUrl1 = getImport('/platform/minshengLogistics/importAddFocus');
+      this.uploadUrl1 = getImportUrl('/minshengLogistics/importAddFocus');
     },
     methods: {
       searchCopyFormat(value, flag) {

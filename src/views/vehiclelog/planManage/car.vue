@@ -359,7 +359,7 @@
   import { baseUrl } from '@/config/env';
   import { getSessionStore } from '@/config/mUtils';
   import { formatDateTime } from '@/config/mUtils';
-  import { getImport } from '@/service/getIP';
+  import { getImport, getImportUrl } from '@/service/getIP';
   import CarTable from '@/views/vehiclelog/planManage/components/car-components/carTable';
   import CarInfo from '@/views/vehiclelog/planManage/components/car-components/carInfo';
   import CarDriver from '@/views/vehiclelog/planManage/components/car-components/carDriver';
@@ -802,7 +802,7 @@
     },
     mounted() {
       // this.init();
-      this.uploadUrl = getImport('/platform/deployFleet/batchImportDeploy'); //导入接口
+      this.uploadUrl = getImportUrl('/deployFleet/batchImportDeploy'); //导入接口
     },
     methods: {
       openDialgEditSupplier(ids) {

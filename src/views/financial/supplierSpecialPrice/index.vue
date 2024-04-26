@@ -193,7 +193,7 @@ export default {
       },
       total: 0,
       selectTable: [],
-      uploadUrl: '/platform/sys/supplierSpecialPrice/importExcel',
+      uploadUrl: '/sys/supplierSpecialPrice/importExcel',
       importLoading: false,
     };
   },

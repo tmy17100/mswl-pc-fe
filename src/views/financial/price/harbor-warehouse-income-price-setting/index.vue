@@ -318,7 +318,7 @@
           },
         ],
         selectedData: [],
-        uploadUrl: '/platform/price/consignor/portAndWarehouse/batchLinePrice',
+        uploadUrl: '/price/consignor/portAndWarehouse/batchLinePrice',
       };
     },
     mounted() {

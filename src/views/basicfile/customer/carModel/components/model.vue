@@ -289,7 +289,7 @@
   import { formatTime, getSessionStore } from '@/config/mUtils';
   import batchImport from '@/components/batchImport';
   import { baseUrl } from '@/config/env';
-  import { getImport } from '@/service/getIP';
+  import { getImport, getImportUrl } from '@/service/getIP';
 
   export default {
     components: {
@@ -431,7 +431,7 @@
       });
       // let token = getSessionStore('token')
       // this.uploadUrl  = baseUrl + `/platform/addExecInfo/readInfo?access_token=${token}`
-      this.uploadUrl = getImport('/platform/car/model/modelBatchImport');
+      this.uploadUrl = getImportUrl('/car/model/modelBatchImport');
     },
     methods: {
       async _brandGetCarBrandList() {

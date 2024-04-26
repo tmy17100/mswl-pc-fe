@@ -312,6 +312,7 @@
   import { highwayLineSelectList, highwayLineSelectWaterSupplier } from '@/service/financial';
   import { supplierListSelectPort } from '@/service/vehiclelog';
   import { customerInfoSelectList } from '@/service/getData';
+  import { getImport, getImportUrl } from '@/service/getIP';
   import { getSessionStore } from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
 
@@ -451,7 +452,8 @@
     created() {
       this.searchBtn();
       let token = getSessionStore('token');
-      this.importUrl = baseUrl + `/platform/deductionInvoicingCost/import?access_token=${token}`;
+      // this.importUrl = baseUrl + `/deductionInvoicingCost/import?access_token=${token}`;
+      this.importUrl = getImportUrl('/deductionInvoicingCost/import');
     },
     methods: {
       async revokeDeductionOfExpenses(row) {
