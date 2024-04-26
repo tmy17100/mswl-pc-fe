@@ -29,7 +29,7 @@
         </el-select>
       </el-form-item>
       <div style='display: flex;align-items: center;' class='mt10'>
-        <batch-import :uploadUrl='uploadUrl' @importSuccess='importSuccess' :is-button='true' />
+        <batch-import ref="batchImportRef" :uploadUrl='uploadUrl' @importSuccess='importSuccess' :is-button='true' />
         <el-button class='mr10' type='primary' size='mini' @click='download'>模板下载</el-button>
         {{ `已导入：${form.carIds.length || 0}条数据` }}
       </div>
@@ -178,6 +178,7 @@
         this.form = JSON.parse(JSON.stringify(this.defaultForm));
         this.form.id = id;
         this.uploadUrl = `${this.basicUrl}?access_token=${token}&id=${id}`;
+        this.$refs.batchImportRef.setUploadUrlNew(this.uploadUrl);
         this.searchBtn();
         this.dialogVisible = true;
         this.getAreaList();

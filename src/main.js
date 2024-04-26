@@ -173,7 +173,7 @@ window.exportExcelAll = function(type, url, obj, name) {
       }
     });
 
-    window.location.href = `${urli}?access_token=${token}&${objStr}`;
+    window.location.href = `${urli}&${objStr}`;
 
   }
 };

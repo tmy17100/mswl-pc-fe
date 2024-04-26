@@ -72,6 +72,9 @@ export default {
     };
   },
   methods: {
+    setUploadUrlNew(url) {
+      this.uploadUrlNew = url;
+    },
     /**
      *导入 成功函数
      * @param res 上传成功回调

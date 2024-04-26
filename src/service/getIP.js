@@ -25,17 +25,18 @@ export function getImportUrl(url) {
   } else {
     urli = `/exportOrDown${url}`;
   }
-  let url_type = window.location.host,
-    token = getSessionStore('token');
+  return `${baseUrl}${urli}?access_token=${getSessionStore('token')}`;
+  // let url_type = window.location.host,
+  //   token = getSessionStore('token');
 
-  if (url_type){
-    let ip = url_type.split(':')[0];
+  // if (url_type){
+  //   let ip = url_type.split(':')[0];
 
-    if('http://172.20.28.50:81'.indexOf(ip) !=-1){
-      urli = 'http://172.20.28.50:81' + urli;
-    } else{
-      urli = baseUrl + urli;
-    }
-    return urli+'?access_token='+token;
-  } return;
+  //   if('http://172.20.28.50:81'.indexOf(ip) !=-1){
+  //     urli = 'http://172.20.28.50:81' + urli;
+  //   } else{
+  //     urli = baseUrl + urli;
+  //   }
+  //   return urli+'?access_token='+token;
+  // } return;
 }

@@ -329,7 +329,7 @@
         companyOption1: [],
         roleOption: [],
         appRoleOption: [],
-        importUrl: '',//导入地址
+        importUrl: '/essEmployee/batchAdd',//导入地址
         uploadData: {
           mFile: '',
         },
@@ -449,7 +449,7 @@
       },
     },
     created() {
-      this.importUrl = getImportUrl('/essEmployee/batchAdd');
+      // this.importUrl = getImportUrl('/essEmployee/batchAdd');
     },
     mounted() {
       this.defaultSearchForm = JSON.parse(JSON.stringify(this.searchForm));

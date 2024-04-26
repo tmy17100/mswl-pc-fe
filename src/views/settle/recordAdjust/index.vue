@@ -22,6 +22,14 @@
         </el-form-item>
       </el-form>
     </div>
+    <el-row>
+      <el-col :span="24" style="text-align: end; font-size: 14px !important" class="exportButton">
+        <span @click="download" class="pointer">模板下载</span>
+        <span style='cursor: pointer;display: inline-block;'>
+          <batch-import :uploadUrl='importUrl' @importSuccess='searchBtn' @triggerLoading='importLoading = !importLoading' />
+        </span>
+      </el-col>
+    </el-row>
     <div class="content">
       <div class="tableContainer">
         <el-table
@@ -249,13 +257,17 @@
 <script>
   import RecordAdjustForm from './components/recordAdjustForm';
   import newDialog from './components/newDialog.vue';
+  import batchImport from '@/components/batchImport';
+  import { getImportUrl } from '@/service/getIP';
   import { getAdjustPageList, updateReconciliationAdjustment, deleteReconciliationAdjustment, addGenerateStatementAccount, getReconciliation, sureSubmitReconciliation, cancelSubmitReconciliation, generate } from '@/service/financial';
 
   export default {
     name: 'supplierSpecialPrice',
-    components: { RecordAdjustForm, newDialog },
+    components: { RecordAdjustForm, newDialog, batchImport },
     data() {
       return {
+        importUrl: '/customer/adjust/import',
+        importLoading: false,
         billDataTotal: 0,
         billTable: {
           table: [],
@@ -335,6 +347,11 @@
       };
     },
     methods: {
+      created() {
+      },
+      download() {
+        window.exportExcelAll('get', '/customer/adjust/export', {});
+      },
       async generateDeductionFees() {
         // this.selectTable.map(item => item.id).join(',')
         if (this.selectTable.length > 0) {
