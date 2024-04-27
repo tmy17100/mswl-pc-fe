@@ -1170,7 +1170,7 @@
         // url += '&shipTaskType=' + this.shipTaskType + '&taskType=' + this.planType;
         // url += '&access_token=' + token;
         // window.location.href = url;
-        window.exportExcelGet('/platform/transportScanOperation/export',
+        window.exportExcelGet('/platform/transportScanOperation/shipExport',
           'voyageNumber=' + this.voyageIpt + '&taskToolNum=' + this.licenseIpt +
           '&startDate=' + (this.startTime ? this.startTime : '') +
           '&endDate=' + (this.endTime ? this.endTime : '') +
