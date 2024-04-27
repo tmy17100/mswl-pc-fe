@@ -484,7 +484,7 @@
       return {
         downLoadVisible: false,  // 模板下载
         shipIpt: '',
-        voyageIpt: '',
+        // voyageIpt: '',
         batchIpt: '',
         numberIpt: '',
         chassisIpt: '',
@@ -1170,10 +1170,10 @@
         // url += '&shipTaskType=' + this.shipTaskType + '&taskType=' + this.planType;
         // url += '&access_token=' + token;
         // window.location.href = url;
-        window.exportExcelGet('/platform/transportScanOperation/shipExport',
-          'voyageNumber=' + this.voyageIpt + '&taskToolNum=' + this.licenseIpt + 
-          '&startDate=' + (this.startTime ? this.startTime : '') + 
-          '&endDate=' + (this.endTime ? this.endTime : '') + 
+        window.exportExcelGet('/platform/transportScanOperation/export',
+          'voyageNumber=' + this.voyageIpt + '&taskToolNum=' + this.licenseIpt +
+          '&startDate=' + (this.startTime ? this.startTime : '') +
+          '&endDate=' + (this.endTime ? this.endTime : '') +
           '&taskPortName=' + this.portName + '&batchNumber=' + this.batchIpt +
           '&waybillNo=' + this.waybill + '&frameNumber=' + this.chassisIpt +
           '&shipTaskType=' + this.shipTaskType + '&taskType=' + this.planType
