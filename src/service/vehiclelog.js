@@ -642,6 +642,8 @@ export const getPortName = (data) => fetch('/platform/portFocusManage/getBrands'
 export const getPageListByPB = (data) => fetch('/platform/portFocusManage/pageListByPB', data, 'GET');
 //零星车统计报表-查询
 export const getListPage = (data) => fetch('/platform/sporadicVehicleStatisticsReport/listPage', data, 'POST');
+//零星车统计报表-详情
+export const vehicleDeployInfoDetail = (data) => fetch('/platform/sporadicVehicleStatisticsReport/detail', data, 'POST');
 
 export const forceArrive = (data) => fetch('/platform/transportChild/forceArrive', data, 'POST');
 
