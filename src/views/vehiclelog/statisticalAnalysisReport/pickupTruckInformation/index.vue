@@ -146,7 +146,11 @@ export default {
     },
     //详情
     detailClick(row){
-      this.$refs.detailsPickupTruckRef.dialogOpen('详情',row.consignorName,row.brandName,row.type)
+      let loadingDate = this.searchForm.loadingDate
+      let deliveryDate = this.searchForm.deliveryDate
+      let deliverStartTime = this.searchForm.deliverStartTime
+      let deliverEndTime = this.searchForm.deliverEndTime
+      this.$refs.detailsPickupTruckRef.dialogOpen('详情',row,deliverStartTime,deliverEndTime,loadingDate,deliveryDate)
     },
     //导出数据
     exportData(){
