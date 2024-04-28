@@ -486,7 +486,7 @@
         assignmentTime: ['', ''],
         downLoadVisible: false,  // 模板下载
         shipIpt: '',
-        voyageIpt: '',
+        // voyageIpt: '',
         batchIpt: '',
         numberIpt: '',
         chassisIpt: '',
@@ -1179,10 +1179,12 @@
         // window.location.href = url;
         window.exportExcelGet('/platform/transportScanOperation/shipExport',
           'voyageNumber=' + this.voyageIpt + '&taskToolNum=' + this.licenseIpt +
+
           // '&startDate=' + (this.startTime ? this.startTime : '') + 
           '&startDate=' + (this.assignmentTime[0] ? this.assignmentTime[0] : '') + 
           // '&endDate=' + (this.endTime ? this.endTime : '') + 
           '&endDate=' + (this.assignmentTime[1] ? this.assignmentTime[1] : '') + 
+
           '&taskPortName=' + this.portName + '&batchNumber=' + this.batchIpt +
           '&waybillNo=' + this.waybill + '&frameNumber=' + this.chassisIpt +
           '&shipTaskType=' + this.shipTaskType + '&taskType=' + this.planType
