@@ -45,13 +45,14 @@
       </div>
       <div class='navContainer' style='width: 410px'>
         <p style='width:100px;display:inline-block;text-align:right'>作业时间：</p>
-        <el-date-picker v-model='startTime' size='mini' style='width:150px'
-                        :clearable='false' :editable='false' value-format='yyyy-MM-dd'
+        <el-date-picker v-model="assignmentTime" :default-time="['00:00:00', '23:59:59']" value-format='yyyy-MM-dd HH:mm:ss' :clearable='false' :editable='false' type="daterange" range-separator="-" start-placeholder="开始日期" end-placeholder="结束日期" size='mini'></el-date-picker>
+        <!-- <el-date-picker v-model='startTime' size='mini' style='width:150px'
+                        :clearable='false' :editable='false' value-format='yyyy-MM-dd HH:mm:ss'
                         @change='dateChange' type='date' placeholder='开始日期' />
         <span style='display:inline-block;width:15px;text-align:center;font-size:18px'>-</span>
         <el-date-picker v-model='endTime' size='mini' style='width:150px' v
-                        :clearable='false' :editable='false' value-format='yyyy-MM-dd'
-                        @change='dateChange' type='date' placeholder='结束日期' />
+                        :clearable='false' :editable='false' value-format='yyyy-MM-dd HH:mm:ss'
+                        @change='dateChange' type='date' placeholder='结束日期' /> -->
       </div>
       <div class='navBtn'>
         <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
@@ -482,6 +483,7 @@
           .toString()
           .padStart(2, '0');
       return {
+        assignmentTime: ['', ''],
         downLoadVisible: false,  // 模板下载
         shipIpt: '',
         voyageIpt: '',
@@ -676,7 +678,6 @@
       },
       async _dockInfoCvPageList() {
         this.tableLoad = true;
-        // console.log(this.startTime,this.endTime);
         const res = await dockInfoCvPageList(
           {
             // shipName:this.shipIpt,
@@ -690,8 +691,10 @@
             waybillNo: this.waybill,
             frameNumber: this.chassisIpt,
             shipTaskType: this.shipTaskType,
-            startDate: this.startTime,
-            endDate: this.endTime,
+            // startDate: this.startTime,
+            startDate: this.assignmentTime[0],
+            endDate: this.assignmentTime[1],
+            // endDate: this.endTime,
             // startDate:this.timeIpt[0]?this.timeIpt[0]:'',
             // endDate:this.timeIpt[1]?this.timeIpt[1]:'',
             taskType: this.planType,
@@ -997,6 +1000,7 @@
           this.chassisIpt = '';
         // this.timeIpt='';
         // this.startTime = '';
+        this.assignmentTime = ['', ''];
         // this.endTime = '';
         this.shipTaskType = '',
           this.portName = '';     // 作业港口名称
@@ -1156,7 +1160,10 @@
         }
       },
       exportClick() {
-        if (!this.startTime || !this.endTime || this.startTime == '' || this.endTime == '') {
+        // if (!this.startTime || !this.endTime || this.startTime == '' || this.endTime == '') {
+        //   return this.$message.warning('请选择开始日期和结束日期！');
+        // }
+        if (!this.assignmentTime[0] || !this.assignmentTime[1] || this.assignmentTime[0] == '' || this.assignmentTime[1] == '') {
           return this.$message.warning('请选择开始日期和结束日期！');
         }
         // let token = getSessionStore('token');
@@ -1171,9 +1178,11 @@
         // url += '&access_token=' + token;
         // window.location.href = url;
         window.exportExcelGet('/platform/transportScanOperation/shipExport',
-          'voyageNumber=' + this.voyageIpt + '&taskToolNum=' + this.licenseIpt + 
-          '&startDate=' + (this.startTime ? this.startTime : '') + 
-          '&endDate=' + (this.endTime ? this.endTime : '') + 
+          'voyageNumber=' + this.voyageIpt + '&taskToolNum=' + this.licenseIpt +
+          // '&startDate=' + (this.startTime ? this.startTime : '') + 
+          '&startDate=' + (this.assignmentTime[0] ? this.assignmentTime[0] : '') + 
+          // '&endDate=' + (this.endTime ? this.endTime : '') + 
+          '&endDate=' + (this.assignmentTime[1] ? this.assignmentTime[1] : '') + 
           '&taskPortName=' + this.portName + '&batchNumber=' + this.batchIpt +
           '&waybillNo=' + this.waybill + '&frameNumber=' + this.chassisIpt +
           '&shipTaskType=' + this.shipTaskType + '&taskType=' + this.planType
