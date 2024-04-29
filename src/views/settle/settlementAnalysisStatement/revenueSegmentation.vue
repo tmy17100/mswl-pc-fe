@@ -38,11 +38,11 @@
         </el-form-item>
       </el-form>
     </div>
-    <!--    <el-row>-->
-    <!--      <el-col :span='24' style='text-align: end;font-size: 14px!important;' class='exportButton'>-->
-    <!--        <span @click='exportData'>导出数据</span>-->
-    <!--      </el-col>-->
-    <!--    </el-row>-->
+       <el-row>
+         <el-col :span='24' style='text-align: end;font-size: 14px!important;' class='exportButton'>
+           <span @click='exportData'>导出数据</span>
+         </el-col>
+       </el-row>
     <div class='content'>
       <div class='tableContainer'>
         <el-table
@@ -123,6 +123,11 @@ export default {
     }
   },
   methods:{
+    exportData() {
+      window.exportExcelAll('get', '/statistical/report/exportExcel', {
+        ...this.searchForm
+      });
+    },
     searchCopyFormat(value, flag) {
       let splitArr = value.clipboardData.getData('Text').replace(/\s/g, ',').split(',');
       splitArr = splitArr.filter(item => item);
@@ -150,22 +155,27 @@ export default {
     },
     // 获取表格数据
     async getTableData() {
-      this.tableLoading = true;
-      const res = await getSrfdPageList({
-        standingBookMonth: this.searchForm.standingBookMonth,
-        deliveryStartDate: this.searchForm.deliveryStartDate ? this.searchForm.deliveryStartDate : '',
-        deliveryEndDate: this.searchForm.deliveryEndDate ? this.searchForm.deliveryEndDate : '',
-        plannedStartDate: this.searchForm.plannedStartDate ? this.searchForm.plannedStartDate : '',
-        plannedEndDate: this.searchForm.plannedEndDate ? this.searchForm.plannedEndDate : '',
-        consignorName: this.searchForm.consignorName,
-        transportationTerms: this.searchForm.transportationTerms,
-        page: this.searchForm.page,
-        rows: this.searchForm.rows,
-      });
-      this.tableLoading = false;
-      if (res.status === -1) return this.$message.warning(res.message)
-      this.tableData = res.data;
-      this.total = res.total;
+      if (this.searchForm.consignorName) {
+        this.tableLoading = true;
+        const res = await getSrfdPageList({
+          standingBookMonth: this.searchForm.standingBookMonth,
+          deliveryStartDate: this.searchForm.deliveryStartDate ? this.searchForm.deliveryStartDate : '',
+          deliveryEndDate: this.searchForm.deliveryEndDate ? this.searchForm.deliveryEndDate : '',
+          plannedStartDate: this.searchForm.plannedStartDate ? this.searchForm.plannedStartDate : '',
+          plannedEndDate: this.searchForm.plannedEndDate ? this.searchForm.plannedEndDate : '',
+          consignorName: this.searchForm.consignorName,
+          transportationTerms: this.searchForm.transportationTerms,
+          page: this.searchForm.page,
+          rows: this.searchForm.rows,
+        });
+        this.tableLoading = false;
+        if (res.status === -1) return this.$message.warning(res.message)
+        this.tableData = res.data;
+        this.total = res.total;
+      } else {
+        this.$message.warning('请先输入委托单位！');
+      }
+      
     },
     //重置
     resetBtn(){

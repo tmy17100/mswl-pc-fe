@@ -24,11 +24,11 @@
         </el-form-item>
       </el-form>
     </div>
-    <!--    <el-row>-->
-    <!--      <el-col :span='24' style='text-align: end;font-size: 14px!important;' class='exportButton'>-->
-    <!--        <span @click='exportData'>导出数据</span>-->
-    <!--      </el-col>-->
-    <!--    </el-row>-->
+    <el-row>
+      <el-col :span='24' style='text-align: end;font-size: 14px!important;' class='exportButton'>
+        <span @click='exportData'>导出数据</span>
+      </el-col>
+    </el-row>
     <div class="content">
       <div class="tableContainer">
         <el-table v-loading="tableLoading" :data="tableData" style="width: 100%" border :header-cell-style="headerCellStyle" v-if="searchForm.type === 1">
@@ -87,7 +87,12 @@
         total: 0,
       };
     },
-    methods: {
+    methods: {  
+      exportData() {
+        window.exportExcelAll('get', '/settlementStatement/settlementSchedule/exportExcel', {
+          ...this.searchForm
+        });
+      },
       //收入/支出
       typeFun(val) {
         this.searchForm.type = val;

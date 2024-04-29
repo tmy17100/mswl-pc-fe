@@ -3,30 +3,21 @@
     <div class="nav">
       <div class="navContainer">
         <p>类型：</p>
-        <el-select v-model="typeIpt" size="mini" filterable style="width:150px" placeholder="请选择消息类型">
-          <el-option v-for="item in typeOption" :key="item.label" :label="item.label" :value="item.value"/>
-        </el-select>
-      </div>
-      <div class="navContainer" style="width: 230px">
-        <p>紧急程度 ：</p>
-        <el-select v-model="degreeIpt" size="mini" filterable style="width:150px" placeholder="请选择紧急程度">
-          <el-option v-for="item in degreeOption" :key="item.label" :label="item.label" :value="item.value"/>
-        </el-select>
-      </div>
-      <div class="navContainer" style="width: 450px">
-        <p>时间：</p>
-        <el-date-picker
-          size="mini"
-          v-model="timeIpt"
-          type="datetimerange"
-          value-format="yyyy-MM-dd HH:mm:ss"
-          range-separator="至"
-          start-placeholder="开始时间"
-          end-placeholder="结束时间"/>
+        <el-input v-model="searchParams.typeName" size="mini" style="width:150px" placeholder="请输入类型"/>
       </div>
       <div class="navContainer">
-        <p>标题：</p>
-        <el-input v-model="titleIpt" size="mini" style="width:150px" placeholder="请输入消息标题"/>
+        <p>备注：</p>
+        <el-input v-model="searchParams.bz" size="mini" style="width:150px" placeholder="请输入备注"/>
+      </div>
+      <div class="navContainer" style="width: 300px;">
+        <p>创建时间：</p>
+        <el-date-picker
+          v-model="searchParams.time"
+          type="date"
+          size="mini"
+          value-format="yyyy-MM-dd"
+          placeholder="选择日期">
+        </el-date-picker>
       </div>
       <div class="navContainer">
         <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
@@ -39,11 +30,13 @@
           <el-table-column label="序号" width="50" align="center">
             <div slot-scope="scope">{{scope.$index+1}}</div>
           </el-table-column>
-          <el-table-column prop="signByName" label="签收人姓名"/>
-          <el-table-column prop="typeName" label="类型"/>
-          <!-- <el-table-column prop="msgContent" label="内容"/> -->
-          <el-table-column prop="createTime" label="创建时间"/>
-          <el-table-column prop="bz" label="备注"/>
+          <el-table-column prop="signByName" label="签收人姓名" show-overflow-tooltip/>
+          <el-table-column prop="typeName" label="类型" show-overflow-tooltip/>
+          <el-table-column prop="msgContent" label="消息内容" show-overflow-tooltip>
+            <template slot-scope='scope'>{{ scope.row.type == 1 ? scope.row.msgContent: '请点击查看更多' }}</template>
+          </el-table-column>
+          <el-table-column prop="createTime" label="创建时间" show-overflow-tooltip/>
+          <el-table-column prop="bz" label="备注" show-overflow-tooltip/>
         </el-table>
       </div>
       <div class="paginationContainer">
@@ -184,10 +177,11 @@ export default {
       tableData2: [],
       tableData3: [],
       dialogVisible: false,
-      typeIpt:'',
-      degreeIpt:'',
-      timeIpt:'',
-      titleIpt:'',
+      searchParams: {
+        typeName: '',
+        bz: '',
+        time: '',
+      },
       typeOption:[
         {value: 1,label: '计划消息'},
         {value: 2,label: '系统消息'},
@@ -207,21 +201,21 @@ export default {
   },
   methods: {
     onclickRow(row) {
-      const dataObj = JSON.parse(row.msgContent);
-      // console.log(dataObj);
-      this.tableData1 = Object.keys(dataObj['超期三个月']).length>0 ? [dataObj['超期三个月']] : [];
-      this.tableData2 = Object.keys(dataObj['超期六个月']).length>0 ? [dataObj['超期六个月']] : [];
-      this.tableData3 = Object.keys(dataObj['新增单位']).length>0 ? [dataObj['新增单位']] : [];
-      this.dialogVisible = true;
+      if (row.type == 2) {
+        const dataObj = JSON.parse(row.msgContent);
+        this.tableData1 = Object.keys(dataObj['超期三个月']).length>0 ? [dataObj['超期三个月']] : [];
+        this.tableData2 = Object.keys(dataObj['超期六个月']).length>0 ? [dataObj['超期六个月']] : [];
+        this.tableData3 = Object.keys(dataObj['新增单位']).length>0 ? [dataObj['新增单位']] : [];
+        this.dialogVisible = true;
+      }
     },
     resetBtn(){
-      this.typeIpt='';
-      this.degreeIpt='';
-      this.timeIpt='';
-      this.titleIpt='';
+      this.searchParams.typeName = '';
+      this.searchParams.bz = '';
+      this.searchParams.time = '';
     },
     async getListData() {
-      const res = await messageList({page: this.page, rows: this.size});
+      const res = await messageList({page: this.page, rows: this.size, ...this.searchParams});
       console.log(res);
       if (res.status !== 0) return this.$message.error(res.message);
       

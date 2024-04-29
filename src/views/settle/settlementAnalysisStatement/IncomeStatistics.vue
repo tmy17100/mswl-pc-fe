@@ -8,8 +8,10 @@
       <el-form :model='searchForm' label-width='110px' :inline='true'
                class='demo-form-inline flex1' ref='searchForm'>
         <el-form-item label='板块：'>
-          <el-input v-model='searchForm.plate' size='mini'
-                    placeholder='请输入板块'></el-input>
+          <!-- <el-input v-model='searchForm.plate' size='mini' placeholder='请输入板块'></el-input> -->
+          <el-select v-model="searchForm.plate" size="mini" filterable placeholder="请选择板块" value-key="id">
+            <el-option v-for="item in plateOptions" :key="item.value" :label="item.label" :value="item.value" />
+          </el-select>
         </el-form-item>
         <el-form-item label='台账月：'>
           <el-input v-model='searchForm.standingBookMonth' size='mini'
@@ -36,6 +38,11 @@
         </el-form-item>
       </el-form>
     </div>
+    <el-row>
+      <el-col :span='24' style='text-align: end;font-size: 14px!important;' class='exportButton'>
+        <span @click='exportData'>导出数据</span>
+      </el-col>
+    </el-row>
     <div class='content'>
       <div class='tableContainer'>
         <el-table
@@ -98,6 +105,24 @@ export default {
         page: 1,
         rows: 10,
       },
+      plateOptions: [
+        {
+          label: '全部',
+          value: '',
+        },
+        {
+          label: '运输',
+          value: '1',
+        },
+        {
+          label: '港口库房',
+          value: '2',
+        },
+        {
+          label: '其他',
+          value: '3',
+        },
+      ],
       settTypeOptions: [
         {
           label: '全部',
@@ -127,6 +152,11 @@ export default {
     this.defaultSearchForm = JSON.parse(JSON.stringify(this.searchForm));
   },
   methods:{
+    exportData() {
+      window.exportExcelAll('get', '/ledger/invoice/exportExcel', {
+        ...this.searchForm
+      });
+    },
     //收入台账与开票/支出台账与开票切换
     typeFun(val) {
       this.searchForm.type = val;
