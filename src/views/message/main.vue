@@ -66,78 +66,78 @@
       </div>
       <el-table :data="tableData1" style="margin-bottom: 20px;">
         <el-table-column label="超过3个月" header-align="center">
-          <el-table-column prop="conventionalVehicle" label="委托商常规车" cell-style="white-space: pre-line;">
+          <el-table-column prop="conventionalVehicle" label="委托商常规车">
             <template slot-scope="scope">
-              <div v-html="scope.row.conventionalVehicle"></div>
+              <div v-html="scope.row.conventionalVehicle" style="white-space: pre-wrap;"></div>
             </template>
           </el-table-column>
-          <el-table-column prop="resourceVehicle" label="委托商资源车" cell-style="white-space: pre-line;">
+          <el-table-column prop="resourceVehicle" label="委托商资源车" >
             <template slot-scope="scope">
-              <div v-html="scope.row.resourceVehicle"></div>
+              <div v-html="scope.row.resourceVehicle" style="white-space: pre-wrap;"></div>
             </template>
           </el-table-column>
-          <el-table-column prop="warehouseYard" label="委托商库场及其他" cell-style="white-space: pre-line;">
+          <el-table-column prop="warehouseYard" label="委托商库场及其他" >
             <template slot-scope="scope">
-              <div v-html="scope.row.warehouseYard"></div>
+              <div v-html="scope.row.warehouseYard" style="white-space: pre-wrap;"></div>
             </template>
           </el-table-column>
-          <el-table-column prop="waterway" label="供应商水路" cell-style="white-space: pre-line;">
+          <el-table-column prop="waterway" label="供应商水路" >
             <template slot-scope="scope">
-              <div v-html="scope.row.waterway"></div>
+              <div v-html="scope.row.waterway" style="white-space: pre-wrap;"></div>
             </template>
           </el-table-column>
-          <el-table-column prop="highway" label="供应商公路" cell-style="white-space: pre-line;">
+          <el-table-column prop="highway" label="供应商公路" >
             <template slot-scope="scope">
-              <div v-html="scope.row.highway"></div>
+              <div v-html="scope.row.highway" style="white-space: pre-wrap;"></div>
             </template>
           </el-table-column>
-          <el-table-column prop="supperPort" label="供应商港口" cell-style="white-space: pre-line;">
+          <el-table-column prop="supperPort" label="供应商港口" >
             <template slot-scope="scope">
-              <div v-html="scope.row.supperPort"></div>
+              <div v-html="scope.row.supperPort" style="white-space: pre-wrap;"></div>
             </template>
           </el-table-column>
-          <el-table-column prop="supperWarehouseYard" label="供应商库场及其他" cell-style="white-space: pre-line;">
+          <el-table-column prop="supperWarehouseYard" label="供应商库场及其他" >
             <template slot-scope="scope">
-              <div v-html="scope.row.supperWarehouseYard"></div>
+              <div v-html="scope.row.supperWarehouseYard" style="white-space: pre-wrap;"></div>
             </template>
           </el-table-column>
         </el-table-column>
       </el-table>
       <el-table :data="tableData2" style="margin-bottom: 20px;">
         <el-table-column label="超过6个月" header-align="center">
-          <el-table-column prop="conventionalVehicle" label="委托商常规车" cell-style="white-space: pre-line;">
+          <el-table-column prop="conventionalVehicle" label="委托商常规车">
             <template slot-scope="scope">
-              <div v-html="scope.row.conventionalVehicle"></div>
+              <div v-html="scope.row.conventionalVehicle" style="white-space: pre-wrap;"></div>
             </template>
           </el-table-column>
-          <el-table-column prop="resourceVehicle" label="委托商资源车" cell-style="white-space: pre-line;">
+          <el-table-column prop="resourceVehicle" label="委托商资源车" >
             <template slot-scope="scope">
-              <div v-html="scope.row.resourceVehicle"></div>
+              <div v-html="scope.row.resourceVehicle" style="white-space: pre-wrap;"></div>
             </template>
           </el-table-column>
-          <el-table-column prop="warehouseYard" label="委托商库场及其他" cell-style="white-space: pre-line;">
+          <el-table-column prop="warehouseYard" label="委托商库场及其他" >
             <template slot-scope="scope">
-              <div v-html="scope.row.warehouseYard"></div>
+              <div v-html="scope.row.warehouseYard" style="white-space: pre-wrap;"></div>
             </template>
           </el-table-column>
-          <el-table-column prop="waterway" label="供应商水路" cell-style="white-space: pre-line;">
+          <el-table-column prop="waterway" label="供应商水路" >
             <template slot-scope="scope">
-              <div v-html="scope.row.waterway"></div>
+              <div v-html="scope.row.waterway" style="white-space: pre-wrap;"></div>
             </template>
           </el-table-column>
-          <el-table-column prop="highway" label="供应商公路" cell-style="white-space: pre-line;">
+          <el-table-column prop="highway" label="供应商公路" >
             <template slot-scope="scope">
-              <div v-html="scope.row.highway"></div>
+              <div v-html="scope.row.highway" style="white-space: pre-wrap;"></div>
             </template>
           </el-table-column>
-          <el-table-column prop="supperPort" label="供应商港口" cell-style="white-space: pre-line;">
+          <el-table-column prop="supperPort" label="供应商港口" >
             <template slot-scope="scope">
-              <div v-html="scope.row.supperPort"></div>
+              <div v-html="scope.row.supperPort" style="white-space: pre-wrap;"></div>
             </template>
           </el-table-column>
-          <el-table-column prop="supperWarehouseYard" label="供应商库场及其他" cell-style="white-space: pre-line;">
+          <el-table-column prop="supperWarehouseYard" label="供应商库场及其他" >
             <template slot-scope="scope">
-              <div v-html="scope.row.supperWarehouseYard"></div>
+              <div v-html="scope.row.supperWarehouseYard" style="white-space: pre-wrap;"></div>
             </template>
           </el-table-column>
         </el-table-column>
