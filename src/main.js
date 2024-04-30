@@ -177,3 +177,55 @@ window.exportExcelAll = function(type, url, obj, name) {
 
   }
 };
+
+window.exportExcelAllFunc = function({type, url, obj, name, func}) {
+  let token = getSessionStore('token');
+  let urli = '';
+
+  if (switchUnite) {
+    urli = baseUrl + '/platform' + url + `?access_token=${token}`;
+  } else {
+    urli = baseUrl + '/exportOrDown' + url + `?access_token=${token}`;
+  }
+
+  if(type === 'post') {
+    fetch(urli, {
+      'method': 'POST',
+      'body': JSON.stringify(obj), // 这里放请求数据
+      'headers': {
+        'Content-Type': 'application/json',
+        'Authorization': token
+      },
+      'timeout': 50 * 60 * 1000
+    })
+      .then((res) => {
+        return res.blob();
+      })
+      .then(response => {
+        const blob = new Blob([response], { 'type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), // 导出.xlsx结尾的文件
+          a = document.createElement('a');
+
+        a.href = window.URL.createObjectURL(blob);
+        a.download = name + '.xls';
+        a.click();
+        if (func) {
+          func();
+        }
+      });
+  } else if(type === 'get') {
+    let objStr = '';
+    const objKeyArr = Object.keys(obj);
+
+    objKeyArr.forEach((key, i) => {
+      objStr = objStr + `${key}=${obj[key]}`;
+      if (i < objKeyArr.length - 1) {
+        objStr = objStr + '&';
+      }
+    });
+
+    window.location.href = `${urli}&${objStr}`;
+    if (func) {
+      func();
+    }
+  }
+};

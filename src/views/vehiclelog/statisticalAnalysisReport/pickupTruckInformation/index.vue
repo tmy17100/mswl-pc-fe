@@ -40,7 +40,8 @@
       </el-form>
     </div>
    <el-row>
-     <el-col :span='24' style='text-align: end;font-size: 14px!important;' class='exportButton'>
+    <el-col :span='24' style='text-align: end;font-size: 14px!important;' class='exportButton'>
+       <span @click='exportDetailsAll'>详情批量导出</span>
        <span @click='exportData'>导出数据</span>
      </el-col>
    </el-row>
@@ -153,6 +154,45 @@ export default {
       this.$refs.detailsPickupTruckRef.dialogOpen('详情',row,deliverStartTime,deliverEndTime,loadingDate,deliveryDate)
     },
     //导出数据
+    exportDetailsAll() {
+      
+      // window.exportExcelAll('post', '/sporadicVehicleStatisticsReport/exportBatch', {...this.searchForm}, '零星车详情统计表.xls');
+      // console.log(this.selectedData);
+      // console.log(this.searchForm);
+      
+      if (this.selectedData.length > 0) {
+        const msg = this.$message({
+          message: "导出中请勿操作......",
+          iconClass: 'el-icon-loading',
+          duration: 0,
+        });
+        let arr = [];
+        this.selectedData.forEach(element => {
+          arr.push({
+            brandName: element.brandName,
+            consignorName: element.consignorName,
+            deliverEndTime: this.searchForm.deliverEndTime,
+            deliverStartTime: this.searchForm.deliverStartTime,
+            deliveryDate: this.searchForm.deliveryDate,
+            loadingDate: this.searchForm.loadingDate,
+            type: element.type,
+          })
+        });
+        // msg.close();
+        window.exportExcelAllFunc({
+          type: 'post',
+          url: '/sporadicVehicleStatisticsReport/exportBatch',
+          obj: arr,
+          name: '零星车详情统计表.xls',
+          func: () => {
+            msg.close();
+          }
+        })
+      } else {
+        this.$message.warning("请先选择零星车！");
+      }
+      
+    },
     exportData(){
       let token = getSessionStore('token');
       const exportParams = {
