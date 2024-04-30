@@ -77,7 +77,7 @@
             <el-menu-item index="/settle/discount" v-has="'pc_discount_invoicing'">抵扣开票费用</el-menu-item>
             <el-menu-item index="/settle/else" v-has="'pc_other_cost'">其它费用</el-menu-item>
             <el-menu-item index="/settle/recordAdjust" v-has="'pc_recon_adjust'">对账调整</el-menu-item>
-            <el-menu-item index="/settle/oilPrice">油价费用</el-menu-item>
+            <el-menu-item index="/settle/oilPrice" v-has="'pc_price_expenses'">油价费用</el-menu-item>
           </el-menu-item-group>
         </el-submenu>
         <el-submenu index="/settle/shippingCharges" v-has="'pc_reckoning_consignor'">
@@ -91,9 +91,9 @@
             <!--              港口费用对账单-->
             <!--            </el-menu-item>-->
             <el-menu-item index="/settle/clientWarehouseStatement" v-has="'pc_reckoning_consignor_portAndWarehouse'"> 港口库房对账单 </el-menu-item>
-            <el-menu-item index="/settle/clientElseStatements"> 其他费用对账单 </el-menu-item>
-            <el-menu-item index="/settle/clientDeductionExpenses"> 抵扣费用对账单 </el-menu-item>
-            <el-menu-item index="/settle/reconciliationAdjustmentStatement"> 对账调整对账单 </el-menu-item>
+            <el-menu-item index="/settle/clientElseStatements" v-has="'pc_other_expenses_portAndWarehouse'"> 其他费用对账单 </el-menu-item>
+            <el-menu-item index="/settle/clientDeductionExpenses" v-has="'pc_deduction_expenses_portAndWarehouse'"> 抵扣费用对账单 </el-menu-item>
+            <el-menu-item index="/settle/reconciliationAdjustmentStatement" v-has="'pc_reconciliation_adjustment_portAndWarehouse'"> 对账调整对账单 </el-menu-item>
             <!--            <el-menu-item index="/settle/unknown1" v-has="'pc_reckoning_consignor_unknown'">
                           未知费用对账单
                         </el-menu-item>-->
@@ -111,9 +111,9 @@
             <!--              提车费对账单-->
             <!--            </el-menu-item>-->
             <el-menu-item index="/settle/supplierWarehouseStatement" v-has="'pc_reckoning_supplier_portAndWarehouse'"> 港口库房对账单 </el-menu-item>
-            <el-menu-item index="/settle/supplierElseStatements"> 其他费用对账单 </el-menu-item>
-            <el-menu-item index="/settle/supplierDeductionExpenses"> 抵扣费用对账单 </el-menu-item>
-            <el-menu-item index="/settle/supplierReconciliationAdjustmentStatement"> 对账调整对账单 </el-menu-item>
+            <el-menu-item index="/settle/supplierElseStatements" v-has="'pc_other_supplier_portAndWarehouse'"> 其他费用对账单 </el-menu-item>
+            <el-menu-item index="/settle/supplierDeductionExpenses" v-has="'pc_deduction_supplier_portAndWarehouse'"> 抵扣费用对账单 </el-menu-item>
+            <el-menu-item index="/settle/supplierReconciliationAdjustmentStatement" v-has="'pc_reconciliation_supplier_portAndWarehouse'"> 对账调整对账单 </el-menu-item>
           </el-menu-item-group>
         </el-submenu>
         <el-submenu index="/settle/otherBills" v-has="'pc_reckoning_other'">
@@ -156,26 +156,26 @@
             <el-menu-item index="/settle/deliveryReport" v-has="'pc_receipt_manage_report'"> 交单报表 </el-menu-item>
           </el-menu-item-group>
         </el-submenu>
-        <el-submenu index="/settle/settlementAnalysisStatement" v-has="'pc_receipt_manage'">
+        <el-submenu index="/settle/settlementAnalysisStatement" v-has="'pc_statistics_lin'">
           <template slot="title">
             <i class="el-icon-s-tools" style="color: #335483" />
             <span>结算统计分析报表</span>
           </template>
           <el-menu-item-group>
-            <el-menu-item index="/settle/settlementAnalysisStatement/settlementProgress"> 结算进度统计表 </el-menu-item>
-            <el-menu-item index="/settle/settlementAnalysisStatement/IncomeStatistics"> 收入/支出台账与开票 </el-menu-item>
-            <el-menu-item index="/settle/settlementAnalysisStatement/revenueSegmentation"> 收入分段统计表 </el-menu-item>
+            <el-menu-item index="/settle/settlementAnalysisStatement/settlementProgress"  v-has="'pc_statistics_lin1'"> 结算进度统计表 </el-menu-item>
+            <el-menu-item index="/settle/settlementAnalysisStatement/IncomeStatistics" v-has="'pc_statistics_lin2'"> 收入/支出台账与开票 </el-menu-item>
+            <el-menu-item index="/settle/settlementAnalysisStatement/revenueSegmentation" v-has="'pc_statistics_lin3'"> 收入分段统计表 </el-menu-item>
           </el-menu-item-group>
         </el-submenu>
-        <el-submenu index='/settle/reconciliation/revenueSettlement' v-has="'pc_receipt_manage'">
+        <el-submenu index='/settle/reconciliation/revenueSettlement' v-has="'pc_reconciliation_lin'">
           <template slot='title'>
             <i class='el-icon-s-tools' style='color:#335483' />
             <span>对账管理</span>
           </template>
           <el-menu-item-group>
-            <el-menu-item index='/settle/reconciliation/revenueSettlement'>根据收入结算</el-menu-item>
-            <el-menu-item index='/settle/reconciliation/contractSettlement'>根据合同</el-menu-item>
-            <el-menu-item index='/settle/reconciliation/tenderDocumentSettlement'>根据交单</el-menu-item>
+            <el-menu-item index='/settle/reconciliation/revenueSettlement' v-has="'pc_reconciliation_lin1'">根据收入结算</el-menu-item>
+            <el-menu-item index='/settle/reconciliation/contractSettlement' v-has="'pc_reconciliation_lin2'">根据合同</el-menu-item>
+            <el-menu-item index='/settle/reconciliation/tenderDocumentSettlement' v-has="'pc_reconciliation_lin3'">根据交单</el-menu-item>
           </el-menu-item-group>
         </el-submenu>
       </el-menu>

@@ -108,11 +108,11 @@
           <el-table-column prop="reconciliator" label="对账人员" width="140" align="center" show-overflow-tooltip />
           <el-table-column prop="consignor" label="委托商" align="center" show-overflow-tooltip width="140" />
           <el-table-column prop="remark" label="备注" width="140" align="center" show-overflow-tooltip />
-          
+
           <el-table-column label="操作" width="425" align="center" fixed="right">
             <template slot-scope="scope">
               <div>
-                
+
                   <el-tooltip placement="bottom" v-if="scope.row.show" effect="light">
                     <div slot="content">
                       <span style="color: rgb(16, 16, 16); font-weight: 700">提示</span><br />
@@ -130,13 +130,13 @@
                   <el-button v-has="'pc_reckoning_supplier_freight_del'" v-if="scope.row.status === 0 || scope.row.status === -1" size="mini" type="info" @click="deleteClick(scope.row.id, scope.row.reconciliator)">删除 </el-button>
                   <el-button v-has="'pc_reckoning_supplier_freight_fillInInvoicet'" v-if="scope.row.status === 2" size="mini" type="primary" @click="fillInInvoice(scope.row.id, scope.row.reconciliator, scope.row)">填写发票 </el-button>
                   <el-button v-if="scope.row.status === 0" size="mini" type="primary" @click="titleChange(scope.row.id, scope.row.reconciliator)">更改标题 </el-button>
-                  <el-button v-if="scope.row.status >= 2" size="mini" type="primary" @click="dataPush(scope.row.id, scope.row.reconciliator)">推送 </el-button>
+                  <el-button v-has="'pc_reckoning_supplier_freight_push'" v-if="scope.row.status >= 2" size="mini" type="primary" @click="dataPush(scope.row.id, scope.row.reconciliator)">推送 </el-button>
                   <el-button v-if="scope.row.isSend === 1" size="mini" type="primary" @click="cancelPush(scope.row.id)">取消推送 </el-button>
                   <el-button size="mini" type="primary" @click="editRemark(scope.row)">修改备注</el-button>
                   <!--                  <el-button v-if='scope.row.status === 2' size='mini' type='primary'-->
                   <!--                             @click='addContractPrice(scope.row.id)'>添加合同价-->
                   <!--                  </el-button>-->
-                
+
               </div>
             </template>
           </el-table-column>
