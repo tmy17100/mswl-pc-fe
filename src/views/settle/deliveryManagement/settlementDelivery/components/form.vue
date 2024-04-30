@@ -126,7 +126,7 @@
         submitLoading: false,
         customerOptions: [],
         brandOptions: [],
-        uploadUrl: '/platform/receiptManage/batchImportVehicle',
+        uploadUrl: '/receiptManage/batchImportVehicle',
         result: '',
       };
     },
