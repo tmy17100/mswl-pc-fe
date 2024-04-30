@@ -117,7 +117,7 @@
           <el-table-column prop="reconciliator" label="对账人员" width="140" align="center" show-overflow-tooltip />
           <el-table-column prop="consignor" label="委托商" align="center" show-overflow-tooltip width="140" />
           <el-table-column prop="remark" label="备注" width="140" align="center" show-overflow-tooltip />
-          
+
           <!--          <el-table-column prop='operateRecord.operationName' label='操作人' width='140' align='center' show-overflow-tooltip />-->
           <el-table-column label="操作" width="425" align="center" fixed="right">
             <!-- childrenType 100：子数据 0：父数据-->
@@ -139,7 +139,7 @@
                   <el-button v-has="'pc_reckoning_supplier_port_fillInInvoicet'" v-if="scope.row.status === 2" size="mini" type="primary" @click="fillInInvoice(scope.row.id, scope.row.reconciliator, scope.row)">填写发票 </el-button>
                   <el-button v-if="scope.row.status === 0" size="mini" type="primary" @click="titleChange(scope.row.id, scope.row.reconciliator)">更改标题 </el-button>
                   <el-button size="mini" type="primary" @click="editRemark(scope.row)">修改备注</el-button>
-                  <!--                  <el-button v-if=' scope.row.status >= 2 ' size='mini' type='primary'-->
+                  <!--                  <el-button v-has="'pc_reckoning_supplier_port_push'" v-if=' scope.row.status >= 2 ' size='mini' type='primary'-->
                   <!--                             @click='dataPush(scope.row.id,scope.row.reconciliator) '>推送-->
                   <!--                  </el-button>-->
                   <!--                  <el-button v-if=' scope.row.isSend === 1 ' size='mini' type='primary'-->

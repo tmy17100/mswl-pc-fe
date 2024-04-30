@@ -94,7 +94,7 @@
         <el-table-column prop="reconciliator" label="对账人员" width="140" align="center" show-overflow-tooltip />
         <el-table-column prop="consignor" label="委托商" align="center" show-overflow-tooltip width="140" />
         <el-table-column prop="remark" label="备注" width="140" align="center" show-overflow-tooltip />
-        
+
         <!--        <el-table-column prop='operateRecord.operationName' label='操作人' width='140' align='center' show-overflow-tooltip />-->
         <el-table-column label="操作" width="360" align="center" fixed="right">
           <template slot-scope="scope">
@@ -119,7 +119,7 @@
             <el-button v-if="scope.row.status === 2" size="mini" type="primary" @click="fillInInvoice(scope.row.id, scope.row.reconciliator, scope.row)">填写发票 </el-button>
             <el-button v-if="scope.row.status === 3" size="mini" type="primary" @click="invoiceClick(scope.row.id, scope.row.reconciliator)">寄送发票 </el-button>
             <el-button v-if="scope.row.status === 5" v-has="'pc_reckoning_supplier_depository_settlement'" size="mini" type="primary" @click="invoiceReceived(scope.row)">确认收票 </el-button>
-            <el-button v-if="scope.row.status >= 2" size="mini" type="primary" @click="dataPush(scope.row.id, scope.row.reconciliator)">推送 </el-button>
+            <el-button v-has="'pc_reckoning_supplier_portAndWarehouse_push'" v-if="scope.row.status >= 2" size="mini" type="primary" @click="dataPush(scope.row.id, scope.row.reconciliator)">推送 </el-button>
             <el-button v-if="scope.row.isSend === 1" size="mini" type="primary" @click="cancelPush(scope.row.id)">取消推送 </el-button>
             <el-button size="mini" type="info" @click="btnClick('delete', scope.row)">删除 </el-button>
             <el-button size="mini" type="primary" @click="editRemark(scope.row)">修改备注</el-button>

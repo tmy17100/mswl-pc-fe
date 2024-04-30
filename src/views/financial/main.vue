@@ -84,7 +84,7 @@
           <el-menu-item-group v-has="'pc_income_consignor_special'">
             <el-menu-item index='/financial/consignorSpecialPrice'>特殊情况价格设置</el-menu-item>
           </el-menu-item-group>
-          <el-menu-item-group v-has="'pc_income_consignor_special'">
+          <el-menu-item-group v-has="'pc_warehouse_and_others'">
             <el-menu-item index='/financial/harborWarehouseIncomePriceSetting'>库场及其他价格设置
             </el-menu-item>
           </el-menu-item-group>
@@ -119,7 +119,7 @@
           <el-menu-item-group v-has="'pc_pay_price_supplier_special'">
             <el-menu-item index='/financial/supplierSpecialPrice'>特殊情况价格设置</el-menu-item>
           </el-menu-item-group>
-          <el-menu-item-group v-has="'pc_pay_price_supplier_special'">
+          <el-menu-item-group v-has="'pc_pay_warehouse_and_others'">
             <el-menu-item index='/financial/portWarehouseExpenditurePriceSetting'>库场及其他价格设置
             </el-menu-item>
           </el-menu-item-group>

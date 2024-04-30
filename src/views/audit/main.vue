@@ -81,12 +81,12 @@
             <el-menu-item index='/audit/financialSupervision'>金融监管</el-menu-item>
           </el-menu-item-group>-->
         </el-submenu>
-        <el-submenu index='/audit/vehicleAudit' v-has="'pc_auditor_manage'">
-          <template slot='title' v-has="'pc_auditor_settlement'">
+        <el-submenu index='/audit/vehicleAudit' v-has="'pc_auditor_plan_logistic'">
+          <template slot='title' v-has="'pc_auditor_plan_logistic'">
             <i class='el-icon-s-tools' style='color:#335483' />
             <span>整车物流审核</span>
           </template>
-          <el-menu-item-group v-has="'pc_auditor_settlement'">
+          <el-menu-item-group v-has="'pc_auditor_plan_review'">
             <el-menu-item index='/audit/monthlyPlanReview'>年月计划审核</el-menu-item>
           </el-menu-item-group>
         </el-submenu>
@@ -151,6 +151,8 @@
             <el-menu-item index='/audit/qualityLoss' :route="{name:'qualityLoss',params:{type:21}}">
               质损审核
             </el-menu-item>
+          </el-menu-item-group>
+          <el-menu-item-group v-has="'pc_plan_review'">
             <el-menu-item index='/audit/monthlyPlan' :route="{name:'monthlyPlan',params:{type:20}}">
               年月计划审核
             </el-menu-item>
