@@ -78,8 +78,7 @@ export default {
         if (data.length - 1 > i) {
           if (data[i].consignorName === data[i + 1].consignorName && data[i].type === data[i + 1].type &&
             data[i].batchNumber === data[i + 1].batchNumber && data[i].waybillNo === data[i + 1].waybillNo &&
-            data[i].frameNumber === data[i + 1].frameNumber && data[i].brandName === data[i + 1].brandName &&
-            data[i].endTime === data[i + 1].endTime) {
+            data[i].frameNumber === data[i + 1].frameNumber && data[i].brandName === data[i + 1].brandName) {
             data[i]['number'] = flag
             data[i + 1]['number'] = flag
           } else {
@@ -123,11 +122,7 @@ export default {
         {
           columnIndex: 6,
           value: 'brandName',
-        },
-        {
-          columnIndex: 9,
-          value: 'endTime',
-        },
+        }
       ];
       for (let index = 0; index < data.length; index++) {
         if (columnIndex === data[index].columnIndex) {
@@ -149,10 +144,7 @@ export default {
         if (index === 0 ) {
           spanOneArr.push(1);
         } else {
-            if (item['consignorName'] !== arr[index - 1]['consignorName'] ||
-              item['type'] !== arr[index - 1]['type'] || item['batchNumber'] !== arr[index - 1]['batchNumber']
-            || item['waybillNo'] !== arr[index - 1]['waybillNo'] || item['frameNumber'] !== arr[index - 1]['frameNumber']
-            || item['brandName'] !== arr[index - 1]['brandName']) {
+            if (item['number'] !== arr[index - 1]['number']) {
               spanOneArr.push(1);
               concatOne = index;
             } else if (item[value] === arr[index - 1][value]) {
