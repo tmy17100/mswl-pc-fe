@@ -21,6 +21,11 @@
                   <span>{{ scope.row.deliveryPortName ? scope.row.deliveryPortName : '-' }}</span>
                 </template>
               </el-table-column>
+              <el-table-column label="物流属性" align="center" width="130px">
+                <template slot-scope="scope">
+                  <span>{{ scope.row.msCount==1 ? '民生' : '非民生' }}</span>
+                </template>
+              </el-table-column>
               <el-table-column label="航次结束时间" align="center" width="110px" show-overflow-tooltip>
                 <template slot-scope="scope">
                  <span>{{scope.row.endTime | formatTime}}</span>

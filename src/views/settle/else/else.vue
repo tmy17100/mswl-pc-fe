@@ -178,7 +178,7 @@
           <el-table-column prop="createdTime" label="录入时间" align="center" width="130"/>
           <el-table-column label="操作" width="530" align="center" fixed="right">
             <template slot-scope="scope">
-              <el-button size="mini" type="primary" @click="detailClick(scope.row.id)">详情 </el-button>
+              <el-button size="mini" type="primary" @click="detailClick(scope.row.id)" style="margin-bottom: 10px;">详情 </el-button>
               <el-button v-if="scope.row.isStatement == 0 && scope.row.code == null" size="mini" type="primary" @click="modify(scope.row)" class="yellow-bg">修改 </el-button>
               <!--              <el-button v-if='scope.row.auditType==1' size='mini' type='info'-->
               <!--                         @click='cancelClick(scope.row)'>取消审核-->
@@ -590,6 +590,8 @@
     },
     data() {
       return {
+        startTimeTemp: '',
+        endTimeTemp: '',
         createTime: ['', ''],
         rulesEditSP: {
           settlementPersonnel: [{ required: true, message: '请输入结算人员', trigger: 'blur' }],
@@ -1042,110 +1044,119 @@
       },
       // 新增/修改 -- 确认
       addClick() {
-        this.$refs.ruleForm.validate(async valid => {
-          if (valid) {
-            this.addLoad = true;
-            if (this.modifyData.img && this.modifyData.img.length > 0) {
-              this.modifyData.attachmentIdStr = this.modifyData.img.map(item => item.id || item.response.data.id).join(',');
-            }
-            if (this.typeid === '0') {
-              const data = {
-                companyType: this.modifyData.companyTypeId, //公司类型
-                companyName: this.modifyData.companyId.name, //公司名称
-                companyId: this.modifyData.companyId.id, //	公司id
-                costTypeId: this.modifyData.costTypeName.typeId, //	费用类型id
-                costTypeName: this.modifyData.costTypeName.typeName, //费用类型名称
-                costInstruction: this.modifyData.content, //费用说明
-                costTime: this.modifyData.startTime, //费用时间
-                costAmount: this.modifyData.contentes, //费用金额
-                taxRate: this.modifyData.rate, //税率
-                settlementPersonnel: this.modifyData.settlementPersonnel,
-                attachmentIdStr: this.modifyData.attachmentIdStr || '', //附件id
-                offlineNumber: this.modifyData.offlineNumber,
-                contractCode: this.selectContract.codeNumber,
-              };
-              await this.othernewInvoices(data);
-            } else {
-              if (this.modifyData.companyId.id === undefined) {
-                if (this.modifyData.costTypeName.typeName === undefined) {
-                  const data = {
-                    companyType: this.modifyData.companyTypeId, //公司类型
-                    companyName: this.modifyData.companyId, //公司名称
-                    companyId: this.modifyData.companynameId, //	公司id
-                    costTypeId: this.modifyData.costTypeId, //	费用类型id
-                    costTypeName: this.modifyData.costTypeName, //费用类型名称
-                    costInstruction: this.modifyData.content, //费用说明
-                    costTime: this.modifyData.startTime, //费用时间
-                    costAmount: this.modifyData.contentes, //费用金额
-                    taxRate: this.modifyData.rate, //税率
-                    settlementPersonnel: this.modifyData.settlementPersonnel,
-                    attachmentIdStr: this.modifyData.attachmentIdStr || '', //附件id
-                    id: this.ids,
-                    offlineNumber: this.modifyData.offlineNumber,
-                  };
-                  this.otherinvoicingModifications(data);
-                } else {
-                  const data = {
-                    companyType: this.modifyData.companyTypeId, //公司类型
-                    companyName: this.modifyData.companyId, //公司名称
-                    companyId: this.modifyData.companynameId, //	公司id
-                    costTypeId: this.modifyData.costTypeName.typeId, //	费用类型id
-                    costTypeName: this.modifyData.costTypeName.typeName, //费用类型名称
-                    costInstruction: this.modifyData.content, //费用说明
-                    costTime: this.modifyData.startTime, //费用时间
-                    costAmount: this.modifyData.contentes, //费用金额
-                    taxRate: this.modifyData.rate, //税率
-                    settlementPersonnel: this.modifyData.settlementPersonnel,
-                    attachmentIdStr: this.modifyData.attachmentIdStr || '', //附件id
-                    id: this.ids,
-                    offlineNumber: this.modifyData.offlineNumber,
-                  };
-                  this.otherinvoicingModifications(data);
-                }
+        // console.log(this.modifyData.startTime);
+        // console.log(this.selectContract.startDate);
+        // console.log(this.modifyData.endTime);
+        // console.log(this.selectContract.endDate);
+        if (Date.parse(this.modifyData.startTime) >= Date.parse(this.selectContract.startDate) && Date.parse(this.modifyData.startTime) <= Date.parse(this.selectContract.endDate)) {
+          this.$refs.ruleForm.validate(async valid => {
+            if (valid) {
+              this.addLoad = true;
+              if (this.modifyData.img && this.modifyData.img.length > 0) {
+                this.modifyData.attachmentIdStr = this.modifyData.img.map(item => item.id || item.response.data.id).join(',');
+              }
+              if (this.typeid === '0') {
+                const data = {
+                  companyType: this.modifyData.companyTypeId, //公司类型
+                  companyName: this.modifyData.companyId.name, //公司名称
+                  companyId: this.modifyData.companyId.id, //	公司id
+                  costTypeId: this.modifyData.costTypeName.typeId, //	费用类型id
+                  costTypeName: this.modifyData.costTypeName.typeName, //费用类型名称
+                  costInstruction: this.modifyData.content, //费用说明
+                  costTime: this.modifyData.startTime, //费用时间
+                  costAmount: this.modifyData.contentes, //费用金额
+                  taxRate: this.modifyData.rate, //税率
+                  settlementPersonnel: this.modifyData.settlementPersonnel,
+                  attachmentIdStr: this.modifyData.attachmentIdStr || '', //附件id
+                  offlineNumber: this.modifyData.offlineNumber,
+                  contractCode: this.selectContract.codeNumber,
+                };
+                await this.othernewInvoices(data);
               } else {
-                if (this.modifyData.costTypeName.typeName === undefined) {
-                  const data = {
-                    companyType: this.modifyData.companyTypeId, //公司类型
-                    companyName: this.modifyData.companyId.name, //公司名称
-                    companyId: this.modifyData.companyId.id, //	公司id
-                    costTypeId: this.modifyData.costTypeName, //	费用类型id
-                    costTypeName: this.modifyData.costTypeName, //费用类型名称
-                    costInstruction: this.modifyData.content, //费用说明
-                    costTime: this.modifyData.startTime, //费用时间
-                    costAmount: this.modifyData.contentes, //费用金额
-                    taxRate: this.modifyData.rate, //税率
-                    settlementPersonnel: this.modifyData.settlementPersonnel,
-                    attachmentIdStr: this.modifyData.attachmentIdStr || '', //附件id
-                    id: this.ids,
-                    offlineNumber: this.modifyData.offlineNumber,
-                  };
-                  this.otherinvoicingModifications(data);
+                if (this.modifyData.companyId.id === undefined) {
+                  if (this.modifyData.costTypeName.typeName === undefined) {
+                    const data = {
+                      companyType: this.modifyData.companyTypeId, //公司类型
+                      companyName: this.modifyData.companyId, //公司名称
+                      companyId: this.modifyData.companynameId, //	公司id
+                      costTypeId: this.modifyData.costTypeId, //	费用类型id
+                      costTypeName: this.modifyData.costTypeName, //费用类型名称
+                      costInstruction: this.modifyData.content, //费用说明
+                      costTime: this.modifyData.startTime, //费用时间
+                      costAmount: this.modifyData.contentes, //费用金额
+                      taxRate: this.modifyData.rate, //税率
+                      settlementPersonnel: this.modifyData.settlementPersonnel,
+                      attachmentIdStr: this.modifyData.attachmentIdStr || '', //附件id
+                      id: this.ids,
+                      offlineNumber: this.modifyData.offlineNumber,
+                    };
+                    this.otherinvoicingModifications(data);
+                  } else {
+                    const data = {
+                      companyType: this.modifyData.companyTypeId, //公司类型
+                      companyName: this.modifyData.companyId, //公司名称
+                      companyId: this.modifyData.companynameId, //	公司id
+                      costTypeId: this.modifyData.costTypeName.typeId, //	费用类型id
+                      costTypeName: this.modifyData.costTypeName.typeName, //费用类型名称
+                      costInstruction: this.modifyData.content, //费用说明
+                      costTime: this.modifyData.startTime, //费用时间
+                      costAmount: this.modifyData.contentes, //费用金额
+                      taxRate: this.modifyData.rate, //税率
+                      settlementPersonnel: this.modifyData.settlementPersonnel,
+                      attachmentIdStr: this.modifyData.attachmentIdStr || '', //附件id
+                      id: this.ids,
+                      offlineNumber: this.modifyData.offlineNumber,
+                    };
+                    this.otherinvoicingModifications(data);
+                  }
                 } else {
-                  const data = {
-                    companyType: this.modifyData.companyTypeId, //公司类型
-                    companyName: this.modifyData.companyId.name, //公司名称
-                    companyId: this.modifyData.companyId.id, //	公司id
-                    costTypeId: this.modifyData.costTypeName.typeId, //	费用类型id
-                    costTypeName: this.modifyData.costTypeName.typeName, //费用类型名称
-                    costInstruction: this.modifyData.content, //费用说明
-                    costTime: this.modifyData.startTime, //费用时间
-                    costAmount: this.modifyData.contentes, //费用金额
-                    taxRate: this.modifyData.rate, //税率
-                    settlementPersonnel: this.modifyData.settlementPersonnel,
-                    attachmentIdStr: this.modifyData.attachmentIdStr || '', //附件id
-                    id: this.ids,
-                    offlineNumber: this.modifyData.offlineNumber,
-                  };
-                  this.otherinvoicingModifications(data);
+                  if (this.modifyData.costTypeName.typeName === undefined) {
+                    const data = {
+                      companyType: this.modifyData.companyTypeId, //公司类型
+                      companyName: this.modifyData.companyId.name, //公司名称
+                      companyId: this.modifyData.companyId.id, //	公司id
+                      costTypeId: this.modifyData.costTypeName, //	费用类型id
+                      costTypeName: this.modifyData.costTypeName, //费用类型名称
+                      costInstruction: this.modifyData.content, //费用说明
+                      costTime: this.modifyData.startTime, //费用时间
+                      costAmount: this.modifyData.contentes, //费用金额
+                      taxRate: this.modifyData.rate, //税率
+                      settlementPersonnel: this.modifyData.settlementPersonnel,
+                      attachmentIdStr: this.modifyData.attachmentIdStr || '', //附件id
+                      id: this.ids,
+                      offlineNumber: this.modifyData.offlineNumber,
+                    };
+                    this.otherinvoicingModifications(data);
+                  } else {
+                    const data = {
+                      companyType: this.modifyData.companyTypeId, //公司类型
+                      companyName: this.modifyData.companyId.name, //公司名称
+                      companyId: this.modifyData.companyId.id, //	公司id
+                      costTypeId: this.modifyData.costTypeName.typeId, //	费用类型id
+                      costTypeName: this.modifyData.costTypeName.typeName, //费用类型名称
+                      costInstruction: this.modifyData.content, //费用说明
+                      costTime: this.modifyData.startTime, //费用时间
+                      costAmount: this.modifyData.contentes, //费用金额
+                      taxRate: this.modifyData.rate, //税率
+                      settlementPersonnel: this.modifyData.settlementPersonnel,
+                      attachmentIdStr: this.modifyData.attachmentIdStr || '', //附件id
+                      id: this.ids,
+                      offlineNumber: this.modifyData.offlineNumber,
+                    };
+                    this.otherinvoicingModifications(data);
+                  }
                 }
+                this.searchBtn();
               }
               this.searchBtn();
+            } else {
+              return false;
             }
-            this.searchBtn();
-          } else {
-            return false;
-          }
-        });
+          });
+        } else {
+          this.$message.warning("费用时间必须在合同有效期范围内！");
+        }
+        
       },
       init() {
         this.uploadUrl = baseUrl + '/web/attachmentFtp/upload';
@@ -1719,7 +1730,8 @@
       },
       //添加合同
       contractBtn() {
-        if (!this.modifyData.companyId.name || this.modifyData.companyId.name === '') {
+        // console.log(this.modifyData);
+        if (!this.modifyData['companyId'] || !this.modifyData.companyId['name'] || this.modifyData.companyId['name'] === '') {
           return this.$message.error('请选择公司！');
         }
         this.selectContract = '';
@@ -1734,7 +1746,7 @@
         this.modifyData.contractId = this.selectContract.id;
         this.modifyData.codeNumber = this.selectContract.codeNumber;
         this.modifyData.companyName = this.selectContract.contractName;
-        if (this.selectContract.startDate) this.modifyData.startTime = this.selectContract.startDate;
+        // if (this.selectContract.startDate) this.modifyData.startTime = this.selectContract.startDate;
         if (this.selectContract.endDate) this.modifyData.endTime = this.selectContract.endDate;
         this.addVisible = false;
       },

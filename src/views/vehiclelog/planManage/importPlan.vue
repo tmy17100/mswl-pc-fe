@@ -582,7 +582,7 @@
       // 区域
       this.areaOption = JSON.parse(getSessionStore('areaList'));
 
-      this._importPlanCvPageList();
+      // this._importPlanCvPageList();
       this._customerInfoSelectList();
       //查询计划类型
       this._planType();
