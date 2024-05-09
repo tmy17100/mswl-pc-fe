@@ -194,7 +194,7 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
   warehouse = r => require.ensure([], () => r(require('./views/statistical/businessReport/warehouse.vue')), 'warehouse'),
   operating = r => require.ensure([], () => r(require('./views/statistical/operating/operating.vue')), 'operating'),
   storageRoom = r => require.ensure([], () => r(require('./views/warehouseManagement/storageRoom/index')), 'storageRoom'),
-  Devops = r => require.ensure([], () => r(require('./views/DevOps/index')), 'Devops'),
+  Devops = r => require.ensure([], () => r(require('./views/DevOps/index.vue')), 'Devops'),
   Cache = r => require.ensure([], () => r(require('./views/DevOps/cache-data/cacheData')), 'Cache'),
   transmissionManagement = r => require.ensure([], () => r(require('./views/DevOps/transmissionManagement/index.vue')), 'transmissionManagement'),
   electronicFence = r => require.ensure([], () => r(require('./views/DevOps/electronicFence/index.vue')), 'electronicFence'),

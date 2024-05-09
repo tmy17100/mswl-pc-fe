@@ -6,6 +6,9 @@
       <el-button type='primary' size='medium' class='ml10' @click='btnClick("voyageNumber")'>
         开放航次
       </el-button>
+      <el-button type='primary' size='medium' class='ml10' @click='btnClick("voyageNumberClose")'>
+        关闭航次
+      </el-button>
     </div>
     <div class='mb20'>
       <h3>月度考核维护</h3>
@@ -115,7 +118,10 @@
       btnClick(str) {
         switch (str) {
           case 'voyageNumber':
-            this.$refs.voyageNumberRef.openDialog();
+            this.$refs.voyageNumberRef.openDialog('开放航次');
+            break;
+          case 'voyageNumberClose':
+            this.$refs.voyageNumberRef.openDialog('关闭航次');
             break;
           case 'assignSuppliers':
             this.$refs.assignSuppliersRef.openDialog();

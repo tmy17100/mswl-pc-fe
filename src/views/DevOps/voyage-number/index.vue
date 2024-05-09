@@ -1,6 +1,6 @@
 <template>
   <el-dialog
-    title='开放航次'
+    :title='title'
     :visible.sync='visible'
     width='600px'
     center
@@ -14,7 +14,7 @@
       <el-form-item label='航次编号：' prop='voyageNumber'>
         <el-input v-model='form.voyageNumber' placeholder='请输入航次编号' />
       </el-form-item>
-      <el-form-item label='开放港口：'>
+      <el-form-item label='开放港口：' v-if="title == '开放航次'">
         <el-input v-model='form.portName' placeholder='请输入开放港口' />
       </el-form-item>
       <div class='btnContainer'>
@@ -29,13 +29,14 @@
 
 <script>
   import divBorder from '@/components/divBorder.vue';
-  import { DevOpsVoyage } from '@/service/DevOps';
+  import { DevOpsVoyage, closeVoyage } from '@/service/DevOps';
 
   export default {
     name: 'index',
     components: { divBorder },
     data() {
       return {
+        title: '',
         visible: false,
         form: {
           shipName: '',
@@ -63,17 +64,28 @@
       submit() {
         this.$refs.ruleForm.validate(async (valid) => {
           if (valid) {
-            const {
-              status,
-              message,
-            } = await DevOpsVoyage(this.form);
-            if (status !== 0) return this.$message.warning(message);
-            this.$message.success(message);
+            if (this.title == '开放航次') {
+              const {
+                status,
+                message,
+              } = await DevOpsVoyage(this.form);
+              if (status !== 0) return this.$message.warning(message);
+              this.$message.success(message);
+            } else {
+              const {
+                status,
+                message,
+              } = await closeVoyage(this.form);
+              if (status !== 0) return this.$message.warning(message);
+              this.$message.success(message);
+            }
+            
             this.closeDialog();
           }
         });
       },
-      openDialog() {
+      openDialog(title) {
+        this.title = title;
         this.visible = true;
       },
       closeDialog() {
