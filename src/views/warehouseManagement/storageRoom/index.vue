@@ -201,7 +201,7 @@
     },
     mounted() {
       this.defaultForm = JSON.parse(JSON.stringify(this.form));
-      this.getWarehouseList();
+      // this.getWarehouseList();
     },
     filters: {
       formatTime(val) {

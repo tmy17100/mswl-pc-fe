@@ -1040,6 +1040,21 @@
       </div>
     </el-dialog>
 
+    <!-- 推送 -->
+    <el-dialog title="选择推送" :visible.sync="dialogFormVisiblePush">
+      <el-form :model="formPush">
+        <el-form-item label="商品编号" label-width="120px">
+          <el-select v-model="formPush.classbName" placeholder="请选择商品编号">
+            <el-option :label="item.classaName" :value="item.classbName" v-for="(item, index) in productNumberOption" :key="index"></el-option>
+          </el-select>
+        </el-form-item>
+      </el-form>
+      <div slot="footer" class="dialog-footer">
+        <el-button @click="dialogFormVisiblePush = false">取 消</el-button>
+        <el-button type="primary" @click="surePush">确 定</el-button>
+      </div>
+    </el-dialog>
+
     <!-- 填写发票 -->
     <invoice-information ref="invoiceInformation" />
     <!-- 添加合同价 -->
@@ -1075,6 +1090,7 @@
   import PortCharges from '@/views/settle/client/portCharges.vue';
   import ConventionalCarReimbursementStatement from '@/views/settle/client/components/conventional-car-reimbursement-statement.vue';
   import RegularCarReimbursementStatement from '@/views/settle/client/components/regularCarReimbursementStatement.vue';
+  import { paramCategoryPageList } from '@/service/basicfile';
 
   export default {
     components: {
@@ -1092,6 +1108,12 @@
     },
     data() {
       return {
+        activeRowi: null,
+        productNumberOption: [],
+        formPush: {
+          classbName: '',
+        },
+        dialogFormVisiblePush: false,
         msg: '',
         VerifyStatementAccountLoading: false,
         activeRow: 0,
@@ -1494,6 +1516,15 @@
       },
     },
     methods: {
+      async surePush() {
+        // console.log(this.formPush.classbName);
+        // console.log(this.activeRowi);
+        const { status, message } = await dataPush(this.activeRowi.id, this.activeRowi.reconciliator, this.formPush.classbName);
+        if (status !== 0) return this.$message.warning(message);
+        this.$message.success(message);
+        await this.accountList();
+        this.dialogFormVisiblePush = false
+      },
       editRemark(row) {
         this.$prompt('备注', '更改备注', {
           confirmButtonText: '确定',
@@ -2339,24 +2370,40 @@
           })
           .catch(() => {});
       },
-      dataPush(id, reconciliator, scope) {
+      async dataPush(id, reconciliator, scope) {
         this.activeRow = scope.$index;
-        this.VerifyStatementAccountLoading = true;
-        this.$confirm('确定要推送当前数据吗？', '提示', {
-          confirmButtonText: '确定',
-          cancelButtonText: '取消',
-          type: 'warning',
-        })
-          .then(async () => {
-            const { status, message } = await dataPush(id, reconciliator);
-            if (status !== 0) return this.$message.warning(message);
-            this.$message.success(message);
-            await this.accountList();
-            this.VerifyStatementAccountLoading = false;
-          })
-          .catch(() => {
-            this.VerifyStatementAccountLoading = false;
-          });
+        this.activeRowi = scope.row;
+        // this.VerifyStatementAccountLoading = true;
+        let productNumber = await paramCategoryPageList({
+          value: '',
+          status: '',
+          rows: 9999,
+          Page: 1,
+          classaName: '',
+          states: '',
+          paramId: 'ac81ffe0197e4de19b7137dcb98f7784',
+        });
+        if (productNumber.status !== 0) return this.$message.warning(productNumber.message);
+
+        this.productNumberOption = productNumber.data.records;
+
+        this.formPush.classbName = '';
+        this.dialogFormVisiblePush = true;
+        // this.$confirm('确定要推送当前数据吗？', '提示', {
+        //   confirmButtonText: '确定',
+        //   cancelButtonText: '取消',
+        //   type: 'warning',
+        // })
+        //   .then(async () => {
+        //     const { status, message } = await dataPush(id, reconciliator);
+        //     if (status !== 0) return this.$message.warning(message);
+        //     this.$message.success(message);
+        //     await this.accountList();
+        //     this.VerifyStatementAccountLoading = false;
+        //   })
+        //   .catch(() => {
+        //     this.VerifyStatementAccountLoading = false;
+        //   });
       },
       async titleChange(id, reconciliator) {
         this.$prompt('标题', '更改标题', {

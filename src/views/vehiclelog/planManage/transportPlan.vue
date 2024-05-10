@@ -1613,7 +1613,7 @@
     methods: {
       async init() {
         //分页
-        await this._transportPlanCvPageList();
+        // await this._transportPlanCvPageList();
         // 港口
         await this._supplierPublicSelectPort();
         //查询委托商

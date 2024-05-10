@@ -125,7 +125,7 @@
             <el-button v-if="scope.row.status === 2" size="mini" type="primary" @click="fillInInvoice(scope.row.id, scope.row.reconciliator, scope.row)">填写发票 </el-button>
             <el-button v-if="scope.row.status === 3" size="mini" type="primary" @click="invoiceClick(scope.row.id, scope.row.reconciliator)">寄送发票 </el-button>
             <el-button v-if="scope.row.status === 5" v-has="'pc_reckoning_supplier_depository_settlement'" size="mini" type="primary" @click="invoiceReceived(scope.row)">确认收票 </el-button>
-            <el-button v-has="'pc_reckoning_supplier_portAndWarehouse_push'" v-if="scope.row.status >= 2 && (!scope.row.isSend || scope.row.isSend == 0)" size="mini" type="primary" @click="dataPush(scope.row.id, scope.row.reconciliator)">推送 </el-button>
+            <el-button v-has="'pc_reckoning_supplier_portAndWarehouse_push'" v-if="scope.row.status >= 2 && (!scope.row.isSend || scope.row.isSend == 0)" size="mini" type="primary" @click="dataPush(scope.row.id, scope.row.reconciliator, scope)">推送 </el-button>
             <el-button v-if="scope.row.isSend === 1" size="mini" type="primary" @click="cancelPush(scope.row.id)">取消推送 </el-button>
             <el-button size="mini" type="info" @click="btnClick('delete', scope.row)">删除 </el-button>
             <el-button size="mini" type="primary" @click="editRemark(scope.row)">修改备注</el-button>
@@ -136,6 +136,20 @@
         <el-pagination background :page-sizes="[10, 20, 30, 40]" layout="total, sizes, prev, pager, next, jumper" :total="total" @size-change="contractSizeChange" @current-change="contractCurrentChange" :current-page.sync="searchForm.page" :page-size="searchForm.rows" />
       </div>
     </div>
+    <!-- 推送 -->
+    <el-dialog title="选择推送" :visible.sync="dialogFormVisiblePush">
+      <el-form :model="formPush">
+        <el-form-item label="商品编号" label-width="120px">
+          <el-select v-model="formPush.classbName" placeholder="请选择商品编号">
+            <el-option :label="item.classaName" :value="item.classbName" v-for="(item, index) in productNumberOption" :key="index"></el-option>
+          </el-select>
+        </el-form-item>
+      </el-form>
+      <div slot="footer" class="dialog-footer">
+        <el-button @click="dialogFormVisiblePush = false">取 消</el-button>
+        <el-button type="primary" @click="surePush">确 定</el-button>
+      </div>
+    </el-dialog>
     <!-- 详情 -->
     <supplier-warehouse-statement-info ref="supplierWarehouseStatementInfoInfo" @exportData="exportData" />
     <!-- 提交审核 -->
@@ -158,6 +172,7 @@
   import invoiceInformation from '@/components/invoiceInformation';
   import SendInvoice from '@/components/sendInvoice';
   import supplierWarehouseReimbursementStatement from '@/views/settle/supplier/supplier-warehouse-statement/components/supplier-warehouse-reimbursement-statement.vue';
+  import { paramCategoryPageList } from '@/service/basicfile';
 
   export default {
     name: 'supplierWarehouseStatement',
@@ -170,6 +185,12 @@
     },
     data() {
       return {
+        activeRow: null,
+        productNumberOption: [],
+        formPush: {
+          classbName: '',
+        },
+        dialogFormVisiblePush: false,
         pickerOptions: {
           shortcuts: [
             {
@@ -375,6 +396,13 @@
       //  this.searchBtn();
     },
     methods: {
+      async surePush() {
+        const { status, message } = await dataPush(this.activeRow.id, this.activeRow.reconciliator, this.formPush.classbName);
+        if (status !== 0) return this.$message.warning(message);
+        this.$message.success(message);
+        await this.accountList();
+        this.dialogFormVisiblePush = false
+      },
       editRemark(row) {
         this.$prompt('备注', '更改备注', {
           confirmButtonText: '确定',
@@ -499,19 +527,35 @@
           })
           .catch(() => {});
       },
-      dataPush(id, reconciliator) {
-        this.$confirm('确定要推送当前数据吗？', '提示', {
-          confirmButtonText: '确定',
-          cancelButtonText: '取消',
-          type: 'warning',
-        })
-          .then(async () => {
-            const { status, message } = await dataPush(id, reconciliator);
-            if (status !== 0) return this.$message.warning(message);
-            this.$message.success(message);
-            await this.accountList();
-          })
-          .catch(() => {});
+      async dataPush(id, reconciliator, scope) {
+        this.activeRow = scope.row;
+        let productNumber = await paramCategoryPageList({
+          value: '',
+          status: '',
+          rows: 9999,
+          Page: 1,
+          classaName: '',
+          states: '',
+          paramId: 'ac81ffe0197e4de19b7137dcb98f7784',
+        });
+        if (productNumber.status !== 0) return this.$message.warning(productNumber.message);
+
+        this.productNumberOption = productNumber.data.records;
+
+        this.formPush.classbName = '';
+        this.dialogFormVisiblePush = true;
+        // this.$confirm('确定要推送当前数据吗？', '提示', {
+        //   confirmButtonText: '确定',
+        //   cancelButtonText: '取消',
+        //   type: 'warning',
+        // })
+        //   .then(async () => {
+        //     const { status, message } = await dataPush(id, reconciliator);
+        //     if (status !== 0) return this.$message.warning(message);
+        //     this.$message.success(message);
+        //     await this.accountList();
+        //   })
+        //   .catch(() => {});
       },
       invoiceReceived(row) {
         this.$confirm('您确认已经收票么？', '提示', {

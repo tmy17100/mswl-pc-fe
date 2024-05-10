@@ -140,7 +140,7 @@
                              @click=' titleChange(scope.row.id,scope.row.reconciliator) '>更改标题
                   </el-button>
                   <el-button v-if=' scope.row.status >= 2 ' size='mini' type='primary'
-                             @click='dataPush(scope.row.id,scope.row.reconciliator) '>推送
+                             @click='dataPush(scope.row.id,scope.row.reconciliator, scope) '>推送
                   </el-button>
                   <el-button v-if=' scope.row.isSend === 1 ' size='mini' type='primary'
                              @click='cancelPush(scope.row.id) '>取消推送
@@ -1059,6 +1059,21 @@
       </div>
     </el-dialog>
 
+    <!-- 推送 -->
+    <el-dialog title="选择推送" :visible.sync="dialogFormVisiblePush">
+      <el-form :model="formPush">
+        <el-form-item label="商品编号" label-width="120px">
+          <el-select v-model="formPush.classbName" placeholder="请选择商品编号">
+            <el-option :label="item.classaName" :value="item.classbName" v-for="(item, index) in productNumberOption" :key="index"></el-option>
+          </el-select>
+        </el-form-item>
+      </el-form>
+      <div slot="footer" class="dialog-footer">
+        <el-button @click="dialogFormVisiblePush = false">取 消</el-button>
+        <el-button type="primary" @click="surePush">确 定</el-button>
+      </div>
+    </el-dialog>
+
     <!-- 创建发票 -->
     <el-dialog title='创建发票' :visible.sync=' addInvoiceVisible ' width='950px' @close=' addInvoiceClose ' center
                :close-on-click-modal=' false '>
@@ -1117,6 +1132,7 @@ import {push} from "echarts/lib/component/dataZoom/history";
 import PortCharges from "@/views/settle/client/portCharges.vue";
 import RegularCarReimbursementStatement
   from "@/views/settle/client/components/regularCarReimbursementStatement.vue";
+import { paramCategoryPageList } from '@/service/basicfile';
 
 export default {
   components: {
@@ -1133,6 +1149,12 @@ export default {
   },
   data() {
     return {
+      activeRow: null,
+      productNumberOption: [],
+      dialogFormVisiblePush: false,
+      formPush: {
+        classbName: '',
+      },
       msg: '',
       pickerOptions: {
         shortcuts: [{
@@ -1505,6 +1527,12 @@ export default {
     },
   },
   methods: {
+    async surePush() {
+      const { status, message } = await dataPush(this.activeRow.id, this.activeRow.reconciliator, this.formPush.classbName);
+      if (status !== 0) return this.$message.warning(message);
+      this.$message.success(message);
+      await this.accountList();
+    },
     editRemark(row) {
       this.$prompt('备注', '更改备注', {
         confirmButtonText: '确定',
@@ -2369,18 +2397,35 @@ export default {
       }).catch(() => {
       });
     },
-    dataPush(id,reconciliator) {
-      this.$confirm('确定要推送当前数据吗？', '提示', {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        type: 'warning',
-      }).then(async () => {
-        const { status, message, } = await dataPush(id,reconciliator);
-        if (status !== 0) return this.$message.warning(message);
-        this.$message.success(message);
-        await this.accountList();
-      }).catch(() => {
+    async dataPush(id,reconciliator, scope) {
+
+      this.activeRow = scope.row;
+      let productNumber = await paramCategoryPageList({
+        value: '',
+        status: '',
+        rows: 9999,
+        Page: 1,
+        classaName: '',
+        states: '',
+        paramId: 'ac81ffe0197e4de19b7137dcb98f7784',
       });
+      if (productNumber.status !== 0) return this.$message.warning(productNumber.message);
+
+      this.productNumberOption = productNumber.data.records;
+
+      this.formPush.classbName = '';
+      this.dialogFormVisiblePush = true;
+      // this.$confirm('确定要推送当前数据吗？', '提示', {
+      //   confirmButtonText: '确定',
+      //   cancelButtonText: '取消',
+      //   type: 'warning',
+      // }).then(async () => {
+      //   const { status, message, } = await dataPush(id,reconciliator);
+      //   if (status !== 0) return this.$message.warning(message);
+      //   this.$message.success(message);
+      //   await this.accountList();
+      // }).catch(() => {
+      // });
     },
     async titleChange(id,reconciliator) {
       this.$prompt('标题', '更改标题', {
