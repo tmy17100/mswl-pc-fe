@@ -1,6 +1,10 @@
 <template>
   <div class="massLoss-list">
-    <div class="nav">
+    <div class="tabs">
+      <div @click="typeFun(0)" class="left" :class="{ active: type === 0 }">运输</div>
+      <div @click="typeFun(1)" class="right" :class="{ active: type === 1 }">库场</div>
+    </div>
+    <div class="nav" v-if="type === 0">
       <el-form :model="searchForm" label-width="110px" :inline="true" class="demo-form-inline flex1">
         <el-form-item label="原对账单标题：">
           <el-input v-model="searchForm.title" size="mini" placeholder="请输入委托商名称" />
@@ -22,15 +26,15 @@
         </el-form-item>
       </el-form>
     </div>
-    <el-row>
+    <el-row v-if="type === 0">
       <el-col :span="24" style="text-align: end; font-size: 14px !important" class="exportButton">
         <span @click="download" class="pointer">模板下载</span>
-        <span style='cursor: pointer;display: inline-block;'>
-          <batch-import :uploadUrl='importUrl' @importSuccess='searchBtn' @triggerLoading='importLoading = !importLoading' />
+        <span style='cursor: pointer;display: inline-block;' >
+          <batch-import :uploadUrl='importUrl'  @importSuccess='searchBtn' @triggerLoading='importLoading = !importLoading' />
         </span>
       </el-col>
     </el-row>
-    <div class="content">
+    <div class="content" v-if="type === 0">
       <div class="tableContainer">
         <el-table
           ref="multipleTable"
@@ -251,6 +255,7 @@
         <el-pagination :page-sizes="[100, 200, 300, 400]" :page-size="100" layout=" sizes, prev, pager, next, jumper" :total="billDataTotal" @size-change="billSizeChange" @current-change="billCurrentChange" />
       </div>
     </el-dialog>
+    <portWarehouse v-if="type === 1"></portWarehouse>
   </div>
 </template>
 
@@ -258,15 +263,26 @@
   import RecordAdjustForm from './components/recordAdjustForm';
   import newDialog from './components/newDialog.vue';
   import batchImport from '@/components/batchImport';
-  import { getImportUrl } from '@/service/getIP';
-  import { getAdjustPageList, updateReconciliationAdjustment, deleteReconciliationAdjustment, addGenerateStatementAccount, getReconciliation, sureSubmitReconciliation, cancelSubmitReconciliation, generate } from '@/service/financial';
+  import portWarehouse from './portWarehouse.vue'
+  import {
+    getAdjustPageList,
+    updateReconciliationAdjustment,
+    deleteReconciliationAdjustment,
+    addGenerateStatementAccount,
+    getReconciliation,
+    sureSubmitReconciliation,
+    cancelSubmitReconciliation,
+    generate,
+    getSupperAdjustPageList
+  } from '@/service/financial';
 
   export default {
     name: 'supplierSpecialPrice',
-    components: { RecordAdjustForm, newDialog, batchImport },
+    components: { RecordAdjustForm, newDialog, batchImport ,portWarehouse},
     data() {
       return {
         importUrl: '/customer/adjust/import',
+        batchImport: '/customer/supperAdjust/import',
         importLoading: false,
         billDataTotal: 0,
         billTable: {
@@ -323,7 +339,9 @@
         formLoadingEdit: false,
         dialogVisibleGenerateStatementAccount: false,
         dialogVisibleEdit: false,
+        type:0,
         searchForm: {
+
           title: '',
           waybillNo: '',
           frameNumber: '',
@@ -347,6 +365,10 @@
       };
     },
     methods: {
+      typeFun(val){
+        this.type = val
+        this.tableData = []
+      },
       created() {
       },
       download() {
@@ -362,7 +384,7 @@
         } else {
           this.$message.warning('请选择至少一个对账！');
         }
-        
+
       },
       cancelReferClick(id) {
         this.$confirm('确定要取消对账吗？', '提示', {
@@ -553,7 +575,7 @@
         const data = await getAdjustPageList(this.searchForm);
         this.tableLoading = false;
         this.tableData = data.data.records;
-        this.total = data.data.total;
+        this.total = data.data.total
       },
       contractSizeChange(row) {
         this.searchForm.rows = row;
@@ -584,8 +606,48 @@
     padding: 20px 15px 0 25px;
     height: 100%;
     /*overflow: auto;*/
+
+    .tabs {
+      float: left;
+      margin-left: 20px;
+      margin-top: 2px;
+      display: flex;
+      justify-content: space-between;
+      width: 200px;
+      margin-bottom: 20px;
+
+      div {
+        //background: #ccc;
+        width: 120px;
+        height: 30px;
+        line-height: 30px;
+        color: #48599E;
+        text-align: center;
+        font-size: 13px;
+        cursor: pointer;
+        border: 1px solid #48599E;
+        font-weight: 700;
+        transition: all .3s;
+      }
+
+      .left {
+        border-top-left-radius: 10px;
+        border-bottom-left-radius: 10px;
+      }
+
+      .right {
+        /*width: 160px;*/
+        border-top-right-radius: 10px;
+        border-bottom-right-radius: 10px;
+      }
+
+      .active {
+        background: #48599E;
+        color: #fff;
+      }
+    }
     .nav {
-      /*width:100%;*/
+      width:100%;
       display: flex;
       /*align-items: center;*/
       /*height:30px;*/

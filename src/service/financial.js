@@ -220,8 +220,21 @@ export const getSpecialDeploymentPage = data => fetch('/platform/special/settlem
 export const addSpecialGenerateSettlement = data => fetch('/platform/special/settlement/specialGenerateSettlement', data, 'POST');
 export const addSpecialSettlement = data => fetch('/platform/special/history/add', data, 'POST');
 
-// 对账调整-分页
+// 对账调整-分页-运输
 export const getAdjustPageList = data => fetch('/platform/customer/adjust/pageList', data, 'GET');
+// 对账调整-分页-库场
+export const getSupperAdjustPageList = data => fetch('/platform/customer/supperAdjust/pageList', data, 'GET');
+// 对账调整-删除-库场
+export const deleteSupperAdjust = data => fetch('/platform/customer/supperAdjust/delete', data, 'POST');
+//对账调整-生成折扣费用-库场
+export const generateSupperAdjust = data => fetchNew(`/customer/supperAdjust/generate/${data.ids}`, data, 'POST');
+
+// 对账调整-修改-库场
+export const updateSupperAdjust = data => fetch('/platform/customer/supperAdjust/update', data, 'POST');
+// 对账调整-新增-详情-库场
+export const getSupperAdjust = data => fetch('/platform/customer/supperAdjust/getSettlement', data, 'GET');
+//对账调整-新增-确认-库场
+export const addSupperAdjust = data => fetch('/platform/customer/supperAdjust/add', data, 'POST');
 // 添加结算
 export const addAdjust = data => fetch('/platform/customer/adjust/addAdjust', data, 'POST');
 
