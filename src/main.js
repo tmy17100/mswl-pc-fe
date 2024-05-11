@@ -8,6 +8,7 @@ import './style/common.scss';
 import { has } from './config/auth';
 import './utils/directives';
 import { baseExportUrl, baseUrl, switchUnite } from '@/config/env';
+import { Loading } from 'element-ui';
 // 打印
 import Print from 'vue-print-nb';
 
@@ -53,6 +54,12 @@ new Vue({
 
 
 window.exportExcel = function(url, exportParams, exportName, func) {
+  const loading = Loading.service({
+    'lock': true,
+    'text': 'Loading',
+    'spinner': 'el-icon-loading',
+    'background': 'rgba(0, 0, 0, 0.7)'
+  });
   // let blob = new Blob([data], {
   //         'type': 'application/vnd.ms-excel'
   //     }),
@@ -97,21 +104,36 @@ window.exportExcel = function(url, exportParams, exportName, func) {
       a.href = window.URL.createObjectURL(blob);
       a.download = exportName + '.xls';
       a.click();
+      loading.close();
     });
 };
 
 /**兼容旧版 请勿使用 - 新增导出请使用  */
 window.exportExcelGet = function(url, objStr) {
 
+  const loading = Loading.service({
+    'lock': true,
+    'text': 'Loading',
+    'spinner': 'el-icon-loading',
+    'background': 'rgba(0, 0, 0, 0.7)'
+  });
+
   if (switchUnite) {
     window.location.href = `${baseExportUrl}${url}?access_token=${getSessionStore('token')}&${objStr}`;
   } else {
     window.location.href = `${baseExportUrl}${url.replace('/platform', '/exportOrDown')}?access_token=${getSessionStore('token')}&${objStr}`;
   }
+  loading.close();
 };
 
 /**兼容旧版 请勿使用 - 新增导出请使用  */
 window.exportExcelGetNew = function(url, obj) {
+  const loading = Loading.service({
+    'lock': true,
+    'text': 'Loading',
+    'spinner': 'el-icon-loading',
+    'background': 'rgba(0, 0, 0, 0.7)'
+  });
   let objStr = '';
   const objKeyArr = Object.keys(obj);
 
@@ -127,11 +149,18 @@ window.exportExcelGetNew = function(url, obj) {
   } else {
     window.location.href = `${baseExportUrl}${url.replace('/platform', '/exportOrDown')}?access_token=${getSessionStore('token')}&${objStr}`;
   }
+  loading.close();
 
 };
 
 /**新版导出通用方法 */
 window.exportExcelAll = function(type, url, obj, name) {
+  const loading = Loading.service({
+    'lock': true,
+    'text': 'Loading',
+    'spinner': 'el-icon-loading',
+    'background': 'rgba(0, 0, 0, 0.7)'
+  });
   let token = getSessionStore('token');
   let urli = '';
 
@@ -161,6 +190,7 @@ window.exportExcelAll = function(type, url, obj, name) {
         a.href = window.URL.createObjectURL(blob);
         a.download = name + '.xls';
         a.click();
+        loading.close();
       });
   } else if(type === 'get') {
     let objStr = '';
@@ -174,11 +204,18 @@ window.exportExcelAll = function(type, url, obj, name) {
     });
 
     window.location.href = `${urli}&${objStr}`;
-
+    loading.close();
   }
+
 };
 
 window.exportExcelAllFunc = function({type, url, obj, name, func}) {
+  const loading = Loading.service({
+    'lock': true,
+    'text': 'Loading',
+    'spinner': 'el-icon-loading',
+    'background': 'rgba(0, 0, 0, 0.7)'
+  });
   let token = getSessionStore('token');
   let urli = '';
 
@@ -208,6 +245,7 @@ window.exportExcelAllFunc = function({type, url, obj, name, func}) {
         a.href = window.URL.createObjectURL(blob);
         a.download = name + '.xls';
         a.click();
+        loading.close();
         if (func) {
           func();
         }
@@ -224,6 +262,7 @@ window.exportExcelAllFunc = function({type, url, obj, name, func}) {
     });
 
     window.location.href = `${urli}&${objStr}`;
+    loading.close();
     if (func) {
       func();
     }
