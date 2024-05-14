@@ -299,12 +299,12 @@
                 <el-table-column prop="startPortName" label="起始港名" align="center" />
                 <el-table-column prop="arrivePort" label="目的港口" align="center" />
                 <el-table-column prop="deliveryPortName" label="交车港名" align="center" />
-                <el-table-column prop="loadingDate" label="装车时间" align="center">
+                <el-table-column prop="loadingDate" label="装车时间" align="center" show-overflow-tooltip>
                   <div slot-scope="scope">
                     {{ getTime(scope.row.loadingDate, scope.row.state) }}
                   </div>
                 </el-table-column>
-                <el-table-column prop="deliveryDate" label="交车时间" align="center">
+                <el-table-column prop="deliveryDate" label="交车时间" align="center" show-overflow-tooltip>
                   <div slot-scope="scope">
                     {{ getTime(scope.row.deliveryDate, scope.row.state) }}
                   </div>
@@ -1045,7 +1045,7 @@
       getTime() {
         return function (time, type) {
           if (type != 1 || (type == 1 && time != undefined)) {
-            return formatDateTime(time, 'yyyy-mm-dd');
+            return formatDateTime(time, 'yyyy-mm-dd hh:ii:ss');
           } else if (type == 1 && time == null) {
             return null;
           }
@@ -1197,13 +1197,13 @@
         this.total = res.data.total;
       },
       // 结束时间
-      dateChange(val) {
-        if (this.endTime && this.startTime && this.endTime <= this.startTime) {
-          if (val == this.endTime) this.endTime = '';
-          if (val == this.startTime) this.startTime = '';
-          return this.$message.warning('结束日期必须大于开始日期！');
-        }
-      },
+      // dateChange(val) {
+      //   if (this.endTime && this.startTime && this.endTime <= this.startTime) {
+      //     if (val == this.endTime) this.endTime = '';
+      //     if (val == this.startTime) this.startTime = '';
+      //     return this.$message.warning('结束日期必须大于开始日期！');
+      //   }
+      // },
       routerBtnClick() {
         this.$refs.ruleForm1.validate(valid => {
           if (valid) {
