@@ -40,7 +40,8 @@
     <el-row v-if="searchForm.type === 13">
       <el-col :span="24" style="text-align: end; font-size: 14px !important" class="exportButton">
         <span style="color: red;">{{ msg }}</span>
-        <span @click="exportData">导出数据</span>
+        <span @click="exportData">详情批量导出</span>
+        <span @click="exportDatas">导出数据</span>
       </el-col>
     </el-row>
     <div class="content" v-if="searchForm.type === 13">
@@ -106,20 +107,27 @@
         <el-table-column prop="status" label="状态" align="center">
           <div slot-scope="scope">{{ getState(scope.row.status) }}</div>
         </el-table-column>
+        <el-table-column label="推送状态" width="140" align="center" show-overflow-tooltip>
+          <template slot-scope="scope" style="display: flex; align-items: center; justify-content: center">
+            <span>{{ scope.row.isSend==1?'已推送':'未推送' }}</span>
+          </template>
+        </el-table-column>
         <el-table-column prop="reconciliator" label="对账人员" width="140" align="center" show-overflow-tooltip />
         <el-table-column prop="remark" label="备注" width="140" align="center" show-overflow-tooltip />
         
         <!--        <el-table-column prop='operateRecord.operationName' label='操作人' width='140' align='center' show-overflow-tooltip />-->
         <el-table-column label="操作" width="460" align="center" fixed="right">
           <template slot-scope="scope">
-            <el-button size="mini" class="searchBtn" type="primary" @click="btnClick('info', scope.row)" style="margin-bottom: 10px;">详情 </el-button>
-            <el-button v-if="scope.row.status === 0" size="mini" type="primary" @click="btnClick('submitReview', scope.row)"> 提交审核 </el-button>
-            <el-button v-if="scope.row.status === 1" size="mini" type="danger" @click="btnClick('cancelReview', scope.row)"> 取消审核 </el-button>
-            <el-button v-if="scope.row.status === 0" size="mini" type="primary" @click="titleChange(scope.row.id, scope.row.reconciliator)">更改标题 </el-button>
-            <el-button v-if="scope.row.status >= 2" size="mini" type="primary" @click="dataPush(scope.row.id, scope.row.reconciliator, scope)">推送 </el-button>
-            <el-button v-if="scope.row.isSend === 1" size="mini" type="primary" @click="cancelPush(scope.row.id)">取消推送 </el-button>
-            <el-button size="mini" type="info" @click="btnClick('delete', scope.row)">删除 </el-button>
-            <el-button size="mini" type="primary" @click="editRemark(scope.row)">修改备注</el-button>
+            <el-button v-if="scope.row.isHongchong != 1" size="mini" class="searchBtn btnTopBottom10" type="primary" @click="btnClick('info', scope.row)" style="margin-bottom: 10px;">详情 </el-button>
+            <el-button v-if="scope.row.isHongchong != 1 && scope.row.status === 0" size="mini" type="primary" @click="btnClick('submitReview', scope.row)" class="btnTopBottom10"> 提交审核 </el-button>
+            <el-button v-if="scope.row.isHongchong != 1 && scope.row.status === 1" size="mini" type="danger" @click="btnClick('cancelReview', scope.row)" class="btnTopBottom10"> 取消审核 </el-button>
+            <el-button v-if="scope.row.isHongchong != 1 && scope.row.status === 0" size="mini" type="primary" @click="titleChange(scope.row.id, scope.row.reconciliator)" class="btnTopBottom10">更改标题 </el-button>
+            <el-button v-if="scope.row.isHongchong != 1 && scope.row.status >= 2 && scope.row.isSend == 0" size="mini" type="primary" @click="dataPush(scope.row.id, scope.row.reconciliator, scope)" class="btnTopBottom10">推送 </el-button>
+            <el-button v-if="scope.row.isHongchong != 1 && scope.row.isSend == 1" size="mini" type="primary" @click="onClickVoid(scope.row)" class="btnTopBottom10">作废</el-button>
+            <!-- <el-button v-if="scope.row.isHongchong != 1 && scope.row.isSend === 1" size="mini" type="primary" @click="cancelPush(scope.row.id)" class="btnTopBottom10">取消推送 </el-button> -->
+            <el-button v-if="scope.row.isHongchong != 1" size="mini" type="info" @click="btnClick('delete', scope.row)" class="btnTopBottom10">删除 </el-button>
+            <el-button v-if="scope.row.isHongchong != 1" size="mini" type="primary" @click="editRemark(scope.row)" class="btnTopBottom10">修改备注</el-button>
+            <el-button v-if="scope.row.isHongchong != 1" size="mini" type="primary" @click="hongChong(scope.row)" class="btnTopBottom10">红冲</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -153,7 +161,7 @@
 <script>
   import ClientWarehouseStatementInfo from './components/info.vue';
   import SubmitReview from './components/submitReview';
-  import { accountDelete, accountList, cancelApplyFor, changeTitle, accountDetail, cancellation, dataPush, remarkSubmit } from '@/service/getData';
+  import { accountDelete, accountList, cancelApplyFor, changeTitle, accountDetail, cancellation, dataPush, remarkSubmit, hongChong } from '@/service/getData';
   import { formatDateTime, getSessionStore } from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
   import clientWarehouseReimbursementStatement from '@/views/settle/client/clientWarehouseStatement/components/clientWarehouseReimbursementStatement.vue';
@@ -317,6 +325,32 @@
       //  this.searchBtn();
     },
     methods: {
+      async onClickVoid(row) {
+        const { status, message, data } = await repeal({id: row.id});
+        if (status !== 0) return this.$message.warning(message);
+        this.$message.success(message);
+        this.accountList();
+      },
+      async hongChong(row) {
+        // console.log(row.id);
+        this.$confirm('是否生成红冲对账单', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(async() => {
+          const msg = this.$message({
+            // showClose: true,
+            iconClass: 'el-icon-loading',
+            message: '生成红冲对账单中......'
+          });
+          const { status, message } = await hongChong({id: row.id});
+          if (status !== 0) return this.$message.warning(message);
+          msg.close()
+          this.$message.success(message);
+          this.searchBtn();
+        })
+        
+      },
       async surePush() {
         const { status, message } = await dataPush(this.activeRow.id, this.activeRow.reconciliator, this.formPush.classbName);
         if (status !== 0) return this.$message.warning(message);
@@ -432,6 +466,16 @@
               message: '取消修改',
             });
           });
+      },
+      async exportDatas() {
+        window.exportExcelAllFunc({
+          type: 'get',
+          url: '/customer/account/export',
+          obj: {
+            ...this.searchForm,
+            id: this.checkTableData.map(item => item.id).join(',')
+          }
+        });
       },
       // 导出数据
       exportData() {
@@ -665,5 +709,9 @@
         }
       }
     }
+  }
+  .btnTopBottom10 {
+    margin-top: 10px;
+    margin-bottom: 10px;
   }
 </style>

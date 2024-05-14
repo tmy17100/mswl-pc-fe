@@ -51,7 +51,8 @@
     <el-row v-if="searchForm.type == 1 || searchForm.type == 10">
       <el-col :span="24" style="text-align: end; font-size: 14px !important" class="exportButton">
         <span style="color: red">{{ msg }}</span>
-        <span @click="exportData">导出数据</span>
+        <span @click="exportData">详情批量导出</span>
+        <span @click="exportDatas">导出数据</span>
       </el-col>
     </el-row>
     <div class="content" v-if="searchForm.type == 1 || searchForm.type == 10">
@@ -88,7 +89,8 @@
           <el-table-column prop="deductAmount" label="抵扣费用" align="center" width="150" show-overflow-tooltip />
           <el-table-column label="发票号" align="center" width="150" show-overflow-tooltip>
             <template slot-scope="scope" style="display: flex; align-items: center; justify-content: center">
-              <span>{{ getInvoiceNo(scope.row) }}</span>
+              <!-- <span>{{ getInvoiceNo(scope.row) }}</span> -->
+              <span> {{ scope.row.invoiceNo }} </span>
             </template>
           </el-table-column>
           <el-table-column label="发票时间" align="center" width="150" show-overflow-tooltip>
@@ -113,6 +115,11 @@
           <el-table-column prop="status" label="状态" align="center">
             <div slot-scope="scope">{{ getState(scope.row.status) }}</div>
           </el-table-column>
+          <el-table-column label="推送状态" width="140" align="center" show-overflow-tooltip>
+            <template slot-scope="scope" style="display: flex; align-items: center; justify-content: center">
+              <span>{{ scope.row.isSend==1?'已推送':'未推送' }}</span>
+            </template>
+          </el-table-column>
           <el-table-column prop="reconciliator" label="对账人员" width="140" align="center" show-overflow-tooltip />
           <el-table-column prop="remark" label="备注" width="140" align="center" show-overflow-tooltip />
           <!--          <el-table-column prop='operateRecord.operationName' label='操作人' width='140' align='center' show-overflow-tooltip />-->
@@ -132,16 +139,18 @@
                     </div>
                     <i class="el-icon-warning" style="color: red; font-size: 18px; margin-right: 5px" />
                   </el-tooltip>
-                  <el-button v-if="scope.row.status === 0 || scope.row.status === -1" size="mini" class="searchBtn" type="primary" @click="changeClick(scope)">核对对账单 </el-button>
-                  <el-button size="mini" class="searchBtn" type="primary" @click="detailClick(scope.row.id, scope.row.settNo)" style="margin-bottom: 10px;">详情 </el-button>
-                  <el-button v-if="scope.row.status === 0 || scope.row.status === -1" size="mini" type="primary" @click="auditClick(scope.row.id, scope.row.reconciliator)">提交审核 </el-button>
-                  <el-button v-if="scope.row.status === 1" size="mini" type="danger" @click="disableClick(scope.row.id, scope.row.reconciliator)">取消审核 </el-button>
-                  <el-button v-if="scope.row.status === 3" size="mini" type="primary" @click="invoiceClick(scope.row.id)">寄送发票 </el-button>
-                  <el-button v-if="scope.row.status === 0 || scope.row.status === -1" size="mini" type="info" :loading="loadingDeleteBtn" @click="deleteClick(scope.row.id, scope.row.reconciliator)">删除 </el-button>
-                  <el-button v-if="scope.row.status === 0" size="mini" type="primary" @click="titleChange(scope.row.id, scope.row.reconciliator)">更改标题 </el-button>
-                  <el-button v-if="scope.row.status >= 2" size="mini" type="primary" @click="dataPush(scope.row.id, scope.row.reconciliator, scope)" :loading="isActiveVerifyStatementAccount(scope.$index)">推送 </el-button>
-                  <el-button v-if="scope.row.isSend === 1" size="mini" type="primary" @click="cancelPush(scope.row.id)">取消推送 </el-button>
-                  <el-button size="mini" type="primary" @click="editRemark(scope.row)">修改备注</el-button>
+                  <el-button v-if="scope.row.isHongchong != 1 && scope.row.status === 0 || scope.row.status === -1" size="mini" class="searchBtn btnTopBottom10" type="primary" @click="changeClick(scope)">核对对账单 </el-button>
+                  <el-button v-if="scope.row.isHongchong != 1" size="mini" class="searchBtn btnTopBottom10" type="primary" @click="detailClick(scope.row.id, scope.row.settNo)">详情 </el-button>
+                  <el-button v-if="scope.row.isHongchong != 1 && scope.row.status === 0 || scope.row.status === -1" size="mini" type="primary" @click="auditClick(scope.row.id, scope.row.reconciliator)" class="btnTopBottom10">提交审核 </el-button>
+                  <el-button v-if="scope.row.isHongchong != 1 && scope.row.status === 1" size="mini" type="danger" @click="disableClick(scope.row.id, scope.row.reconciliator)" class="btnTopBottom10">取消审核 </el-button>
+                  <el-button v-if="scope.row.isHongchong != 1 && scope.row.status === 3" size="mini" type="primary" @click="invoiceClick(scope.row.id)" class="btnTopBottom10">寄送发票 </el-button>
+                  <el-button v-if="scope.row.isHongchong != 1 && scope.row.status === 0 || scope.row.status === -1" size="mini" type="info" :loading="loadingDeleteBtn" @click="deleteClick(scope.row.id, scope.row.reconciliator)" class="btnTopBottom10">删除 </el-button>
+                  <el-button v-if="scope.row.isHongchong != 1 && scope.row.status === 0" size="mini" type="primary" @click="titleChange(scope.row.id, scope.row.reconciliator)" class="btnTopBottom10">更改标题 </el-button>
+                  <el-button v-if="scope.row.isHongchong != 1 && scope.row.status >= 2 && scope.row.isSend == 0" size="mini" type="primary" @click="dataPush(scope.row.id, scope.row.reconciliator, scope)" :loading="isActiveVerifyStatementAccount(scope.$index)" class="btnTopBottom10">推送 </el-button>
+                  <el-button v-if="scope.row.isHongchong != 1 && scope.row.isSend == 1" size="mini" type="primary" @click="onClickVoid(scope.row)" class="btnTopBottom10">作废</el-button>
+                  <!-- <el-button v-if="scope.row.isHongchong != 1 && scope.row.isSend === 1" size="mini" type="primary" @click="cancelPush(scope.row.id)" class="btnTopBottom10">取消推送 </el-button> -->
+                  <el-button v-if="scope.row.isHongchong != 1" size="mini" type="primary" @click="editRemark(scope.row)" class="btnTopBottom10">修改备注</el-button>
+                  <el-button v-if="scope.row.isHongchong != 1" size="mini" type="primary" @click="hongChong(scope.row)" class="btnTopBottom10">红冲</el-button>
                   <!--                  <el-button v-if='scope.row.status === 2' size='mini' type='primary'
                                                :loading='invoicingLoading' @click='submitBillingClick(scope.row.id)'>
                                       提交开票
@@ -1077,7 +1086,7 @@
   import divBorder from '@/components/divBorder.vue';
   import invoiceInformation from '@/components/invoiceInformation';
   import { formatDateTime, formatTime, getSessionStore } from '@/config/mUtils';
-  import { accountList, AccountDetail, accountDelete, getInvoiceInfo, getInvoiceList, infoInvoice, deleteInvoice, submitAuditInvoice, getPageListSCFI, getPageListSOCI, othercostGetAllByCompanyId, updateAndDeleteAmount, cancelApplyFor, delOther, accountDetail, getInfoInvoice, oilPriceLinkageQuery, changeTitle, oilPriceLinkQueryByRsi, cancellation, dataPush, pageListRA, remarkSubmit } from '@/service/getData';
+  import { accountList, AccountDetail, accountDelete, getInvoiceInfo, getInvoiceList, infoInvoice, deleteInvoice, submitAuditInvoice, getPageListSCFI, getPageListSOCI, othercostGetAllByCompanyId, updateAndDeleteAmount, cancelApplyFor, delOther, accountDetail, getInfoInvoice, oilPriceLinkageQuery, changeTitle, oilPriceLinkQueryByRsi, cancellation, dataPush, pageListRA, remarkSubmit, hongChong, repeal } from '@/service/getData';
   import AddShippingInvoice from './components/addShippingInvoice';
   import { getImport } from '@/service/getIP';
   import accountsOtherAdd from '@/views/settle/supplier/components/accountsOtherAdd';
@@ -1516,6 +1525,33 @@
       },
     },
     methods: {
+      async onClickVoid(row) {
+        console.log(row.id);
+        const { status, message, data } = await repeal({id: row.id});
+        if (status !== 0) return this.$message.warning(message);
+        this.$message.success(message);
+        this.accountList();
+      },
+      async hongChong(row) {
+        // console.log(row.id);
+        this.$confirm('是否生成红冲对账单', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(async() => {
+          const msg = this.$message({
+            // showClose: true,
+            iconClass: 'el-icon-loading',
+            message: '生成红冲对账单中......'
+          });
+          const { status, message } = await hongChong({id: row.id});
+          if (status !== 0) return this.$message.warning(message);
+          msg.close()
+          this.$message.success(message);
+          this.searchBtn();
+        })
+        
+      },
       async surePush() {
         // console.log(this.formPush.classbName);
         // console.log(this.activeRowi);
@@ -1558,13 +1594,13 @@
         this.reconciliationAdjustmentDataTotal = data ? data.total : 0;
       },
       //获取发票号
-      getInvoiceNo(row) {
-        if (row.invoiceManageList !== null) {
-          return row.invoiceManageList.map(item => item.invoiceNo).join(',');
-        } else {
-          return '';
-        }
-      },
+      // getInvoiceNo(row) {
+      //   if (row.invoiceManageList !== null) {
+      //     return row.invoiceManageList.map(item => item.invoiceNo).join(',');
+      //   } else {
+      //     return '';
+      //   }
+      // },
       //获取发票时间
       getInvoiceCreateTime(row) {
         if (row.invoiceManageList !== null) {
@@ -2279,6 +2315,16 @@
       typeFun(val) {
         this.searchForm.type = val;
         //  this.searchBtn();
+      },
+      async exportDatas() {
+        window.exportExcelAllFunc({
+          type: 'get',
+          url: '/customer/account/export',
+          obj: {
+            ...this.searchForm,
+            id: this.checkTableData.map(item => item.id).join(',')
+          }
+        });
       },
       // 导出数据
       async exportData() {
@@ -3025,5 +3071,10 @@
 
   .el-range-editor {
     width: 220px;
+  }
+
+  .btnTopBottom10 {
+    margin-top: 10px;
+    margin-bottom: 10px;
   }
 </style>

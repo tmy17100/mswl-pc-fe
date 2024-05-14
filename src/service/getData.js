@@ -292,3 +292,7 @@ export const documentAndInvoice = data => fetch('/platform/settlementStatement/s
 export const repeal = data => fetch(`/platform/reconciliation/repeal/${data.id}`, data, 'POST');
 
 export const remarkSubmit = data => fetchNew('/customer/account/remarkSubmit', data, 'POST');
+
+export const hongChong = data => fetchNew(`/customer/account/hongChong/${data.id}`, data, 'POST');
+
+// export const hongChong = data => fetchNew(`/reconciliation/repeal/${data.id}`, data, 'POST');

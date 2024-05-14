@@ -53,6 +53,11 @@
               {{ scope.row.status === 0 ? '未开票' : '已开票' }}
             </template>
           </el-table-column>
+          <el-table-column label="推送状态" width="140" align="center" show-overflow-tooltip>
+            <template slot-scope="scope" style="display: flex; align-items: center; justify-content: center">
+              <span>{{ scope.row.isSend==1?'已推送':'未推送' }}</span>
+            </template>
+          </el-table-column>
           <el-table-column prop="settINum" label="结算数量" width="140" align="center" show-overflow-tooltip />
           <el-table-column label='操作' width='210' align='center' fixed="right">
             <template slot-scope='scope'>
