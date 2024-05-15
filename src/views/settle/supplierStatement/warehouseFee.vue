@@ -92,7 +92,7 @@
           </el-table-column>
           <el-table-column prop="taxRate" label="税率（%）" align="center" width="90px" />
           <el-table-column prop="deductAmount" label="抵扣费用" align="center" width="150" show-overflow-tooltip />
-          <el-table-column label="发票号" align="center" width="150" show-overflow-tooltip>
+          <!-- <el-table-column label="发票号" align="center" width="150" show-overflow-tooltip>
             <template slot-scope="scope" style="display: flex; align-items: center; justify-content: center">
               <span>
                 {{ getInvoiceNo(scope.row) }}
@@ -113,7 +113,12 @@
               </span>
             </template>
           </el-table-column>
+          <el-table-column label="发票税率" prop="invoiceTaxRate" align="center" width="150" show-overflow-tooltip></el-table-column> -->
+          <el-table-column label="发票号" prop="invoiceNo" align="center" width="150" show-overflow-tooltip></el-table-column>
+          <el-table-column label="发票时间" prop="invoiceDate" align="center" width="150" show-overflow-tooltip></el-table-column>
+          <el-table-column label="发票金额" prop="invoicePrice" align="center" width="150" show-overflow-tooltip></el-table-column>
           <el-table-column label="发票税率" prop="invoiceTaxRate" align="center" width="150" show-overflow-tooltip></el-table-column>
+          <el-table-column label="发票代码" prop="invoiceCode" align="center" width="150" show-overflow-tooltip></el-table-column>
           <el-table-column prop="createTime" label="对账单生成时间" align="center" />
           <!--          <el-table-column prop='noTaxPrice' label='合计不含税费用' align='center' />-->
           <!--          <el-table-column prop="endDate" label="已开票" align="center"/>-->
