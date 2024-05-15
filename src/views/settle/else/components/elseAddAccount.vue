@@ -189,7 +189,7 @@
         this.informationData.company = this.oldCompany = this.tableData[0].companyName;
       },
       isInvoicingChange(value) {
-        const id = this.tableData.length > 0 ? this.tableData[0].consignorId : '';
+        const id = this.tableData.length > 0 ? this.tableData[0].companyId : '';
         if (value == 1) {
           this._deductionInvoicingCostGetAllByCompanyId(id);
         }
