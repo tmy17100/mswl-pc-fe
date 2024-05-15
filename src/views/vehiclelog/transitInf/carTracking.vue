@@ -410,6 +410,9 @@
         this.dialogVisible = true;
       },
       searchBtn() {
+        const isPlanDateStart = Date.parse(this.planDate[0]);
+        const isLoadingDateStart = Date.parse(this.loadingDate[0]);
+        if (!isPlanDateStart && !isLoadingDateStart) return  this.$message.warning('请选择计划时间或者装车时间！');
         this.page = 1;
         this._vehicleDeployInfoCvCarList();
       },

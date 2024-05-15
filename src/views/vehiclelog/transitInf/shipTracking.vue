@@ -476,6 +476,9 @@
           });
       },
       searchBtn() {
+        const isStartDate = Date.parse(this.startDate[0]);
+        const isEndDate = Date.parse(this.endDate[0]);
+        if (!isStartDate && !isEndDate) return  this.$message.warning('请选择计划开始时间或者计划结束时间！');
         this.page = 1;
         this._trackPageList();
       },

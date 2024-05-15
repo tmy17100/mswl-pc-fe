@@ -388,6 +388,8 @@
         this.detailData = {};
       },
       searchBtn() {
+        const isPlanDateStart = Date.parse(this.planDate[0]);
+        if (!isPlanDateStart) return  this.$message.warning('请选择计划时间！');
         this.page = 1;
         this._vehicleDeployInfoCvFleetList();
       },
