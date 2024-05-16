@@ -987,6 +987,8 @@
       },
       // 查询
       searchBtn() {
+        const isAssignmentTime = Date.parse(this.assignmentTime[0]);
+        if (!isAssignmentTime) return  this.$message.warning('请选择作业时间！');
         this.page = 1;
         this._dockInfoCvPageList();
       },
@@ -1180,10 +1182,10 @@
         window.exportExcelGet('/platform/transportScanOperation/shipExport',
           'voyageNumber=' + this.voyageIpt + '&taskToolNum=' + this.licenseIpt +
 
-          // '&startDate=' + (this.startTime ? this.startTime : '') + 
-          '&startDate=' + (this.assignmentTime[0] ? this.assignmentTime[0] : '') + 
-          // '&endDate=' + (this.endTime ? this.endTime : '') + 
-          '&endDate=' + (this.assignmentTime[1] ? this.assignmentTime[1] : '') + 
+          // '&startDate=' + (this.startTime ? this.startTime : '') +
+          '&startDate=' + (this.assignmentTime[0] ? this.assignmentTime[0] : '') +
+          // '&endDate=' + (this.endTime ? this.endTime : '') +
+          '&endDate=' + (this.assignmentTime[1] ? this.assignmentTime[1] : '') +
 
           '&taskPortName=' + this.portName + '&batchNumber=' + this.batchIpt +
           '&waybillNo=' + this.waybill + '&frameNumber=' + this.chassisIpt +
