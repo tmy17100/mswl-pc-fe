@@ -136,7 +136,7 @@
                 <el-button v-if='scope.row.isHongchong != 1 && scope.row.status === 3 ' size='mini' type='primary' @click=' invoiceClick(scope.row.id) ' class="btnTopBottom10">寄送发票</el-button>
                 <el-button v-if='scope.row.isHongchong != 1 && scope.row.status === 0 || scope.row.status === -1 ' size='mini' type='info' @click=' deleteClick(scope.row.id,scope.row.reconciliator) ' class="btnTopBottom10">删除</el-button>
                 <el-button v-if='scope.row.isHongchong != 1 && scope.row.status === 0 ' size='mini' type='primary' @click=' titleChange(scope.row.id,scope.row.reconciliator) ' class="btnTopBottom10">更改标题</el-button>
-                <el-button v-if='scope.row.isHongchong != 1 && scope.row.status >= 2 && scope.row.isSend == 0' size='mini' type='primary' @click='dataPush(scope.row.id,scope.row.reconciliator, scope) ' class="btnTopBottom10">推送</el-button>
+                <el-button v-if='scope.row.isSend == 0' size='mini' type='primary' @click='dataPush(scope.row.id,scope.row.reconciliator, scope) ' class="btnTopBottom10">推送</el-button>
                 <el-button v-if="scope.row.isHongchong != 1 && scope.row.isSend == 1" size="mini" type="primary" @click="onClickVoid(scope.row)" class="btnTopBottom10">作废</el-button>
                 <!-- <el-button v-if='scope.row.isHongchong != 1 && scope.row.isSend === 1 ' size='mini' type='primary' @click='cancelPush(scope.row.id) ' class="btnTopBottom10">取消推送</el-button> -->
                 <el-button v-if="scope.row.isHongchong != 1" size="mini" type="primary" @click="editRemark(scope.row)" class="btnTopBottom10">修改备注</el-button>

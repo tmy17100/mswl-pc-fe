@@ -200,8 +200,8 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
   electronicFence = r => require.ensure([], () => r(require('./views/DevOps/electronicFence/index.vue')), 'electronicFence'),
   statisticalAnalysisOfBrandTraffic = r => require.ensure([], () => r(require('./views/vehiclelog/statisticalAnalysisReport/statisticalAnalysisOfBrandTraffic/index')), 'statisticalAnalysisOfBrandTraffic'),
   shippingStatistics = r => require.ensure([], () => r(require('./views/vehiclelog/statisticalAnalysisReport/shippingStatistics/index')), 'shippingStatistics'),
-  operateRecordReport = r => require.ensure([], () => r(require('./views/vehiclelog/statisticalAnalysisReport/operateRecordReport/index')), 'operateRecordReport'),
-  portInformation = r => require.ensure([], () => r(require('./views/vehiclelog/statisticalAnalysisReport/portInformation/index')), 'portInformation'),
+  operateRecordReport = r => require.ensure([], () => r(require('./views/vehiclelog/statisticalAnalysisReport/operateRecordReport/index.vue')), 'operateRecordReport'),
+  portInformation = r => require.ensure([], () => r(require('./views/vehiclelog/statisticalAnalysisReport/portInformation/index.vue')), 'portInformation'),
   pickupTruckInformation = r => require.ensure([], () => r(require('./views/vehiclelog/statisticalAnalysisReport/pickupTruckInformation/index.vue')), 'pickupTruckInformation'),
 
   // 库房 START

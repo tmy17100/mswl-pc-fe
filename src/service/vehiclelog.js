@@ -1,4 +1,5 @@
 import fetch from '@/config/fetch';
+import fetchNew from '@/config/fetchNew';
 
 export const updateSupplierByCarIdsShip = (data) => fetch('/platform/shipDeploy/updateSupplierByCarIds', data, 'POST');
 
@@ -648,3 +649,5 @@ export const vehicleDeployInfoDetail = (data) => fetch('/platform/sporadicVehicl
 export const forceArrive = (data) => fetch('/platform/transportChild/forceArrive', data, 'POST');
 
 export const deleteShipPort = (data) => fetch('/platform/shipDeployPort/deleteShipPort', data, 'POST');
+
+export const operateRecordReport = (data) => fetchNew('/vehicleDeployCar/operateRecordReport', data, 'GET');

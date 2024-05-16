@@ -45,7 +45,7 @@
 </template>
 
 <script>
-// import {operateRecordReport} from '@/service/vehiclelog';
+import {operateRecordReport} from '@/service/vehiclelog';
 import { baseUrl } from '@/config/env';
 export default {
   name: "index.vue",
