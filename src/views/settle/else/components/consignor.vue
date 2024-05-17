@@ -101,7 +101,7 @@
       },
     },
     created() {
-      this.searchBtn();
+      // this.searchBtn();
     },
     methods: {
       btnClick(str, row) {

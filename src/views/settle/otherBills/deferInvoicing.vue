@@ -47,7 +47,7 @@
           </el-table-column>
           <el-table-column prop='createTime' label='暂缓开票时间' align='center' />
           <el-table-column prop='suspendBillingPrice' label='暂缓开票金额' align='center' />
-          <el-table-column prop='deductTime' label='使用暂缓开票时间' align='center' />
+          <el-table-column prop='deductTime' label='使用暂缓开票时间' align='center' width='130px' />
           <el-table-column prop='statusStr' label='状态' align='center'>
             <template slot-scope='scope'>
               {{ scope.row.status === 0 ? '未开票' : '已开票' }}

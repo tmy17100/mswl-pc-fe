@@ -60,14 +60,14 @@
         <el-table-column type="selection" align="center" width="50" />
         <el-table-column label="结算类型" prop="settlementType" align="center" :formatter="settlementTypeFormat" width="80" />
         <el-table-column label="委托商" prop="customer" align="center" width="240" />
-        <el-table-column label="收入是否生成对账单" prop="isSrReconciliation" align="center" width="100" :formatter="isReconciliation" />
+        <el-table-column label="收入是否生成对账单" prop="isSrReconciliation" align="center" width="150" :formatter="isReconciliation" />
         <el-table-column label="供应商" prop="supplier" align="center" width="240" />
         <el-table-column label="供应商类型" prop="supplierType" align="center" width="240">
           <template slot-scope="scope">
             <span>{{ scope.row.supplierType == 1 ? '公路' : scope.row.supplierType == 2 ? '水路' : scope.row.supplierType == 3 ? '港口及其他' : '-' }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="支出是否生成对账单" prop="isZcReconciliation" align="center" width="100" :formatter="isReconciliation" />
+        <el-table-column label="支出是否生成对账单" prop="isZcReconciliation" align="center" width="150" :formatter="isReconciliation" />
         <el-table-column label="港口/库房名称" prop="name" align="center" width="120" />
         <el-table-column label="作业时间" prop="taskTime" align="center" width="100" />
         <el-table-column label="品牌" prop="brand" align="center" />

@@ -155,7 +155,7 @@
                 <el-button v-if="scope.row.isHongchong != 1 && scope.row.status === 0" size="mini" type="primary" @click="titleChange(scope.row.id, scope.row.reconciliator)" class="btnTopBottom10">更改标题 </el-button>
                 <el-button v-if="scope.row.isHongchong != 1 && scope.row.status === 0 || scope.row.status === -1" size="mini" type="info" @click="deleteClick(scope.row.id, scope.row.reconciliator)" class="btnTopBottom10">删除 </el-button>
                 <el-button v-if="scope.row.isHongchong != 1" size="mini" type="primary" @click="editRemark(scope.row)" class="btnTopBottom10">修改备注</el-button>
-                <el-button v-if="scope.row.isHongchong != 1" size="mini" type="primary" @click="hongChong(scope.row)" class="btnTopBottom10">红冲</el-button>
+                <el-button v-if="scope.row.isHongchong != 1" size="mini" type="danger" @click="hongChong(scope.row)" class="btnTopBottom10">红冲</el-button>
                 <!--                <el-button v-if='scope.row.status === 2' size='mini' type='primary'
                                            :loading='invoicingLoading' @click='submitBillingClick(scope.row.id)'>
                                   提交开票

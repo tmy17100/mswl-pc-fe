@@ -62,7 +62,7 @@
             <el-option label="无" :value="0"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="是否计算出金额：" label-width="120px">
+        <el-form-item label="是否计算出金额：" label-width="130px">
           <el-select v-model="searchForm.taxPriceDiffer" filterable size="mini" placeholder="请选择有无含税金额">
             <el-option label="全部" value=""></el-option>
             <el-option label="是" :value="1"></el-option>
@@ -149,8 +149,8 @@
           <el-table-column prop="actualSettType" label="实际结算方式" align="center" min-width="100px" />
           <el-table-column prop="taxPriceDiffer" label="运费差额" align="center" min-width="100px" />
           <el-table-column prop="taxZxPrice" label="含税装卸费" align="center" min-width="100px" />
-          <el-table-column prop="operationSettNo" label="装卸费对账单编号" align="center" min-width="120px" />
-          <el-table-column prop="zxActualPrice" label="实际结算含税装卸费" align="center" min-width="100px" />
+          <el-table-column prop="operationSettNo" label="装卸费对账单编号" align="center" min-width="130px" />
+          <el-table-column prop="zxActualPrice" label="实际结算含税装卸费" align="center" min-width="140px" />
           <el-table-column prop="zxPriceDiffer" label="装卸费差额" align="center" min-width="100px" />
           <el-table-column prop="TZTZBatch" label="收入调账批次" align="center" min-width="100px"> </el-table-column>
           <el-table-column label="收入是否冲抵" align="center" min-width="100px">
@@ -161,7 +161,7 @@
           <el-table-column prop="supplierName" label="供应商" align="center" min-width="180px" />
           <el-table-column prop="departurePlacePort" label="起始地" align="center" min-width="180px" />
           <el-table-column prop="arrivePlacePort" label="交车地" align="center" min-width="180px" />
-          <el-table-column prop="plannedDate2" label="计划/作业时间" align="center" min-width="100px" />
+          <el-table-column prop="plannedDate2" label="计划/作业时间" align="center" min-width="110px" />
           <el-table-column prop="deliveryDate2" label="交车时间" align="center" min-width="100px">
             <template slot-scope="scope">
               {{ scope.row.plannedDate2 ? scope.row.plannedDate2.substring(0, 10) : '--' }}
@@ -175,7 +175,7 @@
           <el-table-column prop="taxRate2" label="税率" align="center" min-width="100px" />
           <el-table-column prop="taxContractPrice2" label="含税费用" align="center" min-width="100px" />
           <el-table-column prop="paySettNo" label="支出对账单编号" align="center" min-width="180px" />
-          <el-table-column prop="taxActualPrice2" label="实际结算含税金额" align="center" min-width="100px" />
+          <el-table-column prop="taxActualPrice2" label="实际结算含税金额" align="center" min-width="130px" />
           <el-table-column label="实际结算方式" align="center" min-width="100px">
             <template slot-scope="scope">
               {{ scope.row.actualSettType2 === null ? '未结算' : scope.row.actualSettType2 }}

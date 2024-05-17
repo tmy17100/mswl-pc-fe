@@ -113,7 +113,7 @@
           <el-table-column prop="createBy" label="录入人员" align="center" />
           <el-table-column prop="settlementPersonnel" label="结算人员" align="center" />
           <el-table-column prop="standingBookMonth" label="台账月" align="center" />
-          <el-table-column label="是否生成对账单" align="center">
+          <el-table-column label="是否生成对账单" align="center" width="110">
             <template slot-scope="scope">{{ scope.row.isStatement == 1 ? '是' : '否' }}</template>
           </el-table-column>
           <el-table-column prop="settNo" label="对账单编号" align="center" />

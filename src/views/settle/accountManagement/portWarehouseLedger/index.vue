@@ -118,12 +118,12 @@
           <el-table-column prop="consignorTaxPrice" label="含税费用" align="center" min-width="180px" />
           <el-table-column prop="consignorSettlementPrice" label="实际结算费用" align="center" min-width="100px" />
           <el-table-column prop="consignorPriceDifference" label="差价" align="center" min-width="100px" />
-          <el-table-column prop="isAdjust1" label="是否提交收入调账" align="center" min-width="100px">
+          <el-table-column prop="isAdjust1" label="是否提交收入调账" align="center" min-width="130px">
             <template slot-scope="scope">
               {{ scope.row.isAdjust1 ? '是' : '否' }}
             </template>
           </el-table-column>
-          <el-table-column label="是否生成收入对账单" align="center" min-width="100px">
+          <el-table-column label="是否生成收入对账单" align="center" min-width="140px">
             <template slot-scope="scope">
               {{ scope.row.srDzdNo ? '是' : '否' }}
             </template>
@@ -137,9 +137,9 @@
           <el-table-column prop="supplierTaskCount" label="供应商作业数量" align="center" min-width="120px" />
           <el-table-column prop="supplierTaxRate" label="税率(%)" align="center" min-width="100px" />
           <el-table-column prop="supplierTaxPrice" label="含税费用" align="center" min-width="100px" />
-          <el-table-column prop="supplierSettlementPrice" label="实际结算含税费用" align="center" min-width="100px" />
+          <el-table-column prop="supplierSettlementPrice" label="实际结算含税费用" align="center" min-width="130px" />
           <el-table-column prop="supplierPriceDifference" label="差价" align="center" min-width="100px" />
-          <el-table-column prop="isAdjust2" label="是否提交支出调账" align="center" min-width="100px">
+          <el-table-column prop="isAdjust2" label="是否提交支出调账" align="center" min-width="130px">
             <template slot-scope="scope">
               {{ scope.row.isAdjust2 ? '是' : '否' }}
             </template>
@@ -149,7 +149,7 @@
               {{ scope.row.isAccount ? '是' : '否' }}
             </template>
           </el-table-column>
-          <el-table-column label="是否生成支出对账单" align="center" min-width="100px">
+          <el-table-column label="是否生成支出对账单" align="center" min-width="140px">
             <template slot-scope="scope">
               {{ scope.row.zcDzdNo ? '是' : '否' }}
             </template>

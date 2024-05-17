@@ -94,9 +94,9 @@
         <el-table-column label='作业数量' prop='taskNum' align='center' />
         <el-table-column label='结算方式' prop='settlementStyle' align='center'
                          :formatter='settlementStyleFormat' />
-        <el-table-column label='税率（%）' prop='taxRate' align='center' />
+        <el-table-column label='税率（%）' prop='taxRate' align='center' width='100' />
         <el-table-column label='含税金额' prop='taxPrice' align='center' />
-        <el-table-column label='不含税金额' prop='price' align='center' />
+        <el-table-column label='不含税金额' prop='price' align='center' width='100' />
         <el-table-column prop='isAdd' label='是否生成补结算' align='center' width='180' :formatter="isAddFormat"/>
         <el-table-column label='是否生成对账单' prop='isReconciliation' align='center' width="150"
                          :formatter='isReconciliationFormat' />

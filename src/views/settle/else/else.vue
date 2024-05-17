@@ -22,7 +22,7 @@
           <el-option v-for="item in companyListfee" :key="item.typeId" :label="item.typeName" :value="item.typeId" />
         </el-select>
       </div>
-      <div class="navContainer" style="width: 400px">
+      <div class="navContainer" style="width: 300px">
         <p>费用时间：</p>
         <el-date-picker
           v-model='timeIpt'
@@ -54,14 +54,14 @@
       <!--            :value="item.val" />-->
       <!--        </el-select>-->
       <!--      </div>-->
-      <div class="navContainer" style="width: 240px">
-        <p>生成对账单：</p>
+      <div class="navContainer" style="width: 250px">
+        <p style="width: 90px">生成对账单：</p>
         <el-select v-model="typeIpt" filterable size="mini" style="width: 150px">
           <el-option v-for="item in typeOption" :key="item.label" :label="item.label" :value="item.value" />
         </el-select>
       </div>
       <div class="navContainer" style="width: 250px">
-        <p>是否生成台账：</p>
+        <p style="width: 100px">是否生成台账：</p>
         <el-select v-model="isStandingBook" filterable size="mini" style="width: 150px">
           <el-option v-for="item in isStandingBookOption" :key="item.label" :label="item.label" :value="item.value" />
         </el-select>
@@ -79,7 +79,7 @@
         <el-input v-model="standingBookMonthi" size="mini" style="width: 150px" placeholder="请输入台账月" />
       </div>
       <div class="navContainer" style="width: 250px">
-        <p>是否有附件：</p>
+        <p style="width: 90px">是否有附件：</p>
         <el-select v-model="auditTypei" filterable size="mini" style="width: 150px">
           <el-option v-for="item in auditTypeOption" :key="item.label" :label="item.label" :value="item.value" />
         </el-select>

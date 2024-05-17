@@ -13,7 +13,7 @@
             <el-option v-for="item in typeOption" :key="item.label" :label="item.label" :value="item.value" />
           </el-select>
         </el-form-item>
-        <el-form-item label="是否推送：" label-width="80px">
+        <el-form-item label="是否推送：" label-width="90px">
           <el-select v-model="searchForm.isSend" filterable size="mini" style="width: 150px" placeholder="请选择是否推送">
             <el-option v-for="item in isSendOption" :key="item.label" :label="item.label" :value="item.value" />
           </el-select>
@@ -29,7 +29,7 @@
         <el-form-item label="提交人：" label-width="80px">
           <el-input v-model="searchForm.createBy" size="mini" placeholder="请输入提交人" style="width: 170px" />
         </el-form-item>
-        <div class="navContainer" style="width: 400px">
+        <div class="navContainer" style="width: 450px; display: flex;">
           <p>提交日期：</p>
           <el-date-picker v-model="dealersIpt[0]" size="mini" style="width: 150px" value-format="yyyy-MM-dd" @change="dateChange2" type="date" placeholder="开始日期" />
           <span style="display: inline-block; width: 15px; text-align: center; font-size: 18px">-</span>

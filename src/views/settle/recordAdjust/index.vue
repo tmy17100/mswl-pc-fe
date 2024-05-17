@@ -85,7 +85,7 @@
           <el-table-column prop="taxRate" label="税率" align="center" min-width="180px" />
           <el-table-column prop="taxPrice" label="含税单价" align="center" min-width="180px" />
           <el-table-column prop="taxAdjustPrice" label="对账调整含税价格" align="center" min-width="180px" />
-          <el-table-column prop="isReconciliation" label="是否生成对账单/是否生成抵扣费用" align="center" min-width="180px">
+          <el-table-column prop="isReconciliation" label="是否生成对账单/是否生成抵扣费用" align="center" min-width="130px">
             <template slot-scope="scope">{{ scope.row.isReconciliation == 1 ? '是' : '否' }}</template>
           </el-table-column>
           <el-table-column prop="actTitle" label="对账单标题" align="center" min-width="180px" />
