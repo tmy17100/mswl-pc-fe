@@ -99,8 +99,8 @@ export default {
         deliverEndTime: data.deliverEndTime,
         loadingDate: data.loadingDate,
         deliveryDate: data.deliveryDate,
-        page: this.detailPage,
-        size: this.detailSize,
+        page:this.detailPage,
+        size:this.detailSize
       });
       if (res.status !== 0) return this.$message.error(res.message);
       this.tableLoading = false
@@ -111,8 +111,8 @@ export default {
       this.detailSize = size
       this.getVehicleDeployInfoDetail(this.params)
     },
-    detailCurrentChange(page){
-      this.detailPage = page;
+    detailCurrentChange(pages){
+      this.detailPage = pages;
       this.getVehicleDeployInfoDetail(this.params)
     },
     mergeSerialNumbers(data){
