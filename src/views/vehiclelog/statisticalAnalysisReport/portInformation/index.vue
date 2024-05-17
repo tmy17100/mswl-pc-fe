@@ -139,6 +139,7 @@ export default {
     },
     // 获取品牌
     async _getPortName(selectedId) {
+      this.brandName = '';
       let res = await getPortName({
         id: selectedId
       });
@@ -151,6 +152,8 @@ export default {
       let selectedPortName = this.portOptions.find(item => item.id === this.portName);
       let selectedBrandName = this.brandOptions.find(item => item.id === this.brandName);
       if(!selectedPortName || !selectedBrandName){
+        this.$message.warning("请先选择港口名称和品牌！");
+        this.tableLoad = false;
         return ;
       }
       let res = await getPageListByPB (
