@@ -157,6 +157,11 @@
               年月计划审核
             </el-menu-item>
           </el-menu-item-group>
+          <el-menu-item-group v-has="'pc_change'">
+            <el-menu-item index='/audit/changeReview' :route="{name:'changeReview',params:{type:88}}">
+              变更审核
+            </el-menu-item>
+          </el-menu-item-group>
         </el-submenu>
         <el-submenu index='/audit/otherCost' v-has="'pc_auditor_settlement'">
           <template slot='title' v-has="'pc_auditor_settlement'">
