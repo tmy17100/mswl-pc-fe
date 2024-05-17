@@ -33,6 +33,18 @@
               </el-table-column>
             </el-table>
           </div>
+        <div class='paginationContainer'>
+          <el-pagination
+            background
+            :page-sizes='[10, 20, 30, 40]'
+            layout='total, sizes, prev, pager, next, jumper'
+            :total='detailTotal'
+            @size-change='detailSizeChange'
+            @current-change='detailCurrentChange'
+            @prev-click='detailCurrentChange'
+            @next-click='detailCurrentChange'
+          />
+        </div>
         </div>
     </div>
   </el-dialog>
@@ -47,7 +59,11 @@ export default {
       detailDialogVisible: false,
       dialogTitle: '',
       tableData: [],
-      tableLoading: false
+      tableLoading: false,
+      detailTotal: 0,
+      detailSize: 10,
+      detailPage: 1,
+      params:{}
     }
   },
   filters: {
@@ -60,22 +76,44 @@ export default {
     },
   },
   methods:{
-    async dialogOpen(title, row,deliverStartTime,deliverEndTime,loadingDate,deliveryDate) {
+    dialogOpen(title,row,deliverStartTime,deliverEndTime,loadingDate,deliveryDate) {
       this.dialogTitle = title
       this.detailDialogVisible = true;
+      const data = {
+        row:row,
+        deliverStartTime:deliverStartTime,
+        deliverEndTime:deliverEndTime,
+        loadingDate:loadingDate,
+        deliveryDate:deliveryDate,
+      }
+      this.params = data
+      this.getVehicleDeployInfoDetail(data)
+    },
+    async getVehicleDeployInfoDetail(data){
       this.tableLoading = true
       const res = await vehicleDeployInfoDetail({
-        consignorName: row.consignorName,
-        brandName: row.brandName,
-        type: row.type,
-        deliverStartTime: deliverStartTime,
-        deliverEndTime: deliverEndTime,
-        loadingDate: loadingDate,
-        deliveryDate: deliveryDate
+        consignorName: data.row.consignorName,
+        brandName: data.row.brandName,
+        type: data.row.type,
+        deliverStartTime: data.deliverStartTime,
+        deliverEndTime: data.deliverEndTime,
+        loadingDate: data.loadingDate,
+        deliveryDate: data.deliveryDate,
+        page: this.detailPage,
+        size: this.detailSize,
       });
       if (res.status !== 0) return this.$message.error(res.message);
       this.tableLoading = false
-      this.tableData = this.mergeSerialNumbers(res.data)
+      this.tableData = this.mergeSerialNumbers(res.data.records)
+      this.detailTotal = res.data.total
+    },
+    detailSizeChange(size){
+      this.detailSize = size
+      this.getVehicleDeployInfoDetail(this.params)
+    },
+    detailCurrentChange(page){
+      this.detailPage = page;
+      this.getVehicleDeployInfoDetail(this.params)
     },
     mergeSerialNumbers(data){
       let flag = 1
