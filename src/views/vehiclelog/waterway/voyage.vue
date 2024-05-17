@@ -730,7 +730,7 @@
           }
           this.supplierSureLoad = false;
         }, 1000);
-        
+
       },
       async getThirdPartySupplier() {
         const { status, message, data } = await highwayLineSelectWaterSupplier();
@@ -870,7 +870,7 @@
         }
       },
       async dateCalculation() {
-        debugger;
+        // debugger;
         // if(this.companyData.enterTime>this.companyData.sendTime){
         //   return this.$message.warning("开始日期，不能大于结束日期");
         // }else

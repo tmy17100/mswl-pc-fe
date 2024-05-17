@@ -1476,6 +1476,12 @@ export default new Router({
               'name': 'monthlyPlan',
               'component': monthlyPerson
             },
+            // 变更审核
+            {
+              'path': '/audit/changeReview',
+              'name': 'changeReview',
+              'component': person
+            },
             // 其他费用审核
             {
               'path': '/audit/otherCost',
