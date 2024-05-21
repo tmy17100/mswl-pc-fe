@@ -254,7 +254,7 @@
     mounted() {
       // this.searchForm.submitType = this.$route.meta.submitType;
       this.defaultSearchForm = JSON.parse(JSON.stringify(this.searchForm));
-      this.searchBtn();
+      // this.searchBtn();
     },
     methods: {
       loadingPushFunc(row) {

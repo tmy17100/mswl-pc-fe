@@ -232,7 +232,7 @@
       },
     },
     mounted() {
-      this.getOtherPageList();
+      // this.getOtherPageList();
     },
     methods: {
       async getOtherPageList() {
