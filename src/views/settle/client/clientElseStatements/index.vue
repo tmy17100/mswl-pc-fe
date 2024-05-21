@@ -128,7 +128,7 @@
             <!--                       @click='cancelPush(scope.row.id) '>取消推送-->
             <!--            </el-button>-->
             <el-button v-if="scope.row.isHongchong != 1" size="mini" type="info" @click="btnClick('delete', scope.row)" class="btnTopBottom10">删除 </el-button>
-            <el-button v-if="scope.row.isHongchong != 1" size="mini" type="danger" @click="hongChong(scope.row)" class="btnTopBottom10">红冲</el-button>
+            <el-button v-if="scope.row.isHongchong != 1" v-has="'pc_other_expenses_portAndWarehouse_hong'" size="mini" type="danger" @click="hongChong(scope.row)" class="btnTopBottom10">红冲</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -292,7 +292,7 @@
           this.$message.success(message);
           this.searchBtn();
         })
-        
+
       },
       editRemark(row) {
         this.$prompt('备注', '更改备注', {

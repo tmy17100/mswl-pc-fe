@@ -130,7 +130,7 @@
             <!-- childrenType 100：子数据 0：父数据-->
             <template slot-scope="scope">
               <div>
-              
+
                   <el-tooltip placement="bottom" v-if="scope.row.show" effect="light">
                     <div slot="content">
                       <span style="color: rgb(16, 16, 16); font-weight: 700">提示</span><br />
@@ -153,7 +153,7 @@
                   <el-button v-if="scope.row.isHongchong != 1 && scope.row.isSend == 1" size="mini" type="primary" @click="onClickVoid(scope.row)" class="btnTopBottom10">作废</el-button>
                   <!-- <el-button v-if="scope.row.isHongchong != 1 && scope.row.isSend === 1" size="mini" type="primary" @click="cancelPush(scope.row.id)" class="btnTopBottom10">取消推送 </el-button> -->
                   <el-button v-if="scope.row.isHongchong != 1" size="mini" type="primary" @click="editRemark(scope.row)" class="btnTopBottom10">修改备注</el-button>
-                  <el-button v-if="scope.row.isHongchong != 1" size="mini" type="danger" @click="hongChong(scope.row)" class="btnTopBottom10">红冲</el-button>
+                  <el-button  v-if="scope.row.isHongchong != 1" v-has="'pc_reckoning_consignor_freight_hong'" size="mini" type="danger" @click="hongChong(scope.row)" class="btnTopBottom10">红冲</el-button >
                   <!--                  <el-button v-if='scope.row.status === 2' size='mini' type='primary'
                                                :loading='invoicingLoading' @click='submitBillingClick(scope.row.id)'>
                                       提交开票
@@ -164,7 +164,7 @@
                   <!--                  <el-button v-if='scope.row.status === 2' size='mini' type='primary'-->
                   <!--                             @click='addContractPrice(scope.row.id)'>添加合同价-->
                   <!--                  </el-button>-->
-              
+
               </div>
               <!--              <div>-->
               <!--                <div style='display:flex;align-items:center;padding-left: 10px;justify-content: center'-->
@@ -1553,7 +1553,7 @@
           this.$message.success(message);
           this.searchBtn();
         })
-        
+
       },
       async surePush() {
         // console.log(this.formPush.classbName);

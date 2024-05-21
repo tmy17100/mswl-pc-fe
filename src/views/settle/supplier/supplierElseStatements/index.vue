@@ -139,7 +139,7 @@
             <!--            </el-button>-->
             <el-button v-if="scope.row.isHongchong != 1" size="mini" type="info" @click="btnClick('delete', scope.row)" class="btnTopBottom10">删除 </el-button>
             <el-button v-if="scope.row.isHongchong != 1" size="mini" type="primary" @click="editRemark(scope.row)" class="btnTopBottom10">修改备注</el-button>
-            <el-button v-if="scope.row.isHongchong != 1" size="mini" type="danger" @click="hongChong(scope.row)" class="btnTopBottom10">红冲</el-button>
+            <el-button v-if="scope.row.isHongchong != 1" v-has="'pc_other_supplier_portAndWarehouse_hong'" size="mini" type="danger" @click="hongChong(scope.row)" class="btnTopBottom10">红冲</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -396,7 +396,7 @@
           this.$message.success(message);
           this.searchBtn();
         })
-        
+
       },
       editRemark(row) {
         this.$prompt('备注', '更改备注', {

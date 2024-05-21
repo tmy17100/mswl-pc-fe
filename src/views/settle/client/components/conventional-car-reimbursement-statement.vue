@@ -114,13 +114,13 @@
           </el-table-column>
           <el-table-column prop='reconciliator' label='对账人员' width='140' align='center' show-overflow-tooltip />
           <el-table-column prop='remark' label='备注' width='140' align='center' show-overflow-tooltip />
-          
+
           <!--          <el-table-column prop='operateRecord.operationName' label='操作人' width='140' align='center' show-overflow-tooltip />-->
           <el-table-column label='操作' width='460' align='center' fixed='right'>
             <!-- childrenType 100：子数据 0：父数据-->
             <template slot-scope='scope'>
               <div>
-       
+
                   <el-tooltip placement='bottom' v-if='scope.row.show' effect='light'>
                     <div slot='content'>
                       <span style='color: rgb(16, 16, 16);font-weight: 700;'>提示</span><br />
@@ -141,7 +141,7 @@
                   <el-button v-if="scope.row.isHongchong != 1 && scope.row.isSend == 1" size="mini" type="primary" @click="onClickVoid(scope.row)" class="btnTopBottom10">作废</el-button>
                   <!-- <el-button v-if='scope.row.isHongchong != 1 && scope.row.isSend === 1 ' size='mini' type='primary' @click='cancelPush(scope.row.id) ' class="btnTopBottom10">取消推送</el-button> -->
                   <el-button v-if="scope.row.isHongchong != 1" size="mini" type="primary" @click="editRemark(scope.row)" class="btnTopBottom10">修改备注</el-button>
-                  <el-button v-if="scope.row.isHongchong != 1" size="mini" type="danger" @click="hongChong(scope.row)" class="btnTopBottom10">红冲</el-button>
+                  <el-button v-if="scope.row.isHongchong != 1" v-has="'pc_reckoning_consignor_freight_hong'" size="mini" type="danger" @click="hongChong(scope.row)" class="btnTopBottom10">红冲</el-button>
 
                   <!--                  <el-button v-if='scope.row.status === 2' size='mini' type='primary'
                                                :loading='invoicingLoading' @click='submitBillingClick(scope.row.id)'>
@@ -153,7 +153,7 @@
                   <!--                  <el-button v-if='scope.row.status === 2' size='mini' type='primary'-->
                   <!--                             @click='addContractPrice(scope.row.id)'>添加合同价-->
                   <!--                  </el-button>-->
-               
+
               </div>
               <!--              <div>-->
               <!--                <div style='display:flex;align-items:center;padding-left: 10px;justify-content: center'-->
@@ -1548,7 +1548,7 @@ export default {
         this.$message.success(message);
         this.searchBtn();
       })
-      
+
     },
     async surePush() {
       const { status, message } = await dataPush(this.activeRow.id, this.activeRow.reconciliator, this.formPush.classbName);
