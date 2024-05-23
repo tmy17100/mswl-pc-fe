@@ -77,7 +77,7 @@ export default {
             { prop: 'number', label: '发运量', align: 'center', width: 120 },
             { prop: 'total', label: '发运总量', align: 'center', width: 120 }
           ];
-          this._getPageList();
+          // this._getPageList();
           break;
         case 1:
           this.columns = [
@@ -93,7 +93,7 @@ export default {
             { prop: 'chassisQuantity', label: '底盘量', align: 'center', width: 120 },
             { prop: 'firstVolume', label: '首运量', align: 'center', width: 120 }
           ];
-          this._getPageList();
+          // this._getPageList();
           break;
         case 2:
           this.columns = [
@@ -113,7 +113,7 @@ export default {
             { prop: 'firstVolume', label: '首运量', align: 'center', width: 120 },
             { prop: 'boatFirstVolume', label: '船首运', align: 'center', width: 120 }
           ];
-          this._getPageList();
+          // this._getPageList();
           break;
         case 3:
           this.columns = [
@@ -134,7 +134,7 @@ export default {
             { prop: 'firstVolume', label: '首运量', align: 'center', width: 120 },
             { prop: 'boatFirstVolume', label: '船首运', align: 'center', width: 120 }
           ];
-          this._getPageList();
+          // this._getPageList();
           break;
         default:
           this.columns = [
@@ -142,7 +142,7 @@ export default {
             { prop: 'number', label: '发运量', align: 'center', width: 120 },
             { prop: 'total', label: '发运总量', align: 'center', width: 120 }
           ];
-          this._getPageList();
+          // this._getPageList();
       }
     },
     compareDate(d1, d2) {

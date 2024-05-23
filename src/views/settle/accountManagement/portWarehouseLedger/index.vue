@@ -11,8 +11,8 @@
         <el-form-item label="结算类型：">
           <el-select v-model="searchForm.settlementType" filterable size="mini" placeholder="请选择结算类型">
             <el-option label="全部" value=""></el-option>
-            <el-option label="港口" :value="0"></el-option>
-            <el-option label="库房" :value="1"></el-option>
+            <el-option label="港口" :value="1"></el-option>
+            <el-option label="库房" :value="0"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item label="港口/库房名称：">

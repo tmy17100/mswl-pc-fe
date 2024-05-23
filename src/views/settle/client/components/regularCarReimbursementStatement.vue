@@ -1067,10 +1067,15 @@
 
     <!-- 推送 -->
     <el-dialog title="选择推送" :visible.sync="dialogFormVisiblePush">
-      <el-form :model="formPush">
+      <el-form :model="formPush" :inline="true">
         <el-form-item label="商品编号" label-width="120px">
           <el-select v-model="formPush.classbName" placeholder="请选择商品编号">
             <el-option :label="item.classaName" :value="item.classbName" v-for="(item, index) in productNumberOption" :key="index"></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item label="发票类型" label-width="120px">
+          <el-select v-model="formPush.invoiceType" placeholder="请选择发票类型">
+            <el-option :label="item.classaName" :value="item.classbName" v-for="(item, index) in invoiceTypeOption" :key="index"></el-option>
           </el-select>
         </el-form-item>
       </el-form>
@@ -1147,8 +1152,10 @@ export default {
     return {
       activeRow: null,
         productNumberOption: [],
+        invoiceTypeOption: [],
         formPush: {
           classbName: '',
+          invoiceType: '',
         },
         dialogFormVisiblePush: false,
       msg: '',
@@ -1550,11 +1557,18 @@ export default {
 
     },
     async surePush() {
-      const { status, message } = await dataPush(this.activeRow.id, this.activeRow.reconciliator, this.formPush.classbName);
-      if (status !== 0) return this.$message.warning(message);
-      this.$message.success(message);
-      await this.accountList();
-      this.dialogFormVisiblePush = false
+      let flag = true;
+      Object.keys(this.formPush).forEach((key) => {
+        if (!this.formPush[key]) flag = false;
+      });
+      if (flag) {
+        const { status, message } = await dataPush(this.activeRow.id, this.activeRow.reconciliator, this.formPush.classbName, this.formPush.invoiceType);
+        if (status !== 0) return this.$message.warning(message);
+        this.$message.success(message);
+        await this.accountList();
+        this.dialogFormVisiblePush = false
+      }
+      
     },
     editRemark(row) {
       this.$prompt('备注', '更改备注', {
@@ -2445,6 +2459,19 @@ export default {
 
       this.productNumberOption = productNumber.data.records;
 
+      let invoiceTypes = await paramCategoryPageList({
+        value: '',
+        status: '',
+        rows: 9999,
+        Page: 1,
+        classaName: '',
+        states: '',
+        paramId: 'cf503167d28740f4b69aad91eb8dfd70',
+      });
+      if (invoiceTypes.status !== 0) return this.$message.warning(invoiceTypes.message);
+      this.invoiceTypeOption = invoiceTypes.data.records;
+
+      this.formPush.invoiceType = '';
       this.formPush.classbName = '';
       this.dialogFormVisiblePush = true;
       // this.$confirm('确定要推送当前数据吗？', '提示', {

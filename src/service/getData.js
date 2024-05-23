@@ -140,7 +140,7 @@ export const stockpileRefreshSettlement = data => fetch('/platform/finance/stock
  * 委托商对账单
  */
 // 推送
-export const dataPush = (id,reconciliator, classbName) => fetch(`/platform/price/consignorLine/push?id=${id}&reconciliator=${reconciliator}&classbName=${classbName}`, {}, 'POST');
+export const dataPush = (id,reconciliator, classbName, invoiceType) => fetch(`/platform/price/consignorLine/push?id=${id}&reconciliator=${reconciliator}&classbName=${classbName}&invoiceType=${invoiceType}`, {}, 'POST');
 // 取消推送
 export const cancellation = data => fetch('/platform/price/consignorLine/cancellation', data, 'POST');
 // 对账单分页

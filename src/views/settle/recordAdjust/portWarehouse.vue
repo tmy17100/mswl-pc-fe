@@ -28,7 +28,7 @@
           <!-- <el-button size="small" type="primary" @click="recordAdjust">对账调整</el-button> -->
           <el-button size="small" type="primary" @click="newBtn">新增</el-button>
           <el-button size="small" type="primary" @click="onClickBtnDeletes">批量删除</el-button>
-<!--          <el-button size="small" type="primary" @click="onClickGenerateStatementAccount">生成对账单</el-button>-->
+          <el-button size="small" type="primary" @click="onClickGenerateStatementAccount">生成对账单</el-button>
           <!-- <el-button size="small" type="primary" @click="generateDeductionFees">生成抵扣费用</el-button> -->
         </el-form-item>
       </el-form>
