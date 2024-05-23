@@ -88,17 +88,17 @@
           <el-table-column prop='depot' label='库场' align='center' />
           <el-table-column prop='position' label='位置' align='center' />
           <el-table-column prop='enterWarehousePeople' label='入库扫码人' align='center' />
-          <el-table-column label='入库时间' align='center' width='100'>
+          <el-table-column label='入库时间' align='center' width='100' show-overflow-tooltip>
             <template slot-scope='scope'>
               {{ scope.row.enterDate |formatTime }}
             </template>
           </el-table-column>
-          <el-table-column label='出库时间' align='center' width='100'>
+          <el-table-column label='出库时间' align='center' width='100' show-overflow-tooltip>
             <template slot-scope='scope'>
               {{ scope.row.outDate |formatTime }}
             </template>
           </el-table-column>
-          <el-table-column label='核定时间' align='center' width='100'>
+          <el-table-column label='核定时间' align='center' width='100' show-overflow-tooltip>
             <template slot-scope='scope'>
               {{ scope.row.locationDate |formatTime }}
             </template>
@@ -121,8 +121,8 @@
           :total='total'
           @size-change='contractSizeChange'
           @current-change='contractCurrentChange'
-          @prev-click='contractCurrentChange'
-          @next-click='contractCurrentChange'
+          :current-page.sync="form.page"
+          :page-size="form.rows"
         />
       </div>
     </div>
@@ -176,6 +176,8 @@
           outWarehouseStartTime: '',
           outWarehouseStopTime: '',
           state: '',
+          page:1,
+          rows:10,
         },
         defaultForm: {},
         warehouseTime: [],
@@ -206,7 +208,7 @@
     filters: {
       formatTime(val) {
         if (val) {
-          return formatTime(val, 'yyyy-mm-dd');
+          return formatTime(val, 'yyyy-mm-dd hh:ii:ss');
         }
         return '';
       },
@@ -235,18 +237,19 @@
         this.tableData = data.records;
       },
       // 主页面条数
-      contractSizeChange(sizes) {
-        this.size = sizes;
+      contractSizeChange(row) {
+        this.form.rows = row;
+        this.form.page = 1;
         this.getWarehouseList();
       },
       // 主页面页数
       contractCurrentChange(page) {
-        this.page = page;
+        this.form.page = page;
         this.getWarehouseList();
       },
       // 查询
       searchBtn() {
-        this.page = 1;
+        this.form.page = 1;
         this.getWarehouseList();
       },
       resetBtn() {
