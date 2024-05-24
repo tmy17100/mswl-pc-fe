@@ -156,6 +156,7 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
   handling2 = r => require.ensure([], () => r(require('./views/financial/payment/handling.vue')), 'handling2'),
   consignorSpecialPrice = r => require.ensure([], () => r(require('./views/financial/consignorSpecialPrice/index.vue')), 'consignorSpecialPrice'),
   supplierSpecialPrice = r => require.ensure([], () => r(require('./views/financial/supplierSpecialPrice/index.vue')), 'supplierSpecialPrice'),
+  monthlyMonthlyPlannedExpenditurePriceSetting = r => require.ensure([], () => r(require('./views/financial/monthlyMonthlyPlannedExpenditurePriceSetting/MonthlyMonthlyPlannedExpenditurePriceSetting.vue')), 'monthlyMonthlyPlannedExpenditurePriceSetting'),
   commercialCarPrice = r => require.ensure([], () => r(require('./views/financial/commercialCarPrice/index')), 'commercialCarPrice'),
   reconciliationDetails = r => require.ensure([], () => r(require('./views/financial/reconciliationDetails/index')), 'reconciliationDetails'),
   mothFreightVolumeReport = r => require.ensure([], () => r(require('./views/financial/mothFreightVolumeReport/index')), 'mothFreightVolumeReport'),
@@ -208,6 +209,7 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
   consignorWarehouseNew = r => require.ensure([], () => r(require('./views/basicfile/warehouseManagement/index.vue')), 'consignorWarehouseNew'),
   portWarehouseCharges = r => require.ensure([], () => r(require('./views/warehouseManagement/port-warehouse-charges/index.vue')), 'portWarehouseCharges'),
   harborWarehouseIncomePriceSetting = r => require.ensure([], () => r(require('./views/financial/price/harbor-warehouse-income-price-setting/index.vue')), 'harborWarehouseIncomePriceSetting'),
+  monthYearPlanRevenuePriceSetting = r => require.ensure([], () => r(require('./views/financial/price/monthYearPlanRevenuePriceSetting/MonthYearPlanRevenuePriceSetting.vue')), 'monthYearPlanRevenuePriceSetting'),
   portWarehouseExpenditurePriceSetting = r => require.ensure([], () => r(require('./views/financial/price/port-warehouse-expenditure-price-setting/index.vue')), 'portWarehouseExpenditurePriceSetting'),
   clientPortWarehouseSettlement = r => require.ensure([], () => r(require('./views/settle/client-port-warehouse-settlement/index')), 'clientPortWarehouseSettlement'),
   supplierPortWarehouseSettlement = r => require.ensure([], () => r(require('./views/settle/supplier/supplier-port-warehouse-settlement/index.vue')), 'supplierPortWarehouseSettlement'),
@@ -1274,6 +1276,12 @@ export default new Router({
               'name': 'supplierSpecialPrice',
               'component': supplierSpecialPrice
             },
+            // 支出价格设置 - 年月计划价格设置
+            {
+              'path': '/financial/monthlyMonthlyPlannedExpenditurePriceSetting',
+              'name': 'monthlyMonthlyPlannedExpenditurePriceSetting',
+              'component': monthlyMonthlyPlannedExpenditurePriceSetting
+            },
             // 支出价格设置（供应商） 特殊情况价格设置
             {
               'path': '/financial/portWarehouseExpenditurePriceSetting',
@@ -1291,6 +1299,11 @@ export default new Router({
               'path': '/financial/harborWarehouseIncomePriceSetting',
               'name': 'harborWarehouseIncomePriceSetting',
               'component': harborWarehouseIncomePriceSetting
+            },
+            {
+              'path': '/financial/monthYearPlanRevenuePriceSetting',
+              'name': 'monthYearPlanRevenuePriceSetting',
+              'component': monthYearPlanRevenuePriceSetting
             },
             // 轮船结算-江运部分-商品车补价
             {
