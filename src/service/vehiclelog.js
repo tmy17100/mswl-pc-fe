@@ -629,6 +629,9 @@ export const qualityDamageRepair = (data) => fetch('/platform/vehicleMassLossInf
 // 保险信息
 export const qualityDamageInsurance = (data) => fetch('/platform/vehicleMassLossInfo/setInsuranceInfo', data, 'POST');
 
+/**
+ * 统计分析报表
+ */
 // 品牌运量统计分析列表
 export const statisticalAnalysisOfBrandTrafficList = (data) => fetch('/platform/vehicleDeployCar/deployCarCvCountByLineAndBrandPageList', data, 'GET');
 // 发运统计报表
@@ -651,3 +654,17 @@ export const forceArrive = (data) => fetch('/platform/transportChild/forceArrive
 export const deleteShipPort = (data) => fetch('/platform/shipDeployPort/deleteShipPort', data, 'POST');
 
 export const operateRecordReport = (data) => fetchNew('/vehicleDeployCar/operateRecordReport', data, 'GET');
+
+/**
+ * 变更管理
+ */
+//变更管理-查询
+export const getTableDataList = (data) => fetchNew('/change/review/list', data, 'POST');
+//变更管理-历史审核记录
+export const getHistoryReview = (id) => fetchNew(`/change/review/detail/${id}`, {}, 'GET');
+//变更管理-取消审核
+export const withdrawReview = (data) => fetchNew('/change/review/withdraw', data, 'POST');
+//变更管理-提交审核
+export const resubmitReview = (data) => fetchNew('/change/review/resubmit', data, 'POST');
+//变更管理-详情
+export const getDetail2 = (id) => fetchNew(`/change/review/detail2/${id}`, {}, 'GET');
