@@ -140,6 +140,8 @@ export default {
         createName: this.searchForm.createName,
         startTime: this.searchForm.createTime[0],
         endTime: this.searchForm.createTime[1],
+        page: this.searchForm.page,
+        rows: this.searchForm.rows,
       });
       this.tableLoading = false;
       if (res.status !== null) return this.$message.warning(res.message);
