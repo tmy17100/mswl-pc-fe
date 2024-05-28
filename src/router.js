@@ -184,6 +184,7 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
   accountStatement = r => require.ensure([], () => r(require('./views/audit/auditManagement/accountStatement.vue')), 'accountStatement'),
   statementReview = r => require.ensure([], () => r(require('./views/audit/auditManagement/statementReview.vue')), 'statementReview'),
   dataModification = r => require.ensure([], () => r(require('./views/audit/auditManagement/dataModification.vue')), 'dataModification'),
+  change = r => require.ensure([], () => r(require('./views/audit/auditManagement/change.vue')), 'change'),
   monthlyPlanReview = r => require.ensure([], () => r(require('./views/audit/vehicleAudit/monthlyPlanReview/index.vue')), 'monthlyPlanReview'),
 
 
@@ -204,6 +205,8 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
   operateRecordReport = r => require.ensure([], () => r(require('./views/vehiclelog/statisticalAnalysisReport/operateRecordReport/index.vue')), 'operateRecordReport'),
   portInformation = r => require.ensure([], () => r(require('./views/vehiclelog/statisticalAnalysisReport/portInformation/index.vue')), 'portInformation'),
   pickupTruckInformation = r => require.ensure([], () => r(require('./views/vehiclelog/statisticalAnalysisReport/pickupTruckInformation/index.vue')), 'pickupTruckInformation'),
+  changeManagement = r => require.ensure([], () => r(require('./views/vehiclelog/changeManagement/index.vue')), 'changeManagement'),
+
 
   // 库房 START
   consignorWarehouseNew = r => require.ensure([], () => r(require('./views/basicfile/warehouseManagement/index.vue')), 'consignorWarehouseNew'),
@@ -822,6 +825,12 @@ export default new Router({
               'path': '/vehicle/electronicFence',
               'name': 'electronicFence',
               'component': electronicFence
+            },
+            // 变更管理
+            {
+              'path': '/vehicle/changeManagement',
+              'name': 'changeManagement',
+              'component': changeManagement
             }
           ]
         },
@@ -1578,6 +1587,14 @@ export default new Router({
               'component': dataModification,
               'meta': {
                 'title': '数据修改审核'
+              }
+            },
+            {
+              'path': '/audit/change',
+              'name': 'change',
+              'component': change,
+              'meta': {
+                'title': '变更审核'
               }
             },
             // 财务审核-整车结算
