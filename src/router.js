@@ -94,6 +94,7 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
   type = r => require.ensure([], () => r(require('./views/contract/management/type.vue')), 'type'),
   priceReview = r => require.ensure([], () => r(require('./views/contract/management/priceReview.vue')), 'priceReview'),
   year = r => require.ensure([], () => r(require('./views/vehiclelog/planManage/year.vue')), 'year'),
+  yearMonthPlan = r => require.ensure([], () => r(require('./views/vehiclelog/yearMonthPlan/YearMonthPlan.vue')), 'yearMonthPlan'),
   forecastPlan = r => require.ensure([], () => r(require('./views/vehiclelog/planManage/forecastPlan.vue')), 'forecastPlan'),
   transportPlan = r => require.ensure([], () => r(require('./views/vehiclelog/planManage/transportPlan.vue')), 'transportPlan'),
   importPlan = r => require.ensure([], () => r(require('./views/vehiclelog/planManage/importPlan.vue')), 'importPlan'),
@@ -161,7 +162,7 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
   reconciliationDetails = r => require.ensure([], () => r(require('./views/financial/reconciliationDetails/index')), 'reconciliationDetails'),
   mothFreightVolumeReport = r => require.ensure([], () => r(require('./views/financial/mothFreightVolumeReport/index')), 'mothFreightVolumeReport'),
   riverTransportationReport = r => require.ensure([], () => r(require('./views/financial/riverTransportationReport/index')), 'riverTransportationReport'),
-  commercialCarPlan = r => require.ensure([], () => r(require('./views/financial/commercialCarPlan/index')), 'commercialCarPlan'),
+  commercialCarPlan = r => require.ensure([], () => r(require('./views/financial/commercialCarPlan/index.vue')), 'commercialCarPlan'),
   yearAndMonthReport = r => require.ensure([], () => r(require('./views/financial/yearAndMonthReport/index.vue')), 'yearAndMonthReport'),
   yearAndMonthSummary = r => require.ensure([], () => r(require('./views/financial/yearAndMonthSummary/index.vue')), 'yearAndMonthSummary'),
   dataDifferenceAnalysis = r => require.ensure([], () => r(require('./views/financial/dataDifferenceAnalysis/index.vue')), 'dataDifferenceAnalysis'),
@@ -530,11 +531,17 @@ export default new Router({
               'name': 'commercialCarPlan',
               'component': commercialCarPlan
             },
-            // 年运输计划管理
+            // 年运输计划管理 yearMonthPlan
             {
               'path': '/vehicle/year',
               'name': 'year',
               'component': year
+            },
+            // 年月计划
+            {
+              'path': '/vehicle/yearMonthPlan',
+              'name': 'yearMonthPlan',
+              'component': yearMonthPlan
             },
             // 预报计划
             {

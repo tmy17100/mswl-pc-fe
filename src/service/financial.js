@@ -399,3 +399,13 @@ export const sureSubmitReconciliation = data => fetch(`/platform/customer/adjust
 export const cancelSubmitReconciliation = data => fetch(`/platform/customer/adjust/cancel/${data.id}`, {}, 'POST');
 
 export const generate = data => fetchNew(`/customer/adjust/generate/${data.ids}`, data, 'POST');
+
+export const planSupplierAdd = data => fetchNew('/price/planSupplier/add', data, 'POST');
+
+export const planSupplierPageList = data => fetchNew('/price/planSupplier/pageList', data, 'POST');
+
+export const planSupplierUpdate = data => fetchNew('/price/planSupplier/update', data, 'POST');
+
+export const planSupplierDelete = data => fetchNew(`/price/planSupplier/delete/${data.ids}`, data, 'POST');
+
+export const planSupplierDetail = data => fetchNew(`/price/planSupplier/detail/${data.id}`, data, 'GET');

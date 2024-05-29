@@ -13,6 +13,9 @@
             <span>计划管理</span>
           </template>
           <!--          v-has="'pc_year_plan_manage'"-->
+          <el-menu-item-group v-has="''">
+            <el-menu-item index='/vehicle/yearMonthPlan'>年月计划</el-menu-item>
+          </el-menu-item-group>
           <el-menu-item-group v-has="'pc_ship_settlement_river_plan'">
             <el-menu-item index='/vehicle/commercialCarPlan'>商品车计划</el-menu-item>
           </el-menu-item-group>

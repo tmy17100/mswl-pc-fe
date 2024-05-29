@@ -651,3 +651,5 @@ export const forceArrive = (data) => fetch('/platform/transportChild/forceArrive
 export const deleteShipPort = (data) => fetch('/platform/shipDeployPort/deleteShipPort', data, 'POST');
 
 export const operateRecordReport = (data) => fetchNew('/vehicleDeployCar/operateRecordReport', data, 'GET');
+
+export const yearMonthPlanAddAll = (data) => fetchNew('/yearMonthPlan/all/addAll', data, 'POST');
