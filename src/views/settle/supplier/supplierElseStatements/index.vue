@@ -131,9 +131,7 @@
             <el-button v-if="scope.row.isHongchong != 1 && scope.row.status === 2" size="mini" type="primary" @click="fillInInvoice(scope.row.id, scope.row.reconciliator, scope.row)" class="btnTopBottom10">填写发票 </el-button>
             <el-button v-if="scope.row.isHongchong != 1 && scope.row.status === 3" size="mini" type="primary" @click="invoiceClick(scope.row.id, scope.row.reconciliator)" class="btnTopBottom10">寄送发票 </el-button>
             <el-button v-if="scope.row.isHongchong != 1 && scope.row.status === 5" v-has="'pc_reckoning_supplier_depository_settlement'" size="mini" type="primary" @click="invoiceReceived(scope.row)" class="btnTopBottom10">确认收票 </el-button>
-            <!--            <el-button v-if=' scope.row.status >= 2 ' size='mini' type='primary'-->
-            <!--                       @click='dataPush(scope.row.id,scope.row.reconciliator) '>推送-->
-            <!--            </el-button>-->
+            <el-button v-if=' scope.row.isSend != 1 ' size='mini' type='primary' @click='dataPush(scope.row.id,scope.row.reconciliator) '>推送</el-button>
             <!--            <el-button v-if=' scope.row.isSend === 1 ' size='mini' type='primary'-->
             <!--                       @click='cancelPush(scope.row.id) '>取消推送-->
             <!--            </el-button>-->

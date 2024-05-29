@@ -223,6 +223,15 @@
             <el-menu-item index='/vehicle/electronicFence'>电子围栏管理模块</el-menu-item>
           </el-menu-item-group>
         </el-submenu>
+        <el-submenu index='/vehicle/change' >
+          <template slot='title' >
+            <i class='el-icon-edit' style='color:#335483' />
+            <span>变更管理</span>
+          </template>
+          <el-menu-item-group >
+            <el-menu-item index='/vehicle/changeManagement'>变更管理</el-menu-item>
+          </el-menu-item-group>
+        </el-submenu>
       </el-menu>
     </div>
     <div class='content2' :style="`width:${isHidden ? '100%' : 'calc(100% - 221px)'}`"

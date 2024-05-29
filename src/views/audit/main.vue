@@ -68,6 +68,9 @@
           <el-menu-item-group v-has='"pc_auditor_child_update"'>
             <el-menu-item index='/audit/dataModification'>数据修改审核</el-menu-item>
           </el-menu-item-group>
+          <el-menu-item-group>
+            <el-menu-item index='/audit/change'>变更审核</el-menu-item>
+          </el-menu-item-group>
         </el-submenu>
         <el-submenu index='/audit/financialAudit' v-has="'pc_auditor_manage'">
           <template slot='title' v-has="'pc_auditor_settlement'">
