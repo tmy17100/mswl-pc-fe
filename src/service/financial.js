@@ -399,6 +399,24 @@ export const sureSubmitReconciliation = data => fetch(`/platform/customer/adjust
 export const cancelSubmitReconciliation = data => fetch(`/platform/customer/adjust/cancel/${data.id}`, {}, 'POST');
 
 export const generate = data => fetchNew(`/customer/adjust/generate/${data.ids}`, data, 'POST');
+/**
+ * 年月计划收入价格设置
+ *
+ */
+//查询
+export const planConsignorPageList = data => fetchNew('/price/planConsignor/pageList', data, 'POST');
+//新增
+export const planConsignorAdd = data => fetchNew('/price/planConsignor/add', data, 'POST');
+//修改
+export const planConsignorUpdate= data => fetchNew('/price/planConsignor/update', data, 'POST');
+//删除
+export const planConsignorDelete= data => fetchNew(`/price/planConsignor/delete/${data.ids}`, data, 'POST');
+//详情
+export const planConsignorDetail= data => fetchNew(`/price/planConsignor/detail/${data.id}`, data, 'GET');
+/**
+ * 年月计划支出价格设置
+ *
+ */
 
 export const planSupplierAdd = data => fetchNew('/price/planSupplier/add', data, 'POST');
 

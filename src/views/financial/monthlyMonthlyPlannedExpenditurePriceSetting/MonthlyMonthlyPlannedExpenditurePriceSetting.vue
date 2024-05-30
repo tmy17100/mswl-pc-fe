@@ -467,7 +467,7 @@
           this.$message({
             type: 'info',
             message: '已取消删除'
-          });          
+          });
         });
       },
       onClickDeletes() {
@@ -487,10 +487,12 @@
           this.$message({
             type: 'info',
             message: '已取消删除'
-          });          
+          });
         });
       },
-      download() {},
+      download() {
+        window.location.href = '/file/年月计划支出价格设置导入模板.xlsx';
+      },
       exportData() {
         window.exportExcelAllFunc({
           type: 'post',
@@ -538,7 +540,7 @@
             endDate: this.editData.endDate,
           });
         }
-        
+
         if (res.status !== 0) return this.$message.error(res.message);
         this.$message.success(res.message);
         this.searchBtn();
