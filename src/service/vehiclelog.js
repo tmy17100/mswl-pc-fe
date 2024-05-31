@@ -657,6 +657,18 @@ export const operateRecordReport = (data) => fetchNew('/vehicleDeployCar/operate
 
 export const yearMonthPlanAddAll = (data) => fetchNew('/yearMonthPlan/all/addAll', data, 'POST');
 
+export const yearMonthPlanList = (data) => fetchNew('/yearMonthPlan/all/list', data, 'GET');
+
+export const yearMonthPlanAllLockingAll = (data) => fetchNew('/yearMonthPlan/all/lockingAll', data, 'GET');
+
+export const yearMonthPlanAllDeleteAll = (data) => fetchNew('/yearMonthPlan/all/deleteAll', data, 'GET');
+
+export const yearMonthPlanUpdateAll = (data) => fetchNew('/yearMonthPlan/all/updateAll', data, 'POST');
+
+export const getMapCustomer = (data) => fetchNew('/yearMonthPlanWaterway/all/getMapCustomer', data, 'POST');
+
+export const getMapBrands = (data) => fetchNew('/yearMonthPlanWaterway/all/getMapBrands', data, 'POST');
+
 /**
  * 变更管理
  */

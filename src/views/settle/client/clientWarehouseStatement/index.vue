@@ -171,7 +171,7 @@
 <script>
   import ClientWarehouseStatementInfo from './components/info.vue';
   import SubmitReview from './components/submitReview';
-  import { accountDelete, accountList, cancelApplyFor, changeTitle, accountDetail, cancellation, dataPush, remarkSubmit, hongChong } from '@/service/getData';
+  import { accountDelete, accountList, cancelApplyFor, changeTitle, accountDetail, cancellation, dataPush, remarkSubmit, hongChong, repeal } from '@/service/getData';
   import { formatDateTime, getSessionStore } from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
   import clientWarehouseReimbursementStatement from '@/views/settle/client/clientWarehouseStatement/components/clientWarehouseReimbursementStatement.vue';

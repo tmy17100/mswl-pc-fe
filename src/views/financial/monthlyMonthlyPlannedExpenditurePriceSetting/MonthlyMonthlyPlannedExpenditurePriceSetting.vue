@@ -26,7 +26,7 @@
         <el-input v-model="queryCriteria.brandName" size="mini" style="width: 150px" placeholder="请输入品牌" />
       </div>
       <div class="navBtn">
-        <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
+        <el-button size="small" class="searchBtn" @click="searchBtni">查询</el-button>
         <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>
         <el-button size="small" type="primary" @click="addBtn">新增</el-button>
         <el-button size="small" type="danger" @click="onClickDeletes">批量删除</el-button>
@@ -391,6 +391,10 @@
           }
         }
       },
+      searchBtni() {
+        this.page = 1;
+        this.searchBtn();
+      },
       async searchBtn() {
         this.tableLoad = true;
         const { data, message, status } = await planSupplierPageList({
@@ -400,7 +404,7 @@
         });
         if (status !== 0) return this.$message.error(message);
         this.total = data.total;
-        console.log(data);
+        // console.log(data);
         this.TableDatas = data.records;
         this.tableLoad = false;
       },
@@ -461,7 +465,6 @@
           if (status !== 0) return this.$message.error(message);
           this.$message.success(message);
           this.page = 1;
-          this.rows = 10;
           this.searchBtn();
         }).catch(() => {
           this.$message({
@@ -481,7 +484,6 @@
           if (status !== 0) return this.$message.error(message);
           this.$message.success(message);
           this.page = 1;
-          this.rows = 10;
           this.searchBtn();
         }).catch(() => {
           this.$message({
@@ -500,6 +502,7 @@
       },
       contractSizeChange(sizes) {
         this.rows = sizes;
+        this.page = 1;
         this.searchBtn();
       },
       contractCurrentChange(page) {

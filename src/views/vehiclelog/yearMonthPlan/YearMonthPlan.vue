@@ -1,6 +1,6 @@
 <template>
   <div class="mainContainer" v-loading='mainLoading'>
-    <div class="nav">
+    <div class="nav" v-if="pageType == 0">
       <div class="navContainer" style="width: 240px">
         <p>运输方式：</p>
         <el-select v-model="queryCriteria.transportType" size="mini" filterable style="width: 150px" placeholder="请选择运输方式">
@@ -30,14 +30,14 @@
         </el-select>
       </div>
       <div class="navBtn">
-        <el-button size="small" class="searchBtn" @click="onSearchBtn">查询</el-button>
+        <el-button size="small" class="searchBtn" @click="onSearchBtni">查询</el-button>
         <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>
         <el-button size="small" type="primary" @click="addBtn">新增</el-button>
         <el-button size="small" type="danger" @click="onClickDeletes">批量删除</el-button>
         <el-button size="small" class="searchBtn" @click="setLockingBtn">锁定/解锁</el-button>
       </div>
     </div>
-    <div class="content">
+    <div class="content" v-if="pageType == 0">
       <div class="tableContainer">
         <el-table
           ref="tableRef"
@@ -57,21 +57,33 @@
           :row-style="rowStyle">
           <el-table-column type="selection" align="center" width="55" :reserve-selection="true"></el-table-column>
           <el-table-column label="序号" align="center" type="index" width="50px" />
-          <el-table-column label="运输方式" prop="transportType" width="150px" align="center"></el-table-column>
-          <el-table-column label="计划类型" prop="planType" width="150px" align="center"></el-table-column>
-          <el-table-column label="年/月" prop="yearMonth" width="150px" align="center"></el-table-column>
+          <el-table-column label="运输方式" prop="transportType" width="150px" align="center">
+            <template slot-scope="scope">
+              {{ scope.row.transportType == 1?'水路/水陆联运':'公路' }}
+            </template>
+          </el-table-column>
+          <el-table-column label="计划类型" prop="planType" width="150px" align="center">
+            <template slot-scope="scope">
+              {{ scope.row.planType == 1?'年度计划':'月度计划' }}
+            </template>
+          </el-table-column>
+          <el-table-column label="年/月" prop="yearMonths" width="150px" align="center"></el-table-column>
           <el-table-column label="标题" prop="title" width="150px" align="center"></el-table-column>
-          <el-table-column label="锁定状态" prop="lockedState" width="150px" align="center"></el-table-column>
+          <el-table-column label="锁定状态" prop="lockedState" width="150px" align="center">
+            <template slot-scope="scope">
+              {{ scope.row.lockedState == 1?'已锁定':'未锁定' }}
+            </template>
+          </el-table-column>
           <el-table-column label="创建人" prop="creator" width="150px" align="center"></el-table-column>
           <el-table-column label="创建时间" prop="createTime" width="150px" align="center"></el-table-column>
           <el-table-column label="操作" min-width="260" align="center">
             <template slot-scope="scope">
               <div>
-                <el-button size="mini" class="searchBtn" type="primary" @click="detailClick(scope.row)">详情</el-button>
-                <el-button size="mini" class="yellow-bg" type="primary" @click="changeClick(scope.row)">修改</el-button>
-                <el-button size="mini" type="danger" @click="deleteClick(scope.row.id)">删除</el-button>
-                <el-button size="small" type="primary" @click="onClickLocking(scope.row)">锁定</el-button>
-                <el-button size="small" type="primary" @click="onClickUnlock(scope.row)">解锁</el-button>
+                <el-button size="mini" class="searchBtn" type="primary" @click="detailClick(scope.row)" style="margin-bottom: 10px;">详情</el-button>
+                <el-button v-if="scope.row.lockedState == 0" size="mini" class="yellow-bg" type="primary" @click="changeClick(scope.row)">修改</el-button>
+                <el-button v-if="scope.row.lockedState == 0" size="mini" type="danger" @click="deleteClick(scope.row.id)">删除</el-button>
+                <el-button v-if="scope.row.lockedState == 0" size="small" type="primary" @click="onClickLocking(scope.row)">锁定</el-button>
+                <el-button v-if="scope.row.lockedState == 1" size="small" type="primary" @click="onClickUnlock(scope.row)">解锁</el-button>
               </div>
             </template>
           </el-table-column>
@@ -82,14 +94,16 @@
         <el-pagination background :page-sizes="[10, 20, 30, 40]" layout="sizes,prev, pager, next,jumper" :total="total" @size-change="contractSizeChange" @current-change="contractCurrentChange" @prev-click="contractCurrentChange" @next-click="contractCurrentChange" />
       </div>
     </div>
+    <WaterwayOrIntermodalTransportation v-if="pageType == 1" />
+    <highway v-if="pageType == 2" />
     <!-- 新增 -->
-    <el-dialog title="新增" :visible.sync="addDialogVisible" width="550px" center @close="dialogClose" :close-on-click-modal="false">
+    <el-dialog :title="addTitle" :visible.sync="addDialogVisible" width="550px" center @close="dialogClose" :close-on-click-modal="false">
       <div class="depart">
         <el-form :model="addData" :rules="addRules" ref="addRuleForm" label-position="left">
           <el-form-item label="运输方式：" prop="transportType" style="margin-left: 100px;">
             <el-radio-group v-model="addData.transportType">
-              <el-radio label="1">水路/水陆联运</el-radio>
-              <el-radio label="2">公路</el-radio>
+              <el-radio :label="1">水路/水陆联运</el-radio>
+              <el-radio :label="2">公路</el-radio>
             </el-radio-group>
           </el-form-item>
           <div style="display: flex; align-items: center; margin-left: 100px;">
@@ -97,8 +111,8 @@
               <el-radio-button label="1">年</el-radio-button>
               <el-radio-button label="2">月</el-radio-button>
             </el-radio-group>
-            <el-form-item :label="addData.planType==1?'年：':'月：'" prop="yearMonth" label-width="40px">
-              <el-input v-model="addData.yearMonth" size="mini" :placeholder="addData.planType==1?'请选择年':'请选择月'" style="width: 160px" />
+            <el-form-item :label="addData.planType==1?'年：':'月：'" prop="yearMonths" label-width="40px">
+              <el-input v-model="addData.yearMonths" size="mini" :placeholder="addData.planType==1?'请选择年':'请选择月'" style="width: 160px" />
             </el-form-item>
           </div>
           
@@ -116,10 +130,16 @@
 </template>
 
 <script>
-  import { yearMonthPlanAddAll } from '@/service/vehiclelog';
+  import WaterwayOrIntermodalTransportation from './components/WaterwayOrIntermodalTransportation.vue';
+  import highway from './components/highway.vue';
+
+  import { yearMonthPlanAddAll, yearMonthPlanList, yearMonthPlanAllLockingAll, yearMonthPlanAllDeleteAll, yearMonthPlanUpdateAll } from '@/service/vehiclelog';
+
   export default {
+    components: { WaterwayOrIntermodalTransportation, highway },
     data() {
       return {
+        pageType: 0, // 0主页面 - 1水路/水陆联运 - 2公路
         mainLoading: false,
         queryCriteria: {
           transportType: '', // 运输方式
@@ -132,65 +152,175 @@
         tableLoad: false,
         tableDatas: [], // 表格数据
         checkTableData: [],
+        page: 1,
+        rows: 10,
         total: 0,
         addDialogVisible: false,
+        addTitle: '',
         addData: {
+          id: '',
           transportType: '',
           planType: '1',
-          yearMonth: '',
+          yearMonths: '',
           title: '',
         },
         addRules: {},
         transportTypeOption: [
           { label: '全部', value: '' },
-          { label: '水路/水陆联运', value: '1' },
-          { label: '公路', value: '2' },
+          { label: '水路/水陆联运', value: 1 },
+          { label: '公路', value: 2 },
         ],
         planTypeOption: [
           { label: '全部', value: '' },
-          { label: '年度计划', value: '1' },
-          { label: '月度计划', value: '2' },
+          { label: '年度计划', value: 1 },
+          { label: '月度计划', value: 2 },
         ],
         lockedStateOption: [
           { label: '全部', value: '' },
-          { label: '已锁定', value: '0' },
-          { label: '未锁定', value: '1' },
+          { label: '已锁定', value: 1 },
+          { label: '未锁定', value: 0 },
         ],
       }
     },
     methods: {
-      onSearchBtn() {},
+      onSearchBtni() {
+        this.page = 1;
+        this.onSearchBtn();
+      },
+      async onSearchBtn() {
+        this.tableLoad = true;
+        const {status, message, data} = await yearMonthPlanList({
+          ...this.queryCriteria,
+          page: this.page,
+          rows: this.rows,
+        });
+        if (status !== 0) return this.$message.error(message);
+        this.total = data.total;
+        this.tableDatas = data.records;
+        this.tableLoad = false;
+      },
       resetBtn() {},
       addBtn() {
         this.addData = {
+          id: '',
           transportType: '',
           planType: '1',
-          yearMonth: '',
+          yearMonths: '',
           title: '',
         };
+        this.addTitle = '新增';
         this.addDialogVisible = true;
       },
-      onClickDeletes() {},
-      setLockingBtn() {},
-      selectionChange() {},
-      contractSizeChange() {},
-      contractCurrentChange() {},
+      onClickDeletes() {
+        this.$confirm('此操作将永久删除选中数据, 是否继续?', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(async () => {
+          const {status, message} = await yearMonthPlanAllDeleteAll({ids: this.checkTableData.map(item => item.id).join(',')})
+          if (status !== 0) return this.$message.error(message);
+          this.$message.success(message);
+          this.page = 1;
+          this.onSearchBtn();
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消删除'
+          });          
+        });
+      },
+      async setLockingBtn() {
+        if (this.checkTableData.length > 0) {
+          const {status, message} = await yearMonthPlanAllLockingAll({ids: this.checkTableData.map(item => item.id).join(','), type: this.getLockedStatei(this.checkTableData[0]['lockedState'])});
+          if (status !== 0) return this.$message.error(message);
+          this.$message.success(message);
+          this.onSearchBtn();
+        } else {
+          this.$message.error("请至少选择一条数据！");
+        }
+        
+      },
+      getLockedStatei(type) {
+        if (type == 1) {
+          return 0;
+        } else {
+          return 1;
+        }
+      },
+      selectionChange(rows) {
+        this.checkTableData = rows;
+      },
+      contractSizeChange(sizes) {
+        this.rows = sizes;
+        this.page = 1;
+        this.onSearchBtn();
+      },
+      contractCurrentChange(page) {
+        this.page = page;
+        this.onSearchBtn();
+      },
 
-      detailClick() {},
-      changeClick() {},
-      deleteClick() {},
-      onClickLocking() {},
-      onClickUnlock() {},
-
-      async onAddSure() {
-        // console.log(this.addData);
-        const { status, message } = await yearMonthPlanAddAll(this.addData);
+      detailClick(row) {
+        // if (row.transportType == 1)
+        this.pageType = row.transportType;
+      },
+      changeClick(row) {
+        this.addData = row;
+        this.addTitle = '修改';
+        this.addDialogVisible = true;
+      },
+      deleteClick(id) {
+        this.$confirm('此操作将永久删除该数据, 是否继续?', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(async () => {
+          const {status, message} = await yearMonthPlanAllDeleteAll({ids: id})
+          if (status !== 0) return this.$message.error(message);
+          this.$message.success(message);
+          this.page = 1;
+          this.onSearchBtn();
+        }).catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消删除'
+          });          
+        });
+      },
+      async onClickLocking(row) {
+        const {status, message} = await yearMonthPlanAllLockingAll({ids: row.id, type: 1});
         if (status !== 0) return this.$message.error(message);
         this.$message.success(message);
+        this.onSearchBtn();
+      },
+      async onClickUnlock(row) {
+        const {status, message} = await yearMonthPlanAllLockingAll({ids: row.id, type: 0});
+        if (status !== 0) return this.$message.error(message);
+        this.$message.success(message);
+        this.onSearchBtn();
+      },
+
+      async onAddSure() {
+        let statusi, messagei;
+        if (this.addTitle == '新增') {
+          const { status, message } = await yearMonthPlanAddAll(this.addData);
+          statusi = status;
+          messagei = message;
+        } else {
+          const { status, message } = await yearMonthPlanUpdateAll(this.addData);
+          statusi = status;
+          messagei = message;
+        }
+        // const { status, message } = await yearMonthPlanAddAll(this.addData);
+        if (statusi !== 0) return this.$message.error(messagei);
+        this.$message.success(messagei);
+        this.page = 1;
+        this.onSearchBtn();
+        this.addDialogVisible = false;
       },
       dialogClose() {},
       handleChangeYearMonth(event) {
-        this.addData.yearMonth = '';
+        this.addData.yearMonths = '';
       },
 
       rowStyle({ row }) {
