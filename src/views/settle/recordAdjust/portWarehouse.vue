@@ -30,6 +30,9 @@
           <el-button size="small" type="primary" @click="onClickBtnDeletes">批量删除</el-button>
           <el-button size="small" type="primary" @click="onClickGenerateStatementAccount">生成对账单</el-button>
           <!-- <el-button size="small" type="primary" @click="generateDeductionFees">生成抵扣费用</el-button> -->
+          <batch-import :uploadUrl="'/customer/adjust/imports'" :uploadText="'抵扣费用批量导入'" :is-button="true"
+                        :button-size="'small'" @importSuccess='searchBtn' @triggerLoading='importLoading = !importLoading'
+                        style="margin: -40px 0 20px 385px"/>
         </el-form-item>
       </el-form>
     </div>
