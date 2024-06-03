@@ -72,6 +72,11 @@
                       <el-date-picker v-model="modifyData.endDate" style="width: 100%" size="small" type="datetime" placeholder="选择结束时间" value-format="yyyy-MM-dd HH:mm:ss" @change="timeChange" default-time="23:59:59"> </el-date-picker>
                     </el-form-item>
                   </el-col>
+                  <el-col :span="12">
+                    <el-form-item label="备注：">
+                      <el-input style="width: 510px" v-model="modifyData.remake" placeholder="请输入备注"  autocomplete="off" type="textarea" size="mini" />
+                    </el-form-item>
+                  </el-col>
                 </el-row>
               </div-border>
             </div>
@@ -127,7 +132,8 @@ export default {
         endAddressName: '', // 目的地
         brandName: '', // 品牌
         priceType: '',
-        price: ''
+        price: '',
+        remake: ''
       },
       brandNameOption: [],
       priceTypeOption:[],
@@ -239,6 +245,7 @@ export default {
               price: this.modifyData.price,
               startDate: this.modifyData.startDate,
               endDate: this.modifyData.endDate,
+              remake: this.modifyData.remake,
             })
           }else {
             res = await planConsignorUpdate({
@@ -253,6 +260,7 @@ export default {
               price: this.modifyData.price,
               startDate: this.modifyData.startDate,
               endDate: this.modifyData.endDate,
+              remake: this.modifyData.remake
             })
           }
           this.loading = false
@@ -273,7 +281,8 @@ export default {
         endAddressName: '', // 目的地
         brandName: '', // 品牌
         priceType: '',
-        price: ''
+        price: '',
+        remake: ''
       };
       this.$refs.ruleForm.resetFields();
       this.addDialogVisible = false

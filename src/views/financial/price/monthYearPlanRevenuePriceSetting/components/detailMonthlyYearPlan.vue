@@ -61,6 +61,11 @@
                   <span>{{ detailData.endDate }}</span>
                 </el-form-item>
               </el-col>
+              <el-col :span="24">
+                <el-form-item label="备注:">
+                  <span>{{ detailData.remake }}</span>
+                </el-form-item>
+              </el-col>
             </el-row>
           </el-form>
         </div>

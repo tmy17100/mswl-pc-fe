@@ -120,6 +120,10 @@
               <span class="span1">类型：</span>
               <span>{{ getmsType(detailData.msType) }}</span>
             </div>
+            <div class="baseInfoContentItem" v-if="detailData.transportType === 2">
+              <span class="span1">供应商：</span>
+              <span>{{ detailData.supplierName }}</span>
+            </div>
           </div>
         </div>
         <div class="baseInfo">
@@ -150,6 +154,10 @@
                 <span>{{ detailData.endDate }}</span>
               </div>
             </div>
+            <div class="baseInfoContentItem">
+              <span class="span1">备注：</span>
+              <span>{{ detailData.remake }}</span>
+            </div>
           </div>
         </div>
         <div class="operation">
@@ -179,8 +187,8 @@
           <div-border label="基础信息" divStyle="margin-top: 10px">
             <el-row>
               <el-col>
-                <el-form-item label="运输方式：" prop="transportType" style="margin-top: 10px">
-                  <el-radio-group v-model="editData.transportType">
+                <el-form-item label="运输方式：" prop="transportType"  style="margin-top: 10px">
+                  <el-radio-group v-model="editData.transportType" @change="supplierName(editData.transportType)">
                     <el-radio :label="1">公路</el-radio>
                     <el-radio :label="2">水路</el-radio>
                   </el-radio-group>
@@ -195,6 +203,12 @@
                     <el-radio :label="1">民生</el-radio>
                     <el-radio :label="2">非民生</el-radio>
                   </el-radio-group>
+                </el-form-item>
+                <el-form-item label="供应商：" prop="supplierName" v-if="editData.transportType === 2">
+                  <el-select v-model="editData.supplierName" style="width: 100%" filterable size="small" value-key="id" placeholder="请选择供应商">
+                    <el-option v-for='item in supplierOption' :key='item.id' :label='item.name'
+                               :value='item' ></el-option>
+                  </el-select>
                 </el-form-item>
               </el-col>
             </el-row>
@@ -226,6 +240,11 @@
                   <el-date-picker v-model="editData.endDate" size="mini" type="datetime" style="width: 100%" value-format="yyyy-MM-dd HH:mm:ss" default-time="23:59:59" placeholder="选择结束时间" />
                 </el-form-item>
               </el-col>
+              <el-col :span="12">
+                <el-form-item label="备注：">
+                  <el-input style="width: 450px" v-model="editData.remake" placeholder="请输入备注"  autocomplete="off" type="textarea" size="mini" />
+                </el-form-item>
+              </el-col>
             </el-row>
           </div-border>
           <div class="btnContainer">
@@ -241,10 +260,18 @@
 <script>
   import BatchImport from '@/components/batchImport';
   import divBorder from '@/components/divBorder';
-  import { paramCategoryPageList } from '@/service/basicfile';
+  import {getHighwayParam, paramCategoryPageList} from '@/service/basicfile';
   import { getModelList } from '@/service/vehiclelog';
-  import { planSupplierAdd, planSupplierPageList, planSupplierUpdate, planSupplierDelete, planSupplierDetail } from '@/service/financial';
+  import {
+    planSupplierAdd,
+    planSupplierPageList,
+    planSupplierUpdate,
+    planSupplierDelete,
+    planSupplierDetail,
+    highwayLineSelectWaterSupplier
+  } from '@/service/financial';
   import { formatDateTime } from '@/config/mUtils';
+  import {getSupplier} from "@/service/warehouse";
   export default {
     components: { BatchImport, divBorder },
     data() {
@@ -278,16 +305,19 @@
         total: 0,
         editDialogTitle: '',
         editDialogVisible: false,
+        supplierOption: [],
         editData: {
           transportType: '', // 运输方式
           startAddressName: '',  // 起始地
           endAddressName: '',  //目的地
           msType: '', // 类型
+          supplierName: '',//供应商
           priceType: '', // 费用类型
           brandName: [], // 品牌
           price: '', // 单价
           startDate: '', // 开始时间
           endDate: '', // 结束时间
+          remake: '' // 备注
         },
         editRules: {
           transportType: [
@@ -308,6 +338,13 @@
             {
               required: true,
               message: '请输入目的地',
+              trigger: 'change',
+            },
+          ],
+          supplierName: [
+            {
+              required: true,
+              message: '请选择供应商',
               trigger: 'change',
             },
           ],
@@ -417,6 +454,15 @@
           brandName: '', // 品牌
         }
       },
+      async supplierName(type) {
+        if (type == 1) {
+          const res = await getHighwayParam('');
+          this.supplierOption = res.data;
+        } else if (type == 2) {
+          const res = await highwayLineSelectWaterSupplier('');
+          this.supplierOption = res.data;
+        }
+      },
       async addBtn() {
         this.editDialogTitle = '新增';
         this.editData = {};
@@ -441,6 +487,7 @@
         };
         this.editData['brandName'] = row.brandName.split('/')
         this.editData['priceType'] = String(this.editData['priceType']);
+        await this.supplierName(row.transportType)
         const {status, message, data} = await paramCategoryPageList({
           value: '',
           status: '',
@@ -523,11 +570,14 @@
             transportType: this.editData.transportType,
             startAddressName: this.editData.startAddressName,
             endAddressName: this.editData.endAddressName,
+            supplierId:  this.editData.transportType === 2 ? this.editData.supplierName.id : '' ,
+            supplierName: this.editData.transportType === 2 ? this.editData.supplierName.name : '',
             brandName: this.editData.brandName.map(item=>item).join('/'),
             priceType: this.editData.priceType,
             price: this.editData.price,
             startDate: this.editData.startDate,
             endDate: this.editData.endDate,
+            remake: this.editData.remake,
           });
         } else {
           res = await planSupplierUpdate({
@@ -536,11 +586,14 @@
             transportType: this.editData.transportType,
             startAddressName: this.editData.startAddressName,
             endAddressName: this.editData.endAddressName,
+            supplierId: this.editData.supplierName.id,
+            supplierName: this.editData.supplierName.name,
             brandName: this.editData.brandName.map(item=>item).join('/'),
             priceType: this.editData.priceType,
             price: this.editData.price,
             startDate: this.editData.startDate,
             endDate: this.editData.endDate,
+            remake: this.editData.remake,
           });
         }
 
