@@ -75,10 +75,10 @@
           <el-table-column label='原车架号' prop='frameNumberY' align='center' width='180' />
           <el-table-column label='变更路段' prop='changeLine' align='center' width='140' show-overflow-tooltip/>
           <el-table-column label='原变更路段' prop='changeLineY' align='center' width='140' show-overflow-tooltip/>
-          <el-table-column label='运输方式(车或船舶)' prop='type' align='center' width='140'
-                           :formatter="typeFormat"/>
-          <el-table-column label='原运输方式(车或船舶)' prop='typeY' align='center' width='150'
-                           :formatter="typeFormat"/>
+<!--          <el-table-column label='运输方式(车或船舶)' prop='type' align='center' width='140'-->
+<!--                           :formatter="typeFormat"/>-->
+<!--          <el-table-column label='原运输方式(车或船舶)' prop='typeY' align='center' width='150'-->
+<!--                           :formatter="typeFormat"/>-->
           <el-table-column label='装车时间' prop='loadingDate' align='center' width='120' show-overflow-tooltip/>
           <el-table-column label='原装车时间' prop='loadingDateY' align='center' width='120' show-overflow-tooltip/>
           <el-table-column label='交车时间' prop='deliveryDate' align='center' width='120' show-overflow-tooltip/>

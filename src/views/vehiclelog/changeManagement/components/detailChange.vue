@@ -75,8 +75,8 @@
           <el-table-column label='运单号' prop='billNumberY' align='center' width='140' />
           <el-table-column label='车架号' prop='frameNumberY' align='center' width='180' />
           <el-table-column label='变更路段' prop='changeLine' align='center' width='140'/>
-          <el-table-column label='运输方式(车或船舶)' prop='type' align='center' width='120'
-                           :formatter="typeFormat"/>
+<!--          <el-table-column label='运输方式(车或船舶)' prop='type' align='center' width='120'-->
+<!--                           :formatter="typeFormat"/>-->
           <el-table-column label='装车时间' prop='loadingDate' align='center' width='120' show-overflow-tooltip/>
           <el-table-column label='交车时间' prop='deliveryDate' align='center' width='120' show-overflow-tooltip/>
           <el-table-column label='供应商类型' prop='supplierType' align='center' width='120'/>
