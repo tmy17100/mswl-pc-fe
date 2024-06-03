@@ -58,6 +58,10 @@ export default {
       type: Number,
       default: 0,
     },
+    params: {
+      type: Object,
+      default: '',
+    },
   },
   data() {
     return {
@@ -101,8 +105,9 @@ export default {
       // console.log(file)
       if (file.name.split('.')[1] === 'xls' || file.name.split('.')[1] === 'xlsx') {
         this.$emit('triggerLoading');
-        this.uploadData.mFile = file.name;
-        if (this.type) this.uploadData.type = this.type;
+        if (this.params) this.uploadData = this.params;
+        this.uploadData['mFile'] = file.name;
+        if (this.type) this.uploadData['type'] = this.type;
       } else {
         this.$message.error('请选择excel文件导入！！！');
         return false;

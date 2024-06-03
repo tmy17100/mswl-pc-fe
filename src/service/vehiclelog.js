@@ -669,6 +669,18 @@ export const getMapCustomer = (data) => fetchNew('/yearMonthPlanWaterway/all/get
 
 export const getMapBrands = (data) => fetchNew('/yearMonthPlanWaterway/all/getMapBrands', data, 'POST');
 
+export const getMapPort = (data) => fetchNew('/yearMonthPlanWaterway/all/getMap', data, 'POST');
+
+export const yearMonthPlanWaterwayAddAll = (data) => fetchNew('/yearMonthPlanWaterway/all/addAll', data, 'POST');
+
+export const yearMonthPlanWaterwayAddList = (data) => fetchNew('/yearMonthPlanWaterway/all/list', data, 'POST');
+
+export const yearMonthPlanWaterwayAddUpdateAll = (data) => fetchNew('/yearMonthPlanWaterway/all/updateAll', data, 'POST');
+
+export const yearMonthPlanWaterwayAddDeleteAll = (data) => fetchNew('/yearMonthPlanWaterway/all/deleteAll', data, 'GET');
+
+export const yearMonthPlanWaterwayGetMapWater = (data) => fetchNew('/yearMonthPlanWaterway/all/getMapWater', data, 'POST');
+
 /**
  * 变更管理
  */

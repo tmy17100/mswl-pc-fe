@@ -94,7 +94,7 @@
         <el-pagination background :page-sizes="[10, 20, 30, 40]" layout="sizes,prev, pager, next,jumper" :total="total" @size-change="contractSizeChange" @current-change="contractCurrentChange" @prev-click="contractCurrentChange" @next-click="contractCurrentChange" />
       </div>
     </div>
-    <WaterwayOrIntermodalTransportation v-if="pageType == 1" />
+    <WaterwayOrIntermodalTransportation v-if="pageType == 1" :planId="planId" @setPageType = "setPageType" />
     <highway v-if="pageType == 2" />
     <!-- 新增 -->
     <el-dialog :title="addTitle" :visible.sync="addDialogVisible" width="550px" center @close="dialogClose" :close-on-click-modal="false">
@@ -139,6 +139,7 @@
     components: { WaterwayOrIntermodalTransportation, highway },
     data() {
       return {
+        planId: '',
         pageType: 0, // 0主页面 - 1水路/水陆联运 - 2公路
         mainLoading: false,
         queryCriteria: {
@@ -183,6 +184,9 @@
       }
     },
     methods: {
+      setPageType(type) {
+        this.pageType = type;
+      },
       onSearchBtni() {
         this.page = 1;
         this.onSearchBtn();
@@ -263,6 +267,7 @@
       detailClick(row) {
         // if (row.transportType == 1)
         this.pageType = row.transportType;
+        this.planId = row.id;
       },
       changeClick(row) {
         this.addData = row;

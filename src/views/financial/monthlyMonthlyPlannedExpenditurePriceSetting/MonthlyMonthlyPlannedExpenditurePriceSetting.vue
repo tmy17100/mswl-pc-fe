@@ -67,7 +67,7 @@
           </el-table-column>
           <el-table-column label="运输方式" prop="transportType" width="150px" align="center">
             <template slot-scope="scope">
-              {{ gettransportType(scope.row.msType) }}
+              {{ gettransportType(scope.row.transportType) }}
             </template>
           </el-table-column>
           <el-table-column label="起始地" prop="startAddressName" width="150px" align="center" />
@@ -75,7 +75,7 @@
           <el-table-column label="品牌" prop="brandName" width="150px" align="center" />
           <el-table-column label="费用类型" prop="priceType" width="150px" align="center">
             <template slot-scope="scope">
-              {{ getpriceType(scope.row.msType) }}
+              {{ getpriceType(scope.row.priceType) }}
             </template>
           </el-table-column>
           <el-table-column label="单价" prop="price" width="150px" align="center" />
@@ -262,14 +262,14 @@
         rows: 10,
         typeOption: [
           { label: '全部', value: '' },
-          { label: '民生', value: '1' },
-          { label: '非民生', value: '2' },
+          { label: '民生', value: 1 },
+          { label: '非民生', value: 2 },
         ],
         transportOption: [
           { label: '全部', value: '' },
-          { label: '公路', value: '1' },
-          { label: '水路', value: '2' },
-          { label: '短驳配送', value: '3' },
+          { label: '公路', value: 1 },
+          { label: '水路', value: 2 },
+          { label: '短驳配送', value: 3 },
         ],
         priceTypeOption: [],
         brandNameOption: [],
