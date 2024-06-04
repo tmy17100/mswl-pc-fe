@@ -68,7 +68,7 @@
           <el-table-column label='成本' prop='cost' align='center' show-overflow-tooltip width="100px" />
           <el-table-column label='毛利' prop='grossProfit' align='center' show-overflow-tooltip width="100px" />
           <el-table-column label='毛利占比' prop='grossProfitProportion' align='center' show-overflow-tooltip width="100px" />
-          <el-table-column label='江运收入' align='center'>
+          <el-table-column label='江运支出' align='center'>
             <el-table-column label='ms' prop='jiangYunMs' align='center' show-overflow-tooltip width="100px" />
             <el-table-column label='非ms' prop='jiangYunNoMs' align='center' show-overflow-tooltip width="100px" />
             <el-table-column label='小计' prop='jiangYunTotal' align='center' show-overflow-tooltip width="100px" />

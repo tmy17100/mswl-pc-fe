@@ -16,7 +16,7 @@
     </div>
     <div class="row-wrap">
       <div style="display: flex; align-items: center;">
-        <el-button  @click="onClickDownloadTemplate" type="text">下载模版</el-button>
+        <el-button @click="onClickDownloadTemplate" type="text">下载模版</el-button>
         <batch-import :uploadUrl='uploadUrl' @importSuccess='getData' @triggerLoading='importLoading = !importLoading' :params="{id: planId}"/>
         <el-button @click="onClickExportData" type="text">导出数据</el-button>
       </div>
