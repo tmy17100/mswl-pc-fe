@@ -171,7 +171,7 @@
             </el-col>
             <el-col :span="12">
               <el-form-item label="卸船港：">
-                <el-select v-model="editData.unloadingPort" placeholder="请选择卸船港" size="small" style="width: 260px;">
+                <el-select v-model="editData.unloadingPort" placeholder="请选择卸船港" size="small" style="width: 260px;" filterable>
                   <el-option v-for="item in portOption" :key="item.id" :label="item.portName" :value="item.portName"></el-option>
                 </el-select>
               </el-form-item>
@@ -184,7 +184,7 @@
             <el-col :span="12">
               <el-form-item label="船运单位：">
                 <!-- <el-input v-model="editData.water" placeholder="请输入船运单位" size="small" style="width: 260px;"></el-input> -->
-                <el-select v-model="editData.water" placeholder="请选择船运单位" size="small" style="width: 260px;">
+                <el-select v-model="editData.water" placeholder="请选择船运单位" size="small" style="width: 260px;" filterable>
                   <el-option v-for="item in waterOption" :key="item.id" :label="item.name" :value="item.name"></el-option>
                 </el-select>
               </el-form-item>
