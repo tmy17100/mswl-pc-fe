@@ -1,12 +1,35 @@
 <template>
   <div class="waterway-or-intermodal-transportation" v-loading='importLoading'>
     <div style="margin-bottom: 10px; display: flex; align-items: center;">
-      <el-button @click="onClickBack" icon="el-icon-arrow-left" size="small"></el-button>
-      <el-button @click="onClickRefresh" type="primary" size="small">刷新</el-button>
+      <el-button @click="onClickBack" icon="el-icon-arrow-left" size="small" style="margin-right: 10px;"></el-button>
+      <div class="mr20">
+        <span>委托商：</span>
+        <el-input v-model="searchParams.consignor" placeholder="请输入委托商" style="width: 150px;" size="small"></el-input>
+      </div>
+      <div class="mr20">
+        <span>运输方式：</span>
+        <el-select v-model="searchParams.transportType" style="width: 150px;" size="small">
+          <!-- <el-option v-for="item in transportTypeOption" :key="item.value" :label="item.label" :value="item.value"></el-option> -->
+          <el-option label="全部" value=""></el-option>
+          <el-option label="水路" :value="1"></el-option>
+          <el-option label="水陆联运" :value="2"></el-option>
+        </el-select>
+      </div>
+      <div class="mr20">
+        <span>品牌：</span>
+        <el-input v-model="searchParams.brand" placeholder="请输入品牌" style="width: 150px;" size="small"></el-input>
+      </div>
+      <el-button @click="getData" type="primary" size="small" class='searchBtn'>查询</el-button>
+      <el-button @click="onClickReset" size="small">重置</el-button>
+      <!-- <el-button @click="onClickRefresh" type="primary" size="small">刷新</el-button> -->
       <el-button @click="onClickAdd" type="primary" size="small">新增</el-button>
-      <el-button @click="onClickDownloadTemplate" type="text">下载模版</el-button>
-      <batch-import :uploadUrl='uploadUrl' @importSuccess='getData' @triggerLoading='importLoading = !importLoading' :params="{planId: planId}"/>
-      <el-button type="text">导出数据</el-button>
+    </div>
+    <div style="display: flex; justify-content: right;">
+      <div style="display: flex; align-items: center;">
+        <el-button @click="onClickDownloadTemplate" type="text">下载模版</el-button>
+        <batch-import :uploadUrl='uploadUrl' @importSuccess='getData' @triggerLoading='importLoading = !importLoading' :params="{id: planId}"/>
+        <el-button @click="onClickExportData" type="text">导出数据</el-button>
+      </div>
     </div>
     <div class="table-wrap">
       <div class="table-inner">
@@ -195,6 +218,11 @@
     props: ['planId'],
     data() {
       return {
+        searchParams: {
+          consignor: '',
+          transportType: '',
+          brand: '',
+        },
         uploadUrl: '/yearMonthPlanWaterway/all/import',
         importLoading: false,
         tableLoad: false,
@@ -225,6 +253,16 @@
       this.getData();
     },
     methods: {
+      onClickReset() {
+        this.searchParams = {
+          consignor: '',
+          transportType: '',
+          brand: '',
+        };
+      },
+      onClickExportData() {
+        window.exportExcelAll('get', '/yearMonthPlanWaterway/all/exportXls', {planId:this.planId, ...this.searchParams});
+      },
       onClickBack() {
         this.$emit('setPageType', 0);
       },
@@ -268,7 +306,7 @@
       },
       async getData() {
         this.tableLoad = true;
-        const {data} = await yearMonthPlanWaterwayAddList({planId: this.planId});
+        const {data} = await yearMonthPlanWaterwayAddList({planId: this.planId, ...this.searchParams});
         // console.log(data);
         data['上水量占比'][0]['naturalVehiclesMs'] = data['上水量占比'][0]['vehiclesMs'];
         data['上水量占比'][0]['naturalVehiclesNoMs'] = data['上水量占比'][0]['vehiclesNoMs'];
@@ -337,6 +375,9 @@
         width: 100%;
         position: absolute;
       }
+    }
+    .mr20 {
+      margin-right: 20px;
     }
   }
 </style>

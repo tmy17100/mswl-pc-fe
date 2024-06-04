@@ -95,7 +95,7 @@
       </div>
     </div>
     <WaterwayOrIntermodalTransportation v-if="pageType == 1" :planId="planId" @setPageType = "setPageType" />
-    <highway v-if="pageType == 2" />
+    <highway v-if="pageType == 2" :planId="planId" @setPageType = "setPageType" />
     <!-- 新增 -->
     <el-dialog :title="addTitle" :visible.sync="addDialogVisible" width="550px" center @close="dialogClose" :close-on-click-modal="false">
       <div class="depart">

@@ -681,6 +681,14 @@ export const yearMonthPlanWaterwayAddDeleteAll = (data) => fetchNew('/yearMonthP
 
 export const yearMonthPlanWaterwayGetMapWater = (data) => fetchNew('/yearMonthPlanWaterway/all/getMapWater', data, 'POST');
 
+export const yearMonthPlanHighwayAddAll = (data) => fetchNew('/yearMonthPlanHighway/all/addAll', data, 'POST');
+
+export const yearMonthPlanHighwayList = (data) => fetchNew('/yearMonthPlanHighway/all/list', data, 'POST');
+
+export const yearMonthPlanHighwayDeleteAll = (data) => fetchNew('/yearMonthPlanHighway/all/deleteAll', data, 'GET');
+
+export const yearMonthPlanHighwayUpdateAll = (data) => fetchNew('/yearMonthPlanHighway/all/updateAll', data, 'POST');
+
 /**
  * 变更管理
  */
