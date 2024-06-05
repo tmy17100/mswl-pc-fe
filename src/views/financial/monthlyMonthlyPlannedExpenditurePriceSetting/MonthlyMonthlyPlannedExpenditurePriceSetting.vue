@@ -191,6 +191,7 @@
                   <el-radio-group v-model="editData.transportType" @change="supplierName(editData.transportType)">
                     <el-radio :label="1">公路</el-radio>
                     <el-radio :label="2">水路</el-radio>
+                    <el-radio :label="3">联运</el-radio>
                   </el-radio-group>
                 </el-form-item>
                 <el-form-item label="路线：">
@@ -296,7 +297,7 @@
           { label: '全部', value: '' },
           { label: '公路', value: 1 },
           { label: '水路', value: 2 },
-          { label: '短驳配送', value: 3 },
+          { label: '联运', value: 3 },
         ],
         priceTypeOption: [],
         brandNameOption: [],

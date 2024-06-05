@@ -108,6 +108,8 @@ export default {
           return '公路';
         case 2:
           return '水路';
+        case 3:
+          return '联运';
       }
     },
   },

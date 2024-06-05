@@ -12,6 +12,7 @@
                 <el-radio-group v-model="modifyData.transportType">
                   <el-radio :label=1>公路</el-radio>
                   <el-radio :label=2>水路</el-radio>
+                  <el-radio :label="3">联运</el-radio>
                 </el-radio-group>
               </el-form-item>
               <el-row>

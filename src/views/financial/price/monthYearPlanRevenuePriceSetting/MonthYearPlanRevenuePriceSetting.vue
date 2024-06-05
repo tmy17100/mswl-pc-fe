@@ -16,6 +16,7 @@
             <el-option label='全部' value=''></el-option>
             <el-option label='公路' value='1'></el-option>
             <el-option label='水路' value='2'></el-option>
+            <el-option label='联运' value='3'></el-option>
           </el-select>
         </el-form-item>
         <el-form-item label="品牌：">
@@ -151,6 +152,8 @@ export default {
           return '公路';
         case 2:
           return '水路';
+        case 3:
+          return '联运';
       }
     },
     btnClick(str, row) {
