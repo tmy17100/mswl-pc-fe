@@ -338,7 +338,7 @@ export default {
   },
   mounted() {
     // 0 公路 1 水路
-    this._supplierLinePageList(0);
+    // this._supplierLinePageList(0);
   },
   methods: {
     refreshBtn(){

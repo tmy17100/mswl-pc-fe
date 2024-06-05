@@ -386,7 +386,7 @@ export default {
     },
   },
   mounted() {
-    this._supplierLinePageList(1);
+    // this._supplierLinePageList(1);
   },
   methods: {
     refreshBtn(){
