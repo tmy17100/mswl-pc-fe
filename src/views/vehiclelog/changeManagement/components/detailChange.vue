@@ -39,8 +39,8 @@
           <el-table-column label='车架号' prop='frameNumberY' align='center' width='180' />
           <el-table-column label='委托商' prop='consignorName' align='center' width='180' show-overflow-tooltip/>
           <el-table-column label='运输条款' prop='transRulesType' align='center' width='120' />
-          <el-table-column label='运输方式' prop='transportMode' align='center'
-                           :formatter='transportModeFormat' />
+<!--          <el-table-column label='运输方式' prop='transportMode' align='center'-->
+<!--                           :formatter='transportModeFormat' />-->
           <el-table-column label='提车场点' prop='pickCar' align='center' width='180' />
           <el-table-column label='起运地' prop='departurePlace' align='center' width='180' />
           <el-table-column label='起运港' prop='departurePort' align='center' width='180' />
