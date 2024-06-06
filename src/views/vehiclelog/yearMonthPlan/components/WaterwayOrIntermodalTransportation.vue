@@ -199,6 +199,22 @@
                 <el-input v-model="editData.naturalVehiclesNoMs" placeholder="请输入非ms船数量" size="small" style="width: 170px;"></el-input>
               </el-form-item>
             </el-col>
+            <!--  -->
+            <el-col :span="12">
+              <el-form-item label="非民生成本单价：" label-width="130px">
+                <el-input v-model="editData.importCostNoMs" placeholder="请输入非民生成本单价" size="small" style="width: 230px;"></el-input>
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="民生成本单价：" label-width="120px">
+                <el-input v-model="editData.importCostMs" placeholder="请输入民生成本单价" size="small" style="width: 240px;"></el-input>
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="民生收入单价：" label-width="120px">
+                <el-input v-model="editData.importIncome" placeholder="请输入民生收入单价" size="small" style="width: 240px;"></el-input>
+              </el-form-item>
+            </el-col>
           </el-row>
         </el-form>
         <div class='btnContainer'>
