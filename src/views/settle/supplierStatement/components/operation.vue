@@ -846,7 +846,7 @@
       </el-form>
       <div slot="footer" class="dialog-footer">
         <el-button @click="dialogFormVisiblePush = false">取 消</el-button>
-        <el-button type="primary" @click="surePush">确 定</el-button>
+        <el-button type="primary" :loading="pushLoading" @click="surePush">确 定</el-button>
       </div>
     </el-dialog>
     <!-- 填写发票 -->
@@ -915,6 +915,7 @@
           invoiceType: '',
         },
         dialogFormVisiblePush: false,
+        pushLoading: false,
         stateOption: [
           {
             value: '',
@@ -2108,12 +2109,14 @@
           .catch(() => {});
       },
       async surePush() {
+        this.pushLoading = true
         let flag = true;
         Object.keys(this.formPush).forEach((key) => {
           if (!this.formPush[key]) flag = false;
         });
         if (flag) {
           const { status, message } = await dataPush(this.activeRow.id, this.activeRow.reconciliator, this.formPush.classbName, this.formPush.invoiceType);
+          this.pushLoading = false
           if (status !== 0) return this.$message.warning(message);
           this.$message.success(message);
           await this.accountList();

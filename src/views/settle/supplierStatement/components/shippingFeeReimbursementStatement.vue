@@ -876,7 +876,7 @@
       </el-form>
       <div slot="footer" class="dialog-footer">
         <el-button @click="dialogFormVisiblePush = false">取 消</el-button>
-        <el-button type="primary" @click="surePush">确 定</el-button>
+        <el-button type="primary" :loading="pushLoading" @click="surePush">确 定</el-button>
       </div>
     </el-dialog>
 
@@ -898,7 +898,7 @@
   import invoiceInformation from '@/components/invoiceInformation';
   import addInvoice from '@/views/settle/client/components/addInvoice';
   import { formatDateTime, formatTime, getSessionStore } from '@/config/mUtils';
-  import { accountDelete, accountDetail, accountList, cancelApplyFor, cancellation, dataPush, changeTitle, deleteInvoice, delOther, getInfoInvoice, getInvoiceList, getPageListSCFI, getPageListSOCI, infoInvoice, receiveInvoice, submitAuditInvoice, updateAndDeleteAmount, remarkSubmit, hongChong } from '@/service/getData';
+  import { accountDelete, accountDetail, accountList, cancelApplyFor, cancellation, dataPush, changeTitle, deleteInvoice, delOther, getInfoInvoice, getInvoiceList, getPageListSCFI, getPageListSOCI, infoInvoice, receiveInvoice, submitAuditInvoice, updateAndDeleteAmount, remarkSubmit, hongChong,repeal} from '@/service/getData';
   import { baseImgUrl, baseUrl } from '@/config/env';
   import { getImport } from '@/service/getIP';
   import AddContractPrice from '@/components/addContractPrice';
@@ -927,6 +927,7 @@
           invoiceType: '',
         },
         dialogFormVisiblePush: false,
+        pushLoading: false,
         msg: '',
         planType: 23, // 公路水路切换
         activeName: 'first',
@@ -1407,12 +1408,14 @@
 
       },
       async surePush() {
+        this.pushLoading = true
         let flag = true;
         Object.keys(this.formPush).forEach((key) => {
           if (!this.formPush[key]) flag = false;
         });
         if (flag) {
           const { status, message } = await dataPush(this.activeRow.id, this.activeRow.reconciliator, this.formPush.classbName, this.formPush.invoiceType);
+          this.pushLoading = false
           if (status !== 0) return this.$message.warning(message);
           this.$message.success(message);
           await this.accountList();

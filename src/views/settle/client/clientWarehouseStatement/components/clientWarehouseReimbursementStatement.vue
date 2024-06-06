@@ -146,7 +146,7 @@
       </el-form>
       <div slot="footer" class="dialog-footer">
         <el-button @click="dialogFormVisiblePush = false">取 消</el-button>
-        <el-button type="primary" @click="surePush">确 定</el-button>
+        <el-button type="primary" :loading="pushLoading" @click="surePush">确 定</el-button>
       </div>
     </el-dialog>
     <!-- 详情 -->
@@ -159,7 +159,7 @@
 <script>
   import clientStatementInfo from '../components/clientStatementinfo.vue';
   import SubmitReview from '../components/submitReview';
-  import { accountDelete, accountList, cancelApplyFor, changeTitle, accountDetail, cancellation, dataPush, remarkSubmit, hongChong } from '@/service/getData';
+  import { accountDelete, accountList, cancelApplyFor, changeTitle, accountDetail, cancellation, dataPush, remarkSubmit, hongChong,repeal } from '@/service/getData';
   import { formatDateTime, getSessionStore } from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
   import { paramCategoryPageList } from '@/service/basicfile';
@@ -180,6 +180,7 @@
           invoiceType: '',
         },
         dialogFormVisiblePush: false,
+        pushLoading: false,
         msg: '',
         pickerOptions: {
           shortcuts: [
@@ -329,13 +330,35 @@
         this.$message.success(message);
         this.accountList();
       },
+      async hongChong(row) {
+        // console.log(row.id);
+        this.$confirm('是否生成红冲对账单', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning'
+        }).then(async() => {
+          const msg = this.$message({
+            // showClose: true,
+            iconClass: 'el-icon-loading',
+            message: '生成红冲对账单中......'
+          });
+          const { status, message } = await hongChong({id: row.id});
+          if (status !== 0) return this.$message.warning(message);
+          msg.close()
+          this.$message.success(message);
+          this.searchBtn();
+        })
+
+      },
       async surePush() {
+        this.pushLoading = true
         let flag = true;
         Object.keys(this.formPush).forEach((key) => {
           if (!this.formPush[key]) flag = false;
         });
         if (flag) {
           const { status, message } = await dataPush(this.activeRow.id, this.activeRow.reconciliator, this.formPush.classbName, this.formPush.invoiceType);
+          this.pushLoading = false
           if (status !== 0) return this.$message.warning(message);
           this.$message.success(message);
           await this.accountList();
