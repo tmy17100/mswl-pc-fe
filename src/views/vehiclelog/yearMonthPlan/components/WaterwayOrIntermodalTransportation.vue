@@ -324,9 +324,9 @@
         this.tableLoad = true;
         const {data} = await yearMonthPlanWaterwayAddList({planId: this.planId, ...this.searchParams});
         // console.log(data);
-        data['上水量占比'][0]['naturalVehiclesMs'] = data['上水量占比'][0]['vehiclesMs'];
-        data['上水量占比'][0]['naturalVehiclesNoMs'] = data['上水量占比'][0]['vehiclesNoMs'];
-        data['上水量占比'][0]['naturalVehiclesTotal'] = data['上水量占比'][0]['vehiclesTotal'];
+        if (data['上水量占比']) data['上水量占比'][0]['naturalVehiclesMs'] = data['上水量占比'][0]['vehiclesMs'];
+        if (data['上水量占比']) data['上水量占比'][0]['naturalVehiclesNoMs'] = data['上水量占比'][0]['vehiclesNoMs'];
+        if (data['上水量占比']) data['上水量占比'][0]['naturalVehiclesTotal'] = data['上水量占比'][0]['vehiclesTotal'];
         this.TableDatas = [];
         // this.TableDatas = [
         //   ...data['下水'],
