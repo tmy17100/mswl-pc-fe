@@ -194,6 +194,11 @@
                     <el-radio :label="3">联运</el-radio>
                   </el-radio-group>
                 </el-form-item>
+                <el-form-item label="费用类型：" prop="priceType" style="margin-top: 10px">
+                  <el-select v-model="editData.priceType" size="mini" style="width: 100%" filterable placeholder="请选择费用类型">
+                    <el-option v-for="item in priceTypeOption" :key="item.id" :label="item.classaName" :value="item.classbName" />
+                  </el-select>
+                </el-form-item>
                 <el-form-item label="路线：">
                   <el-input style="width: 40%" v-model="editData.startAddressName" placeholder="起始地：省份或港口" autocomplete="off" size="mini" />
                   <span style="margin: 0 20px;">-</span>
@@ -217,11 +222,7 @@
           <div-border label="价格设置" divStyle="margin-top: 10px">
             <el-row>
               <el-col>
-                <el-form-item label="费用类型：" prop="priceType" style="margin-top: 10px">
-                  <el-select v-model="editData.priceType" size="mini" style="width: 100%" filterable placeholder="请选择费用类型">
-                    <el-option v-for="item in priceTypeOption" :key="item.id" :label="item.classaName" :value="item.classbName" />
-                  </el-select>
-                </el-form-item>
+                
                 <el-form-item label="品牌：" prop="brandName">
                   <el-select v-model="editData.brandName" size="mini" style="width: 100%" filterable placeholder="请选择品牌" multiple>
                     <el-option v-for="item in brandNameOption" :key="item.id" :label="item.brand" :value="item.brand" />
@@ -262,7 +263,7 @@
   import BatchImport from '@/components/batchImport';
   import divBorder from '@/components/divBorder';
   import {getHighwayParam, paramCategoryPageList} from '@/service/basicfile';
-  import { getModelList } from '@/service/vehiclelog';
+  import { getModelList, yearMonthPlanHighwayBrandList } from '@/service/vehiclelog';
   import {
     planSupplierAdd,
     planSupplierPageList,
@@ -300,6 +301,9 @@
           { label: '联运', value: 3 },
         ],
         priceTypeOption: [],
+        priceTypeOption1: [],
+        priceTypeOption2: [],
+        priceTypeOptioni: [],
         brandNameOption: [],
         TableDatas: [], // 表格数据
         checkTableData: [],
@@ -423,9 +427,9 @@
         }
       },
       getpriceType(val) {
-        for (let i = 0; i < this.priceTypeOption.length; i++) {
-          if (this.priceTypeOption[i].classbName == val) {
-            return this.priceTypeOption[i].classaName;
+        for (let i = 0; i < this.priceTypeOptioni.length; i++) {
+          if (this.priceTypeOptioni[i].classbName == val) {
+            return this.priceTypeOptioni[i].classaName;
           }
         }
       },
@@ -459,9 +463,13 @@
         if (type == 1) {
           const res = await getHighwayParam('');
           this.supplierOption = res.data;
+          this.priceTypeOption = this.priceTypeOption1;
         } else if (type == 2) {
           const res = await highwayLineSelectWaterSupplier('');
           this.supplierOption = res.data;
+          this.priceTypeOption = this.priceTypeOption2;
+        } else if (type == 3) {
+          this.priceTypeOption = this.priceTypeOption1;
         }
       },
       async addBtn() {
@@ -476,10 +484,15 @@
           states: '',
           paramId: '658625de271048b78be6f1f569211d14',
         });
+        const resBrands = await yearMonthPlanHighwayBrandList();
         const brandNameRes = await getModelList();
-        this.priceTypeOption = data.records;
+        this.priceTypeOptioni = data.records;
+        this.priceTypeOption1 = data.records;
+        this.priceTypeOption2 = resBrands.data;
+        this.priceTypeOption = [];
         this.brandNameOption = brandNameRes.data;
         this.editDialogVisible = true;
+        
       },
       async changeClick(row) {
         this.editDialogTitle = '修改';
@@ -488,7 +501,6 @@
         };
         this.editData['brandName'] = row.brandName.split('/')
         this.editData['priceType'] = String(this.editData['priceType']);
-        await this.supplierName(row.transportType)
         const {status, message, data} = await paramCategoryPageList({
           value: '',
           status: '',
@@ -498,9 +510,13 @@
           states: '',
           paramId: '658625de271048b78be6f1f569211d14',
         });
+        const resBrands = await yearMonthPlanHighwayBrandList();
         const brandNameRes = await getModelList();
-        this.priceTypeOption = data.records;
+        this.priceTypeOptioni = data.records;
+        this.priceTypeOption1 = data.records;
+        this.priceTypeOption2 = resBrands.data;
         this.brandNameOption = brandNameRes.data;
+        await this.supplierName(row.transportType)
         this.editDialogVisible = true;
       },
       deleteClick(id) {
@@ -562,7 +578,10 @@
       selectionChange(rows) {
         this.checkTableData = rows;
       },
-      editDialogClose() {},
+      editDialogClose() {
+        // this.$refs.ruleForm.resetFields();
+        this.$refs.ruleForm.resetFields();
+      },
       async editSureBtn() {
         let res
         if (this.editDialogTitle == '新增') {
@@ -620,7 +639,7 @@
         states: '',
         paramId: '658625de271048b78be6f1f569211d14',
       });
-      this.priceTypeOption = data.records;
+      this.priceTypeOptioni = data.records;
     },
 
   }

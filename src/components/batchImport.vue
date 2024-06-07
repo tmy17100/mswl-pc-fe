@@ -60,7 +60,7 @@ export default {
     },
     params: {
       type: Object,
-      default: '',
+      default: null,
     },
   },
   data() {
@@ -103,9 +103,14 @@ export default {
     },
     beforeUpload(file) {
       // console.log(file)
+      this.uploadData = {}
       if (file.name.split('.')[1] === 'xls' || file.name.split('.')[1] === 'xlsx') {
         this.$emit('triggerLoading');
-        if (this.params) this.uploadData = this.params;
+        if (this.params) {
+          this.uploadData = {
+            ...this.params
+          }
+        };
         this.uploadData['mFile'] = file.name;
         if (this.type) this.uploadData['type'] = this.type;
       } else {

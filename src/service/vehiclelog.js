@@ -689,6 +689,8 @@ export const yearMonthPlanHighwayDeleteAll = (data) => fetchNew('/yearMonthPlanH
 
 export const yearMonthPlanHighwayUpdateAll = (data) => fetchNew('/yearMonthPlanHighway/all/updateAll', data, 'POST');
 
+export const yearMonthPlanHighwayBrandList = (data) => fetchNew('/car/brand/list', data, 'GET');
+
 /**
  * 变更管理
  */

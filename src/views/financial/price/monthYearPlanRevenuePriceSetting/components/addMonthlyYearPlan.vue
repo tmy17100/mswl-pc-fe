@@ -9,12 +9,21 @@
           <el-form :model="modifyData" label-width="120px" label-position="right" :rules="rules" ref="ruleForm" class="demo-ruleForm">
             <div-border label="基础信息" prop="plan" >
               <el-form-item label="运输方式：" prop="transportType" style="margin-top: 15px">
-                <el-radio-group v-model="modifyData.transportType">
+                <el-radio-group v-model="modifyData.transportType" @input="handleInput">
                   <el-radio :label=1>公路</el-radio>
                   <el-radio :label=2>水路</el-radio>
                   <el-radio :label="3">联运</el-radio>
                 </el-radio-group>
               </el-form-item>
+              <el-row>
+                <el-col :span="24">
+                  <el-form-item label="费用类型：" prop="priceType">
+                    <el-select v-model="modifyData.priceType" style="width: 100%" filterable placeholder="请选择费用类型" size="mini" value-key="typeId">
+                      <el-option v-for="item in priceTypeOption" :label="item.classaName" :value="item.classbName" :key="item.id"></el-option>
+                    </el-select>
+                  </el-form-item>
+                </el-col>
+              </el-row>
               <el-row>
                 <el-col :span="24">
                   <el-form-item label="路线：">
@@ -46,15 +55,7 @@
                     </el-form-item>
                   </el-col>
                 </el-row>
-                <el-row>
-                  <el-col :span="24">
-                    <el-form-item label="费用类型：" prop="priceType">
-                      <el-select v-model="modifyData.priceType" style="width: 100%" filterable placeholder="请选择费用类型" size="mini" value-key="typeId">
-                        <el-option v-for="item in priceTypeOption" :label="item.classaName" :value="item.classbName" :key="item.id"></el-option>
-                      </el-select>
-                    </el-form-item>
-                  </el-col>
-                </el-row>
+                
                 <el-row>
                   <el-col :span="24">
                     <el-form-item label="单价：" prop="price">
@@ -99,7 +100,7 @@ import { baseImgUrl, baseUrl } from '@/config/env';
 import uploadImg from '@/components/uploadImg';
 import divBorder from '@/components/divBorder';
 import cascader from '@/components/cascader';
-import {getModelList, publicSelectLine} from '@/service/vehiclelog';
+import {getModelList, publicSelectLine, yearMonthPlanHighwayBrandList} from '@/service/vehiclelog';
 import {
   contractPageList,
   customerInfoSelectList,
@@ -187,6 +188,8 @@ export default {
       },
       dialogVisible: false,
       dialogImageUrl: '',
+      priceTypeOption1: [],
+      priceTypeOption2: [],
     };
   },
   filters: {
@@ -200,13 +203,27 @@ export default {
     },
   },
   methods: {
+    handleInput(val) {
+      // console.log(val);
+      if (val == 1 || val == 3) {
+        this.priceTypeOption = this.priceTypeOption1;
+      } else if(val == 2) {
+        this.priceTypeOption = this.priceTypeOption2;
+      } else {
+        this.priceTypeOption = [];
+      }
+    },
     async dialogOpen(title,row) {
       this.dialogTitle = title;
       if(title === '修改'){
         this.modifyData = { ...row };
         this.modifyData['brandName'] = row.brandName.split('/')
         this.modifyData['priceType'] = String(this.modifyData['priceType']);
+      } else {
+        this.priceTypeOption = [];
       }
+      const resBrandList = await yearMonthPlanHighwayBrandList();
+      this.priceTypeOption2 = resBrandList.data;
       const {status, message, data} = await paramCategoryPageList({
         value: '',
         status: '',
@@ -216,9 +233,17 @@ export default {
         states: '',
         paramId: '658625de271048b78be6f1f569211d14',
       });
+      this.priceTypeOption1 = data.records;
+
+      if (title === '修改') {
+        if (row.transportType == 1 || row.transportType == 3) {
+          this.priceTypeOption = this.priceTypeOption1;
+        } else {
+          this.priceTypeOption = this.priceTypeOption2;
+        }
+      }
       const res = await getModelList();
       this.brandNameOption = res.data;
-      this.priceTypeOption = data.records
       let res1 = await customerInfoSelectList();
       this.consignorOption = res1.data.map(item => {
         return {
