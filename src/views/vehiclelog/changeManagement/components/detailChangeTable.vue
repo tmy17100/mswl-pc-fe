@@ -38,14 +38,10 @@
           <el-table-column label='原目的地' prop='arrivePlaceY' align='center' width='180' />
           <el-table-column label='收车单位(原经销商)' prop='collectCar' align='center' width='180' />
           <el-table-column label='原收车单位(原经销商)' prop='collectCarY' align='center' width='180' />
-          <el-table-column label='收车地址' prop='arrivePlace' align='center' width='180' />
-          <el-table-column label='原收车地址' prop='arrivePlaceY' align='center' width='180' />
           <el-table-column label='品牌' prop='brandName' align='center' width='180' />
           <el-table-column label='原品牌' prop='brandNameY' align='center' width='180' />
           <el-table-column label='型号' prop='modelName' align='center' width='180' />
           <el-table-column label='原型号' prop='modelNameY' align='center' width='180' />
-          <el-table-column label='颜色' prop='arrivePlace' align='center' width='180' />
-          <el-table-column label='原颜色' prop='arrivePlaceY' align='center' width='180' />
           <el-table-column label='计划类型' prop='planTypeName' align='center' width='180' />
           <el-table-column label='原计划类型' prop='planTypeNameY' align='center' width='180' />
           <el-table-column label='计划时间 ' prop='planTime' align='center' width='180' />

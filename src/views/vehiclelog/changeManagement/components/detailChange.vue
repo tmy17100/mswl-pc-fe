@@ -47,10 +47,8 @@
           <el-table-column label='目的港' prop='arrivePort' align='center' width='180' />
           <el-table-column label='目的地' prop='arrivePlace' align='center' width='180' />
           <el-table-column label='收车单位(原经销商)' prop='collectCar' align='center' width='180' />
-          <el-table-column label='收车地址' prop='arrivePlace' align='center' width='180' />
           <el-table-column label='品牌' prop='brandName' align='center' width='180' />
           <el-table-column label='型号' prop='modelName' align='center' width='180' />
-          <el-table-column label='颜色' prop='arrivePlace' align='center' width='180' />
           <el-table-column label='计划类型' prop='planTypeName' align='center' width='180' />
           <el-table-column label='计划时间 ' prop='planTime' align='center' width='180' />
           <el-table-column label='回单类型' prop='receiptType' align='center' width='180'
