@@ -122,6 +122,7 @@
             <el-button v-if="scope.row.isHongchong != 1 && scope.row.status === 0" size="mini" type="primary" @click="titleChange(scope.row.id, scope.row.reconciliator)" class="btnTopBottom10">更改标题 </el-button>
             <el-button v-if="scope.row.isHongchong != 1" size="mini" type="primary" @click="editRemark(scope.row)" class="btnTopBottom10">修改备注</el-button>
             <el-button v-if=' scope.row.isSend != 1 ' size='mini' type='primary' @click='dataPush(scope.row.id,scope.row.reconciliator,scope) '>推送</el-button>
+            <el-button v-if="scope.row.isHongchong != 1 && scope.row.isSend == 1" size="mini" type="primary" @click="onClickVoid(scope.row)" class="btnTopBottom10">作废</el-button>
             <!--            <el-button v-if=' scope.row.isSend === 1 ' size='mini' type='primary'-->
             <!--                       @click='cancelPush(scope.row.id) '>取消推送-->
             <!--            </el-button>-->
@@ -166,7 +167,7 @@
 <script>
   import clientElseStatementInfo from '@/views/settle/client/clientElseStatements/components/cilentElseStatementsInfo.vue';
   import SubmitReview from '@/views/settle/client/clientWarehouseStatement/components/submitReview.vue';
-  import { accountDelete, accountList, cancelApplyFor, cancellation, changeTitle, dataPush, receiveInvoice, remarkSubmit, hongChong } from '@/service/getData';
+  import { accountDelete, accountList, cancelApplyFor, cancellation, changeTitle, dataPush, receiveInvoice, remarkSubmit, hongChong,repeal } from '@/service/getData';
   import { getSessionStore } from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
   import invoiceInformation from '@/components/invoiceInformation.vue';
@@ -300,6 +301,13 @@
       //  this.searchBtn();
     },
     methods: {
+      //作废
+      async onClickVoid(row) {
+        const { status, message, data } = await repeal({id: row.id});
+        if (status !== 0) return this.$message.warning(message);
+        this.$message.success(message);
+        this.accountList();
+      },
       async hongChong(row) {
         // console.log(row.id);
         this.$confirm('是否生成红冲对账单', '提示', {
@@ -408,10 +416,10 @@
         });
         if (flag) {
           const { status, message } = await dataPush(this.activeRow.id, this.activeRow.reconciliator, this.formPush.classbName, this.formPush.invoiceType);
+          this.pushLoading = false
           if (status !== 0) return this.$message.warning(message);
           this.$message.success(message);
           await this.accountList();
-          this.pushLoading = false
           this.dialogFormVisiblePush = false
         }
 

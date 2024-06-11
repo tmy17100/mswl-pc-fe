@@ -132,6 +132,7 @@
             <el-button v-if="scope.row.isHongchong != 1 && scope.row.status === 3" size="mini" type="primary" @click="invoiceClick(scope.row.id, scope.row.reconciliator)" class="btnTopBottom10">寄送发票 </el-button>
             <el-button v-if="scope.row.isHongchong != 1 && scope.row.status === 5" size="mini" type="primary" @click="invoiceReceived(scope.row)" class="btnTopBottom10">确认收票 </el-button>
             <el-button v-if=' scope.row.isSend != 1 ' size='mini' type='primary' @click='dataPush(scope.row.id,scope.row.reconciliator,scope) '>推送</el-button>
+            <el-button v-if="scope.row.isHongchong != 1 && scope.row.isSend == 1" size="mini" type="primary" @click="onClickVoid(scope.row)" class="btnTopBottom10">作废</el-button>
             <!--            <el-button v-if=' scope.row.isSend === 1 ' size='mini' type='primary'-->
             <!--                       @click='cancelPush(scope.row.id) '>取消推送-->
             <!--            </el-button>-->
@@ -179,7 +180,19 @@
   import invoiceInformation from '@/components/invoiceInformation.vue';
   import SendInvoice from '@/components/sendInvoice.vue';
   import SubmitReview from '@/views/settle/supplier/supplier-warehouse-statement/components/submitReview.vue';
-  import { accountDelete, accountList, cancelApplyFor, cancellation, changeTitle, dataPush, receiveInvoice, submitAudit, remarkSubmit, hongChong } from '@/service/getData';
+  import {
+    accountDelete,
+    accountList,
+    cancelApplyFor,
+    cancellation,
+    changeTitle,
+    dataPush,
+    receiveInvoice,
+    submitAudit,
+    remarkSubmit,
+    hongChong,
+    repeal
+  } from '@/service/getData';
   import { getSessionStore } from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
   import {paramCategoryPageList} from "@/service/basicfile";
@@ -605,6 +618,13 @@
         //     await this.accountList();
         //   })
         //   .catch(() => {});
+      },
+      //作废
+      async onClickVoid(row) {
+        const { status, message, data } = await repeal({id: row.id});
+        if (status !== 0) return this.$message.warning(message);
+        this.$message.success(message);
+        this.accountList();
       },
       //确认收票
       invoiceReceived(row) {

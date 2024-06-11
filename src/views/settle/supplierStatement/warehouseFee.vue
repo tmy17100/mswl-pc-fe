@@ -154,6 +154,7 @@
                 <el-button v-if="scope.row.isHongchong != 1 && scope.row.status === 0" size="mini" type="primary" @click="titleChange(scope.row.id, scope.row.reconciliator)" class="btnTopBottom10">更改标题 </el-button>
                 <el-button v-if="scope.row.isHongchong != 1" size="mini" type="primary" @click="editRemark(scope.row)" class="btnTopBottom10">修改备注</el-button>
                 <el-button v-if="scope.row.isSend == 0" size="mini" type="primary" @click="dataPush(scope.row.id, scope.row.reconciliator, scope)" class="btnTopBottom10">推送</el-button>
+                <el-button v-if="scope.row.isHongchong != 1 && scope.row.isSend == 1" size="mini" type="primary" @click="onClickVoid(scope.row)" class="btnTopBottom10">作废</el-button>
                 <el-button v-if="scope.row.isHongchong != 1" size="mini" type="danger" @click="hongChong(scope.row)" class="btnTopBottom10">红冲</el-button>
               </div>
             </template>
@@ -754,7 +755,8 @@
     pageListRA,
     remarkSubmit,
     hongChong,
-    dataPush
+    dataPush,
+    repeal
   } from '@/service/getData';
   import { getImport } from '@/service/getIP';
   import SendInvoice from '@/components/sendInvoice';
@@ -1266,6 +1268,13 @@
           this.dialogFormVisiblePush = false
         }
 
+      },
+      //作废
+      async onClickVoid(row) {
+        const { status, message, data } = await repeal({id: row.id});
+        if (status !== 0) return this.$message.warning(message);
+        this.$message.success(message);
+        this.accountList();
       },
       async hongChong(row) {
         // console.log(row.id);
