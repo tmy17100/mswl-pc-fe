@@ -448,11 +448,11 @@
       center
       width="500px">
       <div class="p30 pb0">
+        <!-- :rules="supplierRules" ref="supplierForm" -->
         <el-form
           :model="supplierData"
           label-width="100px"
-          :rules="supplierRules"
-          ref="supplierForm">
+          >
           <el-form-item label="供应商：" prop="port">
             <el-select
               v-model="supplierData.supplierId"

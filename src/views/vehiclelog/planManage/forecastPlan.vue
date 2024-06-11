@@ -501,11 +501,11 @@ export default {
       this.TableDatas=[];
       this.selectData = [];
       this.page = 1;
-      if(this.planType == 0){
-        this._pageList();
-      }else {
-        this._provisionPageList();
-      }
+      // if(this.planType == 0){
+      //   this._pageList();
+      // }else {
+      //   this._provisionPageList();
+      // }
     },
     // 获取港口
     async _getPortList() {
