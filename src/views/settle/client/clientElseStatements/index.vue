@@ -148,6 +148,9 @@
             <el-option :label="item.classaName" :value="item.classbName" v-for="(item, index) in invoiceTypeOption" :key="index"></el-option>
           </el-select>
         </el-form-item>
+        <el-form-item label="合同编号" label-width="120px" v-if="$route.path != '/settle/clientElseStatements'">
+          <el-input v-model="formPush.contract" size="mini" placeholder="请输入合同编号" />
+        </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
         <el-button @click="dialogFormVisiblePush = false">取 消</el-button>
@@ -227,6 +230,7 @@
         formPush: {
           classbName: '',
           invoiceType: '',
+          contract: ''
         },
         dialogFormVisiblePush: false,
         pushLoading: false,
@@ -412,17 +416,23 @@
         this.pushLoading = true
         let flag = true;
         Object.keys(this.formPush).forEach((key) => {
-          if (!this.formPush[key]) flag = false;
+          if(key !== 'contract'){
+            if (!this.formPush[key]) flag = false;
+          }
         });
         if (flag) {
-          const { status, message } = await dataPush(this.activeRow.id, this.activeRow.reconciliator, this.formPush.classbName, this.formPush.invoiceType);
+          const { status, message } = await dataPush(
+            this.activeRow.id,
+            this.activeRow.reconciliator,
+            this.formPush.classbName,
+            this.formPush.invoiceType,
+            this.formPush.contract);
           this.pushLoading = false
           if (status !== 0) return this.$message.warning(message);
           this.$message.success(message);
           await this.accountList();
           this.dialogFormVisiblePush = false
         }
-
       },
       async dataPush(id, reconciliator,scope) {
         this.activeRow = scope.row;
@@ -453,6 +463,7 @@
 
         this.formPush.invoiceType = '';
         this.formPush.classbName = '';
+        this.formPush.contract = ''
         this.dialogFormVisiblePush = true;
         // this.$confirm('确定要推送当前数据吗？', '提示', {
         //   confirmButtonText: '确定',
