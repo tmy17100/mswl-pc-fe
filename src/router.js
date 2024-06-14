@@ -165,7 +165,10 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
   commercialCarPlan = r => require.ensure([], () => r(require('./views/financial/commercialCarPlan/index.vue')), 'commercialCarPlan'),
   yearAndMonthReport = r => require.ensure([], () => r(require('./views/financial/yearAndMonthReport/index.vue')), 'yearAndMonthReport'),
   yearAndMonthSummary = r => require.ensure([], () => r(require('./views/financial/yearAndMonthSummary/index.vue')), 'yearAndMonthSummary'),
-  dataDifferenceAnalysis = r => require.ensure([], () => r(require('./views/financial/dataDifferenceAnalysis/index.vue')), 'dataDifferenceAnalysis'),
+  monthlyPlan = r => require.ensure([], () => r(require('./views/financial/dataDifferenceAnalysis/monthlyPlan/index.vue')), 'monthlyPlan'),
+  // provisionalIncomeExpenditure = r => require.ensure([], () => r(require('./views/financial/dataDifferenceAnalysis/provisionalIncomeExpenditure/index.vue')), 'provisionalIncomeExpenditure'),
+  // preSettlementIncomeExpenditure = r => require.ensure([], () => r(require('./views/financial/dataDifferenceAnalysis/preSettlementIncomeExpenditure/index.vue')), 'preSettlementIncomeExpenditure'),
+  // settlementReality = r => require.ensure([], () => r(require('./views/financial/dataDifferenceAnalysis/settlementReality/index.vue')), 'settlementReality'),
   revenueAndExpenditureAndNetValue = r => require.ensure([], () => r(require('./views/financial/revenueAndExpenditureAndNetValue/index')), 'revenueAndExpenditureAndNetValue'),
 
 
@@ -1363,12 +1366,30 @@ export default new Router({
               'name': 'yearAndMonthSummary',
               'component': yearAndMonthSummary
             },
-            // 轮船结算-统计部分-多版本数据差异分析
+            // 轮船结算-统计部分-多版本数据差异分析-年月计划
             {
-              'path': '/financial/dataDifferenceAnalysis',
-              'name': 'dataDifferenceAnalysis',
-              'component': dataDifferenceAnalysis
+              'path': '/financial/dataDifferenceAnalysis/monthlyPlan',
+              'name': 'monthlyPlan',
+              'component': monthlyPlan
             },
+            // 轮船结算-统计部分-多版本数据差异分析-暂估收支
+            // {
+            //   'path': '/financial/dataDifferenceAnalysis/provisionalIncomeExpenditure',
+            //   'name': 'provisionalIncomeExpenditure',
+            //   'component': provisionalIncomeExpenditure
+            // },
+            // 轮船结算-统计部分-多版本数据差异分析-预结算收支
+            // {
+            //   'path': '/financial/dataDifferenceAnalysis/preSettlementIncomeExpenditure',
+            //   'name': 'preSettlementIncomeExpenditure',
+            //   'component': preSettlementIncomeExpenditure
+            // },
+            // 轮船结算-统计部分-多版本数据差异分析-结算实际
+            // {
+            //   'path': '/financial/dataDifferenceAnalysis/settlementReality',
+            //   'name': 'settlementReality',
+            //   'component': settlementReality
+            // },
             // 轮船结算-统计部分-营业收支及资产净值
             {
               'path': '/financial/revenueAndExpenditureAndNetValue',

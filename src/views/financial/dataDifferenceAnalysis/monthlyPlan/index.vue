@@ -8,7 +8,6 @@
         <el-form-item>
           <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
           <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>
-          <el-button size="small" class="searchBtn" @click="dataRefresh">数据刷新</el-button>
         </el-form-item>
       </el-form>
     </div>
@@ -19,56 +18,79 @@
     </el-row>
     <div class="content">
       <div class="tableContainer">
-        <el-table ref="registerTable" row-key="id" v-loading="tableLoading" :data="tableData" style="width: 100%" :max-height="tableMaxHeight" border :header-cell-style="headerCellStyle" :span-method="objectSpanMethod">
-          <el-table-column prop="version" label="数据版本" align="center" min-width="100px" />
+        <el-table
+          ref="registerTable" row-key="id"
+            v-loading="tableLoading"
+            :data="tableData"
+            style="width: 100%"
+            :max-height="tableMaxHeight"
+            border :header-cell-style="headerCellStyle">
+          <el-table-column label="序号" align="center" type="index" width="50px" />
           <el-table-column prop="stage" label="阶段" align="center" min-width="220" />
-          <el-table-column prop="years" label="时间" align="center" min-width="100px" />
-          <el-table-column prop="line" label="物流路线" align="center" min-width="140" />
-          <el-table-column prop="transport" label="转运情况" align="center" min-width="180" />
-          <el-table-column prop="course" label="上下水" align="center" min-width="100px" />
+          <el-table-column prop="month" label="台账月" align="center" min-width="100px" />
+          <el-table-column prop="route" label="物流路线" align="center" min-width="140" />
+          <el-table-column prop="upAndDown" label="上下水" align="center" min-width="100px" />
           <el-table-column prop="brand" label="品牌" align="center" min-width="100px" />
-          <el-table-column prop="num" label="数量" align="center" min-width="100px" />
-          <el-table-column prop="frameNo" label="车架号" align="center" min-width="100px" />
+          <el-table-column prop="quantity" label="数量" align="center" min-width="100px" />
           <el-table-column prop="totalIncome" label="收入合计" align="center" min-width="100px" />
-          <el-table-column prop="totalexpenses" label="支出合计" align="center" min-width="100px" />
+          <el-table-column prop="totalExpenditure" label="支出合计" align="center" min-width="100px" />
           <el-table-column label="收入" align="center">
-            <template v-for="(item, index) in incomeSegment">
-              <el-table-column :prop="`incomeTransport${index + 1}`" :label="`运段${index + 1}（航线）`" align="center" min-width="100px" />
-              <el-table-column :prop="`incomeWay${index + 1}`" :label="`运段${index + 1}运输方式`" align="center" min-width="100px" />
-              <el-table-column :prop="`incomeCost${index + 1}`" :label="`运段${index + 1}收入1（运费）`" align="center" min-width="100px" />
-              <el-table-column :prop="`load1Unload${index + 1}`" :label="`运段${index + 1}收入2（装卸费）`" align="center" min-width="100px" />
+            <template>
+              <el-table-column prop="incomeTransportSectionOne" label="运段1（航线）" align="center" min-width="140px" />
+              <el-table-column prop="incomeTypeOne" label="运输方式1" align="center" min-width="100px" />
+              <el-table-column prop="incomePort" label="收入（集港费）" align="center" min-width="140px" />
+              <el-table-column prop="incomeTransportSectionTwo" label="运段2（航线）" align="center" min-width="140px" />
+              <el-table-column prop="incomeTypeTwo" label="运输方式2" align="center" min-width="100px" />
+              <el-table-column prop="incomeLoadingAndUnloading" label="收入（装卸费）" align="center" min-width="140px" />
+              <el-table-column prop="incomeJiangYun" label="收入（江运费）" align="center" min-width="140px" />
+              <el-table-column prop="incomeTransportSectionThree" label="运段3（航线）" align="center" min-width="140px" />
+              <el-table-column prop="incomeTypeThree" label="运输方式3" align="center" min-width="100px" />
+              <el-table-column prop="incomeDeliveryFee" label="收入（配送费）" align="center" min-width="140px" />
+              <el-table-column prop="incomeOther" label="收入保险及其他" align="center" min-width="140px" />
             </template>
           </el-table-column>
           <el-table-column label="支出" align="center">
-            <template v-for="(item, index) in expenseSegment">
-              <el-table-column :prop="`payTransport${index + 1}`" :label="`运段${index + 1}（航线）`" align="center" min-width="100px" />
-              <el-table-column :prop="`payWay${index + 1}`" :label="`运段${index + 1}运输方式`" align="center" min-width="100px" />
-              <el-table-column :prop="`payCost${index + 1}`" :label="`运段${index + 1}运费`" align="center" min-width="100px" />
-              <el-table-column :prop="`shippingFee${index + 1}`" :label="`运段${index + 1}装船费`" align="center" min-width="100px" />
-              <el-table-column :prop="`unloadingFee${index + 1}`" :label="`运段${index + 1}卸船费`" align="center" min-width="100px" />
-              <el-table-column :prop="`lighterageFee${index + 1}`" :label="`运段${index + 1}过驳费`" align="center" min-width="100px" />
-              <el-table-column :prop="`transshipmentFee${index + 1}`" :label="`运段${index + 1}转船费`" align="center" min-width="100px" />
-              <el-table-column :prop="`storageFee${index + 1}`" :label="`运段${index + 1}堆存费`" align="center" min-width="100px" />
-              <el-table-column :prop="`collectionFee${index + 1}`" :label="`运段${index + 1}提车费`" align="center" min-width="100px" />
+            <template>
+              <el-table-column prop="costTransportSectionOne" label="运段1（航线）" align="center" min-width="140px" />
+              <el-table-column prop="costTypeOne" label="运输方式1" align="center" min-width="100px" />
+              <el-table-column prop="costPort" label="支出（集港费）" align="center" min-width="140px" />
+              <el-table-column prop="costTransportSectionTwo" label="运段2（航线）" align="center" min-width="140px" />
+              <el-table-column prop="costTypeTwo" label="运输方式2" align="center" min-width="100px" />
+              <el-table-column prop="costLoadingFee" label="支出（装船费）" align="center" min-width="140px" />
+              <el-table-column prop="costUnloadingFee" label="支出（卸船费）" align="center" min-width="140px" />
+              <el-table-column prop="costRefuelingFee" label="支出（过驳费）" align="center" min-width="140px" />
+              <el-table-column prop="costJiangYun" label="支出（江运费）" align="center" min-width="140px" />
+              <el-table-column prop="costTransportSectionThree" label="运段3（航线）" align="center" min-width="140px" />
+              <el-table-column prop="costTypeThree" label="运输方式3" align="center" min-width="100px" />
+              <el-table-column prop="costDeliveryFee" label="支出（配送费）" align="center" min-width="140px" />
+              <el-table-column prop="costOther" label="支出保险及其他" align="center" min-width="140px" />
             </template>
           </el-table-column>
           <el-table-column label="毛利" align="center">
-            <div v-for="(item, index) in modeOfTransport">
-              <el-table-column :prop="`way${index + 1}`" :label="`运输方式${index + 1}`" align="center" min-width="100px" />
-            </div>
+            <el-table-column prop="grossProfitOne" label="公路" align="center" min-width="100px" />
+            <el-table-column prop="grossProfitTwo" label="水路" align="center" min-width="100px" />
+            <el-table-column prop="grossProfitThree" label="公路" align="center" min-width="100px" />
+            <el-table-column prop="grossProfitOther" label="保险及其他" align="center" min-width="100px" />
             <el-table-column prop="grossProfit" label="毛利合计" align="center" min-width="100px" />
           </el-table-column>
         </el-table>
       </div>
       <div class="paginationContainer">
-        <el-pagination background :page-sizes="[400, 800, 1200]" layout="total, sizes, prev, pager, next, jumper" :total="total" @size-change="contractSizeChange" @current-change="contractCurrentChange" :current-page.sync="searchForm.page" :page-size="searchForm.rows" />
+        <el-pagination
+          background
+          :page-sizes="[400, 800, 1200]"
+          layout="total, sizes, prev, pager, next, jumper"
+          :total="total"
+          @size-change="contractSizeChange"
+          @current-change="contractCurrentChange"
+           />
       </div>
     </div>
   </div>
 </template>
 
 <script>
-  import { dataRefresh, differenceAnalysisPage } from '@/service/financial';
+import {dataRefresh, differenceAnalysisPage, getListPage} from '@/service/financial';
   import { getSessionStore } from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
 
@@ -82,8 +104,6 @@
         expenseSegment: 1,
         searchForm: {
           years: '',
-          rows: 400,
-          page: 1,
         },
         defaultSearchForm: {},
         tableLoading: false,
@@ -105,7 +125,7 @@
       },
     },
     mounted() {
-      this.getDefaultDate();
+      // this.getDefaultDate();
       this.defaultSearchForm = JSON.parse(JSON.stringify(this.searchForm));
       this.searchBtn();
       this.getResolution();
@@ -119,30 +139,24 @@
         }
         this.windowHeight = window.screen.height;
       },
-      getDefaultDate() {
-        const date = new Date();
-        this.searchForm.years = date.getFullYear().toString();
-      },
+      // getDefaultDate() {
+      //   const date = new Date();
+      //   this.searchForm.years = date.getFullYear().toString();
+      // },
       // 导出数据
       exportData() {
-        // let token = getSessionStore('token');
-        // window.location.href = `${baseUrl}/platform/difference/analysis/export?access_token=${token}&year=${this.searchForm.year}`;
-        window.exportExcelGet('/platform/difference/analysis/export', `year=${this.searchForm.year}`)
+        window.exportExcelAllFunc({
+          type: 'get',
+          url: '/yearMonthPlan/all/exportXls',
+          obj:{
+            years:this.searchForm.years
+          }
+        })
       },
       // 查询
       searchBtn() {
         if (this.searchForm.years === null) return this.$message.warning('请选择年份后查询');
-        this.searchForm.page = 1;
         this.getTableData();
-      },
-      // 查询
-      async dataRefresh() {
-        if (this.searchForm.years === null) return this.$message.warning('请选择年份后刷新数据');
-        this.refreshLoading = true;
-        const { status, message } = await dataRefresh({ years: this.searchForm.years });
-        this.refreshLoading = false;
-        if (status !== 0) return this.$message.warning(message);
-        this.$message.success(message);
       },
       // 重置
       resetBtn() {
@@ -151,65 +165,16 @@
       // 获取表格数据
       async getTableData() {
         this.tableLoading = true;
-        const { status, message, data } = await differenceAnalysisPage(this.searchForm);
+        const { status, message, data,total } = await getListPage({years:this.searchForm.years});
         this.tableLoading = false;
         if (status !== 0) return this.$message.warning(message);
-        this.modeOfTransport = data.modeOfTransport || 1;
-        this.incomeSegment = data.incomeNum;
-        this.expenseSegment = data.payNum;
-        this.$nextTick(async () => {
-          await this.$forceUpdate();
-          this.tableData = data.totaData;
-          this.total = data.total;
-        });
+        this.tableData = data;
+        this.total = total
       },
-      // 合并相同列
-      objectSpanMethod({ row, column, rowIndex, columnIndex }) {
-        // data ：需要修改的列数和列的属性 第一列从0开始
-        const data = [
-          {
-            columnIndex: 0,
-            value: 'rows',
-          },
-        ];
-        for (let index = 0; index < data.length; index++) {
-          if (columnIndex === data[index].columnIndex) {
-            const _row = this.filterData(this.tableData, data[index].value)[rowIndex];
-            const _col = _row > 0 ? 1 : 0;
-            return {
-              rowspan: _row,
-              colspan: _col,
-            };
-          }
-        }
-      },
-      // 根据是否有相同数据返回一个如[2,0,3,0,0]格式的数组(公共的)
-      filterData(arr, value) {
-        let spanOneArr = [];
-        let concatOne = 0;
-        arr.forEach((item, index) => {
-          if (index === 0) {
-            spanOneArr.push(1);
-          } else {
-            // name 修改
-            if (item[value] === arr[index - 1][value]) {
-              spanOneArr[concatOne] += 1;
-              spanOneArr.push(0);
-            } else {
-              spanOneArr.push(1);
-              concatOne = index;
-            }
-          }
-        });
-        return spanOneArr;
-      },
-      contractSizeChange(row) {
-        this.searchForm.rows = row;
-        this.searchForm.page = 1;
+      contractSizeChange() {
         this.getTableData();
       },
-      contractCurrentChange(page) {
-        this.searchForm.page = page;
+      contractCurrentChange() {
         this.getTableData();
       },
     },
