@@ -157,6 +157,7 @@
                 <el-button v-if="scope.row.isHongchong != 1" size="mini" type="primary" @click="editRemark(scope.row)" class="btnTopBottom10">修改备注</el-button>
                 <el-button v-if="scope.row.isHongchong != 1" size="mini" type="danger" @click="hongChong(scope.row)" class="btnTopBottom10">红冲</el-button>
                 <el-button v-if=' scope.row.status >= 2 ' size='mini' type='primary' @click='dataPush(scope.row.id,scope.row.reconciliator,scope) '>推送</el-button>
+                <el-button v-if="scope.row.isHongchong != 1 && scope.row.isSend == 1" size="mini" type="primary" @click="onClickVoid(scope.row)" class="btnTopBottom10">作废</el-button>
                 <!--                <el-button v-if=' scope.row.isSend === 1 ' size='mini' type='primary'-->
                 <!--                           @click='cancelPush(scope.row.id) '>取消推送-->
                 <!--                </el-button>-->
@@ -833,7 +834,7 @@
   import invoiceInformation from '@/components/invoiceInformation';
   import { formatDateTime, formatTime, getSessionStore } from '@/config/mUtils';
   import { baseImgUrl, baseUrl } from '@/config/env';
-  import { accountList, accountDetail, accountDelete, getPageListSOCI, getPageListSCFI, submitAuditInvoice, cancelApplyFor, getInfoInvoice, changeTitle, cancellation, dataPush, receiveInvoice, remarkSubmit, hongChong } from '@/service/getData';
+  import { accountList, accountDetail, accountDelete, getPageListSOCI, getPageListSCFI, submitAuditInvoice, cancelApplyFor, getInfoInvoice, changeTitle, cancellation, dataPush, receiveInvoice, remarkSubmit, hongChong, repeal } from '@/service/getData';
   import { getImport } from '@/service/getIP';
   import SendInvoice from '@/components/sendInvoice';
   import StatementReturned from '@/components/statementReturned';
@@ -1749,6 +1750,13 @@
         //     await this.accountList();
         //   })
         //   .catch(() => {});
+      },
+      //作废
+      async onClickVoid(row) {
+        const { status, message, data } = await repeal({id: row.id});
+        if (status !== 0) return this.$message.warning(message);
+        this.$message.success(message);
+        this.accountList();
       },
       async titleChange(id, reconciliator) {
         this.$prompt('标题', '更改标题', {

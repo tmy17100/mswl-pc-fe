@@ -127,6 +127,7 @@ export const updateStandingBook = data => fetch('/platform/settlement/supplierPo
 export const refreshSettlement = data => fetch('/platform/settlement/supplierPortOther/refreshSettlement', data, 'POST');
 // 结算管理->供应商结算管理->港口费用结算->操作费->刷新结算
 export const operationRefreshSettlement = id => fetch(`/platform/settlement/supplierPortOperation/addSettlementPort?type=${id}`, {}, 'POST');
+// export const operationRefreshSettlement = data => fetch('/platform/settlement/supplierPortOperation/addSettlementPort', data, 'POST');
 // 结算管理->供应商结算管理->港口费用结算->操作费->刷新补结算
 export const operationAddRefreshSettlement = data => fetch('/platform/settlement/supplierPortOperation/add/addSettlementPort', data, 'POST');
 
@@ -140,7 +141,7 @@ export const stockpileRefreshSettlement = data => fetch('/platform/finance/stock
  * 委托商对账单
  */
 // 推送
-export const dataPush = (id,reconciliator, classbName, invoiceType) => fetch(`/platform/price/consignorLine/push?id=${id}&reconciliator=${reconciliator}&classbName=${classbName}&invoiceType=${invoiceType}`, {}, 'POST');
+export const dataPush = (id,reconciliator, classbName, invoiceType,contract) => fetch(`/platform/price/consignorLine/push?id=${id}&reconciliator=${reconciliator}&classbName=${classbName}&invoiceType=${invoiceType}&contract=${contract}`, {}, 'POST');
 // 取消推送
 export const cancellation = data => fetch('/platform/price/consignorLine/cancellation', data, 'POST');
 // 对账单分页
@@ -219,7 +220,7 @@ export const getDeductionPriceId = (data) => fetch('/platform/customer/accountPr
 // 对账单发票列表
 export const getInvoiceList = id => fetch(`/platform/invoice/manage/invoiceManageList/${id}`, {}, 'GET');
 //对账单新增获取单位信息(只有此处使用)
-export const selectCategoryAttr = () => fetch(`/platform/paramCategoryAttr/selectCategoryAttr?categoryCd=zd_1693191520523`, {}, 'GET');
+export const selectCategoryAttr = () => fetch('/platform/paramCategoryAttr/selectCategoryAttr?categoryCd=zd_1693191520523', {}, 'GET');
 // 对账单审核列表
 export const getStatementAuditList = data => fetch('/platform/customer/account/auditList', data, 'GET');
 // 对账单复核/财务确认列表
@@ -243,7 +244,7 @@ export const updateAndDeleteAmount = data => fetch('/platform/customer/account/u
 export const cancelApplyFor = (id,reconciliator) => fetch(`/platform/customer/account/cancelApplyFor/${id}?${reconciliator}`, {}, 'POST');
 
 // 对账单 核对对账单 通用 提交审核
-export const submitAudit = data => fetch(`/platform/customer/account/submitAudit`, data, 'POST');
+export const submitAudit = data => fetch('/platform/customer/account/submitAudit', data, 'POST');
 
 // 对账单  通用 退回
 export const fallbackInvoice = data => fetch('/platform/invoice/manage/fallbackInvoice', data, 'POST');
