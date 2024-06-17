@@ -193,7 +193,7 @@
     },
     mounted() {
       this.defaultSearchForm = JSON.parse(JSON.stringify(this.searchForm));
-      this.searchBtn();
+      // this.searchBtn();
     },
     methods: {
       btnClick(str, row) {

@@ -101,11 +101,19 @@
         <el-form-item>
           <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
           <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>
-<!--          <el-button size='small' type='primary' @click='refreshAccount'>刷新台账</el-button>-->
-          <el-button size="small" type="primary" @click="generateAccount">生成台账</el-button>
+          <!-- start -->
+          <el-button size="small" type="primary" @click="priceRefreshBtn">一次暂估价格刷新</el-button>
+          <el-button size="small" type="primary" @click="secondEstimatedPriceRefreshBtn">二次暂估价格刷新</el-button>
+          <el-button size="small" type="primary" @click="tripleEstimatedPriceRefresh">三次暂估价格刷新</el-button>
+          <el-button size="small" type="primary" @click="generateAccount">一次暂估生成台账</el-button>
+          <el-button size="small" type="primary" @click="secondaryEstimationGenerationLedger">二次暂估生成台账</el-button>
+          <el-button size="small" type="primary" @click="tripleEstimationGenerationLedger">三次暂估生成台账</el-button>
+          <el-button size="small" type="primary" @click="refreshActualSettlementPrice">实际结算价格刷新</el-button>
           <el-button size="small" type="primary" @click="submitReconciliation">提交调账</el-button>
-          <el-button size="small" type="primary" @click="priceRefreshBtn">价格刷新</el-button>
-          <el-button size="small" type="primary" @click="refreshActualSettlementPrice"> 实际结算价格刷新 </el-button>
+          <el-button size="small" type="primary" @click="reconciliationAdjustmentPriceRefresh">对账调整价格刷新</el-button>
+          <el-button size="small" type="primary" @click="reconciliationAdjustmentGenerationLedger">对账调整生成台账</el-button>
+          <!-- end -->
+<!--          <el-button size='small' type='primary' @click='refreshAccount'>刷新台账</el-button>-->
           <!--          <el-button size='small' type='primary' @click='correctionAndAdjustment'>纠错调账
           </el-button>-->
         </el-form-item>
@@ -139,7 +147,10 @@
             </template>
           </el-table-column>
           <el-table-column prop="oilPrice" label="油价联动金额" align="center" min-width="100px" />
-          <el-table-column prop="taxContractPrice" label="含税总运费" align="center" min-width="100px" />
+          <el-table-column prop="taxContractPrice" label="一次暂估价" align="center" min-width="100px" />
+          <el-table-column prop="taxContractPriceDif2" label="二次暂估差价" align="center" min-width="100px" />
+          <el-table-column prop="taxContractPriceDif3" label="三次暂估差价" align="center" min-width="100px" />
+          <el-table-column prop="taxAdjustPrice" label="对账调整差价" align="center" min-width="100px" />
           <el-table-column prop="taxGlPrice" label="含税公路运费" align="center" min-width="100px" />
           <el-table-column prop="taxSlPrice" label="含税水路运费" align="center" min-width="100px" />
           <el-table-column prop="taxMdglPrice" label="含税末端公路运费" align="center" min-width="140px" />
@@ -158,6 +169,7 @@
               {{ scope.row.isOffset2 == 1 ? '是' : '否' }}
             </template>
           </el-table-column>
+          <el-table-column prop="tjtzbatch4" label="收入对账调整台账批次" align="center" min-width="180px" />
           <el-table-column prop="supplierName" label="供应商" align="center" min-width="180px" />
           <el-table-column prop="departurePlacePort" label="起始地" align="center" min-width="180px" />
           <el-table-column prop="arrivePlacePort" label="交车地" align="center" min-width="180px" />
@@ -173,7 +185,10 @@
             </template>
           </el-table-column>
           <el-table-column prop="taxRate2" label="税率" align="center" min-width="100px" />
-          <el-table-column prop="taxContractPrice2" label="含税费用" align="center" min-width="100px" />
+          <el-table-column prop="taxContractPrice2" label="一次暂估价" align="center" min-width="100px" />
+          <el-table-column prop="taxContractPriceDifZc2" label="二次暂估差价" align="center" min-width="100px" />
+          <el-table-column prop="taxContractPriceDifZc3" label="三次暂估差价" align="center" min-width="100px" />
+          <el-table-column prop="taxAdjustPriceZc" label="对账调整差价" align="center" min-width="100px" />
           <el-table-column prop="paySettNo" label="支出对账单编号" align="center" min-width="180px" />
           <el-table-column prop="taxActualPrice2" label="实际结算含税金额" align="center" min-width="130px" />
           <el-table-column label="实际结算方式" align="center" min-width="100px">
@@ -188,7 +203,10 @@
             </template>
           </el-table-column>
           <el-table-column prop="TZTZBatch2" label="支出调账批次" align="center" min-width="100px"> </el-table-column>
-          <el-table-column prop="ledgeNumber" label="提交台账批次" align="center" min-width="100px" />
+          <el-table-column prop="ledgeNumber" label="一次暂估台账批次" align="center" min-width="100px" />
+          <el-table-column prop="tjtzbatch2" label="二次暂估台账批次" align="center" min-width="100px" />
+          <el-table-column prop="tjtzbatch3" label="三次暂估台账批次" align="center" min-width="100px" />
+          <el-table-column prop="tjtzbatchzc4" label="支出对账调整台账批次" align="center" min-width="100px" />
           <!--          <el-table-column prop='TZTZBatch' label='调整台账批次' align='center'
                            min-width='100px'/>-->
           <el-table-column prop="ryjsbatch2" label="燃油结算批次" align="center" min-width="100px" />
@@ -234,7 +252,7 @@
 
 <script>
   import AccountAndReconciliation from '@/views/settle/accountManagement/accountDetails/components/accountAndReconciliation';
-  import { generateAccount, generateAccountByDifference, generateAccountByDifferenceBatch, getAccountList, getPriceRefresh, refreshAccountList, refreshActualSettlementPrice } from '@/service/account';
+  import { generateAccount, generateAccountByDifference, generateAccountByDifferenceBatch, getAccountList, getPriceRefresh, refreshAccountList, refreshActualSettlementPrice, updateSettlementAccount3, updateSettlementAccount4, generateAccount1, adjustDifPrice, generateAccountByDifferenceBatch2, generateAccount2 } from '@/service/account';
   import { getSessionStore } from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
   import CorrectionAndAdjustment from '@/views/settle/accountManagement/accountDetails/components/correctionAndAdjustment.vue';
@@ -244,6 +262,7 @@
     components: { CorrectionAndAdjustment, AccountAndReconciliation },
     data() {
       return {
+        flag1: '',
         loading: false,
         submitLoading: false,
         addForm: {
@@ -343,6 +362,101 @@
       // this.searchBtn();
     },
     methods: {
+      async reconciliationAdjustmentPriceRefresh() {
+        if (!this.searchForm.typeStrs) return this.$message.warning('费用类型不能为空');
+        this.loading = true;
+        let { data, status, message } = await adjustDifPrice({
+          ...this.searchForm,
+        });
+        this.loading = false;
+        if (status !== 0) return this.$message.warning(message);
+        // 表格刷新
+        await this.getTableData();
+      },
+      async tripleEstimationGenerationLedger() {
+        let flag = false;
+        for (let searchFormKey in this.searchForm) {
+          if (searchFormKey === 'page' || searchFormKey === 'rows') continue;
+          if (this.searchForm[searchFormKey] !== '') {
+            flag = true;
+          }
+        }
+        if (!flag) return this.$message.warning('请输入查询条件后生成台账！');
+        this.$confirm('确认是否生成台账？', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning',
+        }).then(async () => {
+          this.loading = true;
+          const { status, message } = await generateAccount2({
+            ...this.searchForm,
+            carList: this.searchForm.frameNumber.length > 0 ? this.searchForm.frameNumber.split(',') : [],
+            deliveryDateStart: this.searchForm.delivery[0],
+            deliveryDateEnd: this.searchForm.delivery[1],
+          });
+          this.loading = false;
+          if (status !== 0) return this.$message.warning(message);
+          this.$message.success(message);
+          this.searchBtn();
+        });
+      },
+      async secondaryEstimationGenerationLedger() {
+        let flag = false;
+        for (let searchFormKey in this.searchForm) {
+          if (searchFormKey === 'page' || searchFormKey === 'rows') continue;
+          if (this.searchForm[searchFormKey] !== '') {
+            flag = true;
+          }
+        }
+        if (!flag) return this.$message.warning('请输入查询条件后生成台账！');
+        this.$confirm('确认是否生成台账？', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning',
+        }).then(async () => {
+          this.loading = true;
+          const { status, message } = await generateAccount1({
+            ...this.searchForm,
+            carList: this.searchForm.frameNumber.length > 0 ? this.searchForm.frameNumber.split(',') : [],
+            deliveryDateStart: this.searchForm.delivery[0],
+            deliveryDateEnd: this.searchForm.delivery[1],
+          });
+          this.loading = false;
+          if (status !== 0) return this.$message.warning(message);
+          this.$message.success(message);
+          this.searchBtn();
+        });
+      },
+      async tripleEstimatedPriceRefresh() {
+        if (!this.searchForm.typeStrs) return this.$message.warning('费用类型不能为空');
+        this.loading = true;
+        let { data, status, message } = await updateSettlementAccount4({
+          consignorName: this.searchForm.consignorName,
+          supplierName: this.searchForm.supplierName,
+          standingBookMonth: this.searchForm.standingBookMonthStr,
+          typeStrs: this.searchForm.typeStrs,
+          frameNumber: this.searchForm.frameNumber,
+        });
+        this.loading = false;
+        if (status !== 0) return this.$message.warning(message);
+        // 表格刷新
+        await this.getTableData();
+      },
+      async secondEstimatedPriceRefreshBtn() {
+        if (!this.searchForm.typeStrs) return this.$message.warning('费用类型不能为空');
+        this.loading = true;
+        let { data, status, message } = await updateSettlementAccount3({
+          consignorName: this.searchForm.consignorName,
+          supplierName: this.searchForm.supplierName,
+          standingBookMonth: this.searchForm.standingBookMonthStr,
+          typeStrs: this.searchForm.typeStrs,
+          frameNumber: this.searchForm.frameNumber,
+        });
+        this.loading = false;
+        if (status !== 0) return this.$message.warning(message);
+        // 表格刷新
+        await this.getTableData();
+      },
       searchCopyFormat(value, flag) {
         let splitArr = value.clipboardData.getData('Text').replace(/\s/g, ',').split(',');
         splitArr = splitArr.filter(item => item);
@@ -428,8 +542,13 @@
           this.searchBtn();
         });
       },
+      reconciliationAdjustmentGenerationLedger() {
+        this.flag1 = 2;
+        this.dialogAccoutVisible = true;
+      },
       // 提交调账
       submitReconciliation() {
+        this.flag1 = 1;
         // if (this.$refs.registerTable.selection.length === 0) return this.$message.warning('请选择数据后提交调账');
         // const childIds = [],
         //   tipStrArr = [];
@@ -465,15 +584,28 @@
         this.submitLoading = true;
         this.searchForm.submitType = this.radio;
         try {
-          const { status, message } = await generateAccountByDifferenceBatch(this.searchForm);
-          if (status !== 0) {
-            this.$message.warning(message);
+          if (this.flag1 == 1) {
+            const { status, message } = await generateAccountByDifferenceBatch(this.searchForm);
+            if (status !== 0) {
+              this.$message.warning(message);
+              this.submitLoading = false;
+              return;
+            }
+            this.$message.success(message);
             this.submitLoading = false;
-            return;
+            this.dialogAccoutClose();
+          } else {
+            const { status, message } = await generateAccountByDifferenceBatch2(this.searchForm);
+            if (status !== 0) {
+              this.$message.warning(message);
+              this.submitLoading = false;
+              return;
+            }
+            this.$message.success(message);
+            this.submitLoading = false;
+            this.dialogAccoutClose();
           }
-          this.$message.success(message);
-          this.submitLoading = false;
-          this.dialogAccoutClose();
+          
         } catch (error) {
           this.$message.error(error);
           this.submitLoading = false;

@@ -227,7 +227,7 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
   // 库房 END
 
   // 回单 START
-  supplierDelivery = r => require.ensure([], () => r(require('./views/settle/deliveryManagement/supplierDelivery/index')), 'supplierDelivery'),
+  supplierDelivery = r => require.ensure([], () => r(require('./views/settle/deliveryManagement/supplierDelivery/index.vue')), 'supplierDelivery'),
   settlementDelivery = r => require.ensure([], () => r(require('./views/settle/deliveryManagement/settlementDelivery/index.vue')), 'settlementDelivery'),
   deliveryReport = r => require.ensure([], () => r(require('./views/settle/deliveryManagement/deliveryReport/index')), 'deliveryReport'),
   // 回单 END

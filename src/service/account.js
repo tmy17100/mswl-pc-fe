@@ -10,14 +10,18 @@ export const
   getAccountList = data => fetch('/platform/settlement/account/pageList', data, 'POST'),
   // 台账管理 台账明细 刷新实际结算价格
   refreshActualSettlementPrice = data => fetch('/platform/settlement/account/refreshActualSettlementPrice', data, 'POST'),
+  adjustDifPrice = data => fetchNew('/settlement/account/adjustDifPrice', data, 'POST'),
   // 台账管理 台账明细 生成台账/提交调账 详情
   getAccountDetail = data => fetch('/platform/settlement/portAndWarehouse/addStandingBook', data, 'POST'),
   // 台账管理 台账明细 生成台账/提交调账 提交
   generateAccount = data => fetch('/platform/settlement/account/generateAccount', data, 'POST'),
+  generateAccount1 = data => fetchNew('/settlement/account/generateAccount1', data, 'POST'),
+  generateAccount2 = data => fetchNew('/settlement/account/generateAccount2', data, 'POST'),
   // 台账管理 台账明细 生成台账/提交调账 提交
   generateAccountByDifference = data => fetch('/platform/settlement/account/generateAccountByDifference', data, 'POST'),
   // 台账管理 台账明细 生成台账/提交调账 提交
   generateAccountByDifferenceBatch = data => fetch('/platform/settlement/account/generateAccountByDifferenceBatch', data, 'POST'),
+  generateAccountByDifferenceBatch2 = data => fetchNew('/settlement/account/generateAccountByDifferenceBatch2', data, 'POST'),
   // 台账管理 台账明细 纠错调账
   adjustAccountDetail = data => fetch('/platform/settlement/account/adjustAccountDetail', data, 'POST'),
   // 台账管理 台账明细 纠错调账 提交
@@ -46,6 +50,9 @@ export const
   detele2 = data => fetch('/platform/settlement/portAndWarehouse/accountCollect/detele', data, 'POST'),
   // 台账管理 价格刷新
   getPriceRefresh = data => fetch('/platform/settlement/account/updateSettlementAccount', data, 'POST'),
+  updateSettlementAccount3 = data => fetchNew('/settlement/account/updateSettlementAccount3', data, 'POST'),
+  updateSettlementAccount4 = data => fetchNew('/settlement/account/updateSettlementAccount4', data, 'POST'),
   // 作废
   getPushList = data => fetch('/platform/settlement/accountCollect/summary/getPush', data, 'GET'),
   repeal = data => fetch('/platform/settlement/accountCollect/summary/repeal', data, 'POST');
+

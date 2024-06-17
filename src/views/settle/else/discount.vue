@@ -121,14 +121,14 @@
             <template slot-scope="scope">
               <div style="margin: 10px 0;">
                 <el-button size="mini" class="searchBtn" type="primary" @click="detailClick(scope.row.id)" style="margin-bottom: 10px;">详情</el-button>
-                <el-button v-if="scope.row.auditType == '待审核' || scope.row.auditType == '已拒绝'" size="mini" type="primary" @click="changeClick(scope.row)" class="yellow-bg">修改</el-button>
-                <el-button v-if="scope.row.auditType == '待审核'" size="mini" type="info" @click="cancelClick(scope.row)">取消审核</el-button>
-                <el-button v-if="scope.row.auditType == '已取消'" size="mini" type="primary" @click="againClick(scope.row)">重新提交</el-button>
+                <el-button v-if="scope.row.auditType == 1 || scope.row.auditType == 3" size="mini" type="primary" @click="changeClick(scope.row)" class="yellow-bg">修改</el-button>
+                <el-button v-if="scope.row.auditType == 1" size="mini" type="info" @click="cancelClick(scope.row)">取消审核</el-button>
+                <el-button v-if="scope.row.auditType == 4" size="mini" type="primary" @click="againClick(scope.row)">重新提交</el-button>
                 <el-button size="mini" type="primary" @click="editLedgerMonthClick(scope.row)">
                   {{ scope.row.standingBookMonth ? '修改台账月' : '添加台账月' }}
                 </el-button>
                 <el-button size="mini" type="primary" @click="editSPClick(scope.row)">修改结算人员</el-button>
-                <el-button v-if="scope.row.auditType == '已取消' || scope.row.auditType == '已拒绝'" size="mini" type="danger" @click="disableClick(scope.row.id)">删除</el-button>
+                <el-button v-if="scope.row.auditType == 4 || scope.row.auditType == 3" size="mini" type="danger" @click="disableClick(scope.row.id)">删除</el-button>
                 <el-button size="mini" type="primary" @click="revokeDeductionOfExpenses(scope.row)" style="margin-bottom: 10px;">撤销抵扣费用</el-button>
               </div>
             </template>
