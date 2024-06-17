@@ -112,6 +112,7 @@
         >
           <el-table-column type='selection' align='center' width='50px' :reserve-selection='true'
                            :selectable='(row)=>{return row.type !== 1}' />
+          <el-table-column prop='consignorName' label='委托商' align='center' min-width='180' show-overflow-tooltip/>
           <el-table-column prop='businessNo' label='业务编号' align='center' min-width='180' />
           <el-table-column prop='years' label='时间' align='center' min-width='80' />
           <el-table-column prop='businessUnit' label='业务单位' align='center' min-width='120' />

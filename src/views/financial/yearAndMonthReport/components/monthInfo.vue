@@ -7,6 +7,11 @@
       <div-border label='基本信息'>
         <el-row :gutter='10'>
           <el-col :span='12'>
+            <el-form-item label='委托商：'>
+              <span>{{ form.consignorName }}</span>
+            </el-form-item>
+          </el-col>
+          <el-col :span='12'>
             <el-form-item label='业务编号：'>
               <span>{{ form.businessNo }}</span>
             </el-form-item>
