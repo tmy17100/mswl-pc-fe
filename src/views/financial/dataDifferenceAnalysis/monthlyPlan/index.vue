@@ -26,6 +26,7 @@
             :max-height="tableMaxHeight"
             border :header-cell-style="headerCellStyle">
           <el-table-column label="序号" align="center" type="index" width="50px" />
+          <el-table-column prop="key" label="类型" align="center" min-width="220" />
           <el-table-column prop="stage" label="阶段" align="center" min-width="220" />
           <el-table-column prop="month" label="台账月" align="center" min-width="100px" />
           <el-table-column prop="route" label="物流路线" align="center" min-width="140" />
@@ -90,9 +91,7 @@
 </template>
 
 <script>
-import {dataRefresh, differenceAnalysisPage, getListPage} from '@/service/financial';
-  import { getSessionStore } from '@/config/mUtils';
-  import { baseUrl } from '@/config/env';
+  import { getListPage } from '@/service/financial';
 
   export default {
     name: 'dataDifferenceAnalysis',
@@ -127,7 +126,6 @@ import {dataRefresh, differenceAnalysisPage, getListPage} from '@/service/financ
     mounted() {
       // this.getDefaultDate();
       this.defaultSearchForm = JSON.parse(JSON.stringify(this.searchForm));
-      this.searchBtn();
       this.getResolution();
     },
     methods: {
@@ -168,7 +166,16 @@ import {dataRefresh, differenceAnalysisPage, getListPage} from '@/service/financ
         const { status, message, data,total } = await getListPage({years:this.searchForm.years});
         this.tableLoading = false;
         if (status !== 0) return this.$message.warning(message);
-        this.tableData = data;
+        const keys = Object.keys(data);
+        const newArrays = keys.map((key, index) => {
+          return data[key].map((item, itemIndex) => {
+            return {
+              key: key, // 将数组的变量名作为key
+              ...item
+            };
+          });
+        });
+        this.tableData = newArrays.flatMap(array => array)
         this.total = total
       },
       contractSizeChange() {
