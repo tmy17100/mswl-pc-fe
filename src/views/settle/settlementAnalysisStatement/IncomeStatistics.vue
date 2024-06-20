@@ -169,7 +169,7 @@ export default {
         this.searchForm.settNo = ''
         this.searchForm.settType = ''
       })
-      this.searchBtn()
+      // this.searchBtn()
     },
     settTypeFormat(r, c, cellValue) {
       switch (cellValue) {

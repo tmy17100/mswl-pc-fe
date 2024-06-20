@@ -206,7 +206,7 @@
           <el-table-column prop="ledgeNumber" label="一次暂估台账批次" align="center" min-width="100px" />
           <el-table-column prop="tjtzbatch2" label="二次暂估台账批次" align="center" min-width="100px" />
           <el-table-column prop="tjtzbatch3" label="三次暂估台账批次" align="center" min-width="100px" />
-          <el-table-column prop="tjtzbatchzc4" label="支出对账调整台账批次" align="center" min-width="100px" />
+          <el-table-column prop="tjtzbatchZc4" label="支出对账调整台账批次" align="center" min-width="100px" />
           <!--          <el-table-column prop='TZTZBatch' label='调整台账批次' align='center'
                            min-width='100px'/>-->
           <el-table-column prop="ryjsbatch2" label="燃油结算批次" align="center" min-width="100px" />
@@ -497,6 +497,7 @@
       // 查询
       searchBtn() {
         this.searchForm.submitType = '';
+        this.searchForm.submitType1 = '';
         this.searchForm.page = 1;
         this.getTableData();
       },
@@ -582,7 +583,7 @@
       //确认
       async submit() {
         this.submitLoading = true;
-        this.searchForm.submitType = this.radio;
+        this.searchForm.submitType1 = this.radio;
         try {
           if (this.flag1 == 1) {
             const { status, message } = await generateAccountByDifferenceBatch(this.searchForm);

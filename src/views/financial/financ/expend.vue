@@ -518,7 +518,7 @@
       init() {
         this.uploadUrl = `${baseUrl}/web/attachmentFtp/upload`;
         this._getParam();
-        this._expendList();
+        // this._expendList();
       },
       addBtn() {
         // 1 为添加 2 修改

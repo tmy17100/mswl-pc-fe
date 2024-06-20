@@ -169,7 +169,7 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
   // provisionalIncomeExpenditure = r => require.ensure([], () => r(require('./views/financial/dataDifferenceAnalysis/provisionalIncomeExpenditure/index.vue')), 'provisionalIncomeExpenditure'),
   // preSettlementIncomeExpenditure = r => require.ensure([], () => r(require('./views/financial/dataDifferenceAnalysis/preSettlementIncomeExpenditure/index.vue')), 'preSettlementIncomeExpenditure'),
   // settlementReality = r => require.ensure([], () => r(require('./views/financial/dataDifferenceAnalysis/settlementReality/index.vue')), 'settlementReality'),
-  revenueAndExpenditureAndNetValue = r => require.ensure([], () => r(require('./views/financial/revenueAndExpenditureAndNetValue/index')), 'revenueAndExpenditureAndNetValue'),
+  revenueAndExpenditureAndNetValue = r => require.ensure([], () => r(require('./views/financial/revenueAndExpenditureAndNetValue/index.vue')), 'revenueAndExpenditureAndNetValue'),
 
 
   day = r => require.ensure([], () => r(require('./views/audit/auditManagement/day.vue')), 'day'),
@@ -241,7 +241,7 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
   //结算统计分析报表 END
 
   // 收款/付款
-  statistics = r => require.ensure([], () => r(require('./views/financial/report/statistics/index')), 'statistics'),
+  statistics = r => require.ensure([], () => r(require('./views/financial/report/statistics/index.vue')), 'statistics'),
 
   // 供应商月考核指标设置
   monthlyAssessmentIndexSetting = r => require.ensure([], () => r(require('./views/contract/supplier/monthlyAssessmentIndexSetting/index')), 'monthlyAssessmentIndexSetting'),

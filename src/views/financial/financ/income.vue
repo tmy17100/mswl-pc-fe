@@ -514,7 +514,7 @@
         this.uploadUrl = baseUrl + '/web/attachmentFtp/upload';
         this._customerInfoSelectList();
         this._getParam();
-        this._incomeList();
+        // this._incomeList();
       },
       addBtn() {
         // 1 为添加 2 修改

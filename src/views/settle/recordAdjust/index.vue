@@ -7,13 +7,13 @@
     <div class="nav" v-if="type === 0">
       <el-form :model="searchForm" label-width="110px" :inline="true" class="demo-form-inline flex1">
         <el-form-item label="原对账单标题：">
-          <el-input v-model="searchForm.title" size="mini" placeholder="请输入委托商名称" />
+          <el-input v-model="searchForm.title" size="mini" placeholder="请输入原对账单标题" />
         </el-form-item>
         <el-form-item label="运单编号：">
-          <el-input v-model="searchForm.waybillNo" size="mini" placeholder="请输入批次号" />
+          <el-input v-model="searchForm.waybillNo" size="mini" placeholder="请输入运单编号" />
         </el-form-item>
         <el-form-item label="车架号：">
-          <el-input v-model="searchForm.frameNumber" size="mini" placeholder="请输入运单编号" />
+          <el-input v-model="searchForm.frameNumber" size="mini" placeholder="请输入车架号"  @paste.native.capture.prevent="(value)=>{ return searchCopyFormat(value,'frameNumber')}" />
         </el-form-item>
         <el-form-item>
           <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
@@ -372,6 +372,18 @@
       };
     },
     methods: {
+      searchCopyFormat(value, flag) {
+        let splitArr = value.clipboardData.getData('Text')
+          .replace(/\s/g, ',')
+          .split(',');
+        splitArr = splitArr.filter(item => item);
+        splitArr = splitArr[splitArr.length - 1] === '' ? splitArr.slice(0, splitArr.length - 1) : splitArr;
+        switch (flag) {
+          case 'frameNumber':
+            this.searchForm.frameNumber = splitArr.length > 1 ? splitArr.join(',') : splitArr[0];
+            break;
+        }
+      },
       typeFun(val){
         this.type = val
         this.tableData = []

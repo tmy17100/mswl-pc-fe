@@ -65,6 +65,7 @@
             <el-button size='mini' class='searchBtn' @click='detailClick(scope.row)'>详情</el-button>
             <el-button size="mini" type="info" @click="historyClick(scope.row)">历史审核记录</el-button>
             <el-button size="mini" type="info" @click="changeSearchClick(scope.row)">变更查询</el-button>
+            <el-button size='mini' class='searchBtn' @click='toExamineClick(scope.row)'>审核</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -94,13 +95,14 @@
 import detailChange from "@/views/vehiclelog/changeManagement/components/detailChange.vue";
 import historyReview from "@/views/vehiclelog/changeManagement/components/historyReview.vue";
 import detailChangeTable from "@/views/vehiclelog/changeManagement/components/detailChangeTable.vue";
-import {getTableDataList,} from "@/service/vehiclelog";
+import {getTableDataList, auditing} from "@/service/vehiclelog";
 
 export default {
   name: "index.vue",
   components:{detailChange,historyReview,detailChangeTable},
   data() {
     return {
+      // toExamineId: '',
       searchForm:{
         bgCode: '',
         bgType: '',
@@ -126,6 +128,24 @@ export default {
     this.defaultForm = JSON.parse(JSON.stringify(this.searchForm));
   },
   methods:{
+    toExamineClick(row) {
+      this.$confirm('是否通过？', '提示', {
+          confirmButtonText: '通过',
+          distinguishCancelAndClose: true,
+          cancelButtonText: '拒绝',
+          type: 'info'
+        }).then(async () => {
+          const {message, status} = await auditing({id: row.id, type: 2});
+          if (status !== null) return this.$message.warning(message);
+          this.$message.success(message);
+        }).catch(async (action) => {
+          if (action === 'cancel') {
+            const {message, status} = await auditing({id: row.id, type: 3});
+            if (status !== null) return this.$message.warning(message);
+            this.$message.success(message);
+          }
+        });
+    },
     //查询
     searchBtn(){
       this.getTableData()

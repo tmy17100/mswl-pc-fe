@@ -156,7 +156,7 @@
     },
     mounted() {
       this.defaultSearchForm = JSON.parse(JSON.stringify(this.searchForm));
-      this.searchBtn();
+      // this.searchBtn();
     },
     methods: {
       // 合并相同列

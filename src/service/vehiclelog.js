@@ -705,3 +705,4 @@ export const resubmitReview = (data) => fetchNew('/change/review/resubmit', data
 //变更管理-详情
 export const getDetail2 = (id) => fetchNew(`/change/review/detail2/${id}`, {}, 'GET');
 
+export const auditing = (data) => fetchNew('/change/review/auditing', data, 'POST');
