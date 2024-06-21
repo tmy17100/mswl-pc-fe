@@ -88,10 +88,20 @@
         <el-form-item>
           <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
           <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>
-          <el-button size="small" type="primary" @click="refreshAccount">价格刷新</el-button>
+          <!-- <el-button size="small" type="primary" @click="refreshAccount">价格刷新</el-button>
           <el-button size="small" type="primary" @click="generateAccount">生成台账</el-button>
           <el-button size="small" type="primary" @click="submitReconciliation">提交调账</el-button>
+          <el-button size="small" type="primary" @click="actualSettlementAmountRefresh">实际结算金额刷新</el-button> -->
+          <el-button size="small" type="primary" @click="refreshAccount">一次暂估价格刷新</el-button>
+          <el-button size="small" type="primary" @click="refreshAccount2">二次暂估价格刷新</el-button>
+          <el-button size="small" type="primary" @click="refreshAccount3">三次暂估价格刷新</el-button>
+          <el-button size="small" type="primary" @click="generateAccount">一次暂估生成台账</el-button>
+          <el-button size="small" type="primary" @click="generateAccount2">二次暂估生成台账</el-button>
+          <el-button size="small" type="primary" @click="generateAccount3">三次暂估生成台账</el-button>
           <el-button size="small" type="primary" @click="actualSettlementAmountRefresh">实际结算金额刷新</el-button>
+          <el-button size="small" type="primary" @click="submitReconciliation(0)">提交调账</el-button>
+          <el-button size="small" type="primary" @click="actualSettlementAmountRefresh1">对账调整金额刷新</el-button>
+          <el-button size="small" type="primary" @click="submitReconciliation(1)">对账调整生成台账</el-button>
         </el-form-item>
       </el-form>
     </div>
@@ -115,9 +125,12 @@
           <el-table-column prop="brand" label="品牌" align="center" min-width="100px" />
           <el-table-column prop="consignorTaskCount" label="委托商作业数量" align="center" min-width="120px" />
           <el-table-column prop="consignorTaxRate" label="税率(%)" align="center" min-width="100px" />
-          <el-table-column prop="consignorTaxPrice" label="含税费用" align="center" min-width="180px" />
+          <el-table-column prop="consignorTaxPrice" label="一次暂估价" align="center" min-width="180px" />
+          <el-table-column prop="consignorTaxPrice2" label="二次暂估差价" align="center" min-width="180px" />
+          <el-table-column prop="consignorTaxPrice3" label="三次暂估差价" align="center" min-width="180px" />
           <el-table-column prop="consignorSettlementPrice" label="实际结算费用" align="center" min-width="100px" />
           <el-table-column prop="consignorPriceDifference" label="差价" align="center" min-width="100px" />
+          <el-table-column prop="consignorPriceAdjust" label="对账调整差价" align="center" min-width="180px" />
           <el-table-column prop="isAdjust1" label="是否提交收入调账" align="center" min-width="130px">
             <template slot-scope="scope">
               {{ scope.row.isAdjust1 ? '是' : '否' }}
@@ -129,16 +142,20 @@
             </template>
           </el-table-column>
           <el-table-column prop="srDzdNo" label="收入对账单编号" align="center" min-width="140px" />
-          <el-table-column prop="srTz1No" label="收入台账编号" align="center" min-width="140px" />
+          <el-table-column prop="srTz1No" label="一次台账编号" align="center" min-width="140px" />
           <el-table-column prop="srTz2No" label="收入调账编号" align="center" min-width="140px" />
+          <el-table-column prop="srDztzNo" label="对账调整台账编号" align="center" min-width="140px" />
           <el-table-column prop="supplierName" label="供应商" align="center" min-width="180px" />
           <el-table-column prop="workType" label="作业类型" align="center" min-width="100px" />
           <el-table-column prop="taskDate" label="作业时间" align="center" min-width="100px" />
           <el-table-column prop="supplierTaskCount" label="供应商作业数量" align="center" min-width="120px" />
           <el-table-column prop="supplierTaxRate" label="税率(%)" align="center" min-width="100px" />
-          <el-table-column prop="supplierTaxPrice" label="含税费用" align="center" min-width="100px" />
+          <el-table-column prop="supplierTaxPrice" label="一次暂估价" align="center" min-width="100px" />
+          <el-table-column prop="supplierTaxPrice2" label="二次暂估差价" align="center" min-width="100px" />
+          <el-table-column prop="supplierTaxPrice3" label="三次暂估差价" align="center" min-width="100px" />
           <el-table-column prop="supplierSettlementPrice" label="实际结算含税费用" align="center" min-width="130px" />
           <el-table-column prop="supplierPriceDifference" label="差价" align="center" min-width="100px" />
+          <el-table-column prop="supplierPriceAdjust" label="对账调整差价" align="center" min-width="100px" />
           <el-table-column prop="isAdjust2" label="是否提交支出调账" align="center" min-width="130px">
             <template slot-scope="scope">
               {{ scope.row.isAdjust2 ? '是' : '否' }}
@@ -155,7 +172,10 @@
             </template>
           </el-table-column>
           <el-table-column prop="zcDzdNo" label="支出对账单编号" align="center" min-width="140px" />
-          <el-table-column prop="zcTz1No" label="支出台账编号" align="center" min-width="140px" />
+          <el-table-column prop="zcTz1No" label="一次台账编号" align="center" min-width="140px" />
+          <el-table-column prop="tzNo2" label="二次台账编号" align="center" min-width="140px" />
+          <el-table-column prop="tzNo3" label="三次台账编号" align="center" min-width="140px" />
+          <el-table-column prop="zcDztzNo" label="对账调整台账编号" align="center" min-width="140px" />
           <el-table-column prop="zcTz2No" label="支出调账编号" align="center" min-width="140px" />
         </el-table>
       </div>
@@ -183,16 +203,17 @@
 
 <script>
   import AccountAndReconciliation from '@/views/settle/accountManagement/accountDetails/components/accountAndReconciliation';
-  import { getAccountDetail, getAccountList, refreshAccountList, flashStandingBookPrice } from '@/service/account';
+  import { getAccountDetail, getAccountList, refreshAccountList, flashStandingBookPrice, getAccountDetail2, getAccountDetail3, flashAdjustPrice } from '@/service/account';
   import { getSessionStore } from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
-  import { getTaskType, portWarehouseLedgerGenerate, portWarehouseLedgerList, portWarehouseLedgerRefresh, generateAccountByDifferenceBatch } from '@/service/warehouse';
+  import { getTaskType, portWarehouseLedgerGenerate, portWarehouseLedgerList, portWarehouseLedgerRefresh, generateAccountByDifferenceBatch, portWarehouseLedgerRefresh2, portWarehouseLedgerRefresh3, submit2 } from '@/service/warehouse';
 
   export default {
     name: 'accountDetails',
     components: { AccountAndReconciliation },
     data() {
       return {
+        submitReconciliationType: '',
         loading: false,
         searchForm: {
           settNo: '', // 对账单编号
@@ -243,6 +264,11 @@
         if (status !== 0) return this.$message.warning(message);
         this.$message.success(message);
       },
+      async actualSettlementAmountRefresh1() {
+        const {status, message, data} = await flashAdjustPrice();
+        if (status !== 0) return this.$message.warning(message);
+        this.$message.success(message);
+      },
       searchCopyFormat(value, flag) {
         let splitArr = value.clipboardData.getData('Text').replace(/\s/g, ',').split(',');
         splitArr = splitArr.filter(item => item);
@@ -290,6 +316,36 @@
         await this.resetBtn();
         await this.getTableData();
       },
+      async refreshAccount2() {
+        this.loading = true;
+        const { status, message } = await portWarehouseLedgerRefresh2({
+          consignorName: this.checkTableData[0].consignorName,
+          supplierName: this.checkTableData[0].supplierName,
+          consignorId: this.checkTableData[0].consignorId,
+          supplierId: this.checkTableData[0].supplierId,
+          id: this.checkTableData.map(item => item.id).join(','),
+        });
+        this.loading = false;
+        if (status !== 0) return this.$message.warning(message);
+        this.$message.success(message);
+        await this.resetBtn();
+        await this.getTableData();
+      },
+      async refreshAccount3() {
+        this.loading = true;
+        const { status, message } = await portWarehouseLedgerRefresh3({
+          consignorName: this.checkTableData[0].consignorName,
+          supplierName: this.checkTableData[0].supplierName,
+          consignorId: this.checkTableData[0].consignorId,
+          supplierId: this.checkTableData[0].supplierId,
+          id: this.checkTableData.map(item => item.id).join(','),
+        });
+        this.loading = false;
+        if (status !== 0) return this.$message.warning(message);
+        this.$message.success(message);
+        await this.resetBtn();
+        await this.getTableData();
+      },
       // 生成台账
       async generateAccount() {
         const { status, message } = await getAccountDetail({
@@ -326,8 +382,45 @@
         //   return this.$message.warning('已选择生成台账数据，不可重复生成');
         // }
       },
+      async generateAccount2() {
+        const { status, message } = await getAccountDetail2({
+          standingBookMonth: this.searchForm.standingBookMonth,
+          waybillNo: this.searchForm.waybillNo,
+          frameNumber: this.searchForm.frameNumber,
+          consignorName: this.searchForm.consignorName,
+          supplierName: this.searchForm.supplierName,
+          isAdjust1: this.searchForm.isAdjust1,
+          isAdjust2: this.searchForm.isAdjust2,
+          brandName: this.searchForm.brandName,
+          typeStr: this.searchForm.typeStr,
+          isContactPrice: this.searchForm.isContactPrice,
+        });
+        if (status !== 0) return this.$message.warning(message);
+        this.$message.success(message);
+        this.tableData = data.records;
+        this.total = data.total;
+      },
+      async generateAccount3() {
+        const { status, message } = await getAccountDetail3({
+          standingBookMonth: this.searchForm.standingBookMonth,
+          waybillNo: this.searchForm.waybillNo,
+          frameNumber: this.searchForm.frameNumber,
+          consignorName: this.searchForm.consignorName,
+          supplierName: this.searchForm.supplierName,
+          isAdjust1: this.searchForm.isAdjust1,
+          isAdjust2: this.searchForm.isAdjust2,
+          brandName: this.searchForm.brandName,
+          typeStr: this.searchForm.typeStr,
+          isContactPrice: this.searchForm.isContactPrice,
+        });
+        if (status !== 0) return this.$message.warning(message);
+        this.$message.success(message);
+        this.tableData = data.records;
+        this.total = data.total;
+      },
       // 提交调账
-      submitReconciliation() {
+      submitReconciliation(type) {
+        this.submitReconciliationType =type;
         // if (this.$refs.registerTable.selection.length === 0) return this.$message.warning('请选择数据后提交调账');
         // const ids = [],
         //   tipStrArr = [];
@@ -363,18 +456,34 @@
         this.submitLoading = true;
         this.searchForm.submitType = this.submitType;
         try {
-          const { status, message } = await generateAccountByDifferenceBatch({
-            submitType: this.submitType,
-            standingBookMonth: this.searchForm.standingBookMonth,
-          });
-          if (status !== 0) {
-            this.$message.warning(message);
+          if (this.submitReconciliationType == 0) {
+            const { status, message } = await generateAccountByDifferenceBatch({
+              submitType: this.submitType,
+              standingBookMonth: this.searchForm.standingBookMonth,
+            });
+            if (status !== 0) {
+              this.$message.warning(message);
+              this.submitLoading = false;
+              return;
+            }
+            this.$message.success(message);
             this.submitLoading = false;
-            return;
+            this.dialogAccoutClose();
+          } else {
+            const { status, message } = await submit2({
+              submitType2: this.submitType,
+              standingBookMonth: this.searchForm.standingBookMonth,
+            });
+            if (status !== 0) {
+              this.$message.warning(message);
+              this.submitLoading = false;
+              return;
+            }
+            this.$message.success(message);
+            this.submitLoading = false;
+            this.dialogAccoutClose();
           }
-          this.$message.success(message);
-          this.submitLoading = false;
-          this.dialogAccoutClose();
+          
         } catch (error) {
           this.$message.error(error);
           this.submitLoading = false;
