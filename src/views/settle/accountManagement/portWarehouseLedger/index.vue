@@ -203,10 +203,10 @@
 
 <script>
   import AccountAndReconciliation from '@/views/settle/accountManagement/accountDetails/components/accountAndReconciliation';
-  import { getAccountDetail, getAccountList, refreshAccountList, flashStandingBookPrice, getAccountDetail2, getAccountDetail3, flashAdjustPrice } from '@/service/account';
+  import { getAccountDetail, getAccountList, refreshAccountList, flashStandingBookPrice, getAccountDetail2, getAccountDetail3, flashAdjustPrice, submit2 } from '@/service/account';
   import { getSessionStore } from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
-  import { getTaskType, portWarehouseLedgerGenerate, portWarehouseLedgerList, portWarehouseLedgerRefresh, generateAccountByDifferenceBatch, portWarehouseLedgerRefresh2, portWarehouseLedgerRefresh3, submit2 } from '@/service/warehouse';
+  import { getTaskType, portWarehouseLedgerGenerate, portWarehouseLedgerList, portWarehouseLedgerRefresh, generateAccountByDifferenceBatch, portWarehouseLedgerRefresh2, portWarehouseLedgerRefresh3 } from '@/service/warehouse';
 
   export default {
     name: 'accountDetails',
@@ -462,9 +462,11 @@
       },
       //确认
       async submit() {
+        // console.log('<<<');
         this.submitLoading = true;
         this.searchForm.submitType = this.submitType;
-        // try {
+        
+        try {
           if (this.submitReconciliationType == 0) {
             const { status, message } = await generateAccountByDifferenceBatch({
               submitType: this.submitType,
@@ -479,6 +481,7 @@
             this.submitLoading = false;
             this.dialogAccoutClose();
           } else {
+            
             const { status, message } = await submit2({
               submitType2: this.submitType,
               standingBookMonth: this.searchForm.standingBookMonth,
@@ -493,10 +496,10 @@
             this.dialogAccoutClose();
           }
           
-        // } catch (error) {
-        //   this.$message.error(error);
-        //   this.submitLoading = false;
-        // }
+        } catch (error) {
+          this.$message.error(error);
+          this.submitLoading = false;
+        }
       },
       //取消
       cancel() {
