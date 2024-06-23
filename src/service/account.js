@@ -22,7 +22,7 @@ export const
   generateAccountByDifference = data => fetch('/platform/settlement/account/generateAccountByDifference', data, 'POST'),
   // 台账管理 台账明细 生成台账/提交调账 提交
   generateAccountByDifferenceBatch = data => fetch('/platform/settlement/account/generateAccountByDifferenceBatch', data, 'POST'),
-  submit2 = data => fetch('/settlement/portAndWarehouse/submit2', data, 'POST'),
+  submit2 = data => fetchNew('/settlement/portAndWarehouse/submit2', data, 'POST'),
   generateAccountByDifferenceBatch2 = data => fetchNew('/settlement/account/generateAccountByDifferenceBatch2', data, 'POST'),
   // 台账管理 台账明细 纠错调账
   adjustAccountDetail = data => fetch('/platform/settlement/account/adjustAccountDetail', data, 'POST'),
