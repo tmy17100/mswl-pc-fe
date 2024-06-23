@@ -61,8 +61,8 @@ export const
   // 结算管理-台账管理-港口库房台账-START
   portWarehouseLedgerList = (data) => fetch('/platform/settlement/portAndWarehouse/getPage', data, 'GET'),
   portWarehouseLedgerRefresh = (data) => fetch('/platform/settlement/portAndWarehouse/flashStandingBook', data, 'GET'),
-  portWarehouseLedgerRefresh2 = (data) => fetchNew('/settlement/portAndWarehouse/flashStandingBook2', data, 'GET'),
-  portWarehouseLedgerRefresh3 = (data) => fetchNew('/settlement/portAndWarehouse/flashStandingBook3', data, 'GET'),
+  portWarehouseLedgerRefresh2 = (data) => fetchNew('/settlement/portAndWarehouse/flashStandingBook2', data, 'POST'),
+  portWarehouseLedgerRefresh3 = (data) => fetchNew('/settlement/portAndWarehouse/flashStandingBook3', data, 'POST'),
   portWarehouseLedgerGenerate = (data) => fetch('/platform/settlement/portAndWarehouse/addStandingBook', data, 'GET'),
   generateAccountByDifferenceBatch = data => fetch('/platform/settlement/portAndWarehouse/submit', data, 'POST'),
   // 结算管理-台账管理-港口库房台账-END
