@@ -464,7 +464,7 @@
       async submit() {
         this.submitLoading = true;
         this.searchForm.submitType = this.submitType;
-        try {
+        // try {
           if (this.submitReconciliationType == 0) {
             const { status, message } = await generateAccountByDifferenceBatch({
               submitType: this.submitType,
@@ -493,10 +493,10 @@
             this.dialogAccoutClose();
           }
           
-        } catch (error) {
-          this.$message.error(error);
-          this.submitLoading = false;
-        }
+        // } catch (error) {
+        //   this.$message.error(error);
+        //   this.submitLoading = false;
+        // }
       },
       //取消
       cancel() {
