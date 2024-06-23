@@ -317,34 +317,43 @@
         await this.getTableData();
       },
       async refreshAccount2() {
-        this.loading = true;
-        const { status, message } = await portWarehouseLedgerRefresh2({
-          consignorName: this.checkTableData[0].consignorName,
-          supplierName: this.checkTableData[0].supplierName,
-          consignorId: this.checkTableData[0].consignorId,
-          supplierId: this.checkTableData[0].supplierId,
-          id: this.checkTableData.map(item => item.id).join(','),
-        });
-        this.loading = false;
-        if (status !== 0) return this.$message.warning(message);
-        this.$message.success(message);
-        await this.resetBtn();
-        await this.getTableData();
+        if (this.checkTableData.length>0) {
+          this.loading = true;
+          const { status, message } = await portWarehouseLedgerRefresh2({
+            consignorName: this.checkTableData[0].consignorName,
+            supplierName: this.checkTableData[0].supplierName,
+            consignorId: this.checkTableData[0].consignorId,
+            supplierId: this.checkTableData[0].supplierId,
+            id: this.checkTableData.map(item => item.id).join(','),
+          });
+          this.loading = false;
+          if (status !== 0) return this.$message.warning(message);
+          this.$message.success(message);
+          await this.resetBtn();
+          await this.getTableData();
+        } else {
+          this.$message.warning("请先选择数据！");
+        }
+        
       },
       async refreshAccount3() {
-        this.loading = true;
-        const { status, message } = await portWarehouseLedgerRefresh3({
-          consignorName: this.checkTableData[0].consignorName,
-          supplierName: this.checkTableData[0].supplierName,
-          consignorId: this.checkTableData[0].consignorId,
-          supplierId: this.checkTableData[0].supplierId,
-          id: this.checkTableData.map(item => item.id).join(','),
-        });
-        this.loading = false;
-        if (status !== 0) return this.$message.warning(message);
-        this.$message.success(message);
-        await this.resetBtn();
-        await this.getTableData();
+        if (this.checkTableData.length>0) {
+          this.loading = true;
+          const { status, message } = await portWarehouseLedgerRefresh3({
+            consignorName: this.checkTableData[0].consignorName,
+            supplierName: this.checkTableData[0].supplierName,
+            consignorId: this.checkTableData[0].consignorId,
+            supplierId: this.checkTableData[0].supplierId,
+            id: this.checkTableData.map(item => item.id).join(','),
+          });
+          this.loading = false;
+          if (status !== 0) return this.$message.warning(message);
+          this.$message.success(message);
+          await this.resetBtn();
+          await this.getTableData();
+        } else {
+          this.$message.warning("请先选择数据！");
+        }
       },
       // 生成台账
       async generateAccount() {
