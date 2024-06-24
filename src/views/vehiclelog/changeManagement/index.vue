@@ -246,7 +246,7 @@ export default {
         case 0:
           return '保存';
         case 1:
-          return '已审核';
+          return '提交审核';
         case 2:
           return '已同意';
         case 3:

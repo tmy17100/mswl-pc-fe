@@ -121,7 +121,7 @@ export default {
         'height': '48px',
         'background': '#E8E8E8',
       },
-      total: 0
+      total: 0,
     }
   },
   mounted() {
@@ -129,22 +129,39 @@ export default {
   },
   methods:{
     toExamineClick(row) {
-      this.$confirm('是否通过？', '提示', {
-          confirmButtonText: '通过',
-          distinguishCancelAndClose: true,
-          cancelButtonText: '拒绝',
-          type: 'info'
-        }).then(async () => {
-          const {message, status} = await auditing({id: row.id, type: 2});
-          if (status !== null) return this.$message.warning(message);
-          this.$message.success(message);
-        }).catch(async (action) => {
-          if (action === 'cancel') {
-            const {message, status} = await auditing({id: row.id, type: 3});
-            if (status !== null) return this.$message.warning(message);
-            this.$message.success(message);
+      this.$confirm('是否通过？', {
+        confirmButtonText: '同意',
+        distinguishCancelAndClose: true,
+        cancelButtonText: '拒绝',
+        beforeClose: async (action, ctx, close) => {
+          if (action === 'confirm') {
+            // 如果用户点击了确认按钮，设置加载状态并执行异步操作
+            ctx.confirmButtonLoading = true;
+            try {
+              const res = await auditing({ id: row.id, type: 2 });
+              if (res.status !== null) return this.$message.warning(res.message);
+              this.$message.success(res.message);
+            }finally {
+              ctx.confirmButtonLoading = false;
+              close();
+            }
+          } else if (action === 'cancel') {
+            // 如果用户点击了取消按钮，设置加载状态并执行异步操作
+            ctx.cancelButtonLoading = true;
+            try {
+              const res = await auditing({ id: row.id, type: 3 });
+              if (res.status !== null) return this.$message.warning(res.message);
+              this.$message.success(res.message);
+            }finally {
+              ctx.cancelButtonLoading = false;
+              close();
+            }
+          } else {
+            // 如果用户点击了右上角的关闭符号，直接关闭弹窗
+            close();
           }
-        });
+        }
+      });
     },
     //查询
     searchBtn(){
@@ -189,7 +206,7 @@ export default {
         case 0:
           return '保存';
         case 1:
-          return '已审核';
+          return '提交审核';
         case 2:
           return '已同意';
         case 3:
