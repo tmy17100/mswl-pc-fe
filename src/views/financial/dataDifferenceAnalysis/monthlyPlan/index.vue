@@ -1,5 +1,10 @@
 <template>
   <div class="massLoss-list" v-loading="refreshLoading">
+    <div class='tabs'>
+      <div @click='typeFun(0)' class='left' :class='{ active: active === 0 }'>年计划</div>
+      <div @click='typeFun(1)' class='center' :class='{ active: active === 1 }'>月计划</div>
+      <div @click='typeFun(2)' class='right' :class='{ active: active === 2 }'>差异分析2-1</div>
+    </div>
     <div class="nav">
       <el-form :model="searchForm" label-width="60px" :inline="true" class="demo-form-inline flex1">
         <el-form-item label="年份：">
@@ -26,7 +31,6 @@
             :max-height="tableMaxHeight"
             border :header-cell-style="headerCellStyle">
           <el-table-column label="序号" align="center" type="index" width="50px" />
-          <el-table-column prop="key" label="类型" align="center" min-width="220" />
           <el-table-column prop="stage" label="阶段" align="center" min-width="220" />
           <el-table-column prop="month" label="台账月" align="center" min-width="100px" />
           <el-table-column prop="route" label="物流路线" align="center" min-width="140" />
@@ -91,7 +95,7 @@
 </template>
 
 <script>
-  import { getListPage } from '@/service/financial';
+  import { differenceAnalysisList } from '@/service/financial';
 
   export default {
     name: 'dataDifferenceAnalysis',
@@ -116,6 +120,7 @@
         total: 0,
         windowHeight: 0,
         tableMaxHeight: 650,
+        active: 0,
       };
     },
     watch: {
@@ -129,6 +134,11 @@
       this.getResolution();
     },
     methods: {
+      typeFun(val) {
+        this.active = val;
+        this.tableData = [];
+        this.searchForm.years = ''
+      },
       getResolution(flag) {
         if (flag) {
           this.windowHeight === 1080 ? (this.tableMaxHeight = 650) : (this.tableMaxHeight = 380);
@@ -163,20 +173,18 @@
       // 获取表格数据
       async getTableData() {
         this.tableLoading = true;
-        const { status, message, data,total } = await getListPage({years:this.searchForm.years});
+        const {
+          status,
+          message,
+          data}
+          = await differenceAnalysisList({
+          years:this.searchForm.years,
+          version: this.active === 0 ? 1 : (this.active === 1 ? 2 : 6),
+          });
         this.tableLoading = false;
         if (status !== 0) return this.$message.warning(message);
-        const keys = Object.keys(data);
-        const newArrays = keys.map((key, index) => {
-          return data[key].map((item, itemIndex) => {
-            return {
-              key: key, // 将数组的变量名作为key
-              ...item
-            };
-          });
-        });
-        this.tableData = newArrays.flatMap(array => array)
-        this.total = total
+        this.tableData = data.records;
+        this.total = data.total
       },
       contractSizeChange() {
         this.getTableData();
@@ -194,8 +202,47 @@
     padding: 20px 15px 0 25px;
     height: 100%;
     /*overflow: auto;*/
+    .tabs {
+      float: left;
+      margin-left: 20px;
+      margin-top: 2px;
+      display: flex;
+      justify-content: space-between;
+      width: 240px;
+      margin-bottom: 20px;
+
+      div {
+        //background: #ccc;
+        width: 120px;
+        height: 30px;
+        line-height: 30px;
+        color: #48599E;
+        text-align: center;
+        font-size: 13px;
+        cursor: pointer;
+        border: 1px solid #48599E;
+        font-weight: 700;
+        transition: all .3s;
+      }
+
+      .left {
+        border-top-left-radius: 10px;
+        border-bottom-left-radius: 10px;
+      }
+
+      .right {
+        width: 150px;
+        border-top-right-radius: 10px;
+        border-bottom-right-radius: 10px;
+      }
+
+      .active {
+        background: #48599E;
+        color: #fff;
+      }
+    }
     .nav {
-      /*width:100%;*/
+      width:100%;
       display: flex;
       /*align-items: center;*/
       /*height:30px;*/

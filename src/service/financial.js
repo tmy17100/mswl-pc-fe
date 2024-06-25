@@ -361,6 +361,8 @@ export const differenceAnalysisPage = data => fetch('/platform/difference/analys
 export const dataRefresh = data => fetch('/platform/difference/analysis/dataAggregation', data, 'GET');
 // 轮船结算-统计部门-多版本数据差异分析-年月计划-分页
 export const getListPage = data => fetchNew('/yearMonthPlan/all/getList', data, 'GET');
+// 轮船结算-统计部门-多版本数据差异分析
+export const differenceAnalysisList = data => fetchNew('/difference/analysis/differenceAnalysisList', data, 'GET');
 // 车型格式
 export const getCarModelList = () => fetch('/platform/car/model/getCarModelList', {}, 'GET');
 

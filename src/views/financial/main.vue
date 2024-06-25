@@ -215,15 +215,15 @@
               <el-menu-item-group v-has="'pc_ship_settlement_statistics_difference_analysis'">
                 <el-menu-item index='/financial/dataDifferenceAnalysis/monthlyPlan'>年月计划</el-menu-item>
               </el-menu-item-group>
-<!--              <el-menu-item-group v-has="'pc_ship_settlement_statistics_difference_analysis'">-->
-<!--                <el-menu-item index='/financial/dataDifferenceAnalysis/provisionalIncomeExpenditure'>暂估收支</el-menu-item>-->
-<!--              </el-menu-item-group>-->
-<!--              <el-menu-item-group v-has="'pc_ship_settlement_statistics_difference_analysis'">-->
-<!--                <el-menu-item index='/financial/dataDifferenceAnalysis/preSettlementIncomeExpenditure'>预结算收支</el-menu-item>-->
-<!--              </el-menu-item-group>-->
-<!--              <el-menu-item-group v-has="'pc_ship_settlement_statistics_difference_analysis'">-->
-<!--                <el-menu-item index='/financial/dataDifferenceAnalysis/settlementReality'>结算实际</el-menu-item>-->
-<!--              </el-menu-item-group>-->
+              <el-menu-item-group v-has="'pc_ship_settlement_statistics_difference_analysis'">
+                <el-menu-item index='/financial/dataDifferenceAnalysis/provisionalIncomeExpenditure'>暂估收支</el-menu-item>
+              </el-menu-item-group>
+              <el-menu-item-group v-has="'pc_ship_settlement_statistics_difference_analysis'">
+                <el-menu-item index='/financial/dataDifferenceAnalysis/preSettlementIncomeExpenditure'>预结算收支</el-menu-item>
+              </el-menu-item-group>
+              <el-menu-item-group v-has="'pc_ship_settlement_statistics_difference_analysis'">
+                <el-menu-item index='/financial/dataDifferenceAnalysis/dataVariance'>差异分析</el-menu-item>
+              </el-menu-item-group>
             </el-submenu>
             <el-menu-item-group v-has="'pc_ship_settlement_statistics_netasset_value'">
               <el-menu-item index='/financial/revenueAndExpenditureAndNetValue'>营业收支及资产净值
