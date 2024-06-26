@@ -1,5 +1,9 @@
 <template>
   <div class="massLoss-list" v-loading="refreshLoading">
+    <div class='tabs'>
+      <div @click='typeFun(0)' class='left' :class='{ active: active === 0 }'>暂估收支</div>
+      <div @click='typeFun(1)' class='right' :class='{ active: active === 1 }'>暂估3-2差异</div>
+    </div>
     <div class="nav">
       <el-form :model="searchForm" label-width="60px" :inline="true" class="demo-form-inline flex1">
         <el-form-item label="年份：">
@@ -62,12 +66,12 @@
               <el-table-column prop="costUnloadingFee" label="支出（卸船费）" align="center" min-width="140px" />
               <el-table-column prop="costRefuelingFee" label="支出（过驳费）" align="center" min-width="140px" />
               <el-table-column prop="costJiangYun" label="支出（江运费）" align="center" min-width="140px" />
-              <el-table-column prop="costTransportSectionThree" label="运段3（航线）" align="center" min-width="140px" />
-              <el-table-column prop="costTypeThree" label="运输方式3" align="center" min-width="100px" />
-              <el-table-column prop="costDeliveryFee" label="支出（配送费）" align="center" min-width="140px" />
               <el-table-column prop="costTransshipment" label="支出（转船费）" align="center" min-width="140px" />
               <el-table-column prop="costStacking" label="支出（堆存费）" align="center" min-width="140px" />
               <el-table-column prop="costPicking" label="支出（提车费）" align="center" min-width="140px" />
+              <el-table-column prop="costTransportSectionThree" label="运段3（航线）" align="center" min-width="140px" />
+              <el-table-column prop="costTypeThree" label="运输方式3" align="center" min-width="100px" />
+              <el-table-column prop="costDeliveryFee" label="支出（配送费）" align="center" min-width="140px" />
             </template>
           </el-table-column>
           <el-table-column label="毛利" align="center">
@@ -119,6 +123,7 @@
         total: 0,
         windowHeight: 0,
         tableMaxHeight: 650,
+        active: 0
       };
     },
     watch: {
@@ -142,6 +147,11 @@
       }
     },
     methods: {
+      typeFun(val) {
+        this.active = val;
+        this.tableData = [];
+        this.searchForm.years = ''
+      },
       getResolution(flag) {
         if (flag) {
           this.windowHeight === 1080 ? (this.tableMaxHeight = 650) : (this.tableMaxHeight = 380);
@@ -158,9 +168,11 @@
       exportData() {
         window.exportExcelAllFunc({
           type: 'get',
-          url: '',
+          url: '/yearMonthPlan/all/exportXls',
           obj:{
-            years:this.searchForm.years
+            month:this.searchForm.years,
+            version:  this.active === 0 ? 3 : 6,
+            stage: this.active === 1 ? '暂估' : ''
           }
         })
       },
@@ -176,9 +188,10 @@
       // 获取表格数据
       async getTableData() {
         this.tableLoading = true;
-        const { status, message, data,total } = await differenceAnalysisList({
-          years:this.searchForm.years,
-          version: 3
+        const { status, message, data } = await differenceAnalysisList({
+          month:this.searchForm.years,
+          version: this.active === 0 ? 3 : 6,
+          stage: this.active === 1 ? '暂估' : ''
         });
         this.tableLoading = false;
         if (status !== 0) return this.$message.warning(message);
@@ -201,8 +214,47 @@
     padding: 20px 15px 0 25px;
     height: 100%;
     /*overflow: auto;*/
+    .tabs {
+      float: left;
+      margin-left: 20px;
+      margin-top: 2px;
+      display: flex;
+      justify-content: space-between;
+      width: 200px;
+      margin-bottom: 20px;
+
+      div {
+        //background: #ccc;
+        width: 120px;
+        height: 30px;
+        line-height: 30px;
+        color: #48599E;
+        text-align: center;
+        font-size: 13px;
+        cursor: pointer;
+        border: 1px solid #48599E;
+        font-weight: 700;
+        transition: all .3s;
+      }
+
+      .left {
+        border-top-left-radius: 10px;
+        border-bottom-left-radius: 10px;
+      }
+
+      .right {
+        width: 150px;
+        border-top-right-radius: 10px;
+        border-bottom-right-radius: 10px;
+      }
+
+      .active {
+        background: #48599E;
+        color: #fff;
+      }
+    }
     .nav {
-      /*width:100%;*/
+      width:100%;
       display: flex;
       /*align-items: center;*/
       /*height:30px;*/

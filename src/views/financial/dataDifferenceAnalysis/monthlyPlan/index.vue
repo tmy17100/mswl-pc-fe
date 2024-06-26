@@ -3,7 +3,7 @@
     <div class='tabs'>
       <div @click='typeFun(0)' class='left' :class='{ active: active === 0 }'>年计划</div>
       <div @click='typeFun(1)' class='center' :class='{ active: active === 1 }'>月计划</div>
-      <div @click='typeFun(2)' class='right' :class='{ active: active === 2 }'>差异分析2-1</div>
+      <div @click='typeFun(2)' class='right' :class='{ active: active === 2 }'>年月计划2-1差异</div>
     </div>
     <div class="nav">
       <el-form :model="searchForm" label-width="60px" :inline="true" class="demo-form-inline flex1">
@@ -157,7 +157,9 @@
           type: 'get',
           url: '/yearMonthPlan/all/exportXls',
           obj:{
-            years:this.searchForm.years
+            month:this.searchForm.years,
+            version: this.active === 0 ? 1 : (this.active === 1 ? 2 : 6),
+            stage: this.active === 2 ? '年月计划2-1差异' : ''
           }
         })
       },
@@ -178,8 +180,9 @@
           message,
           data}
           = await differenceAnalysisList({
-          years:this.searchForm.years,
+          month:this.searchForm.years,
           version: this.active === 0 ? 1 : (this.active === 1 ? 2 : 6),
+          stage: this.active === 2 ? '年月计划2-1差异' : ''
           });
         this.tableLoading = false;
         if (status !== 0) return this.$message.warning(message);
@@ -208,7 +211,7 @@
       margin-top: 2px;
       display: flex;
       justify-content: space-between;
-      width: 240px;
+      width: 280px;
       margin-bottom: 20px;
 
       div {
@@ -231,7 +234,7 @@
       }
 
       .right {
-        width: 150px;
+        width: 170px;
         border-top-right-radius: 10px;
         border-bottom-right-radius: 10px;
       }
