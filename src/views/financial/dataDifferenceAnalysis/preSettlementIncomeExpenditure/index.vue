@@ -1,9 +1,13 @@
 <template>
   <div class="massLoss-list" v-loading="refreshLoading">
+    <div class='tabs'>
+      <div @click='typeFun(0)' class='left' :class='{ active: active === 0 }'>预结算收支</div>
+      <div @click='typeFun(1)' class='right' :class='{ active: active === 1 }'>预结算4-3差异</div>
+    </div>
     <div class="nav">
       <el-form :model="searchForm" label-width="60px" :inline="true" class="demo-form-inline flex1">
         <el-form-item label="年份：">
-          <el-date-picker v-model="searchForm.years" size="mini" style="width: 150px" value-format="yyyy" type="year" placeholder="开始日期" />
+          <el-date-picker v-model="searchForm.years" size="mini" style="width: 150px" value-format="yyyyMM" type="month" placeholder="开始日期" />
         </el-form-item>
         <el-form-item>
           <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
@@ -22,59 +26,58 @@
           ref="registerTable"
           row-key="id"
           v-loading="tableLoading"
-          :data="tableData"
+          :data="tableData.slice((currentPage-1)*pageSize,currentPage*pageSize)"
           style="width: 100%"
           :max-height="tableMaxHeight"
           border :header-cell-style="headerCellStyle" >
           <el-table-column label="序号" align="center" type="index" width="50px" />
-          <el-table-column prop="stage" label="阶段" align="center" min-width="220" />
-          <el-table-column label="时间" align="center" min-width="100px">
-            <template slot-scope="scope">
-              {{scope.row.years | formatTime}}
-            </template>
-          </el-table-column>
-          <el-table-column prop="line" label="物流路线" align="center" min-width="140" />
-          <el-table-column prop="transport" label="转运情况" align="center" min-width="180" />
-          <el-table-column prop="course" label="上下水" align="center" min-width="100px" />
+          <el-table-column prop="stage" label="阶段" align="center" min-width="100px" />
+          <el-table-column prop="month" label="台账月" align="center" min-width="100px" />
+          <el-table-column prop="route" label="物流路线" align="center" min-width="140" />
+          <el-table-column prop="transport" label="转运情况" align="center" min-width="180" show-overflow-tooltip/>
+          <el-table-column prop="upAndDown" label="上下水" align="center" min-width="100px" />
           <el-table-column prop="brand" label="品牌" align="center" min-width="100px" />
-          <el-table-column prop="num" label="数量" align="center" min-width="100px" />
-          <el-table-column prop="frameNo" label="车架号" align="center" min-width="100px" />
+          <el-table-column prop="quantity" label="数量" align="center" min-width="100px" />
+          <el-table-column prop="frameNo" label="车架号" align="center" min-width="180px" />
           <el-table-column prop="totalIncome" label="收入合计" align="center" min-width="100px" />
-          <el-table-column prop="totalexpenses" label="支出合计" align="center" min-width="100px" />
+          <el-table-column prop="totalExpenditure" label="支出合计" align="center" min-width="100px" />
           <el-table-column label="收入" align="center">
             <template>
-              <el-table-column prop="incomeTransport1" label="运段1（航线）" align="center" min-width="140px" />
-              <el-table-column prop="incomeWay1" label="运输方式1" align="center" min-width="100px" />
-              <el-table-column prop="time" label="时间1" align="center" min-width="100px" />
-              <el-table-column prop="incomeCost1" label="收入（集港费）" align="center" min-width="140px" />
-              <el-table-column prop="incomeTransport2" label="运段2（航线）" align="center" min-width="140px" />
-              <el-table-column prop="incomeWay2" label="运输方式2" align="center" min-width="100px" />
-              <el-table-column prop="time" label="时间2" align="center" min-width="100px" />
-              <el-table-column prop="load1Unload1" label="收入（装卸费）" align="center" min-width="140px" />
+              <el-table-column prop="incomeTransportSectionOne" label="运段1（航线）" align="center" min-width="140px" />
+              <el-table-column prop="incomeTypeOne" label="运输方式1" align="center" min-width="100px" />
+              <el-table-column prop="inTime1" label="时间1" align="center" min-width="100px" />
+              <el-table-column prop="incomePort" label="收入（集港费）" align="center" min-width="140px" />
+              <el-table-column prop="incomeTransportSectionTwo" label="运段2（航线）" align="center" min-width="140px" />
+              <el-table-column prop="incomeTypeTwo" label="运输方式2" align="center" min-width="100px" />
+              <el-table-column prop="inTime2" label="时间2" align="center" min-width="100px" />
+              <el-table-column prop="incomeLoadingAndUnloading" label="收入（装卸费）" align="center" min-width="140px" />
               <el-table-column prop="incomeJiangYun" label="收入（江运费）" align="center" min-width="140px" />
-              <el-table-column prop="incomeTransport3" label="运段3（航线）" align="center" min-width="140px" />
-              <el-table-column prop="incomeWay3" label="运输方式3" align="center" min-width="100px" />
-              <el-table-column prop="time" label="时间3" align="center" min-width="100px" />
+              <el-table-column prop="incomeTransportSectionThree" label="运段3（航线）" align="center" min-width="140px" />
+              <el-table-column prop="incomeTypeThree" label="运输方式3" align="center" min-width="100px" />
+              <el-table-column prop="inTime3" label="时间3" align="center" min-width="100px" />
               <el-table-column prop="incomeDeliveryFee" label="收入（配送费）" align="center" min-width="140px" />
               <el-table-column prop="incomeOther" label="收入保险及其他" align="center" min-width="140px" />
             </template>
           </el-table-column>
           <el-table-column label="支出" align="center">
             <template>
-              <el-table-column prop="payTransport1" label="运段1（航线）" align="center" min-width="140px" />
-              <el-table-column prop="payWay1" label="运输方式1" align="center" min-width="100px" />
-              <el-table-column prop="time" label="时间1" align="center" min-width="100px" />
+              <el-table-column prop="costTransportSectionOne" label="运段1（航线）" align="center" min-width="140px" />
+              <el-table-column prop="costTypeOne" label="运输方式1" align="center" min-width="100px" />
+              <el-table-column prop="costTime1" label="时间1" align="center" min-width="100px" />
               <el-table-column prop="costPort" label="支出（集港费）" align="center" min-width="140px" />
-              <el-table-column prop="payTransport2" label="运段2（航线）" align="center" min-width="140px" />
-              <el-table-column prop="payWay1" label="运输方式2" align="center" min-width="100px" />
-              <el-table-column prop="time" label="时间2" align="center" min-width="100px" />
-              <el-table-column prop="shippingFee1" label="支出（装船费）" align="center" min-width="140px" />
-              <el-table-column prop="unloadingFee1" label="支出（卸船费）" align="center" min-width="140px" />
-              <el-table-column prop="lighterageFee1" label="支出（过驳费）" align="center" min-width="140px" />
+              <el-table-column prop="costTransportSectionTwo" label="运段2（航线）" align="center" min-width="140px" />
+              <el-table-column prop="costTypeTwo" label="运输方式2" align="center" min-width="100px" />
+              <el-table-column prop="costTime2" label="时间2" align="center" min-width="100px" />
+              <el-table-column prop="costLoadingFee" label="支出（装船费）" align="center" min-width="140px" />
+              <el-table-column prop="costUnloadingFee" label="支出（卸船费）" align="center" min-width="140px" />
+              <el-table-column prop="costRefuelingFee" label="支出（过驳费）" align="center" min-width="140px" />
               <el-table-column prop="costJiangYun" label="支出（江运费）" align="center" min-width="140px" />
-              <el-table-column prop="payTransport3" label="运段3（航线）" align="center" min-width="140px" />
-              <el-table-column prop="payWay1" label="运输方式3" align="center" min-width="100px" />
-              <el-table-column prop="time" label="时间3" align="center" min-width="100px" />
+              <el-table-column prop="costTransshipment" label="支出（转船费）" align="center" min-width="140px" />
+              <el-table-column prop="costStacking" label="支出（堆存费）" align="center" min-width="140px" />
+              <el-table-column prop="costPicking" label="支出（提车费）" align="center" min-width="140px" />
+              <el-table-column prop="costTransportSectionThree" label="运段3（航线）" align="center" min-width="140px" />
+              <el-table-column prop="costTime3" label="时间3" align="center" min-width="100px" />
+              <el-table-column prop="costTypeThree" label="运输方式3" align="center" min-width="100px" />
               <el-table-column prop="costDeliveryFee" label="支出（配送费）" align="center" min-width="140px" />
               <el-table-column prop="costOther" label="支出保险及其他" align="center" min-width="140px" />
             </template>
@@ -91,9 +94,10 @@
       <div class="paginationContainer">
         <el-pagination
           background
-          :page-sizes="[400, 800, 1200]"
+          :page-sizes="[100, 500, 1000]"
           layout="total, sizes, prev, pager, next, jumper"
-          :total="total"
+          :total="tableData.length"
+          :current-page="currentPage"
           @size-change="contractSizeChange"
           @current-change="contractCurrentChange"
         />
@@ -103,7 +107,7 @@
 </template>
 
 <script>
-  import { differenceAnalysisList } from '@/service/financial';
+  import { differenceAnalysisList, getDelMonth, getListByMoth } from '@/service/financial';
   import { formatTime } from '@/config/mUtils';
 
   export default {
@@ -129,6 +133,9 @@
         total: 0,
         windowHeight: 0,
         tableMaxHeight: 650,
+        active: 0,
+        currentPage: 1,
+        pageSize: 100
       };
     },
     watch: {
@@ -152,6 +159,11 @@
       }
     },
     methods: {
+      typeFun(val) {
+        this.active = val;
+        this.tableData = [];
+        this.searchForm.years = ''
+      },
       getResolution(flag) {
         if (flag) {
           this.windowHeight === 1080 ? (this.tableMaxHeight = 650) : (this.tableMaxHeight = 380);
@@ -166,11 +178,13 @@
       // },
       // 导出数据
       exportData() {
+        if(this.searchForm.years === '') return this.$message.warning('请先选择年月')
         window.exportExcelAllFunc({
           type: 'get',
-          url: '',
+          url: '/yearMonthPlan/all/exportXls',
           obj:{
-            years:this.searchForm.years
+            month:this.searchForm.years,
+            version:  this.active === 0 ? 4 : 8,
           }
         })
       },
@@ -185,21 +199,28 @@
       },
       // 获取表格数据
       async getTableData() {
+        if(this.searchForm.years === '') return this.$message.warning('请先选择年月')
         this.tableLoading = true;
-        const { status, message, data,total } = await differenceAnalysisList({
-          years:this.searchForm.years,
-          version: 4
-        });
+        const obj = {
+          month:this.searchForm.years,
+        }
+        const {
+          status,
+          message,
+          data } = this.active === 0 ?
+          await getListByMoth(obj)
+          : await getDelMonth(obj)
         this.tableLoading = false;
-        if (status !== 0) return this.$message.warning(message);
-        this.tableData = data.records;
+        if (status !== null) return this.$message.warning(message);
+        this.tableData = data.flatMap(item => item)
         this.total = data.total
       },
-      contractSizeChange() {
-        this.getTableData();
+      contractSizeChange(size) {
+        this.pageSize = size;
+        this.currentPage = 1;
       },
-      contractCurrentChange() {
-        this.getTableData();
+      contractCurrentChange(page) {
+        this.currentPage = page;
       },
     },
   };
@@ -211,8 +232,47 @@
     padding: 20px 15px 0 25px;
     height: 100%;
     /*overflow: auto;*/
+    .tabs {
+      float: left;
+      margin-left: 20px;
+      margin-top: 2px;
+      display: flex;
+      justify-content: space-between;
+      width: 200px;
+      margin-bottom: 20px;
+
+      div {
+        //background: #ccc;
+        width: 120px;
+        height: 30px;
+        line-height: 30px;
+        color: #48599E;
+        text-align: center;
+        font-size: 13px;
+        cursor: pointer;
+        border: 1px solid #48599E;
+        font-weight: 700;
+        transition: all .3s;
+      }
+
+      .left {
+        border-top-left-radius: 10px;
+        border-bottom-left-radius: 10px;
+      }
+
+      .right {
+        width: 150px;
+        border-top-right-radius: 10px;
+        border-bottom-right-radius: 10px;
+      }
+
+      .active {
+        background: #48599E;
+        color: #fff;
+      }
+    }
     .nav {
-      /*width:100%;*/
+      width:100%;
       display: flex;
       /*align-items: center;*/
       /*height:30px;*/
