@@ -168,7 +168,7 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
   monthlyPlan = r => require.ensure([], () => r(require('./views/financial/dataDifferenceAnalysis/monthlyPlan/index.vue')), 'monthlyPlan'),
   provisionalIncomeExpenditure = r => require.ensure([], () => r(require('./views/financial/dataDifferenceAnalysis/provisionalIncomeExpenditure/index.vue')), 'provisionalIncomeExpenditure'),
   preSettlementIncomeExpenditure = r => require.ensure([], () => r(require('./views/financial/dataDifferenceAnalysis/preSettlementIncomeExpenditure/index.vue')), 'preSettlementIncomeExpenditure'),
-  dataVariance = r => require.ensure([], () => r(require('./views/financial/dataDifferenceAnalysis/dataVariance/index.vue')), 'dataVariance'),
+  warehouseAndOther = r => require.ensure([], () => r(require('./views/financial/dataDifferenceAnalysis/warehouseAndOther/index.vue')), 'warehouseAndOther'),
   revenueAndExpenditureAndNetValue = r => require.ensure([], () => r(require('./views/financial/revenueAndExpenditureAndNetValue/index.vue')), 'revenueAndExpenditureAndNetValue'),
 
 
@@ -1384,11 +1384,11 @@ export default new Router({
               'name': 'preSettlementIncomeExpenditure',
               'component': preSettlementIncomeExpenditure
             },
-            // 轮船结算-统计部分-多版本数据差异分析-差异
+            // 轮船结算-统计部分-多版本数据差异分析-库房及其他
             {
-              'path': '/financial/dataDifferenceAnalysis/dataVariance',
-              'name': 'dataVariance',
-              'component': dataVariance
+              'path': '/financial/dataDifferenceAnalysis/warehouseAndOther',
+              'name': 'warehouseAndOther',
+              'component': warehouseAndOther
             },
             // 轮船结算-统计部分-营业收支及资产净值
             {

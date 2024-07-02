@@ -33,6 +33,7 @@
           <el-table-column label="序号" align="center" type="index" width="50px" />
           <el-table-column prop="stage" label="阶段" align="center" min-width="220" />
           <el-table-column prop="month" label="台账月" align="center" min-width="100px" />
+          <el-table-column prop="customerName" label="客户名称" align="center" min-width="100px" />
           <el-table-column prop="route" label="物流路线" align="center" min-width="140" />
           <el-table-column prop="transport" label="转运情况" align="center" min-width="180" show-overflow-tooltip/>
           <el-table-column prop="upAndDown" label="上下水" align="center" min-width="100px" />
@@ -178,7 +179,6 @@
       },
       // 查询
       searchBtn() {
-        if (this.searchForm.years === null) return this.$message.warning('请选择年份后查询');
         this.getTableData();
       },
       // 重置

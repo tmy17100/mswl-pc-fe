@@ -222,7 +222,7 @@
                 <el-menu-item index='/financial/dataDifferenceAnalysis/preSettlementIncomeExpenditure'>预结算收支</el-menu-item>
               </el-menu-item-group>
               <el-menu-item-group v-has="'pc_ship_settlement_statistics_difference_analysis'">
-                <el-menu-item index='/financial/dataDifferenceAnalysis/dataVariance'>差异分析</el-menu-item>
+                <el-menu-item index='/financial/dataDifferenceAnalysis/warehouseAndOther'>库房及其他</el-menu-item>
               </el-menu-item-group>
             </el-submenu>
             <el-menu-item-group v-has="'pc_ship_settlement_statistics_netasset_value'">

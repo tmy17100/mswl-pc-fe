@@ -367,6 +367,8 @@ export const differenceAnalysisList = data => fetchNew('/difference/analysis/dif
 export const getListByMoth = data => fetchNew('/change/review/listByMoth', data, 'GET');
 // 轮船结算-统计部门-多版本数据差异分析-预结算4-3差异
 export const getDelMonth = data => fetchNew('/change/review/delMonth', data, 'GET');
+// 轮船结算-统计部门-多版本数据差异分析-库房及其他和其他费用
+export const getOtherByMonth = data => fetchNew('/change/review/getOtherByMonth', data, 'GET');
 // 车型格式
 export const getCarModelList = () => fetch('/platform/car/model/getCarModelList', {}, 'GET');
 
