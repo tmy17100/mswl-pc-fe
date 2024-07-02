@@ -75,13 +75,14 @@
               <span>{{ scope.row.isSend == 0 ? '未推送' : scope.row.isSend == 1 ? '部分推送' : scope.row.isSend == 2 ? '全部成功推送' : '' }}</span>
             </template>
           </el-table-column>
-          <el-table-column label="操作" align="center">
+          <el-table-column label="操作" align="center" width="350px">
             <template slot-scope="scope">
               <el-button size="mini" class="searchBtn btns" type="primary" @click="btnClick('cancel', scope.row)">作废</el-button>
               <el-button size="mini" class="searchBtn btns" type="primary" @click="btnClick('info', scope.row)">明细 </el-button>
               <el-button size="mini" class="searchBtn btns" type="primary" @click="btnClick('edit', scope.row)">编辑 </el-button>
               <el-button size="mini" class="searchBtn btns" type="primary" @click="btnClick('delete', scope.row)">删除 </el-button>
               <el-button size="mini" class="searchBtn btns" type="primary" @click="btnClick('push', scope.row)" :loading="loadingPushFunc(scope.row)" v-if="scope.row.isSend == 0 || scope.row.isSend == 1">推送 </el-button>
+              <el-button size="mini" type="primary" @click="btnClick('pushError', scope.row)">推送报错 </el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -110,6 +111,8 @@
     <el-dialog :visible.sync="dialogVisibleCancel" title="作废数据" :close-on-click-modal="false" @close="dialogCloseCancel" :destroy-on-close="true" width="50%">
       <Cancel ref="cancelRef" :summaryId="activeSummaryId" @closeCancelDialog="closeCancelDialog" />
     </el-dialog>
+    <!--  推送报错  -->
+    <push-error ref="pushErrorRef"/>
   </div>
 </template>
 
@@ -121,10 +124,12 @@
   import { getSessionStore } from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
   import { electronicFenceDelete } from '@/service/DevOps';
+  import PushError
+    from '@/views/settle/accountManagement/ledgerOrReconciliationSummary/components/pushError.vue';
 
   export default {
     name: 'ledgerOrReconciliationSummary',
-    components: { ImportStatement, Info, Cancel },
+    components: { PushError, ImportStatement, Info, Cancel },
     data() {
       return {
         activeSummaryId: '',
@@ -275,6 +280,9 @@
             break;
           case 'delete':
             this.fenceDelete(row, str);
+            break;
+          case 'pushError':
+            this.$refs.pushErrorRef.dialogOpen(row.id);
             break;
           case 'push':
             // this.activeId = row.id;

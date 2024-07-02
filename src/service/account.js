@@ -41,7 +41,8 @@ export const
   getAccountCoDetail = data => fetch('/platform/settlement/portAndWarehouse/accountCollect/getAccountCollectDetail', data, 'GET'),
   // 台账管理 台账明细-板块三 查询
   getAccountPageList = data => fetch('/platform/otherCost/standingBook/pageList', data, 'GET'),
-
+  //台账管理 结算台账汇总 推送报错
+  getError = (id,page,rows) => fetchNew(`/settlement/accountCollect/summary/getError?id=${id}&page=${page}&rows=${rows}`, {}, 'GET'),
   // 台账管理 台账汇总
   pageSbmCountList = data => fetch('/platform/settlement/accountCollect/summary/summaryQuery', data, 'GET'),
   // 台账管理 台账汇总 编辑台账编码
