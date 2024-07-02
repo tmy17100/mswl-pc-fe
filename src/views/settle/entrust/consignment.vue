@@ -133,6 +133,7 @@
           :is-button="true"
           :button-size="'small'"
           @triggerLoading="importLoading = !importLoading" />
+        <el-button v-if="carType === 0" size="small" type="primary" @click="regularToResource">常规车到资源车</el-button>
       </div>
     </div>
     <el-row v-if="carType === 1">
@@ -337,6 +338,7 @@
   import consignorAccount from '@/views/settle/entrust/components/consignorAccount.vue';
   import consignorResourcesCarAccount from '@/views/settle/entrust/components/consignorResourcesCarAccount';
   import {
+    changeResource,
     consignmentList,
     consignmentRefreshAccount,
     consignOrLineConsignor,
@@ -1129,6 +1131,18 @@
             this.$refs.checkTable.defaultSelect(this.checkData, this.dataOne);
           }
         });
+      },
+      //常规车到资源车
+      async regularToResource(){
+        if(this.chassisIpt === '' || this.monthIpt === '')return this.$message.warning('请先输入台账月和车架号')
+        this.tableLoading = true
+        const res = await changeResource({
+          frameNumber:this.chassisIpt,
+          standingBookMonth : this.monthIpt
+        })
+        this.tableLoading = false
+        if(res.status !== 0) return this.$message.error(res.message);
+        this.$message.success(res.message);
       },
       /**
        *

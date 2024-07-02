@@ -1,5 +1,5 @@
 import fetch from '@/config/fetch';
-import {number} from "echarts/lib/export";
+import fetchNew from '../config/fetchNew';
 
 /**
  * 分公司管理
@@ -523,6 +523,8 @@ export const consignmentList = data => fetch('/platform/settlement/consignorLine
 export const shippingFeePage = data => fetch('/platform/settlement/consignorLine/add/pageList', data, 'POST');
 // 委托商-托运费补结算-常规车-刷新补结算
 export const addSettlementFreightConsignor = data => fetch('/platform/settlement/consignorLine/add/addSettlementFreight', data, 'POST');
+// 委托商-托运费补结算-常规车-刷新补结算-常规车到资源车
+export const changeResource = data => fetchNew('/settlement/consignorLine/changeResource', data, 'POST');
 
 // 委托商-托运费补结算-资源车-刷新补结算
 export const addSettlementFreightResources = data => fetch('/platform/settlement/consignorLine/add/addResourcesConsignorFreight', data, 'POST');
