@@ -162,6 +162,9 @@
         <el-form-item label="合同编号" label-width="120px" v-if="$route.path != '/settle/supplierElseStatements'">
           <el-input v-model="formPush.contract" size="mini" placeholder="请输入合同编号" />
         </el-form-item>
+        <el-form-item label="备注" label-width="120px">
+          <el-input type="textarea" v-model="formPush.remarks" placeholder="请输入发票备注" style="width: 460px" />
+        </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
         <el-button @click="dialogFormVisiblePush = false">取 消</el-button>
@@ -255,7 +258,8 @@
         formPush: {
           classbName: '',
           invoiceType: '',
-          contract: ''
+          contract: '',
+          remarks: ''
         },
         dialogFormVisiblePush: false,
         pushLoading: false,
@@ -566,25 +570,28 @@
       },
       async surePush() {
         this.pushLoading = true
-        let flag = true;
-        Object.keys(this.formPush).forEach((key) => {
-          if(key !== 'contract'){
-            if (!this.formPush[key]) flag = false;
+        // let flag = true;
+        // Object.keys(this.formPush).forEach((key) => {
+        //   if(key !== 'contract'){
+        //     if (!this.formPush[key]) flag = false;
+        //   }
+        // });
+        // if (flag) {
+          const params ={
+            classbName: this.formPush.classbName,
+            invoiceType: this.formPush.invoiceType,
+            remarks: this.formPush.remarks,
+            id:this.activeRow.id,
+            reconciliator: this.activeRow.reconciliator,
+            contract: this.formPush.contract
           }
-        });
-        if (flag) {
-          const { status, message } = await dataPush(
-            this.activeRow.id,
-            this.activeRow.reconciliator,
-            this.formPush.classbName,
-            this.formPush.invoiceType,
-            this.formPush.contract);
+          const { status, message } = await dataPush(params);
           this.pushLoading = false
           if (status !== 0) return this.$message.warning(message);
           this.$message.success(message);
           await this.accountList();
           this.dialogFormVisiblePush = false
-        }
+        // }
       },
       async dataPush(id, reconciliator,scope) {
         this.activeRow = scope.row;

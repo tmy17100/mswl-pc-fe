@@ -1065,6 +1065,9 @@
             <el-option :label="item.classaName" :value="item.classbName" v-for="(item, index) in invoiceTypeOption" :key="index"></el-option>
           </el-select>
         </el-form-item>
+        <el-form-item label="备注" label-width="120px">
+          <el-input type="textarea" v-model="formPush.remarks" placeholder="请输入发票备注" style="width: 460px" />
+        </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
         <el-button @click="dialogFormVisiblePush = false">取 消</el-button>
@@ -1131,6 +1134,7 @@
         formPush: {
           classbName: '',
           invoiceType: '',
+          remarks: ''
         },
         dialogFormVisiblePush: false,
         pushLoading: false,
@@ -1567,19 +1571,25 @@
         // console.log(this.formPush.classbName);
         // console.log(this.activeRowi);
         this.pushLoading = true
-        let flag = true;
-        Object.keys(this.formPush).forEach((key) => {
-          if (!this.formPush[key]) flag = false;
-        });
-        if (flag) {
-          const { status, message } = await dataPush(this.activeRowi.id, this.activeRowi.reconciliator, this.formPush.classbName, this.formPush.invoiceType);
+        // let flag = true;
+        // Object.keys(this.formPush).forEach((key) => {
+        //   if (!this.formPush[key]) flag = false;
+        // });
+        // if (flag) {
+          const params ={
+            classbName: this.formPush.classbName,
+            invoiceType: this.formPush.invoiceType,
+            remarks: this.formPush.remarks,
+            id:this.activeRowi.id,
+            reconciliator: this.activeRowi.reconciliator
+          }
+          const { status, message } = await dataPush(params);
           this.pushLoading = false
           if (status !== 0) return this.$message.warning(message);
           this.$message.success(message);
           await this.accountList();
           this.dialogFormVisiblePush = false
-        }
-
+        // }
       },
       editRemark(row) {
         this.$prompt('备注', '更改备注', {
