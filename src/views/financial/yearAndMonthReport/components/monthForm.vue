@@ -5,6 +5,13 @@
              ref='ruleForm' class='settlement-form mt20'>
       <el-row :gutter='10'>
         <el-col :span='12'>
+          <el-form-item  label='委托商：' prop="consignorName">
+            <el-select v-model="form.consignorName" size="mini" filterable style="width: 100%" placeholder="请选择委托商" value-key="id" >
+              <el-option v-for="item in consignorOptions" :key="item.id" :label="item.customer_name" :value="item.id" />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :span='12'>
           <el-form-item label='业务编号：' prop='businessNo'>
             <el-input @blur='getTransportSectionList' v-model='form.businessNo' size='mini'
                       placeholder='请输入业务编号' />
@@ -186,6 +193,7 @@
     monthlySummaryMonthQuery,
   } from '@/service/financial';
   import divBorder from '@/components/divBorder.vue';
+  import { customerInfoSelectList } from '@/service/getData';
 
   export default {
     name: 'monthForm',
@@ -196,18 +204,29 @@
         dialogVisible: false,
         defaultForm: {},
         form: {
+          consignorName: '',
+          consignorId: '',
           businessNo: '',
           years: '',
           businessUnitId: '',
+          businessUnit: '',
           businessTypeId: '',
+          businessType: '',
           businesSegmentId: '',
+          businesSegment: '',
           transportTypeId: '',
+          transportType: '',
           goodsId: '',
+          goods: '',
           businessSourceId: '',
+          businessSource: '',
           customerIndustryId: '',
+          customerIndustry: '',
           fixedBusinessId: '',
+          fixedBusiness: '',
           meteringCompany: '',
           packageAttributeId: '',
+          packageAttribute: '',
           remarks: '',
           transportSectionList: [
             {
@@ -215,17 +234,29 @@
               businessVolume: '',
               weight: '',
               taxExcluded: '',
+              logisticsMode: '',
+              logisticsAttribute: ''
             },
           ],
         },
+        consignorOptions: [],
         transportSectionList: {
           logisticsTools: '',
           businessVolume: '',
           weight: '',
           taxExcluded: '',
+          logisticsMode: '',
+          logisticsAttribute: ''
         },
         transportSectionListLoading: false,
         rules: {
+            consignorName: [
+            {
+              required: true,
+              message: '请选择委托商',
+              trigger: 'blur',
+            },
+          ],
           businessNo: [
             {
               required: true,
@@ -359,6 +390,8 @@
             businessVolume: item.businessVolume,
             weight: item.weight,
             taxExcluded: item.taxExcluded,
+            logisticsMode: item.logisticsMode,
+            logisticsAttribute: item.logisticsAttribute,
           });
         });
       },
@@ -366,6 +399,7 @@
         this.dialogTitle = title;
         this.form = JSON.parse(JSON.stringify(this.defaultForm));
         this.getSelectedData();
+        this.getConsignorInfoSelectList()
         if (id) this.getDetails(id);
         this.dialogVisible = true;
       },
@@ -378,6 +412,12 @@
         if (status !== 0) return this.message.warning(message);
         this.selectedData = data;
       },
+      // 获取委托商
+      async getConsignorInfoSelectList() {
+        const { status, message, data } = await customerInfoSelectList();
+        if (status !== 0) return this.$message.warning(message);
+        this.consignorOptions = data;
+      },
       dialogClose() {
         this.dialogVisible = false;
       },
@@ -386,9 +426,31 @@
           if (valid) {
             this.submitLoading = true;
             let res = {};
+            const updateField = (list, fieldId, fieldName) => {
+              const option = list.find(item => item.id === this.form[fieldId]);
+              this.form[fieldName] = option ? option.classaName : null;
+              this.form[fieldId] = option ? option.id : null;
+            };
+            updateField(this.selectedData.attrList1, 'businessUnitId', 'businessUnit');
+            updateField(this.selectedData.attrList2, 'businessTypeId', 'businessType');
+            updateField(this.selectedData.attrList3, 'businesSegmentId', 'businesSegment');
+            updateField(this.selectedData.attrList4, 'transportTypeId', 'transportType');
+            updateField(this.selectedData.attrList5, 'goodsId', 'goods');
+            updateField(this.selectedData.attrList6, 'businessSourceId', 'businessSource');
+            updateField(this.selectedData.attrList7, 'customerIndustryId', 'customerIndustry');
+            updateField(this.selectedData.attrList8, 'fixedBusinessId', 'fixedBusiness');
+            updateField(this.selectedData.attrList9, 'packageAttributeId', 'packageAttribute');
             if (this.dialogTitle === '新增') {
+              const selectValue = this.consignorOptions.find(item => item.id === this.form.consignorName)
+              this.form.consignorName = selectValue.customer_name;
+              this.form.consignorId = selectValue.id;
               res = await monthlySummaryMonthAdd(this.form);
             } else {
+              if(this.form.consignorId !== this.form.consignorId) {
+                const selectValue = this.consignorOptions.find(item => item.id === this.form.consignorName);
+                this.form.consignorName = selectValue.customer_name;
+                this.form.consignorId = selectValue.id;
+              }
               res = await monthlySummaryMonthUpdate(this.form);
             }
             this.submitLoading = false;
