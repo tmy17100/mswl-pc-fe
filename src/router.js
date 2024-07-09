@@ -181,7 +181,7 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
   price = r => require.ensure([], () => r(require('./views/audit/auditManagement/price.vue')), 'price'),
   settle1 = r => require.ensure([], () => r(require('./views/audit/auditManagement/settle.vue')), 'settle'),
   person = r => require.ensure([], () => r(require('./views/audit/personManagement/person.vue')), 'person'),
-  monthlyPerson = r => require.ensure([], () => r(require('./views/audit/personManagement/monthlyPerson.vue')), 'monthlyPerson'),
+  // monthlyPerson = r => require.ensure([], () => r(require('./views/audit/personManagement/monthlyPerson.vue')), 'monthlyPerson'),
   supplierTrain = r => require.ensure([], () => r(require('./views/audit/auditManagement/supplierTrain.vue')), 'supplierTrain'),
   otherFees = r => require.ensure([], () => r(require('./views/audit/auditManagement/otherFees.vue')), 'otherFees'),
   deductCost = r => require.ensure([], () => r(require('./views/audit/auditManagement/deduct.vue')), 'deductCost'),
@@ -189,7 +189,7 @@ const login = r => require.ensure([], () => r(require('./views/login/mainNew.vue
   statementReview = r => require.ensure([], () => r(require('./views/audit/auditManagement/statementReview.vue')), 'statementReview'),
   dataModification = r => require.ensure([], () => r(require('./views/audit/auditManagement/dataModification.vue')), 'dataModification'),
   change = r => require.ensure([], () => r(require('./views/audit/auditManagement/change.vue')), 'change'),
-  monthlyPlanReview = r => require.ensure([], () => r(require('./views/audit/vehicleAudit/monthlyPlanReview/index.vue')), 'monthlyPlanReview'),
+  // monthlyPlanReview = r => require.ensure([], () => r(require('./views/audit/vehicleAudit/monthlyPlanReview/index.vue')), 'monthlyPlanReview'),
 
 
   income = r => require.ensure([], () => r(require('./views/statistical/financialStatements/income.vue')), 'income'),
@@ -1521,11 +1521,11 @@ export default new Router({
               'component': person
             },
             // 年月计划审核
-            {
-              'path': '/audit/monthlyPlan',
-              'name': 'monthlyPlan',
-              'component': monthlyPerson
-            },
+            // {
+            //   'path': '/audit/monthlyPlan',
+            //   'name': 'monthlyPlan',
+            //   'component': monthlyPerson
+            // },
             // 变更审核
             {
               'path': '/audit/changeReview',
@@ -1633,13 +1633,13 @@ export default new Router({
               'meta': {
                 'title': '整车结算'
               }
-            },
-            // 整车物流审核-年月计划审核
-            {
-              'path': '/audit/monthlyPlanReview',
-              'name': 'monthlyPlanReview',
-              'component': monthlyPlanReview
             }
+            // 整车物流审核-年月计划审核
+            // {
+            //   'path': '/audit/monthlyPlanReview',
+            //   'name': 'monthlyPlanReview',
+            //   'component': monthlyPlanReview
+            // }
             // 财务审核-金融监管
             // {
             //     'path': '/audit/financialSupervision',
