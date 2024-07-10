@@ -479,16 +479,32 @@
         // url += '&endDate=' + (this.timeIpt[1] ? this.timeIpt[1] : '');
         // url += '&access_token=' + token;
         // window.location.href = url;
-        window.exportExcelGetNew('/platform/transportScanOperation/export', {
-          batchNumber: this.batchIpt,
-          waybillNo: this.waybillIpt,
-          frameNumber: this.chassisIpt,
-          taskType: 2,
-          taskToolName: this.nameIpt,
-          taskToolNum: this.licenseIpt,
-          supplierName: this.teamIpt,
-          startDate: (this.timeIpt[0] ? this.timeIpt[0] : ''),
-          endDate: (this.timeIpt[1] ? this.timeIpt[1] : '')
+        // window.exportExcelGetNew('/platform/transportScanOperation/export', {
+        //   batchNumber: this.batchIpt,
+        //   waybillNo: this.waybillIpt,
+        //   frameNumber: this.chassisIpt,
+        //   taskType: 2,
+        //   taskToolName: this.nameIpt,
+        //   taskToolNum: this.licenseIpt,
+        //   supplierName: this.teamIpt,
+        //   startDate: (this.timeIpt[0] ? this.timeIpt[0] : ''),
+        //   endDate: (this.timeIpt[1] ? this.timeIpt[1] : '')
+        // })
+        window.exportExcelAllFunc({
+          type: 'post',
+          url: '/transportScanOperation/export',
+          obj: {
+            batchNumber: this.batchIpt,
+            waybillNo: this.waybillIpt,
+            frameNumber: this.chassisIpt,
+            taskType: 2,
+            taskToolName: this.nameIpt,
+            taskToolNum: this.licenseIpt,
+            supplierName: this.teamIpt,
+            startDate: (this.timeIpt[0] ? this.timeIpt[0] : ''),
+            endDate: (this.timeIpt[1] ? this.timeIpt[1] : '')
+          },
+          name: '交车管理表'
         })
       },
       // 结束时间
