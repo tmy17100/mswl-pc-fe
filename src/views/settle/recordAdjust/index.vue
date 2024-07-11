@@ -29,7 +29,7 @@
             <batch-import :uploadUrl="'/customer/adjust/importss'" :uploadText="'对账单批量导入'" :is-button="true"
                         :button-size="'small'" @importSuccess='searchBtn' @triggerLoading='importLoading = !importLoading'/>
           </div>
-         
+
         </el-form-item>
       </el-form>
     </div>
@@ -37,7 +37,10 @@
       <el-col :span="24" style="text-align: end; font-size: 14px !important" class="exportButton">
         <span @click="download" class="pointer">模板下载</span>
         <span style='cursor: pointer;display: inline-block;' >
-          <batch-import :uploadUrl='importUrl'  @importSuccess='searchBtn' @triggerLoading='importLoading = !importLoading' />
+          <batch-import :uploadUrl="'/customer/adjust/import'" :uploadText="'同价格批量导入'"  @importSuccess='searchBtn' @triggerLoading='importLoading = !importLoading' />
+        </span>
+        <span style='cursor: pointer;display: inline-block;' >
+          <batch-import :uploadUrl="'/customer/adjust/importDiff'" :uploadText="'不同价格批量导入'"  @importSuccess='searchBtn' @triggerLoading='importLoading = !importLoading' />
         </span>
       </el-col>
     </el-row>

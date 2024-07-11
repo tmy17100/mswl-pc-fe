@@ -32,7 +32,7 @@
           <!-- <el-button size="small" type="primary" @click="generateDeductionFees">生成抵扣费用</el-button> -->
           <batch-import :uploadUrl="'/customer/adjust/imports'" :uploadText="'抵扣费用批量导入'" :is-button="true"
                         :button-size="'small'" @importSuccess='searchBtn' @triggerLoading='importLoading = !importLoading'
-                        style="margin: -40px 0 20px 385px"/>
+                        style="margin: -40px 0 20px 10px"/>
         </el-form-item>
       </el-form>
     </div>
