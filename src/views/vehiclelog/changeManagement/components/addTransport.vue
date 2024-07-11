@@ -91,7 +91,6 @@ export default {
     //取消
     dialogClose(){
       this.dialogVisible = false
-      this.$refs.upload.clearFiles()
       this.uploadData = JSON.parse(JSON.stringify(this.defaultForm));
     },
     //模板下载
@@ -110,9 +109,14 @@ export default {
         return false;
       }
     },
-    success(res){
-      if (res.status !== -1) return this.$message.warning(res.message);
-      this.$message.success(res.message);
+    success(response, file, fileList){
+      if(response.status == -1 && response.message ==='操作成功'){
+        this.$message.success(response.message);
+      }else {
+        this.$message.warning(response.message);
+      }
+      // 清空上传文件列表
+      this.$refs.upload.clearFiles();
     }
   }
 }
