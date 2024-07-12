@@ -36,6 +36,7 @@
     <el-row v-if="type === 0">
       <el-col :span="24" style="text-align: end; font-size: 14px !important" class="exportButton">
         <span @click="download" class="pointer">模板下载</span>
+        <span @click='exportData'>导出数据</span>
         <span style='cursor: pointer;display: inline-block;' >
           <batch-import :uploadUrl="'/customer/adjust/import'" :uploadText="'同价格批量导入'"  @importSuccess='searchBtn' @triggerLoading='importLoading = !importLoading' />
         </span>
@@ -395,6 +396,13 @@
       },
       download() {
         window.exportExcelAll('get', '/customer/adjust/export', {});
+      },
+      exportData() {
+        window.exportExcelAllFunc({
+          type: 'get',
+          url: '/customer/adjust/exportAdjust',
+          obj:this.searchForm
+        })
       },
       async generateDeductionFees() {
         // this.selectTable.map(item => item.id).join(',')

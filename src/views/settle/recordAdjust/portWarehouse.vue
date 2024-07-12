@@ -39,6 +39,7 @@
     <el-row>
       <el-col :span="24" style="text-align: end; font-size: 14px !important" class="exportButton">
         <span @click="download" class="pointer">模板下载</span>
+        <span @click='exportData'>导出数据</span>
         <span style='cursor: pointer;display: inline-block;' >
           <batch-import :uploadUrl=' batchImport'  @importSuccess='searchBtn' @triggerLoading='importLoading = !importLoading' />
         </span>
@@ -387,6 +388,13 @@ export default {
     },
     download() {
       window.exportExcelAll('get', '/customer/supperAdjust/supperExport', {});
+    },
+    exportData() {
+      window.exportExcelAllFunc({
+        type: 'get',
+        url: '/customer/supperAdjust/exportAdjust',
+        obj:this.searchForm
+      })
     },
     async generateDeductionFees() {
       // this.selectTable.map(item => item.id).join(',')
