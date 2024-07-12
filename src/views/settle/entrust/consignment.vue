@@ -1021,7 +1021,7 @@
 
       // 选中数组改变
       checkChang(data) {
-        this.checkData = data;
+        this.checkData = [...new Set(data)];
       },
       // 弹窗中删除指定下标数据
       delCheck(index) {
@@ -1100,7 +1100,6 @@
         this.dataOne = [];
         this.tableLoading = this.importLoading = true;
         const data = await consignmentList(params);
-        console.log(data);
         this.tableLoading = this.importLoading = false;
         if (data.status !== 0) return this.$message.warning(data.message);
         this.dataOne = data.data.records;
