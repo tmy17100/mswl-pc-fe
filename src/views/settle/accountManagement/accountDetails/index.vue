@@ -864,58 +864,70 @@
           },
           {
             columnIndex: 16,
-            value: 'taxGlPrice',
+            value: 'taxContractPriceDif2',
           },
           {
             columnIndex: 17,
-            value: 'taxSlPrice',
+            value: 'taxContractPriceDif3',
           },
           {
             columnIndex: 18,
-            value: 'taxMdglPrice',
+            value: 'taxAdjustPrice',
           },
           {
             columnIndex: 19,
-            value: 'freightSettNo',
+            value: 'taxGlPrice',
           },
           {
             columnIndex: 20,
-            value: 'ryjsbatch',
+            value: 'taxSlPrice',
           },
           {
             columnIndex: 21,
-            value: 'taxActualPrice',
+            value: 'taxMdglPrice',
           },
           {
             columnIndex: 22,
-            value: 'actualSettType',
+            value: 'freightSettNo',
           },
           {
             columnIndex: 23,
-            value: 'taxPriceDiffer',
+            value: 'ryjsbatch',
           },
           {
             columnIndex: 24,
-            value: 'taxZxPrice',
+            value: 'taxActualPrice',
           },
           {
             columnIndex: 25,
-            value: 'operationSettNo',
+            value: 'actualSettType',
           },
           {
             columnIndex: 26,
-            value: 'zxActualPrice',
+            value: 'taxPriceDiffer',
           },
           {
             columnIndex: 27,
-            value: 'zxPriceDiffer',
+            value: 'taxZxPrice',
           },
           {
             columnIndex: 28,
-            value: 'tztzbatch',
+            value: 'operationSettNo',
           },
           {
             columnIndex: 29,
+            value: 'zxActualPrice',
+          },
+          {
+            columnIndex: 30,
+            value: 'zxPriceDiffer',
+          },
+          {
+            columnIndex: 31,
+            value: 'TZTZBatch',
+          },
+          {
+            columnIndex: 32,
             value: 'isOffset2',
           },
         ];
