@@ -33,8 +33,8 @@
                      placeholder='请选择状态'>
             <el-option label='全部' value=''></el-option>
             <el-option label='保存' value='0'></el-option>
-            <el-option label='待审核' value='1'></el-option>
-            <el-option label='已通过' value='2'></el-option>
+            <el-option label='提交审核' value='1'></el-option>
+            <el-option label='已同意' value='2'></el-option>
             <el-option label='已拒绝' value='3'></el-option>
             <el-option label='取消审核' value='4'></el-option>
           </el-select>
@@ -174,6 +174,7 @@ export default {
         bgCode: this.searchForm.bgCode,
         bgType: this.searchForm.bgType,
         reason: this.searchForm.reason,
+        type: this.searchForm.type,
         createName: this.searchForm.createName,
         startTime: this.searchForm.createTime[0],
         endTime: this.searchForm.createTime[1],

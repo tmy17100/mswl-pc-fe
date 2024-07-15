@@ -34,8 +34,8 @@
                      placeholder='请选择状态'>
             <el-option label='全部' value=''></el-option>
             <el-option label='保存' value='0'></el-option>
-            <el-option label='待审核' value='1'></el-option>
-            <el-option label='已通过' value='2'></el-option>
+            <el-option label='提交审核' value='1'></el-option>
+            <el-option label='已同意' value='2'></el-option>
             <el-option label='已拒绝' value='3'></el-option>
             <el-option label='取消审核' value='4'></el-option>
           </el-select>
@@ -66,7 +66,7 @@
           <template slot-scope="scope">
             <el-button size='mini' class='searchBtn' @click='detailClick(scope.row)'>详情</el-button>
             <el-button size='mini' type="warning" @click='updateClick(scope.row)'>修改</el-button>
-            <el-button v-if="scope.row.type === 0 || scope.row.type === 4" size='mini' type="primary" @click='submitClick(scope.row)'>提交审核</el-button>
+            <el-button v-if="scope.row.type === 0 || scope.row.type === 4 || scope.row.type === 3" size='mini' type="primary" @click='submitClick(scope.row)'>提交审核</el-button>
             <el-button v-if="scope.row.type === 1" size='mini' type="danger" @click='cancelClick(scope.row)'>取消审核</el-button>
             <el-button size="mini" type="info" @click="historyClick(scope.row)">历史审核记录</el-button>
             <el-button size="mini" type="info" @click="changeSearchClick(scope.row)">变更查询</el-button>
@@ -155,6 +155,7 @@ export default {
         createName: this.searchForm.createName,
         startTime: this.searchForm.createTime[0],
         endTime: this.searchForm.createTime[1],
+        type: this.searchForm.type,
         page: this.searchForm.page,
         rows: this.searchForm.rows,
       });
