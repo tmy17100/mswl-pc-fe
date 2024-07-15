@@ -334,7 +334,7 @@
         } else {
           this.$message.warning("请先选择数据！");
         }
-        
+
       },
       async refreshAccount3() {
         if (this.checkTableData.length>0) {
@@ -362,6 +362,7 @@
           waybillNo: this.searchForm.waybillNo,
           frameNumber: this.searchForm.frameNumber,
           consignorName: this.searchForm.consignorName,
+          settlementType: this.searchForm.settlementType,
           supplierName: this.searchForm.supplierName,
           isAdjust1: this.searchForm.isAdjust1,
           isAdjust2: this.searchForm.isAdjust2,
@@ -398,6 +399,7 @@
           frameNumber: this.searchForm.frameNumber,
           consignorName: this.searchForm.consignorName,
           supplierName: this.searchForm.supplierName,
+          settlementType: this.searchForm.settlementType,
           isAdjust1: this.searchForm.isAdjust1,
           isAdjust2: this.searchForm.isAdjust2,
           brandName: this.searchForm.brandName,
@@ -416,6 +418,7 @@
           frameNumber: this.searchForm.frameNumber,
           consignorName: this.searchForm.consignorName,
           supplierName: this.searchForm.supplierName,
+          settlementType: this.searchForm.settlementType,
           isAdjust1: this.searchForm.isAdjust1,
           isAdjust2: this.searchForm.isAdjust2,
           brandName: this.searchForm.brandName,
@@ -465,7 +468,7 @@
         // console.log('<<<');
         this.submitLoading = true;
         this.searchForm.submitType = this.submitType;
-        
+
         try {
           if (this.submitReconciliationType == 0) {
             const { status, message } = await generateAccountByDifferenceBatch({
@@ -481,7 +484,7 @@
             this.submitLoading = false;
             this.dialogAccoutClose();
           } else {
-            
+
             const { status, message } = await submit2({
               submitType2: this.submitType,
               standingBookMonth: this.searchForm.standingBookMonth,
@@ -495,7 +498,7 @@
             this.submitLoading = false;
             this.dialogAccoutClose();
           }
-          
+
         } catch (error) {
           this.$message.error(error);
           this.submitLoading = false;
