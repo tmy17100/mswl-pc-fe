@@ -18,6 +18,8 @@ export const
   getAccountDetail3 = data => fetchNew('/settlement/portAndWarehouse/addStandingBook3', data, 'POST'),
   // 台账管理 台账明细 生成台账/提交调账 提交
   generateAccount = data => fetch('/platform/settlement/account/generateAccount', data, 'POST'),
+  generateAccount1 = data => fetchNew('/settlement/account/generateAccount1', data, 'POST'),
+  generateAccount2 = data => fetchNew('/settlement/account/generateAccount2', data, 'POST'),
   // 台账管理 台账明细 生成台账/提交调账 提交
   generateAccountByDifference = data => fetch('/platform/settlement/account/generateAccountByDifference', data, 'POST'),
   // 台账管理 台账明细 生成台账/提交调账 提交
