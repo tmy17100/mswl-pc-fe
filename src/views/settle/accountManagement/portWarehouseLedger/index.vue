@@ -357,19 +357,7 @@
       },
       // 生成台账
       async generateAccount() {
-        const { status, message } = await getAccountDetail({
-          standingBookMonth: this.searchForm.standingBookMonth,
-          waybillNo: this.searchForm.waybillNo,
-          frameNumber: this.searchForm.frameNumber,
-          consignorName: this.searchForm.consignorName,
-          settlementType: this.searchForm.settlementType,
-          supplierName: this.searchForm.supplierName,
-          isAdjust1: this.searchForm.isAdjust1,
-          isAdjust2: this.searchForm.isAdjust2,
-          brandName: this.searchForm.brandName,
-          typeStr: this.searchForm.typeStr,
-          isContactPrice: this.searchForm.isContactPrice,
-        });
+        const { status, message } = await getAccountDetail(...this.searchForm);
         if (status !== 0) return this.$message.warning(message);
         this.$message.success(message);
         this.tableData = data.records;
@@ -393,38 +381,14 @@
         // }
       },
       async generateAccount2() {
-        const { status, message } = await getAccountDetail2({
-          standingBookMonth: this.searchForm.standingBookMonth,
-          waybillNo: this.searchForm.waybillNo,
-          frameNumber: this.searchForm.frameNumber,
-          consignorName: this.searchForm.consignorName,
-          supplierName: this.searchForm.supplierName,
-          settlementType: this.searchForm.settlementType,
-          isAdjust1: this.searchForm.isAdjust1,
-          isAdjust2: this.searchForm.isAdjust2,
-          brandName: this.searchForm.brandName,
-          typeStr: this.searchForm.typeStr,
-          isContactPrice: this.searchForm.isContactPrice,
-        });
+        const { status, message } = await getAccountDetail2(...this.searchForm);
         if (status !== 0) return this.$message.warning(message);
         this.$message.success(message);
         this.tableData = data.records;
         this.total = data.total;
       },
       async generateAccount3() {
-        const { status, message } = await getAccountDetail3({
-          standingBookMonth: this.searchForm.standingBookMonth,
-          waybillNo: this.searchForm.waybillNo,
-          frameNumber: this.searchForm.frameNumber,
-          consignorName: this.searchForm.consignorName,
-          supplierName: this.searchForm.supplierName,
-          settlementType: this.searchForm.settlementType,
-          isAdjust1: this.searchForm.isAdjust1,
-          isAdjust2: this.searchForm.isAdjust2,
-          brandName: this.searchForm.brandName,
-          typeStr: this.searchForm.typeStr,
-          isContactPrice: this.searchForm.isContactPrice,
-        });
+        const { status, message } = await getAccountDetail3(...this.searchForm);
         if (status !== 0) return this.$message.warning(message);
         this.$message.success(message);
         this.tableData = data.records;
