@@ -1089,6 +1089,7 @@
                       attachmentIdStr: this.modifyData.attachmentIdStr || '', //附件id
                       id: this.ids,
                       offlineNumber: this.modifyData.offlineNumber,
+                      contractCode: this.selectContract.codeNumber,
                     };
                     this.otherinvoicingModifications(data);
                   } else {
@@ -1106,6 +1107,7 @@
                       attachmentIdStr: this.modifyData.attachmentIdStr || '', //附件id
                       id: this.ids,
                       offlineNumber: this.modifyData.offlineNumber,
+                      contractCode: this.selectContract.codeNumber,
                     };
                     this.otherinvoicingModifications(data);
                   }
@@ -1125,6 +1127,7 @@
                       attachmentIdStr: this.modifyData.attachmentIdStr || '', //附件id
                       id: this.ids,
                       offlineNumber: this.modifyData.offlineNumber,
+                      contractCode: this.selectContract.codeNumber,
                     };
                     this.otherinvoicingModifications(data);
                   } else {
@@ -1142,6 +1145,7 @@
                       attachmentIdStr: this.modifyData.attachmentIdStr || '', //附件id
                       id: this.ids,
                       offlineNumber: this.modifyData.offlineNumber,
+                      contractCode: this.selectContract.codeNumber,
                     };
                     this.otherinvoicingModifications(data);
                   }
@@ -1156,7 +1160,7 @@
         } else {
           this.$message.warning("费用时间必须在合同有效期范围内！");
         }
-        
+
       },
       init() {
         this.uploadUrl = baseUrl + '/web/attachmentFtp/upload';
@@ -1670,6 +1674,7 @@
           companynameId: row.companyId, //公司ID
           offlineNumber: row.offlineNumber,
           settlementPersonnel: row.settlementPersonnel,
+          codeNumber: row.contractCode
         };
         this.$set(this.modifyData, 'img', array);
         switch (row.companyType) {
