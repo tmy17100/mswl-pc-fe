@@ -270,7 +270,6 @@
           parentId: '',
         },
         searchForm: {
-          submitType: '',
           taxPriceDiffer: '',
           actualSettType: '',
           TZTZBatch: '',
@@ -583,10 +582,9 @@
       //确认
       async submit() {
         this.submitLoading = true;
-        this.searchForm.submitType1 = this.radio;
         try {
           if (this.flag1 == 1) {
-            const { status, message } = await generateAccountByDifferenceBatch(this.searchForm);
+            const { status, message } = await generateAccountByDifferenceBatch({ ...this.searchForm,submitType: this.radio });
             if (status !== 0) {
               this.$message.warning(message);
               this.submitLoading = false;
@@ -596,7 +594,7 @@
             this.submitLoading = false;
             this.dialogAccoutClose();
           } else {
-            const { status, message } = await generateAccountByDifferenceBatch2(this.searchForm);
+            const { status, message } = await generateAccountByDifferenceBatch2({ ...this.searchForm,submitType1: this.radio });
             if (status !== 0) {
               this.$message.warning(message);
               this.submitLoading = false;
@@ -617,6 +615,7 @@
         this.dialogAccoutVisible = false;
       },
       dialogAccoutClose() {
+        this.radio = ''
         this.dialogAccoutVisible = false;
       },
 
