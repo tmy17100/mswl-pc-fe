@@ -357,11 +357,12 @@
       },
       // 生成台账
       async generateAccount() {
-        const { status, message } = await getAccountDetail(...this.searchForm);
+        const { status, message } = await getAccountDetail(this.searchForm);
         if (status !== 0) return this.$message.warning(message);
         this.$message.success(message);
-        this.tableData = data.records;
-        this.total = data.total;
+        await this.getTableData();
+        // this.tableData = data.records;
+        // this.total = data.total;
         // if (this.$refs.registerTable.selection.length === 0) return this.$message.warning('请选择数据后生成台账');
         // const ids = [];
         // let flag = true;
@@ -381,18 +382,16 @@
         // }
       },
       async generateAccount2() {
-        const { status, message } = await getAccountDetail2(...this.searchForm);
+        const { status, message} = await getAccountDetail2(this.searchForm);
         if (status !== 0) return this.$message.warning(message);
         this.$message.success(message);
-        this.tableData = data.records;
-        this.total = data.total;
+        await this.getTableData();
       },
       async generateAccount3() {
-        const { status, message } = await getAccountDetail3(...this.searchForm);
+        const { status, message } = await getAccountDetail3(this.searchForm);
         if (status !== 0) return this.$message.warning(message);
         this.$message.success(message);
-        this.tableData = data.records;
-        this.total = data.total;
+        await this.getTableData();
       },
       // 提交调账
       submitReconciliation(type) {
