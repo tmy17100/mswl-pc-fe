@@ -704,5 +704,7 @@ export const withdrawReview = (data) => fetchNew('/change/review/withdraw', data
 export const resubmitReview = (data) => fetchNew('/change/review/resubmit', data, 'POST');
 //变更管理-详情
 export const getDetail2 = (id) => fetchNew(`/change/review/detail2/${id}`, {}, 'GET');
+//变更管理-删除
+export const changeDelete = (id,type) => fetchNew(`/change/review/delete/${id}?type=${type}`, {}, 'DELETE');
 
 export const auditing = (data) => fetchNew('/change/review/auditing', data, 'POST');

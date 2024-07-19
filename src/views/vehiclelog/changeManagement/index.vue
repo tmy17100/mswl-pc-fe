@@ -35,7 +35,7 @@
             <el-option label='全部' value=''></el-option>
             <el-option label='保存' value='0'></el-option>
             <el-option label='提交审核' value='1'></el-option>
-            <el-option label='已同意' value='2'></el-option>
+            <el-option label='已通过' value='2'></el-option>
             <el-option label='已拒绝' value='3'></el-option>
             <el-option label='取消审核' value='4'></el-option>
           </el-select>
@@ -58,14 +58,15 @@
         <el-table-column label='序号' align='center' width='50px' type='index' />
         <el-table-column align="center" prop="bgCode" label="变更编号" />
         <el-table-column align="center" prop="bgType" label="变更类型" :formatter="bgTypeFormat"/>
-        <el-table-column align="center" prop="reason" label="变更原因" />
+        <el-table-column align="center" prop="reason" label="变更原因" width="250px"/>
         <el-table-column align="center" prop="createName" label="创建人" />
         <el-table-column align="center" prop="createTime" label="创建时间" />
-        <el-table-column align="center" prop="type" label="状态" :formatter="typeFormat"/>
-        <el-table-column label="操作" width="400" align="center" fixed="right">
+        <el-table-column align="center" prop="type" label="状态" :formatter="typeFormat" width="100px"/>
+        <el-table-column label="操作" width="400px" align="center">
           <template slot-scope="scope">
             <el-button size='mini' class='searchBtn' @click='detailClick(scope.row)'>详情</el-button>
-            <el-button size='mini' type="warning" @click='updateClick(scope.row)'>修改</el-button>
+            <el-button v-if="scope.row.type !== 2" size='mini' type="warning" @click='updateClick(scope.row)'>修改</el-button>
+            <el-button v-if="scope.row.type !== 2 && scope.row.type !== 1" size='mini' type="danger" @click='deleteClick(scope.row)'>删除</el-button>
             <el-button v-if="scope.row.type === 0 || scope.row.type === 4 || scope.row.type === 3" size='mini' type="primary" @click='submitClick(scope.row)'>提交审核</el-button>
             <el-button v-if="scope.row.type === 1" size='mini' type="danger" @click='cancelClick(scope.row)'>取消审核</el-button>
             <el-button size="mini" type="info" @click="historyClick(scope.row)">历史审核记录</el-button>
@@ -87,13 +88,13 @@
       />
     </div>
     <!--  新增  -->
-    <add-transport ref="addTransportRef"/>
+    <add-transport ref="addTransportRef" @searchBtn="getTableData"/>
     <!--  详情  -->
     <detail-change ref="detailChangeRef"/>
     <!--  历史审核记录  -->
     <history-review ref="historyReviewRef"/>
     <!--  修改  -->
-    <edit-transport ref="editTransportRef"/>
+    <edit-transport ref="editTransportRef" @searchBtn="getTableData"/>
     <!--  变更查询  -->
     <detail-change-table ref="detailChangeTableRef"/>
   </div>
@@ -106,10 +107,11 @@ import historyReview from "./components/historyReview.vue";
 import editTransport from './components/editTransport.vue'
 import detailChangeTable from "./components/detailChangeTable.vue";
 import {
+  changeDelete,
   getTableDataList,
   resubmitReview,
-  withdrawReview
-} from "@/service/vehiclelog";
+  withdrawReview,
+} from '@/service/vehiclelog';
 
 export default {
   name: "index.vue",
@@ -200,14 +202,27 @@ export default {
         this.$refs.editTransportRef.dialogOpen(row)
       }
     },
+    //删除
+    deleteClick(row){
+      this.$confirm('是否确定删除该数据?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }).then(async () => {
+        const res = await changeDelete(row.id,row.type)
+        if(res.status !== 0) return this.$message.error(res.message);
+        this.$message.success(res.message);
+        await this.getTableData();
+      }).catch(() => false);
+    },
     //提交审核
     submitClick(row){
+      if(row.type === 3) return this.$message.warning('请先修改')
       this.$confirm('确定要提交审核吗？', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning',
-      })
-        .then(async () => {
+      }).then(async () => {
           const res = await resubmitReview({
             id:row.id,
           });
@@ -249,7 +264,7 @@ export default {
         case 1:
           return '提交审核';
         case 2:
-          return '已同意';
+          return '已通过';
         case 3:
           return '已拒绝';
         case 4:

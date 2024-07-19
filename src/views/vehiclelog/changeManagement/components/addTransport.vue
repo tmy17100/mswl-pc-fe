@@ -83,7 +83,6 @@ export default {
          this.submitLoading = true
          this.$refs.upload.submit()
          this.dialogClose();
-         this.$emit('searchBtn');
          this.submitLoading = false
        }
      })
@@ -117,6 +116,7 @@ export default {
       }
       // 清空上传文件列表
       this.$refs.upload.clearFiles();
+      this.$emit('searchBtn');
     }
   }
 }
