@@ -73,7 +73,7 @@
         }
       },
       async appletDownload() {
-        this.imageSrc = await require('/public/applet.jpg');
+        this.imageSrc = await require('/src/assets/applet.jpg');
       },
       transQrcode() {
         // 1 手持机 2 APP
