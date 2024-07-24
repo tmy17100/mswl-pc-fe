@@ -201,7 +201,7 @@
       <div class='paginationContainer'>
         <el-pagination
           background
-          :page-sizes='[10, 20, 30, 40]'
+          :page-sizes='[10, 20, 30, 40,1000]'
           layout='total, sizes, prev, pager, next, jumper'
           :total='total'
           @size-change='contractSizeChange'
