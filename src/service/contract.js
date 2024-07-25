@@ -167,6 +167,7 @@ export const cancelDiscount = (id) => fetch(`/platform/deductionInvoicingCost/ca
 // 重新提交
 export const againDiscount = (id) => fetch(`/platform/deductionInvoicingCost/resubmit/${id}`, {}, 'POST');
 //提交对账
+// eslint-disable-next-line no-shadow
 export let SubmitReconciliation = (deductId,settlementId) => fetchNew(`/deductionInvoicingCost/mergeReconciliation/${deductId}/${settlementId}`, {},'POST');
 //取消对账
 export const cancelSubmit= (id) => fetchNew(`/deductionInvoicingCost/cancel/${id}`, {}, 'POST');
