@@ -166,6 +166,10 @@ export const viewDetails = (id) => fetch(`/platform/deductionInvoicingCost/detai
 export const cancelDiscount = (id) => fetch(`/platform/deductionInvoicingCost/cancelApplyFor/${id}`, {}, 'POST');
 // 重新提交
 export const againDiscount = (id) => fetch(`/platform/deductionInvoicingCost/resubmit/${id}`, {}, 'POST');
+//提交对账
+export let SubmitReconciliation = (deductId,settlementId) => fetchNew(`/deductionInvoicingCost/mergeReconciliation/${deductId}/${settlementId}`, {},'POST');
+//取消对账
+export const cancelSubmit= (id) => fetchNew(`/deductionInvoicingCost/cancel/${id}`, {}, 'POST');
 
 /**
  *油价费用

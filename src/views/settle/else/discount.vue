@@ -130,6 +130,8 @@
                 <el-button size="mini" type="primary" @click="editSPClick(scope.row)">修改结算人员</el-button>
                 <el-button v-if="scope.row.auditType == 4 || scope.row.auditType == 3" size="mini" type="danger" @click="disableClick(scope.row.id)">删除</el-button>
                 <el-button size="mini" type="primary" @click="revokeDeductionOfExpenses(scope.row)" style="margin-bottom: 10px;">撤销抵扣费用</el-button>
+                <el-button v-if="scope.row.isStatement === 0" size="mini" type="primary" @click="referClick(scope.row)">提交对账 </el-button>
+                <el-button v-if="scope.row.isStatement === 1" size="mini" type="primary" @click="cancelReferClick(scope.row.id)">取消对账 </el-button>
               </div>
             </template>
           </el-table-column>
@@ -301,6 +303,57 @@
         </div>
       </div>
     </el-dialog>
+    <!--  提交对账  -->
+    <el-dialog :title="dialogBillTitle" :visible.sync="billDialogVisible" center @before-close="dialogBillClose" :close-on-click-modal="false">
+      <div class="nav">
+        <div class="navContainer">
+          <p style="width: 120px; display: inline-block; text-align: right">对账单编号：</p>
+          <el-input v-model="billData.settNo" size="mini" style="width: 160px" placeholder="请输入对账单编号" />
+        </div>
+        <div class="navContainer">
+          <p style="width: 60px; display: inline-block; text-align: right">标题：</p>
+          <el-input v-model="billData.title" size="mini" style="width: 120px" placeholder="请输入标题" />
+        </div>
+        <div class="navBtn" style="display: flex; justify-content: flex-end">
+          <el-button size="small" class="searchBtn" @click="billSearchBtn">查询</el-button>
+          <el-button size="small" class="resetBtn" @click="billResetBtn">重置</el-button>
+          <el-button size="small" class="submit" @click="submit">确认</el-button>
+        </div>
+      </div>
+      <div class="tableContent">
+        <el-table ref="billRef" :data="billTable.table" v-loading="billTableLoad" style="width: 100%" border :header-cell-style="headerCellStyle" highlight-current-row @current-change="handleCurrentChange">
+          <el-table-column align="center" width="50px">
+            <template v-slot="{ row, $index }">
+              <el-radio v-model="radioId" :label="row.id" @change="val => handleChange(val, row.id)">&nbsp; </el-radio>
+            </template>
+          </el-table-column>
+          <el-table-column property="settNo" align="center" label="对账单编号" width="139"></el-table-column>
+          <el-table-column property="title" align="center" label="标题" width="130"></el-table-column>
+          <el-table-column property="companyNameNew" align="center" label="公司" width="140"></el-table-column>
+          <el-table-column label="合计含税费用" align="center">
+            <template slot-scope="scope" style="display: flex; align-items: center; justify-content: center">
+              <div>
+                <span v-if="scope.row.settType === 1">{{ scope.row.taxPrice }}</span>
+                <span v-else-if="scope.row.settType === 2">{{ scope.row.taxSettPrice }}</span>
+                <span v-else>{{ scope.row.taxPrice != null && scope.row.taxPrice > 0 ? scope.row.taxPrice : scope.row.taxSettPrice }}</span>
+              </div>
+            </template>
+          </el-table-column>
+          <el-table-column label="合计不含税费用" align="center">
+            <template slot-scope="scope" style="display: flex; align-items: center; justify-content: center">
+              <div>
+                <span v-if="scope.row.settType === 1">{{ scope.row.noTaxPrice }}</span>
+                <span v-else>{{ scope.row.noTaxSettPrice }}</span>
+              </div>
+            </template>
+          </el-table-column>
+        </el-table>
+      </div>
+      <div class="paginationContainer" style="margin-top: 10px">
+        <span>共{{ billDataTotal }}条</span>
+        <el-pagination :page-sizes="[100, 200, 300, 400]" :page-size="100" layout=" sizes, prev, pager, next, jumper" :total="billDataTotal" @size-change="billSizeChange" @current-change="billCurrentChange" />
+      </div>
+    </el-dialog>
   </div>
 </template>
 
@@ -308,7 +361,19 @@
   import divBorder from '@/components/divBorder';
   import elseAddAccount from '@/views/settle/else/components/elseAddAccount.vue';
   import accountState from '@/views/settle/supplier/components/accountState.vue';
-  import { discountPagination, newInvoice, invoicingDelete, invoicingModification, viewDetails, cancelDiscount, againDiscount, updateStandingBookMonth, updatePersonneli, cancelDiscounExpenses } from '@/service/contract';
+  import {
+    discountPagination,
+    newInvoice,
+    invoicingDelete,
+    invoicingModification,
+    viewDetails,
+    cancelDiscount,
+    againDiscount,
+    updateStandingBookMonth,
+    updatePersonneli,
+    cancelDiscounExpenses,
+    getReconciliation, SubmitReconciliation, cancelSubmit,
+  } from '@/service/contract';
   import { highwayLineSelectList, highwayLineSelectWaterSupplier } from '@/service/financial';
   import { supplierListSelectPort } from '@/service/vehiclelog';
   import { customerInfoSelectList } from '@/service/getData';
@@ -428,6 +493,36 @@
         importUrl: '', //导入地址
         uploadData1: { mFile: '' },
         importLoading: false,
+        //提交对账单
+        dialogBillTitle: '选择对账单',
+        billDialogVisible: false,
+        billTableLoad: false,
+        billDataTotal: 0,
+        otherId: '',
+        settlementId: '',
+        title: '',
+        currentRow: null,
+        headerCellStyle: {
+          color: '#3B3B3B',
+          'font-size': '13px',
+          height: '90px',
+          background: '#E8E8E8',
+        },
+        billData: {
+          settNo: '',
+          title: '',
+          companyNameNew: '',
+          companyName: '',
+          settlementId: '', //行数据id
+          page: 1,
+          size: 10
+        },
+        billTable: {
+          table: [],
+          title: '',
+        },
+        radioId: '',
+        billDataSelection: [], //对账单选择
       };
     },
     mounted() {
@@ -656,6 +751,87 @@
             this.searchBtn();
           })
           .catch(() => {});
+      },
+      //提交对账
+      referClick(row) {
+        this.billDialogVisible = true;
+        this.billData.settlementId = row.id;
+        this.billData.companyName = row.companyName;
+        this.billSearch();
+      },
+      //确认
+      async submit() {
+        const settlementId = this.id;
+        const deductId = this.billData.settlementId;
+        this.$confirm(`确认选择该对账单？`, '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning',
+        }).then(async () => {
+          const { status, message } = await SubmitReconciliation(deductId, settlementId);
+          if (status !== 0) return this.$message.warning(message);
+          this.$message.success(message);
+          this.dialogBillClose();
+          await this.expensepaging();
+        });
+      },
+      //取消对账
+      cancelReferClick(id) {
+        this.$confirm('确定要取消对账吗？', '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning',
+        })
+          .then(async () => {
+            let res = await cancelSubmit(id);
+            if (res.status !== 0) return this.$message.error(res.message);
+            this.$message.success(res.message);
+            this.searchBtn();
+          })
+          .catch(() => {});
+      },
+      handleChange(id, idx) {
+        this.id = idx;
+      },
+      //单选
+      handleCurrentChange(val) {
+        this.currentRow = val;
+      },
+      //对账查询
+      async billSearch() {
+        this.billTableLoad = true;
+        let obj = {
+          companyName: this.billData.companyName,
+          settNo: this.billData.settNo,
+          title: this.billData.title,
+          page: 1,
+          size: 10,
+        };
+        const res = await getReconciliation(obj);
+        this.billTableLoad = false;
+        if (res.status !== 0) return this.$message.error(res.message);
+        this.billTable.table = res.data.records;
+        this.billDataTotal = res.data.total;
+      },
+      billSearchBtn() {
+        this.billSearch();
+      },
+      //重置
+      billResetBtn() {
+        this.billData.settNo = '';
+        this.billData.title = '';
+      },
+      //关闭对话框
+      dialogBillClose() {
+        this.billResetBtn();
+        this.billDialogVisible = false;
+        if (this.$refs.billRef) this.$refs.billRef.clearSelection();
+      },
+      billSizeChange(sizes) {
+        this.billData.size = sizes;
+      },
+      billCurrentChange(page) {
+        this.billData.page = page;
       },
       // 详情
       async detailClick(id) {
