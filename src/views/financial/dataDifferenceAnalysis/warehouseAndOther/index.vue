@@ -5,6 +5,13 @@
         <el-form-item label="年份：">
           <el-date-picker v-model="searchForm.years" size="mini" style="width: 150px" value-format="yyyyMM" type="month" placeholder="开始日期" />
         </el-form-item>
+        <el-form-item label="版本：">
+          <el-select v-model="searchForm.stage" filterable size="mini" placeholder="请选择版本">
+            <el-option label="版本3" value="3"></el-option>
+            <el-option label="版本4" value="4"></el-option>
+            <el-option label="版本4-3" value="4-3"></el-option>
+          </el-select>
+        </el-form-item>
         <el-form-item>
           <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
           <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>
@@ -98,7 +105,7 @@
 </template>
 
 <script>
-  import { differenceAnalysisList, getOtherByMonth } from '@/service/financial';
+  import { getOtherByMonth } from '@/service/financial';
   import { formatTime } from '@/config/mUtils';
 
   export default {
@@ -111,6 +118,7 @@
         expenseSegment: 1,
         searchForm: {
           years: '',
+          stage: ''
         },
         defaultSearchForm: {},
         tableLoading: false,
@@ -177,7 +185,8 @@
           message,
           data
         } = await getOtherByMonth({
-          month:this.searchForm.years,
+          month: this.searchForm.years,
+          stage: this.searchForm.stage,
         });
         this.tableLoading = false;
         if (status !== null) return this.$message.warning(message);
