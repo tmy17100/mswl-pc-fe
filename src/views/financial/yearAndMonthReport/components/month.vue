@@ -143,6 +143,17 @@
                              align='center' min-width='120' />
             <el-table-column :prop='`logisticsAttribute${index+1}`' :label='`物流属性${index+1}`'
                              align='center' min-width='120' />
+            <el-table-column prop='accountPrice1' label='一次暂估价' align='center' min-width='80' />
+            <el-table-column prop='accountTime1' label='一次暂估时间' align='center' min-width='80' />
+            <el-table-column prop='accountPrice2' label='二次暂估价' align='center' min-width='80' />
+            <el-table-column prop='accountTime2' label='二次暂估时间' align='center' min-width='80' />
+            <el-table-column prop='accountPrice3' label='三次暂估价' align='center' min-width='80' />
+            <el-table-column prop='accountTime3' label='三次暂估时间' align='center' min-width='80' />
+            <el-table-column prop='accountPrice4' label='调账价' align='center' min-width='80' />
+            <el-table-column prop='accountTime4' label='调账时间' align='center' min-width='80' />
+            <el-table-column prop='accountPrice5' label='对账调整价' align='center' min-width='80' />
+            <el-table-column prop='accountTime5' label='对账调整时间' align='center' min-width='80' />
+            <el-table-column prop='accountPriceTotal' label='最终价' align='center' min-width='80' />
           </div>
           <!-- 循环结束 -->
           <el-table-column prop='type' label='状态' align='center' min-width='80'>
@@ -150,17 +161,6 @@
               {{ scope.row.type === 0 ? '待提交' : scope.row.type === 1 ? '已提交' : '退回' }}
             </template>
           </el-table-column>
-          <el-table-column prop='accountPrice1' label='一次暂估价' align='center' min-width='80' />
-          <el-table-column prop='accountTime1' label='一次暂估时间' align='center' min-width='80' />
-          <el-table-column prop='accountPrice2' label='二次暂估价' align='center' min-width='80' />
-          <el-table-column prop='accountTime2' label='二次暂估时间' align='center' min-width='80' />
-          <el-table-column prop='accountPrice3' label='三次暂估价' align='center' min-width='80' />
-          <el-table-column prop='accountTime3' label='三次暂估时间' align='center' min-width='80' />
-          <el-table-column prop='accountPrice4' label='调账价' align='center' min-width='80' />
-          <el-table-column prop='accountTime4' label='调账时间' align='center' min-width='80' />
-          <el-table-column prop='accountPrice5' label='对账调整价' align='center' min-width='80' />
-          <el-table-column prop='accountTime5' label='对账调整时间' align='center' min-width='80' />
-          <el-table-column prop='accountPriceTotal' label='最终价' align='center' min-width='80' />
           <el-table-column label='操作' fixed='right' width='220px' align='center'>
             <template slot-scope='scope'>
               <el-button size='mini' type='primary' @click='btnClick("info",scope.row)'>详情
