@@ -63,7 +63,7 @@
                 <el-button size="mini" class="searchBtn" type="primary" @click="detailClick(scope.row)">详情 </el-button>
                 <el-button v-if="scope.row.status === 0" size="mini" type="primary" @click="changeClick(scope.row)" class="yellow-bg">修改 </el-button>
                 <el-button v-if="scope.row.status === 1" size="mini" type="primary" @click="openPort(scope.row)" class="yellow-bg">添加港口 </el-button>
-                <el-button v-if="scope.row.status === 1" size="mini" type="primary" @click="deployClick(scope.row)">航次完成 </el-button>
+                <el-button v-if="scope.row.status === 1" size="mini" type="primary" @click="deployClick(scope.row)">调配完成 </el-button>
                 <!-- <el-button v-if="scope.row.status===1" size="mini" type="primary" @click="changeRouteClick(scope.$index, scope.row)" class="yellow-bg">修改路线</el-button> -->
                 <el-button v-if="scope.row.status === 0" size="mini" type="danger" @click="deleteClick(scope.row.id)">删除 </el-button>
               </div>
