@@ -173,7 +173,7 @@
           obj:{
             month:this.searchForm.years,
             version:  this.active === 0 ? 3 : 6,
-            stage: this.active === 1 ? '暂估' : ''
+            stage: this.active === 1 ? '暂估3-2差异' : ''
           }
         })
       },
