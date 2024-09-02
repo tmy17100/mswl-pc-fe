@@ -19,7 +19,7 @@
           <el-option v-for="item in stateOption" :key="item.val" :label="item.name" :value="item.val"></el-option>
         </el-select>
       </div>
-      <div class="navContainer" style="width: 240px">
+      <div class="navContainer" style="width: 320px">
         <p>预计到港时间：</p>
         <el-date-picker v-model="startTime" size="mini" style="width: 150px" value-format="yyyy-MM-dd" @change="dateChange1" type="date" placeholder="开始日期" />
         <span style="display: inline-block; width: 15px; text-align: center; font-size: 18px">-</span>
