@@ -19,6 +19,12 @@
           <el-option v-for="item in stateOption" :key="item.val" :label="item.name" :value="item.val"></el-option>
         </el-select>
       </div>
+      <div class="navContainer" style="width: 240px">
+        <p>预计到港时间：</p>
+        <el-date-picker v-model="startTime" size="mini" style="width: 150px" value-format="yyyy-MM-dd" @change="dateChange1" type="date" placeholder="开始日期" />
+        <span style="display: inline-block; width: 15px; text-align: center; font-size: 18px">-</span>
+        <el-date-picker v-model="endTime" size="mini" style="width: 150px" value-format="yyyy-MM-dd" @change="dateChange1" type="date" placeholder="结束日期" />
+      </div>
       <div class="navBtn">
         <el-button size="small" class="searchBtn" @click="searchBtn">查询</el-button>
         <el-button size="small" class="resetBtn" @click="resetBtn">重置</el-button>
@@ -1062,6 +1068,15 @@
       this.init();
     },
     methods: {
+      // 预计到港时间开始-结束日期验证
+      dateChange1(val) {
+        if (this.endTime && this.startTime && this.endTime <= this.startTime) {
+          if (val == this.endTime) this.endTime = '';
+          if (val == this.startTime) this.startTime = '';
+          this.$forceUpdate();
+          return this.$message.warning('结束日期必须大于开始日期！');
+        }
+      },
       async supplierFinish() {
         // console.log(this.selectedSupplier);
         this.supplierSureLoad = true;
@@ -1184,8 +1199,8 @@
           // taskNumber:this.taskIpt,
           supplierName: this.taskIpt,
           status: this.state,
-          // startTime:this.startTime,
-          // endTime:this.endTime,
+          startTime:this.startTime,
+          endTime:this.endTime,
           // startTime:this.timeIpt[0]?this.timeIpt[0]:'',
           // endTime:this.timeIpt[1]?this.timeIpt[1]:'',
           rows: this.size,
