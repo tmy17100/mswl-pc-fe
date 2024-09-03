@@ -42,6 +42,12 @@
           end-placeholder='结束日期'
           value-format='yyyy-MM-dd' />
       </div>
+      <div class="navContainer" style="width: 420px">
+        <p>实际到港时间：</p>
+        <el-date-picker v-model="startTime" size="mini" style="width: 150px" value-format="yyyy-MM-dd" @change="dateChange1" type="date" placeholder="开始日期" />
+        <span style="display: inline-block; width: 15px; text-align: center; font-size: 18px">-</span>
+        <el-date-picker v-model="endTime" size="mini" style="width: 150px" value-format="yyyy-MM-dd" @change="dateChange1" type="date" placeholder="结束日期" />
+      </div>
       <div class='navBtn'>
         <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
         <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
@@ -302,6 +308,8 @@
         captainIpt: '',
         startDate: ['', ''],
         endDate: ['', ''],
+        startTime: '',
+        endTime: '',
         stateOption: [{
           value: '',
           label: '全部',
@@ -406,6 +414,8 @@
             endPlanDate: this.startDate[1] ? this.startDate[1] : '',
             startOverDate: this.endDate[0] ? this.endDate[0] : '',
             endOverDate: this.endDate[1] ? this.endDate[1] : '',
+            startTime: this.startTime,
+            endTime: this.endTime,
             status: this.captainIpt,
             rows: this.size,
             page: this.page,
@@ -475,6 +485,15 @@
             });
           });
       },
+      // 实际到港时间开始-结束日期验证
+      dateChange1(val) {
+        if (this.endTime && this.startTime && this.endTime <= this.startTime) {
+          if (val == this.endTime) this.endTime = '';
+          if (val == this.startTime) this.startTime = '';
+          this.$forceUpdate();
+          return this.$message.warning('结束日期必须大于开始日期！');
+        }
+      },
       searchBtn() {
         const isStartDate = Date.parse(this.startDate[0]);
         const isEndDate = Date.parse(this.endDate[0]);
@@ -525,7 +544,7 @@
       exportData() {
         // let token = getSessionStore('token');
         // window.location.href = `${baseUrl}/platform/shipDeploy/export?access_token=${token}&supplierName=${this.awbIpt}&shipName=${this.nameIpt}&voyageNumber=${this.typeIpt}&status=${this.captainIpt}&startPlanDate=${this.startDate[0] ? this.startDate[0] : ''}&endPlanDate=${this.startDate[1] ? this.startDate[1] : ''}&startOverDate=${this.endDate[0] ? this.endDate[0] : ''}&endOverDate=${this.endDate[1] ? this.endDate[1] : ''}`;
-        window.exportExcelGet('/platform/shipDeploy/export', `supplierName=${this.awbIpt}&shipName=${this.nameIpt}&voyageNumber=${this.typeIpt}&status=${this.captainIpt}&startPlanDate=${this.startDate[0] ? this.startDate[0] : ''}&endPlanDate=${this.startDate[1] ? this.startDate[1] : ''}&startOverDate=${this.endDate[0] ? this.endDate[0] : ''}&endOverDate=${this.endDate[1] ? this.endDate[1] : ''}`)
+        window.exportExcelGet('/platform/shipDeploy/export', `supplierName=${this.awbIpt}&shipName=${this.nameIpt}&voyageNumber=${this.typeIpt}&status=${this.captainIpt}&startPlanDate=${this.startDate[0] ? this.startDate[0] : ''}&endPlanDate=${this.startDate[1] ? this.startDate[1] : ''}&startOverDate=${this.endDate[0] ? this.endDate[0] : ''}&endOverDate=${this.endDate[1] ? this.endDate[1] : ''}$startTime=${this.startTime}&endTime=${this.endTime[1] ? this.endTime[1] : ''}`);
       },
     },
   };
