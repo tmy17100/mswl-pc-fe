@@ -544,7 +544,7 @@
       exportData() {
         // let token = getSessionStore('token');
         // window.location.href = `${baseUrl}/platform/shipDeploy/export?access_token=${token}&supplierName=${this.awbIpt}&shipName=${this.nameIpt}&voyageNumber=${this.typeIpt}&status=${this.captainIpt}&startPlanDate=${this.startDate[0] ? this.startDate[0] : ''}&endPlanDate=${this.startDate[1] ? this.startDate[1] : ''}&startOverDate=${this.endDate[0] ? this.endDate[0] : ''}&endOverDate=${this.endDate[1] ? this.endDate[1] : ''}`;
-        window.exportExcelGet('/platform/shipDeploy/export', `supplierName=${this.awbIpt}&shipName=${this.nameIpt}&voyageNumber=${this.typeIpt}&status=${this.captainIpt}&startPlanDate=${this.startDate[0] ? this.startDate[0] : ''}&endPlanDate=${this.startDate[1] ? this.startDate[1] : ''}&startOverDate=${this.endDate[0] ? this.endDate[0] : ''}&endOverDate=${this.endDate[1] ? this.endDate[1] : ''}$startTime=${this.startTime}&endTime=${this.endTime[1] ? this.endTime[1] : ''}`);
+        window.exportExcelGet('/platform/shipDeploy/export', `supplierName=${this.awbIpt}&shipName=${this.nameIpt}&voyageNumber=${this.typeIpt}&status=${this.captainIpt}&startPlanDate=${this.startDate[0] ? this.startDate[0] : ''}&endPlanDate=${this.startDate[1] ? this.startDate[1] : ''}&startOverDate=${this.endDate[0] ? this.endDate[0] : ''}&endOverDate=${this.endDate[1] ? this.endDate[1] : ''}&startTime=${this.startTime}&endTime=${this.endTime[1] ? this.endTime[1] : ''}`);
       },
     },
   };
