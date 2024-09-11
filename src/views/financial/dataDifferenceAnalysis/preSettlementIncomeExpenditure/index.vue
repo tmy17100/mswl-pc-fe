@@ -94,6 +94,18 @@
       </div>
       <div class="paginationContainer">
         <el-pagination
+          v-if="this.active === 0"
+          background
+          :page-sizes="[100, 500, 1000]"
+          layout='total, sizes, prev, pager, next, jumper'
+          :total='total'
+          @size-change='tableSizeChange'
+          @current-change='tableCurrentChange'
+          :current-page.sync='searchForm.page'
+          :page-size='searchForm.rows'
+        />
+        <el-pagination
+          v-else
           background
           :page-sizes="[100, 500, 1000]"
           layout="total, sizes, prev, pager, next, jumper"
@@ -121,6 +133,8 @@
         expenseSegment: 1,
         searchForm: {
           years: '',
+          page: 1,
+          rows: 100
         },
         defaultSearchForm: {},
         tableLoading: false,
@@ -202,19 +216,31 @@
       async getTableData() {
         if(this.searchForm.years === '') return this.$message.warning('请先选择年月')
         this.tableLoading = true;
-        const obj = {
-          month:this.searchForm.years,
-        }
         const {
           status,
           message,
           data } = this.active === 0 ?
-          await getListByMoth(obj)
-          : await getDelMonth(obj)
+          await getListByMoth({
+            month:this.searchForm.years,
+            page: this.searchForm.page,
+            rows: this.searchForm.rows,
+          })
+          : await getDelMonth({
+            month:this.searchForm.years,
+          })
         this.tableLoading = false;
         if (status !== null) return this.$message.warning(message);
         this.tableData = data.flatMap(item => item)
         this.total = data.total
+      },
+      tableSizeChange(row) {
+        this.searchForm.rows = row;
+        this.searchForm.page = 1;
+        this.getTableData();
+      },
+      tableCurrentChange(page) {
+        this.searchForm.page = page;
+        this.getTableData();
       },
       contractSizeChange(size) {
         this.pageSize = size;
