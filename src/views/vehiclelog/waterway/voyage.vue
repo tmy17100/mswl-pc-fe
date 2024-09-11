@@ -102,7 +102,7 @@
             width="110"
             :formatter="getDate"
             align="center" />
-          <el-table-column prop="handoverTime" label="实际到港时间" width="110" align="center" />
+          <el-table-column prop="handoverTime" label="航次结束时间" width="110" align="center" />
           <el-table-column label="状态" align="center">
             <div slot-scope="scope">{{ getState(scope.row.status) }}</div>
           </el-table-column>
