@@ -229,7 +229,7 @@
             month:this.searchForm.years,
           })
         this.tableLoading = false;
-        if (status !== null) return this.$message.warning(message);
+        if (status !== 0) return this.$message.warning(message);
         this.tableData = data
         this.total = data.total
       },
