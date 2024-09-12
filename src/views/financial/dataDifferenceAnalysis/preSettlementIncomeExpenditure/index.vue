@@ -230,7 +230,7 @@
           })
         this.tableLoading = false;
         if (status !== null) return this.$message.warning(message);
-        this.tableData = data.flatMap(item => item)
+        this.tableData = data
         this.total = data.total
       },
       tableSizeChange(row) {
