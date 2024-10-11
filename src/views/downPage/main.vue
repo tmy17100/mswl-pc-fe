@@ -36,9 +36,15 @@
         </div>
       </div>
       <div id='appletDownload' class="qrCodeDiv">
-        <div style="margin-right: 50px;">
+        <div style="margin-bottom: 1vh">
           <span>小程序二维码</span>
           <el-image style="width: 210px" :src="imageSrc" />
+        </div>
+      </div>
+      <div id='scanVerificationCode' class="qrCodeDiv">
+        <div style="margin-bottom: 1vh">
+          <span>扫描验证码</span>
+          <el-image style="width: 210px" :src="imageSrc1" />
         </div>
       </div>
       <!--      <img alt='' src='https://www.pgyer.com/app/qrcode/JhaI'>-->
@@ -55,12 +61,14 @@
       return {
         baseUrl: '',
         appDownloadAddress: '',
-        imageSrc: ''
+        imageSrc: '',
+        imageSrc1: ''
       };
     },
     mounted() {
       this.transQrcode();
       this.appletDownload()
+      this.scanVerificationCode()
     },
     methods: {
       download(val) {
@@ -72,8 +80,13 @@
           console.log('app下载');
         }
       },
+      //小程序二维码
       async appletDownload() {
         this.imageSrc = await require('/src/assets/applet.jpg');
+      },
+      //扫描验证码
+      async scanVerificationCode() {
+        this.imageSrc1 = await require('/src/assets/scanVerificationCode.png');
       },
       transQrcode() {
         // 1 手持机 2 APP
