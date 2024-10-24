@@ -61,6 +61,7 @@
               <el-table-column prop="costTransportSectionOne" label="运段1（航线）" align="center" min-width="140px" />
               <el-table-column prop="costTypeOne" label="运输方式1" align="center" min-width="100px" />
               <el-table-column prop="costPort" label="支出（集港费）" align="center" min-width="140px" />
+              <el-table-column prop="costPicking" label="支出（提车费）" align="center" min-width="140px" />
               <el-table-column prop="costTransportSectionTwo" label="运段2（航线）" align="center" min-width="140px" />
               <el-table-column prop="costTypeTwo" label="运输方式2" align="center" min-width="100px" />
               <el-table-column prop="costLoadingFee" label="支出（装船费）" align="center" min-width="140px" />
@@ -69,7 +70,6 @@
               <el-table-column prop="costJiangYun" label="支出（江运费）" align="center" min-width="140px" />
               <el-table-column prop="costTransshipment" label="支出（转船费）" align="center" min-width="140px" />
               <el-table-column prop="costStacking" label="支出（堆存费）" align="center" min-width="140px" />
-              <el-table-column prop="costPicking" label="支出（提车费）" align="center" min-width="140px" />
               <el-table-column prop="costTransportSectionThree" label="运段3（航线）" align="center" min-width="140px" />
               <el-table-column prop="costTypeThree" label="运输方式3" align="center" min-width="100px" />
               <el-table-column prop="costDeliveryFee" label="支出（配送费）" align="center" min-width="140px" />
@@ -412,7 +412,7 @@
             .el-form-item {
               .el-form-item__error {
                 /*left: 41px;*/
-                padding-top: 0px;
+                padding-top: 0;
               }
 
               margin-bottom: 7px;
