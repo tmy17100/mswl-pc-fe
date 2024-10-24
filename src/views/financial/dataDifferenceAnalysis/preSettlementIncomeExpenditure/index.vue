@@ -66,6 +66,7 @@
               <el-table-column prop="costTypeOne" label="运输方式1" align="center" min-width="100px" />
               <el-table-column prop="costTime1" label="时间1" align="center" min-width="100px" />
               <el-table-column prop="costPort" label="支出（集港费）" align="center" min-width="140px" />
+              <el-table-column prop="costPicking" label="支出（提车费）" align="center" min-width="140px" />
               <el-table-column prop="costTransportSectionTwo" label="运段2（航线）" align="center" min-width="140px" />
               <el-table-column prop="costTypeTwo" label="运输方式2" align="center" min-width="100px" />
               <el-table-column prop="costTime2" label="时间2" align="center" min-width="100px" />
@@ -75,7 +76,6 @@
               <el-table-column prop="costJiangYun" label="支出（江运费）" align="center" min-width="140px" />
               <el-table-column prop="costTransshipment" label="支出（转船费）" align="center" min-width="140px" />
               <el-table-column prop="costStacking" label="支出（堆存费）" align="center" min-width="140px" />
-              <el-table-column prop="costPicking" label="支出（提车费）" align="center" min-width="140px" />
               <el-table-column prop="costTransportSectionThree" label="运段3（航线）" align="center" min-width="140px" />
               <el-table-column prop="costTime3" label="时间3" align="center" min-width="100px" />
               <el-table-column prop="costTypeThree" label="运输方式3" align="center" min-width="100px" />
