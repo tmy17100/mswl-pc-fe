@@ -70,7 +70,7 @@
             <el-button size='mini' class='searchBtn' @click='detailClick(scope.row)'>详情</el-button>
             <el-button size="mini" type="info" @click="historyClick(scope.row)">历史审核记录</el-button>
             <el-button size="mini" type="info" @click="changeSearchClick(scope.row)">变更查询</el-button>
-            <el-button v-if="scope.row.type === 1" size='mini' type="primary" :disabled="scope.row.type === 2" @click='toExamineClick(scope.row)'>审核</el-button>
+            <el-button v-if="scope.row.type === 1" size='mini' type="primary" :disabled="scope.row.type === 2" :loading="examineLoading" @click='toExamineClick(scope.row)'>审核</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -128,7 +128,8 @@ export default {
       },
       total: 0,
       loading: false,
-      loadingStates: {}
+      loadingStates: {},
+      examineLoading: false,
     }
   },
   created() {
@@ -171,10 +172,12 @@ export default {
       this.saveLoadingStates();
     },
     toExamineClick(row) {
+      this.examineLoading = true
       this.$confirm('是否通过？', {
         confirmButtonText: '同意',
         distinguishCancelAndClose: true,
         cancelButtonText: '拒绝',
+        closeOnClickModal: false,
         type: 'info',
       }).then(async () => {
         this.setLoadingState(row, true);
@@ -183,11 +186,14 @@ export default {
           if (status !== 0) return this.$message.warning(message);
           this.$message.success(message);
           window.location.reload()
+
         } finally {
           this.$nextTick(()=>{
             this.setLoadingState(row, false);
+            this.examineLoading = false
           })
         }
+        this.examineLoading = false
       }).catch(async (action) => {
         if (action === 'cancel') {
           try {
@@ -199,9 +205,11 @@ export default {
           } finally {
             this.$nextTick(()=>{
               this.setLoadingState(row, false);
+              this.examineLoading = false
             })
           }
         }
+        this.examineLoading = false
       });
     //   beforeClose: async (action, ctx, close) => {
       //     if (action === 'confirm') {

@@ -395,9 +395,7 @@ export default {
       return '';
     },
   },
-  created() {
-    this.init();
-  },
+
   methods: {
     // 导出数据
     exportData() {
