@@ -31,7 +31,7 @@
           :max-height="tableMaxHeight"
           border :header-cell-style="headerCellStyle" >
           <el-table-column label="序号" align="center" type="index" width="50px" />
-          <el-table-column prop="stage" label="阶段" align="center" min-width="220" />
+          <el-table-column prop="stage" label="阶段" align="center" min-width="100px" />
           <el-table-column prop="month" label="台账月" align="center" min-width="100px" />
           <el-table-column prop="customerName" label="客户名称" align="center" min-width="100px" />
           <el-table-column prop="route" label="物流路线" align="center" min-width="140" />
@@ -44,34 +44,47 @@
           <el-table-column prop="totalExpenditure" label="支出合计" align="center" min-width="100px" />
           <el-table-column label="收入" align="center">
             <template>
-              <el-table-column prop="incomeTransportSectionOne" label="运段1（航线）" align="center" min-width="140px" />
+              <el-table-column prop="incomeTransportSectionOne" label="运段1" align="center" min-width="140px" />
               <el-table-column prop="incomeTypeOne" label="运输方式1" align="center" min-width="100px" />
+              <el-table-column prop="inTime1" label="集港时间" align="center" min-width="140px" v-if="active === 0"/>
               <el-table-column prop="incomePort" label="收入（集港费）" align="center" min-width="140px" />
-              <el-table-column prop="incomeTransportSectionTwo" label="运段2（航线）" align="center" min-width="140px" />
+              <el-table-column prop="incomeTransportSectionTwo" label="运段2" align="center" min-width="140px" />
               <el-table-column prop="incomeTypeTwo" label="运输方式2" align="center" min-width="100px" />
+              <el-table-column prop="inTime2" label="装卸时间" align="center" min-width="140px" v-if="active === 0"/>
               <el-table-column prop="incomeLoadingAndUnloading" label="收入（装卸费）" align="center" min-width="140px" />
+              <el-table-column prop="inTime3" label="江运时间" align="center" min-width="140px" v-if="active === 0"/>
               <el-table-column prop="incomeJiangYun" label="收入（江运费）" align="center" min-width="140px" />
-              <el-table-column prop="incomeTransportSectionThree" label="运段3（航线）" align="center" min-width="140px" />
+              <el-table-column prop="incomeTransportSectionThree" label="运段3" align="center" min-width="140px" />
               <el-table-column prop="incomeTypeThree" label="运输方式3" align="center" min-width="100px" />
+              <el-table-column prop="inTime4" label="配送时间" align="center" min-width="140px" v-if="active === 0"/>
               <el-table-column prop="incomeDeliveryFee" label="收入（配送费）" align="center" min-width="140px" />
             </template>
           </el-table-column>
           <el-table-column label="支出" align="center">
             <template>
-              <el-table-column prop="costTransportSectionOne" label="运段1（航线）" align="center" min-width="140px" />
+              <el-table-column prop="costTransportSectionOne" label="运段1" align="center" min-width="140px" />
               <el-table-column prop="costTypeOne" label="运输方式1" align="center" min-width="100px" />
+              <el-table-column prop="costTime1" label="集港时间" align="center" min-width="140px" v-if="active === 0"/>
               <el-table-column prop="costPort" label="支出（集港费）" align="center" min-width="140px" />
+              <el-table-column prop="costTime2" label="提车时间" align="center" min-width="140px" v-if="active === 0"/>
               <el-table-column prop="costPicking" label="支出（提车费）" align="center" min-width="140px" />
-              <el-table-column prop="costTransportSectionTwo" label="运段2（航线）" align="center" min-width="140px" />
+              <el-table-column prop="costTransportSectionTwo" label="运段2" align="center" min-width="140px" />
               <el-table-column prop="costTypeTwo" label="运输方式2" align="center" min-width="100px" />
+              <el-table-column prop="costTime3" label="装船时间" align="center" min-width="140px" v-if="active === 0"/>
               <el-table-column prop="costLoadingFee" label="支出（装船费）" align="center" min-width="140px" />
+              <el-table-column prop="costTime4" label="卸船时间" align="center" min-width="140px" v-if="active === 0"/>
               <el-table-column prop="costUnloadingFee" label="支出（卸船费）" align="center" min-width="140px" />
+              <el-table-column prop="costTime5" label="过驳时间" align="center" min-width="140px" v-if="active === 0"/>
               <el-table-column prop="costRefuelingFee" label="支出（过驳费）" align="center" min-width="140px" />
+              <el-table-column prop="costTime6" label="江运时间" align="center" min-width="140px" v-if="active === 0"/>
               <el-table-column prop="costJiangYun" label="支出（江运费）" align="center" min-width="140px" />
+              <el-table-column prop="costTime7" label="转船时间" align="center" min-width="140px" v-if="active === 0"/>
               <el-table-column prop="costTransshipment" label="支出（转船费）" align="center" min-width="140px" />
+              <el-table-column prop="costTime8" label="堆存时间" align="center" min-width="140px" v-if="active === 0"/>
               <el-table-column prop="costStacking" label="支出（堆存费）" align="center" min-width="140px" />
-              <el-table-column prop="costTransportSectionThree" label="运段3（航线）" align="center" min-width="140px" />
+              <el-table-column prop="costTransportSectionThree" label="运段3" align="center" min-width="140px" />
               <el-table-column prop="costTypeThree" label="运输方式3" align="center" min-width="100px" />
+              <el-table-column prop="costTime9" label="配送时间" align="center" min-width="140px" v-if="active === 0"/>
               <el-table-column prop="costDeliveryFee" label="支出（配送费）" align="center" min-width="140px" />
             </template>
           </el-table-column>
