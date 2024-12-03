@@ -35,6 +35,7 @@
         <el-form-item>
           <el-button size='small' class='searchBtn' @click='searchBtn'>查询</el-button>
           <el-button size='small' class='resetBtn' @click='resetBtn'>重置</el-button>
+          <el-button size='small' class='resetBtn' @click='refreshBtn'>刷新</el-button>
         </el-form-item>
       </el-form>
     </div>
@@ -89,7 +90,8 @@
   </div>
 </template>
 <script>
-import {getLedgerPageList} from "@/service/getData";
+  import { autoFlashData, autoFlashData1, getLedgerPageList } from '@/service/getData';
+import { deleteEmployee } from '@/service/audit';
 
 export default {
   data(){
@@ -206,6 +208,22 @@ export default {
     //重置
     resetBtn(){
       this.searchForm = JSON.parse(JSON.stringify(this.defaultSearchForm));
+    },
+    //刷新
+    refreshBtn(){
+      this.$confirm('是否刷新前六个月数据?', '提示', {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning',
+      })
+        .then(async () => {
+          const res = this.searchForm.type === 1 ? await autoFlashData() :
+            this.searchForm.type === 2 ? await autoFlashData1() : null
+          if (res.status !== 0) return this.$message.error(res.message);
+          this.$message.success(res.message);
+          await this.getTableData();
+        })
+        .catch(() => false);
     },
     //表尾合计行计算方法
     getSumRol(param) {

@@ -280,6 +280,11 @@ export const cahcacheDataPage = data => fetch('/platform/maintain/cahcacheDataPa
  * 收入/支出台账与开票
  */
 export const getLedgerPageList = data => fetch('/platform/ledger/invoice/getData', data, 'GET');
+//收入台账与开票 刷新
+export const autoFlashData = data => fetch('/platform/ledger/invoice/autoFlashData', data, 'GET');
+//支出台账与开票 刷新
+export const autoFlashData1 = data => fetch('/platform/ledger/invoice/autoFlashData1', data, 'GET');
+
 /**
  * 收入分段统计表
  */
