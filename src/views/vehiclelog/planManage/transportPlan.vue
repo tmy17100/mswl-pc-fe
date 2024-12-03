@@ -281,10 +281,10 @@
           <el-table-column label="操作" min-width="270" align="center">
             <template slot-scope="scope">
               <el-button size="mini" class="searchBtn" type="primary" @click="detailClick(scope.row.id)">详情 </el-button>
-              <el-button size="mini" type="primary" :loading="changeLoad" @click="changeClick(scope.row)" class="yellow-bg">修改 </el-button>
+              <el-button v-if="scope.row.status !== 1" size="mini" type="primary" :loading="changeLoad" @click="changeClick(scope.row)" class="yellow-bg">修改 </el-button>
               <el-button v-if="scope.row.switchState == 0" size="mini" type="info" @click="lockingClick(scope.row.id)">锁定 </el-button>
               <el-button v-if="scope.row.switchState == 1" size="mini" type="primary" @click="unlockingClick(scope.row.id)">解锁 </el-button>
-              <el-button size="mini" type="danger" @click="deleteClick(scope.row.id)">删除</el-button>
+              <el-button v-if="scope.row.status !== 1" size="mini" type="danger" @click="deleteClick(scope.row.id)">删除</el-button>
             </template>
           </el-table-column>
         </el-table>

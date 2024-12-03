@@ -413,13 +413,9 @@ export default {
         message,
       } = await storageList(this.form);
       this.tableLoad = false;
-      if (status !== 0) {
-        this.$message.error(message);
-        return;
-      }
+      if (status !== 0) return this.$message.warning(message);
       this.total = total;
       this.TableDatas = records;
-      console.log(this.TableDatas);
     },
     // 生成对账单按钮
     addBtn() {
