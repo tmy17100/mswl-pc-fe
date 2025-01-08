@@ -236,7 +236,7 @@
         <span>共{{ total }}条</span>
         <el-pagination
           background
-          :page-sizes="[10, 20, 30, 40]"
+          :page-sizes="[50, 100, 200, 500]"
           layout="sizes,prev, pager, next,jumper"
           :total="total"
           @size-change="contractSizeChange"
@@ -436,7 +436,7 @@
           },
         ],
         page: 1,
-        size: 10,
+        size: 50,
         total: 0,
         dialogVisible: false, // 生成对账单弹窗是否显示
         dialogWith: '950px', // 生成对账单弹窗宽度
