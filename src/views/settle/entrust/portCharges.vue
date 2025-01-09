@@ -127,7 +127,7 @@
       <div class='paginationContainer' style='margin-top: 20px' >
         <el-pagination
           background
-          :page-sizes='[10, 20, 30, 40]'
+          :page-sizes='[50, 100, 500, 1000,5000]'
           layout='total, sizes, prev, pager, next, jumper'
           :total='total'
           @size-change='contractSizeChange'
@@ -249,7 +249,7 @@ export default {
         isReconciliation: '', // 是否生成账单
         standingBookMonth: '', // 台账月
         page: 1,
-        rows: 10,
+        rows: 50,
       },
       total: 0,
       tableLoad: false,

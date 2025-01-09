@@ -236,7 +236,7 @@
         <span>共{{ total }}条</span>
         <el-pagination
           background
-          :page-sizes="[50, 100, 200, 500]"
+          :page-sizes="carType === 0 ? [50, 100, 500, 1000,5000] : [50, 100, 500, 1000,2000]"
           layout="sizes,prev, pager, next,jumper"
           :total="total"
           @size-change="contractSizeChange"

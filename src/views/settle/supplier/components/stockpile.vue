@@ -121,7 +121,7 @@
       <div class='paginationContainer'>
         <el-pagination
           background
-          :page-sizes='[10, 20, 30, 40]'
+          :page-sizes='[50, 100, 500, 1000,5000]'
           layout='total, sizes, prev, pager, next, jumper'
           :total='total'
           @size-change='contractSizeChange'
@@ -241,7 +241,7 @@ export default {
         frameNumber: '', // 车架号
         isReconciliation: '', // 是否生成账单
         page: 1,
-        rows: 10,
+        rows: 50,
       },
       total: 0,
       tableLoad: false,

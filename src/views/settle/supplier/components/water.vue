@@ -219,7 +219,7 @@
         </el-table>
       </div>
       <div class="paginationContainer">
-        <el-pagination background :page-sizes="[10, 20, 30, 40]" layout="total, sizes, prev, pager, next, jumper" :total="total" @size-change="contractSizeChange" @current-change="contractCurrentChange" :current-page.sync="form.page" :page-size="form.rows" />
+        <el-pagination background :page-sizes="[50, 100, 500, 1000,5000]" layout="total, sizes, prev, pager, next, jumper" :total="total" @size-change="contractSizeChange" @current-change="contractCurrentChange" :current-page.sync="form.page" :page-size="form.rows" />
       </div>
     </div>
     <el-dialog :title="importShow ? '导入生成对账单' : '生成对账单'" :visible.sync="addFlag" width="950px" center @close="dialogClose">
@@ -301,7 +301,7 @@
           title: '', //对账单标题
           settlementMethod: '',
           page: 1,
-          rows: 10,
+          rows: 50,
         },
         total: 0,
         tableLoad: false,

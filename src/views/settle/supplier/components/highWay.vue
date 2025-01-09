@@ -201,7 +201,7 @@
       <div class='paginationContainer'>
         <el-pagination
           background
-          :page-sizes='[10, 20, 30, 40,1000]'
+          :page-sizes='[50, 100, 500, 1000,2000]'
           layout='total, sizes, prev, pager, next, jumper'
           :total='total'
           @size-change='contractSizeChange'
@@ -326,7 +326,7 @@ export default {
         titleAdd: '',
         title:'',
         page: 1,
-        rows: 10,
+        rows: 50,
       },
       total: 0,
       tableLoad: false,

@@ -126,7 +126,7 @@
       <div class='paginationContainer'>
         <el-pagination
           background
-          :page-sizes='[10, 20, 30, 40]'
+          :page-sizes='[50, 100, 500, 1000,5000]'
           layout='total, sizes, prev, pager, next, jumper'
           :total='total'
           @size-change='contractSizeChange'
@@ -350,7 +350,7 @@ export default {
         brandName: '', // 品牌名称
         isReconciliation: '', // 是否生成对账单 0：否 1：是
         page: 1,
-        rows: 10,
+        rows: 50,
       },
       total: 0,
       tableLoad: false,

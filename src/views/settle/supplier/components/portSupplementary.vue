@@ -160,7 +160,7 @@
       <div class='paginationContainer'>
         <el-pagination
           background
-          :page-sizes='[10, 20, 30, 40]'
+          :page-sizes='[50, 100, 500, 1000,5000]'
           layout='total, sizes, prev, pager, next, jumper'
           :total='total'
           @size-change='contractSizeChange'
@@ -229,7 +229,7 @@ export default {
         actNoSub: '', // 原结算对账编号
         titleSub: '',
         page: 1,
-        rows: 10,
+        rows: 50,
       },
       operationDate: ['', ''],
       total: 0,

@@ -50,7 +50,7 @@
           <el-button size='small' type='primary' @click='addBtn'>生成对账单</el-button>
           <el-button size='small' type='primary' @click='addResetBtn'>刷新结算</el-button>
 <!--          <el-button size='small' type='primary' @click='ledgerRevise'>修改台账月-->
-          </el-button>
+<!--          </el-button>-->
         </el-form-item>
 
       </el-form>
@@ -118,7 +118,7 @@
       <div class='paginationContainer'>
         <el-pagination
           background
-          :page-sizes='[10, 20, 30, 40]'
+          :page-sizes='[50, 100, 500, 1000,5000]'
           layout='total, sizes, prev, pager, next, jumper'
           :total='total'
           @size-change='contractSizeChange'
@@ -271,7 +271,7 @@
           planEndDate: '',
           isReconciliation: '', // 是否生成账单
           page: 1,
-          rows: 10,
+          rows: 50,
         },
         jhrq: '',
         total: 0,
