@@ -412,6 +412,7 @@
         // 运单费用不含税预结算费用
         this.sumNotBudget = this.calculation(val, 'preparePrice');
         this.otherIncluded = this.calculation(val, 'contractPrice');
+        this.otherNotIncluded = this.calculation(val, 'preparePrice');
         this.sumCost();
         // 判断 不/含税合同价是否为空  是就禁用
         this.decideContract(val, this.otherTableData);
@@ -421,7 +422,7 @@
       otherTableData(val) {
         // 其他费用
         this.otherIncluded = this.calculation(val, 'contractPrice');
-        this.otherNotIncluded = this.calculation(val, 'excludingTaxAmount');
+        this.otherNotIncluded = this.calculation(val, 'preparePrice');
         this.sumCost();
         // 判断 不/含税合同价是否为空  是就禁用
         this.decideContract(this.tableData, val);
