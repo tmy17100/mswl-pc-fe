@@ -411,20 +411,8 @@
         this.sumBudget = this.calculation(val, 'taxPreparePrice');
         // 运单费用不含税预结算费用
         this.sumNotBudget = this.calculation(val, 'preparePrice');
-
-
-        // 合计含税费用
-        this.informationData.sumIncluded = Number(this.sumContract + this.otherIncluded)
-          .toFixed(2);
-        // 合计不含税费用
-        this.informationData.sumNotIncluded = Number(this.sumNotIncluded + this.otherNotIncluded)
-          .toFixed(2);
-        // 合计含税预结算费用
-        this.informationData.sumBudget = Number(this.sumBudget + this.otherNotIncluded)
-          .toFixed(2);
-        // 合计不含税预结算费用
-        this.informationData.sumNotBudget = Number(this.sumNotBudget + this.otherNotIncluded)
-          .toFixed(2);
+        this.otherIncluded = this.calculation(val, 'contractPrice');
+        this.sumCost();
         // 判断 不/含税合同价是否为空  是就禁用
         this.decideContract(val, this.otherTableData);
         // 保存原始供应商
@@ -432,20 +420,9 @@
       },
       otherTableData(val) {
         // 其他费用
-        this.otherIncluded = this.calculation(val, 'costAmount');
+        this.otherIncluded = this.calculation(val, 'contractPrice');
         this.otherNotIncluded = this.calculation(val, 'excludingTaxAmount');
-        // 合计含税费用
-        this.informationData.sumIncluded = Number(this.sumContract + this.otherIncluded)
-          .toFixed(2);
-        // 合计不含税费用
-        this.informationData.sumNotIncluded = Number(this.sumNotIncluded + this.otherNotIncluded)
-          .toFixed(2);
-        // 合计含税预结算费用
-        this.informationData.sumBudget = Number(this.sumBudget + this.otherNotIncluded)
-          .toFixed(2);
-        // 合计不含税预结算费用
-        this.informationData.sumNotBudget = Number(this.sumNotBudget + this.otherNotIncluded)
-          .toFixed(2);
+        this.sumCost();
         // 判断 不/含税合同价是否为空  是就禁用
         this.decideContract(this.tableData, val);
       },
@@ -496,11 +473,23 @@
         this.informationData.sumNotIncluded = this.calculation(this.tableData, 'contractPrice');
         this.informationData.sumBudget = this.calculation(this.tableData, 'taxPreparePrice');
         this.informationData.sumNotBudget = this.calculation(this.tableData, 'preparePrice');
+        this.sumCost();
         // 保存供应商id
         this.consignorId = this.tableData.length > 0 ? this.tableData[0].supplierId : '';
         this.decideContract(this.tableData, this.otherTableData);
         // 保存原始供应商
         this.informationData.supplier = this.oldSupplier = this.tableData.length > 0 ? this.tableData[0].supplierName : '';
+      },
+      // 合计 费用
+      sumCost() {
+        // 合计含税费用
+        this.informationData.sumIncluded = (this.sumContract + this.otherIncluded).toFixed(2);
+        // 合计不含税费用
+        this.informationData.sumNotIncluded = (this.sumNotIncluded + this.otherNotIncluded).toFixed(2);
+        // 合计含税预结算费用
+        this.informationData.sumBudget = (this.sumBudget + this.otherNotIncluded).toFixed(2);
+        // 合计不含税预结算费用
+        this.informationData.sumNotBudget = (this.sumNotBudget + this.otherNotIncluded).toFixed(2);
       },
       // 生成对账单
       async _customerAdd() {
@@ -571,12 +560,19 @@
         // 清除提示
         this.$refs.ruleForm.resetFields();
       },
-      calculation(table, zi) {
+      // calculation(table, zi) {
+      //   let sum = 0;
+      //   table.forEach((item) => {
+      //     sum += Number(item[zi]);
+      //   });
+      //   return sum.toFixed(2);
+      // },
+      calculation(table, key) {
         let sum = 0;
         table.forEach((item) => {
-          sum += Number(item[zi]);
+          sum += parseFloat(item[key]) || 0;
         });
-        return sum.toFixed(2);
+        return sum;
       },
       // flag 1 运单费用 2 其他费用 删除
       deleteClick(index, flag) {
