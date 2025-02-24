@@ -105,15 +105,17 @@
         }
         let origin = this.originData;
         let now = [...this.value].filter(item => item);
-        if (origin.length > now.length) {
+        if (this.isAll && origin.length > now.length) {
           // console.log('大于');
           // 非全选时, 如果有之前选过全选,要把全选过滤掉
           this.value = this.value.filter(item => item[0] !== '全选');
+          this.isAll = false;
         } else {
           // console.log('等于');
           // 当所有的数据都选择时, 要自动把全选勾选上
           if (this.value[0] && this.value[0][0] !== '全选') {
             this.value = [['全选'], ...this.value];
+            this.isAll = true;
           }
         }
       },
@@ -140,8 +142,8 @@
             this.loopSelectData(list);
             this.isAll = true;
           } else {
-            this.value = [];
-            this.isAll = false;
+            this.value = node.filter(item => item[0] !== '全选' || (item[0] === '全选' && this.isAll));
+            this.isAll = this.value.length === this.originData.length;
           }
         } else {
           this.value = node;
