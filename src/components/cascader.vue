@@ -106,50 +106,54 @@
         let origin = this.originData;
         let now = [...this.value].filter(item => item);
         if (this.isAll && origin.length > now.length) {
-          // console.log('大于');
-          // 非全选时, 如果有之前选过全选,要把全选过滤掉
-          this.value = this.value.filter(item => item[0] !== '全选');
+          this.value = this.value.filter(item => item[0] !== '全选'); // 移除全选选项
           this.isAll = false;
         } else {
-          // console.log('等于');
-          // 当所有的数据都选择时, 要自动把全选勾选上
-          if (this.value[0] && this.value[0][0] !== '全选') {
-            this.value = [['全选'], ...this.value];
-            this.isAll = true;
+          if (now.length === origin.length) {
+            if (this.value[0] && this.value[0][0] !== '全选') {
+              // 非全选时, 如果有之前选过全选,要把全选过滤掉
+              this.value = [['全选'], ...this.value.filter(item => item[0] !== '全选')];
+              this.isAll = true;
+            }
+          } else {
+            // 如果不是全选状态，确保没有全选选项
+            this.value = this.value.filter(item => item[0] !== '全选');
+            this.isAll = false;
           }
         }
-      },
+      }
+      ,
       async selectHandle(node = []) {
         this.value = [];
-        // 选中的数据格式: [['全选'], ['0'], ['1', '11', '111'], ['2', '21'],...]
         let list = this.options;
-        let current = []; // 获取当前选中的option, 因为element文档中没有获取当前选中的option的方法,所以我通过上一次和本地的选中数据进行对比来获取
+        let current = [];
         if (node.length >= this.preSelected.length) {
+          // 选中某项
           let keys = this.preSelected.map(item => JSON.stringify(item));
           current = node.filter(item => !keys.includes(JSON.stringify(item)));
-          // console.log('选中某项', current);
         } else {
           // 取消选中
           let keys = node.map(item => JSON.stringify(item));
           current = this.preSelected.filter(item => !keys.includes(JSON.stringify(item)));
-          // console.log('取消选中', current);
         }
-        // 根据element的选中数据格式, 每一个选项都是一个列表, 列表第一项为父级value, 第二项为选中的子级value, ...以此类推
         const currentValue = current.length > 0 ? current[0][0] || '' : '';
-        // console.log(currentValue);
         if (currentValue === '全选') {
           if (this.judgetAllSelected(node)) {
+            // 全选操作
             this.loopSelectData(list);
             this.isAll = true;
           } else {
-            this.value = node.filter(item => item[0] !== '全选' || (item[0] === '全选' && this.isAll));
-            this.isAll = this.value.length === this.originData.length;
+            // 取消全选操作，需要清空所有选项
+            this.value = [];
+            this.isAll = false;
           }
         } else {
-          this.value = node;
+          // 处理非全选的选项
+          this.value = node.filter(item => item[0] !== '全选');
+          this.isAll = false; // 取消全选时，isAll 应该设置为 false
         }
-        this.checkIsAddAllSelected(); // 主要是勾选或取消非“全选”项时，对于全选的逻辑处理
-        this.preSelected = this.value; // 保存上一次的选择结果
+        this.checkIsAddAllSelected();
+        this.preSelected = this.value;
         this.changeHandle();
       },
       changeHandle() {
