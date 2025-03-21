@@ -18,7 +18,12 @@
           <el-input v-model='form.waybillNo' size='mini' placeholder='请输入运单编号'/>
         </el-form-item>
         <el-form-item label='车架号：'>
-          <el-input v-model='form.frameNumber' size='mini' placeholder='请输入车架号'/>
+          <el-input v-model='form.frameNumber' size='mini' placeholder='请输入车架号'
+           @paste.native.capture.prevent="
+              value => {
+                return searchCopyFormat(value, 'frameNumber');
+              }
+            "/>
         </el-form-item>
         <el-form-item label='品牌：'>
           <el-input v-model='form.brandName' size='mini' placeholder='请输入品牌名称'/>
@@ -600,7 +605,9 @@ export default {
     },
     async _farePageList() {
       this.tableLoad = true;
-      const res = await farePageList(this.form);
+      const res = await farePageList({
+        ...this.form,
+        frameNumber: this.form.frameNumber.length > 0 ? this.form.frameNumber.split(',') : []})
       this.tableLoad = false;
       if (res.status !== 0) return this.$message.error(res.message);
       this.total = res.data.total;
@@ -761,7 +768,16 @@ export default {
       this.form.page = page;
       this._farePageList();
     },
-
+    searchCopyFormat(value, flag) {
+      let splitArr = value.clipboardData.getData('Text').replace(/\s/g, ',').split(',');
+      splitArr = splitArr.filter(item => item);
+      splitArr = splitArr[splitArr.length - 1] === '' ? splitArr.slice(0, splitArr.length - 1) : splitArr;
+      switch (flag) {
+        case 'frameNumber':
+          this.form.frameNumber = splitArr.length > 1 ? splitArr.join(',') : splitArr[0];
+          break;
+      }
+    },
     getSummaries(param) {
       const {
         columns,
