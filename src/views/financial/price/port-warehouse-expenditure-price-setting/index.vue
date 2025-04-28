@@ -13,6 +13,9 @@
         <el-form-item label="港口/库房名称：">
           <el-input v-model="searchForm.name" size="mini" placeholder="请输入港口/库房名称" />
         </el-form-item>
+        <el-form-item label="作业类型：">
+          <el-input v-model="searchForm.taskType" size="mini" placeholder="请输入作业类型" />
+        </el-form-item>
         <el-form-item label="结算方式：">
           <el-select v-model="searchForm.contractType" size="mini" filterable style="width: 100%" placeholder="请选择结算类型" value-key="id">
             <el-option v-for="item in contractTypeOptions" :key="item.value" :label="item.label" :value="item.value" />
@@ -568,7 +571,7 @@
       exportData() {
         // let token = getSessionStore('token');
         // window.location.href = `${baseUrl}/platform/price/supplier/portAndWarehouse/priceExport?access_token=${token}&supplierName=${this.searchForm.supplierName || ''}&settlementType=${this.searchForm.settlementType || ''}&name=${this.searchForm.name || ''}&contractType=${this.searchForm.contractType || ''}`;
-        window.exportExcelGet('/platform/price/supplier/portAndWarehouse/priceExport', `supplierName=${this.searchForm.supplierName || ''}&settlementType=${this.searchForm.settlementType || ''}&name=${this.searchForm.name || ''}&contractType=${this.searchForm.contractType || ''}`)
+        window.exportExcelGet('/platform/price/supplier/portAndWarehouse/priceExport', `supplierName=${this.searchForm.supplierName || ''}&settlementType=${this.searchForm.settlementType || ''}&name=${this.searchForm.name || ''}&contractType=${this.searchForm.contractType || ''}&taskType=${this.searchForm.taskType || ''}`)
       },
       selectionChange(selectionRow) {
         this.selectedData = selectionRow;
