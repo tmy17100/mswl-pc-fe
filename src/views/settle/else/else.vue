@@ -1008,7 +1008,6 @@
       },
       handleRemove(item, index) {
         this.contractIdList.push(item.id)
-        console.log(this.contractIdList,'1111111111111111');
         this.modifyData.img.splice(index, 1);
       },
       handlePictureCardPreview(item, index) {
@@ -1212,7 +1211,6 @@
         const res = othernewInvoice(data);
         this.addLoad = false;
         res.then(item => {
-          console.log(item);
           if (item.status !== 0) return this.$message.error(item.message);
           this.$message.success(item.message);
           this.searchBtn();
