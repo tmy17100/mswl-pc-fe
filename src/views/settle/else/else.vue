@@ -718,6 +718,7 @@
           img: [],
           settlementPersonnel: '',
         },
+        contractIdList: [], //合同id ---删除
         companyData: {},
         dialogAddVisible: false,
         dialogTitle: '',
@@ -1006,6 +1007,8 @@
         }
       },
       handleRemove(item, index) {
+        this.contractIdList.push(item.id)
+        console.log(this.contractIdList,'1111111111111111');
         this.modifyData.img.splice(index, 1);
       },
       handlePictureCardPreview(item, index) {
@@ -1090,6 +1093,7 @@
                       id: this.ids,
                       offlineNumber: this.modifyData.offlineNumber,
                       contractCode: this.selectContract.codeNumber,
+                      deleteListattachmentList: this.contractIdList
                     };
                     this.otherinvoicingModifications(data);
                   } else {
@@ -1108,6 +1112,7 @@
                       id: this.ids,
                       offlineNumber: this.modifyData.offlineNumber,
                       contractCode: this.selectContract.codeNumber,
+                      deleteListattachmentList: this.contractIdList
                     };
                     this.otherinvoicingModifications(data);
                   }
@@ -1128,6 +1133,7 @@
                       id: this.ids,
                       offlineNumber: this.modifyData.offlineNumber,
                       contractCode: this.selectContract.codeNumber,
+                      deleteListattachmentList: this.contractIdList
                     };
                     this.otherinvoicingModifications(data);
                   } else {
@@ -1146,6 +1152,7 @@
                       id: this.ids,
                       offlineNumber: this.modifyData.offlineNumber,
                       contractCode: this.selectContract.codeNumber,
+                      deleteListattachmentList: this.contractIdList
                     };
                     this.otherinvoicingModifications(data);
                   }
@@ -1279,6 +1286,7 @@
       dialogClose() {
         this.dialogVisible = false;
         this.$refs.ruleForm.resetFields();
+        this.addLoad = false
       },
       contractSizeChange(sizes) {
         this.size = sizes;
@@ -1695,6 +1703,7 @@
       },
       //修改数据接口
       otherinvoicingModifications(data) {
+        console.log(data,'22222222222');
         const res = otherinvoicingModification(data);
         this.addLoad = false;
         res.then(item => {
