@@ -52,6 +52,7 @@
           style='width: 100%'
           border
           :summary-method="getSumRol"
+          :span-method="arraySpanMethod"
           :show-summary="true"
           :header-cell-style='headerCellStyle'
         >
@@ -234,7 +235,15 @@ export default {
           sums[index] = '合计';
           return;
         }
-        const values = data.map(item => Number(item[column.property]));
+        //相同consignorName和ledgerNumber去重
+        const dataList = data.reduce((acc, cur) => {
+          const array = acc.find((item) => item.consignorName === cur.consignorName && item.ledgerNumber === cur.ledgerNumber);
+          if (!array) {
+            acc.push(cur);
+          }
+          return acc;
+        }, []);
+        const values = dataList.map(item => Number(item[column.property]));
         if (column.property === 'ledgerNum' || column.property ==='ledgerPrice' || column.property==='invoiceNum' || column.property==='invoicePrice' ) {
           sums[index] = values.reduce((prev, curr) => {
             const value = Number(curr);
@@ -248,6 +257,40 @@ export default {
         }
       });
       return sums
+    },
+
+    //根据台账编号合并台账数量、台账金额
+    arraySpanMethod({ row, column, rowIndex, columnIndex }) {
+      // 初始化合并数组
+      let spanOneArr = [];
+      let concatOne = 0;
+
+      // 计算每一行的合并情况
+      this.tableData.map((item, index) => {
+        if (index === 0) {
+          spanOneArr.push(1); // 第一行默认为1
+        } else {
+          // 判断是否与上一行的委托商和台账编号相同
+          if (item.consignorName === this.tableData[index - 1].consignorName
+            && item.ledgerNumber === this.tableData[index - 1].ledgerNumber) {
+            spanOneArr[concatOne] += 1; // 增加合并行数
+            spanOneArr.push(0); // 当前行标记为0，表示被合并
+          } else {
+            spanOneArr.push(1); // 新的一组，重置为1
+            concatOne = index; // 更新起始索引
+          }
+        }
+      });
+
+      // 判断当前列是否需要合并
+      if ([4, 5].includes(columnIndex)) { // 合并需要合并的列
+        const _row = spanOneArr[rowIndex]; // 获取当前行的合并行数
+        const _col = _row > 0 ? 1 : 0;
+        return {
+          rowspan: _row, // 设置合并行数
+          colspan: _col // 设置合并列数
+        };
+      }
     },
     contractSizeChange(row) {
       this.searchForm.rows = row;
