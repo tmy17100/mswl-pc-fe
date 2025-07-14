@@ -140,6 +140,9 @@
           <el-table-column prop="arrivePort" label="交车港" align="center" min-width="100px" />
           <el-table-column prop="arrivePlace" label="交车地" align="center" min-width="180px" />
           <el-table-column prop="plannedDate" label="计划时间" align="center" min-width="100px" />
+          <el-table-column prop="shippingDate" label="发运日期" align="center" width="120" show-overflow-tooltip>
+            <template slot-scope="scope">{{ scope.row.dispatchDate2 | formatTime }}</template>
+          </el-table-column>
           <el-table-column prop="deliveryDate1" label="交车时间" align="center" min-width="100px" />
           <el-table-column prop="transType" label="运输方式" align="center" min-width="100px">
             <template slot-scope="scope">
@@ -253,7 +256,7 @@
 <script>
   import AccountAndReconciliation from '@/views/settle/accountManagement/accountDetails/components/accountAndReconciliation';
   import { generateAccount, generateAccountByDifference, generateAccountByDifferenceBatch, getAccountList, getPriceRefresh, refreshAccountList, refreshActualSettlementPrice, updateSettlementAccount3, updateSettlementAccount4, generateAccount1, adjustDifPrice, generateAccountByDifferenceBatch2, generateAccount2 } from '@/service/account';
-  import { getSessionStore } from '@/config/mUtils';
+  import { formatTime, getSessionStore } from '@/config/mUtils';
   import { baseUrl } from '@/config/env';
   import CorrectionAndAdjustment from '@/views/settle/accountManagement/accountDetails/components/correctionAndAdjustment.vue';
 
@@ -355,6 +358,14 @@
         radio: '',
         checkTableData: [],
       };
+    },
+    filters:{
+      formatTime(val) {
+        if (val) {
+          return formatTime(val, 'yyyy-mm-dd ');
+        }
+        return '';
+      },
     },
     mounted() {
       this.defaultSearchForm = JSON.parse(JSON.stringify(this.searchForm));

@@ -147,6 +147,9 @@
           <el-table-column prop='plannedDate' label='计划日期' align='center' width='100%'>
             <template slot-scope='scope'>{{ scope.row.plannedDate|formatTime }}</template>
           </el-table-column>
+          <el-table-column prop="shippingDate" label="发运日期" align="center" width="120" show-overflow-tooltip>
+            <template slot-scope="scope">{{ scope.row.shippingDate | formatTime }}</template>
+          </el-table-column>
           <!-- <el-table-column prop="shippingDate" label="发运日期" align="center" width="120" show-overflow-tooltip>
             <template slot-scope="scope">{{scope.row.shippingDate|formatTime}}</template>
           </el-table-column> -->
