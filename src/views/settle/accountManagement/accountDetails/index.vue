@@ -140,9 +140,6 @@
           <el-table-column prop="arrivePort" label="交车港" align="center" min-width="100px" />
           <el-table-column prop="arrivePlace" label="交车地" align="center" min-width="180px" />
           <el-table-column prop="plannedDate" label="计划时间" align="center" min-width="100px" />
-          <el-table-column prop="shippingDate" label="发运日期" align="center" width="120" show-overflow-tooltip>
-            <template slot-scope="scope">{{ scope.row.dispatchDate2 | formatTime }}</template>
-          </el-table-column>
           <el-table-column prop="deliveryDate1" label="交车时间" align="center" min-width="100px" />
           <el-table-column prop="transType" label="运输方式" align="center" min-width="100px">
             <template slot-scope="scope">
@@ -177,6 +174,9 @@
           <el-table-column prop="departurePlacePort" label="起始地" align="center" min-width="180px" />
           <el-table-column prop="arrivePlacePort" label="交车地" align="center" min-width="180px" />
           <el-table-column prop="plannedDate2" label="计划/作业时间" align="center" min-width="110px" />
+          <el-table-column prop="dispatchDate2" label="发运日期" align="center" width="120" show-overflow-tooltip>
+            <template slot-scope="scope">{{ scope.row.dispatchDate2 | formatTime }}</template>
+          </el-table-column>
           <el-table-column prop="deliveryDate2" label="交车时间" align="center" min-width="100px">
             <template slot-scope="scope">
               {{ scope.row.plannedDate2 ? scope.row.plannedDate2.substring(0, 10) : '--' }}
