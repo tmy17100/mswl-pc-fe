@@ -595,8 +595,12 @@
     methods: {
       // 导出数据
       exportData() {
+        let params = {
+          ...this.form,
+          frameNumber: this.form.frameNumber.replace(/\s+/g,',')
+        };
         let token = getSessionStore('token');
-        window.exportExcel(`${baseUrl}/platform/settlement/supplierHandover/exportXls?access_token=${token}`, this.form, '供应商提车费结算');
+        window.exportExcel(`${baseUrl}/platform/settlement/supplierHandover/exportXls?access_token=${token}`, params, '供应商提车费结算');
       },
       async _farePageList() {
         this.tableLoad = true;
