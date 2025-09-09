@@ -848,8 +848,11 @@
         this.page = 1;
         this._shippingFeeSettlement();
       },
+      compareDate(d1, d2) {
+        return new Date(d1.replace(/-/g, '\/')) > new Date(d2.replace(/-/g, '\/'));
+      },
       dateChange1(val) {
-        if (this.timeIpt[1] && this.timeIpt[0] && this.timeIpt[1] <= this.timeIpt[0]) {
+        if (this.timeIpt[1] && this.timeIpt[0] && this.compareDate(this.timeIpt[0], this.timeIpt[1])) {
           if (val == this.timeIpt[1]) this.timeIpt[1] = '';
           if (val == this.timeIpt[0]) this.timeIpt[0] = '';
           this.$forceUpdate();
@@ -857,7 +860,7 @@
         }
       },
       dateChange2(val) {
-        if (this.dealersIpt[1] && this.dealersIpt[0] && this.dealersIpt[1] <= this.dealersIpt[0]) {
+        if (this.dealersIpt[1] && this.dealersIpt[0] && this.compareDate(this.dealersIpt[0], this.dealersIpt[1])) {
           if (val == this.dealersIpt[1]) this.dealersIpt[1] = '';
           if (val == this.dealersIpt[0]) this.dealersIpt[0] = '';
           this.$forceUpdate();
